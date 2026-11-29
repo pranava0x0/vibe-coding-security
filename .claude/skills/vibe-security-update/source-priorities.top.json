@@ -5,20 +5,20 @@
   {
    "domain": "thehackernews.com",
    "weight": 20.0,
-   "hits": 135,
-   "last_hit": "2026-11-26"
+   "hits": 136,
+   "last_hit": "2026-11-29"
   },
   {
    "domain": "github.com/advisories",
    "weight": 20.0,
-   "hits": 86,
-   "last_hit": "2026-11-28"
+   "hits": 87,
+   "last_hit": "2026-11-29"
   },
   {
    "domain": "github.com",
    "weight": 20.0,
-   "hits": 83,
-   "last_hit": "2026-11-28"
+   "hits": 84,
+   "last_hit": "2026-11-29"
   },
   {
    "domain": "securityweek.com",
@@ -47,8 +47,8 @@
   {
    "domain": "cveawg.mitre.org",
    "weight": 20.0,
-   "hits": 51,
-   "last_hit": "2026-11-28"
+   "hits": 52,
+   "last_hit": "2026-11-29"
   },
   {
    "domain": "vulncheck.com",
@@ -71,8 +71,8 @@
   {
    "domain": "pypi.org",
    "weight": 20.0,
-   "hits": 37,
-   "last_hit": "2026-11-28"
+   "hits": 38,
+   "last_hit": "2026-11-29"
   },
   {
    "domain": "stepsecurity.io",
