@@ -462,3 +462,16 @@ Five things from **2026-11-28**:
 5. **A GPU marketplace flaw existed only as a researcher's page at 3 points.** **Rule:** file a tenant-isolation report on a GPU or sandbox marketplace as `unconfirmed` when the vendor has no page, keep the mechanism to one paragraph, and print the researchers' score as theirs.
 
 The Claude Code "sabotage" posts reached 264 points with a third-party benchmark and no vendor advisory. They were declined for a second run as model behaviour. `WebSearch` was not run. X, Bluesky and Reddit stay "not covered".
+
+## 89. The coordinator's index held a tracked product's batch for five days; a CNA record can name the upstream vendor and a fork's versions; a stale bot is not the vendor; and a roundup item can be a week old
+
+Five things from **2026-11-29**:
+
+1. **ZDI published five LM Studio Pwn2Own pages on 2026-11-24 and the runs of 11-26 to 11-28 did not fetch the index.** CVE Services had no record for any of the five ids, so no listing showed them. The fix is 0.4.16 (2026-06-08), older than the 0.4.22 in the product's home file, and the vendor changelog says only "Security hardening". **Rule:** `curl` the index every run, parse the `<tr>` rows in code and print vendor and title. When a run is short, cut searches and keep this fetch. Four new SKILL.md rows.
+2. **VulDB's PicoClaw record says "Sipeed PicoClaw up to 0.5.3" and "upgrade to 0.5.4".** `sipeed/picoclaw` (30.2k stars) stops at v0.3.1. The versions, the commit and the release are in `afjcjsbx/picoclaw` (68 stars). `proxy.golang.org/<module>/@v/<version>.info` answered "unknown revision" for the upstream path. **Rule:** read the owner of every reference URL and query both module paths before writing an upgrade line.
+3. **The upstream issue shows "closed as not planned", and the closer was the stale bot.** No maintainer replied. **Rule:** name who closed an issue.
+4. **OpenHands pull request 6435 carries approvals from the project's own review bots and no merge.** The VulDB record lists only the two newest releases, and the issue reported the same code four weeks earlier. **Rule:** a record for a `patched` home file's product gets its own `active` file when no release fixes it, and the home file gets a pointer.
+5. **Rapid7's Ollama scan was published on 2026-11-18 and reached the corpus through the 2026-11-26 ThreatsDay roundup, read three days late.** **Rule:** read the roundup the day it appears and open the primary of every item that names a model runtime, gateway or notebook server. File an exposure scan as `unconfirmed` with the chain of counts as a table and the study's stated limits.
+
+Six `WebSearch` calls returned nothing dated in the window. X, Bluesky and Reddit stay "not covered". Three literals were corrected before the gate: a table cell that described a reference list instead of the repository, a setting credited as the cause where the post only cites it, and a hand-counted "five months".
+
