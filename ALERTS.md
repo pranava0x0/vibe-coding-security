@@ -9,11 +9,11 @@
 ## 🔴 ACTIVE — react now
 
 ### 2026-11-29 — **OpenHands agent server: an unreadable settings.json turns confirmation mode off (CVE-2026-138167); fix proposed, not merged**
-The OpenHands agent server through 1.64.1 turns confirmation mode off when it cannot read `settings.json`, per [CVE-2026-138167](https://cveawg.mitre.org/api/cve/CVE-2026-138167). No release fixes it and the fix pull request is unmerged. Check that the file parses and watch the log for settings load errors.
+The OpenHands agent server through 1.64.1 turns confirmation mode off when it cannot read `settings.json`, per [issue 6370](https://github.com/OpenHands/software-agent-sdk/issues/6370), tracked as CVE-2026-138167. No release fixes it and the fix pull request is unmerged. Check that the file parses and watch the log for settings load errors.
 → [advisories/2026-11-openhands-agent-server-unreadable-settings-confirmation-off-cve-2026-138167-no-fix.md](advisories/2026-11-openhands-agent-server-unreadable-settings-confirmation-off-cve-2026-138167-no-fix.md)
 
 ### 2026-11-29 — **PicoClaw: a failed approval-hook reload leaves tools running with no approval (CVE-2026-138106); the fix is in the afjcjsbx fork, not sipeed/picoclaw**
-A failed approval-hook reload leaves PicoClaw running `exec` and file writes with no approval, per [CVE-2026-138106](https://cveawg.mitre.org/api/cve/CVE-2026-138106). The record's fix, 0.5.4, exists only in the `afjcjsbx/picoclaw` fork. On `sipeed/picoclaw`, restart after config changes and do not reload.
+A failed approval-hook reload leaves PicoClaw running tools with no approval, per [issue 3456](https://github.com/sipeed/picoclaw/issues/3456), tracked as CVE-2026-138106. The record's fix, 0.5.4, exists only in the `afjcjsbx/picoclaw` fork. On `sipeed/picoclaw`, restart after config changes and do not reload.
 → [advisories/2026-11-picoclaw-approval-hook-reload-fails-open-cve-2026-138106-fix-only-in-afjcjsbx-fork.md](advisories/2026-11-picoclaw-approval-hook-reload-fails-open-cve-2026-138106-fix-only-in-afjcjsbx-fork.md)
 
 ### 2026-11-27 — **Altered Quorum marketing pixel and Seers consent banner settings on store checkouts: review your embeds and tell affected shoppers**

@@ -23,8 +23,8 @@ Rapid7 says the Ollama API lets any caller pull a model from any registry, and c
 | Step | Count | Base |
 |---|---|---|
 | Addresses scanned, seven ports | 20,354 | pre-selected list |
-| Ollama servers flagged | 8,193 | scanned addresses |
-| Ollama servers left after removing likely honeypots | 7,675 | flagged |
+| Ollama findings flagged by the scanner | 8,193 | all scanner findings |
+| Ollama findings left after removing likely honeypots, which Rapid7 also calls 7,675 exposed Ollama servers | 7,675 | 8,193 |
 | Any third-party entry in the model list | 4,209 (54.8%) | 7,675 |
 | Marker models | 3,091 (40.3%) | 7,675 |
 | Model pulled from a non-official registry | 2,666 (34.7%) | 7,675 |
