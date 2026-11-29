@@ -2,11 +2,19 @@
 
 > Single scannable feed. Latest on top. Each entry links to a full advisory.
 >
-> **Last refreshed:** 2026-11-28. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
+> **Last refreshed:** 2026-11-29. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
 
 ---
 
 ## 🔴 ACTIVE — react now
+
+### 2026-11-29 — **OpenHands agent server: an unreadable settings.json turns confirmation mode off (CVE-2026-138167); fix proposed, not merged**
+The OpenHands agent server through 1.64.1 turns confirmation mode off when it cannot read `settings.json`, per [CVE-2026-138167](https://cveawg.mitre.org/api/cve/CVE-2026-138167). No release fixes it and the fix pull request is unmerged. Check that the file parses and watch the log for settings load errors.
+→ [advisories/2026-11-openhands-agent-server-unreadable-settings-confirmation-off-cve-2026-138167-no-fix.md](advisories/2026-11-openhands-agent-server-unreadable-settings-confirmation-off-cve-2026-138167-no-fix.md)
+
+### 2026-11-29 — **PicoClaw: a failed approval-hook reload leaves tools running with no approval (CVE-2026-138106); the fix is in the afjcjsbx fork, not sipeed/picoclaw**
+A failed approval-hook reload leaves PicoClaw running `exec` and file writes with no approval, per [CVE-2026-138106](https://cveawg.mitre.org/api/cve/CVE-2026-138106). The record's fix, 0.5.4, exists only in the `afjcjsbx/picoclaw` fork. On `sipeed/picoclaw`, restart after config changes and do not reload.
+→ [advisories/2026-11-picoclaw-approval-hook-reload-fails-open-cve-2026-138106-fix-only-in-afjcjsbx-fork.md](advisories/2026-11-picoclaw-approval-hook-reload-fails-open-cve-2026-138106-fix-only-in-afjcjsbx-fork.md)
 
 ### 2026-11-27 — **Altered Quorum marketing pixel and Seers consent banner settings on store checkouts: review your embeds and tell affected shoppers**
 [InfoHawk reports](https://www.infohawk.com/news/2026-11-27-black-friday-webrtc-skimmer) that an altered Quorum pixel, edited Seers banner settings and one retailer CDN file loaded unwanted code on five store checkouts, removed by 2026-11-25. Check your embeds for `Insds.js` or `gtage.js`.
@@ -43,6 +51,10 @@ Four Airflow providers rendered Jinja twice in TaskFlow decorators, so run conf 
 ### 2026-11-25 — **Kiro Web: tool-call markup in content an agent read could run as a command with five models (CVE-2026-136267); fixed service-side 2026-10-30**
 [AWS says](https://aws.amazon.com/security/security-bulletins/2026-202-aws/) tool-call markup in content a Kiro Web agent read could run as a command with five models, from 2026-05-18 through 2026-10-30. It is fixed service-side and AWS asks for no action. As a caution, review sessions from that window.
 → [advisories/2026-11-kiro-web-tool-call-markup-command-execution-cve-2026-136267-fixed-service-side.md](advisories/2026-11-kiro-web-tool-call-markup-command-execution-cve-2026-136267-fixed-service-side.md)
+
+### 2026-11-24 — **LM Studio before 0.4.16: five Pwn2Own flaws including unauthenticated code execution through MCP tool schemas (ZDI-26-1121, CVSS 9.8); fixed 2026-06-08**
+LM Studio before 0.4.16 lets a remote attacker run code through MCP tool schemas with no authentication, per [ZDI-26-1121](https://www.zerodayinitiative.com/advisories/ZDI-26-1121/). ZDI published five LM Studio advisories on 2026-11-24. Update to the current release.
+→ [advisories/2026-11-lm-studio-pwn2own-five-zdi-advisories-mcp-tool-schema-rce-cve-2026-133995-fixed-0-4-16.md](advisories/2026-11-lm-studio-pwn2own-five-zdi-advisories-mcp-tool-schema-rce-cve-2026-133995-fixed-0-4-16.md)
 
 ### 2026-11-23 — **13 malicious NuGet packages in fake .NET take-home assessments: remove them, reimage the machine and rotate developer credentials**
 [Socket](https://socket.dev/blog/malicious-nuget-packages-fake-job-assessments) lists 13 malicious NuGet package ids delivered through fake .NET job assessments, all gone from NuGet on 2026-11-26. If you built such a project, reimage the machine and rotate GitHub, registry and cloud credentials.
@@ -143,6 +155,10 @@ The [GitHub Advisory Database](https://github.com/advisories?query=mcp+sort%3Apu
 ### 2026-11-19 — **PHP 8.5.13, 8.4.28, 8.3.37 and 8.2.36 fix 17 issues, seven CVEs scored 9.2: PHP-FPM request smuggling, session and use-after-free code execution**
 [PHP's 2026-11-19 security releases](https://www.php.net/archive/2026.php) fix 17 issues by [AWS's count](https://aws.amazon.com/security/security-bulletins/2026-190-aws/), seven of them CVEs scored 9.2. One lets an unauthenticated request forge a PHP-FPM request when the proxy reuses backend connections. Upgrade to 8.5.13, 8.4.28, 8.3.37 or 8.2.36 and restart PHP.
 → [advisories/2026-11-php-november-19-security-release-eight-cves-fpm-request-smuggling-session-code-execution-fixed-8-5-13.md](advisories/2026-11-php-november-19-security-release-eight-cves-fpm-request-smuggling-session-code-execution-fixed-8-5-13.md)
+
+### 2026-11-18 — **Rapid7 scan: 4,209 of 7,675 exposed Ollama servers held models left by strangers, and 79% listed a cloud-routed model**
+[Rapid7](https://www.rapid7.com/blog/post/tr-self-hosted-ai-renting-compute-exposed-servers/) found 7,675 Ollama servers open to the internet, and 4,209 held models left by strangers. A signed-in server can bill the owner's ollama.com account. Read your model list and bind Ollama to localhost.
+→ [advisories/2026-11-exposed-ollama-servers-rapid7-scan-third-party-models-cloud-routed-subscription-use.md](advisories/2026-11-exposed-ollama-servers-rapid7-scan-third-party-models-cloud-routed-subscription-use.md)
 
 ### 2026-11-18 — **LiteLLM: ZDI publishes stdio MCP command execution as a 0-day (CVE-2026-136535); vendor disputes it; stdio is off by default from 1.104.0**
 [ZDI-26-1031](https://www.zerodayinitiative.com/advisories/ZDI-26-1031/) says an authenticated attacker can run commands on a LiteLLM host through stdio MCP configurations. The vendor disputes it and ships no patch. Upgrade to 1.104.0 or later, leave `LITELLM_ENABLE_MCP_STDIO` unset, and replace any default master key.

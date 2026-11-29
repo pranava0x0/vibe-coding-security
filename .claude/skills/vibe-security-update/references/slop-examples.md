@@ -4,6 +4,18 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-11-29 (sweep self-review)
+
+**Hand-counted duration** (LM Studio advisory, Prevention)
+- Before: "This fix carried no vendor advisory for five months."
+- After: "The vendor's notes for this fix say only "Security hardening"."
+- Why: the subtraction was done by hand and the two dates are already in the TL;DR. No regex matches this shape.
+
+**Cause credited where the source only cites** (Ollama advisory, Prevention)
+- Before: "Rapid7 names `OLLAMA_HOST=0.0.0.0` as the setting that exposes the server."
+- After: "Rapid7 cites `OLLAMA_HOST=0.0.0.0` as the setting teams typed."
+- Why: the post mentions the setting in passing and does not call it the cause.
+
 ## 2026-11-28 (sweep review)
 
 **Discovery date written as the event date** (easyDNS advisory and alert)
