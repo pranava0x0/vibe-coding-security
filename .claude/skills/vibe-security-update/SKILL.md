@@ -243,6 +243,8 @@ Each row is a shape of wrong-but-plausible data that has shipped from this routi
 | Researcher's chain count differs from the coordinator's page count | STAR Labs says it chained five bugs against LM Studio; ZDI credits it on four pages and a second team on the fifth | print both counts with their source; never assign the fifth page to the first team or infer an unpublished flaw |
 | Unmerged fix reviewed only by the project's bots | OpenHands pull request 6435 shows approvals from the project's AI review accounts and a pending human review, and the issue stays open | "fix proposed, not merged"; a bot approval is not a merge; run the registry query and say the newest release is inside the record's range |
 | Roundup item older than the roundup | Rapid7's Ollama scan is dated 2026-11-18, reached ThreatsDay on 2026-11-26 and was filed on 2026-11-29 | open every in-scope roundup item's primary and date the file by it; print the study's own limits beside each count |
+| Issue's mechanism credited to the CNA record | a TL;DR said a VulDB record states which tools run ungated; the record says only "improper authorization" in one function, and the detail is the reporter's issue (PicoClaw, OpenHands, caught in review) | write "per issue N, tracked as CVE-X"; quote the record only for what its description prints |
+| Finding count written as a server count | Rapid7's Figure 1 counts findings per product (8,193 Ollama) and a draft table called them servers with scanned addresses as the base (caught in review) | copy the figure's own unit into the row and take each base from the same figure |
 ---
 
 
