@@ -2,7 +2,7 @@
 id: 2026-11-mcp-server-advisories-november-19-20-jupyter-todoist-k8s-sqlite-obsidian-codewhale-fixed-earlier
 title: "Twelve MCP server and coding-agent advisories published 2026-11-19 and 11-20: Jupyter MCP Server, Todoist MCP, k8s-mcp-server and seven more; fixes shipped June to October"
 date_disclosed: 2026-11-19
-last_updated: 2026-11-22
+last_updated: 2026-12-01
 severity: high
 status: patched
 ecosystems: [mcp, npm, pypi, go, jupyter, kubernetes, coding-agents]
@@ -47,6 +47,10 @@ Earlier CodeWhale advisories are in [the August agent-framework batch](2026-08-a
 ## Update 2026-11-22: AWS Document Loader MCP Server, CVE-2026-130901
 
 [AWS bulletin 2026-195-AWS](https://aws.amazon.com/security/security-bulletins/2026-195-aws/) of 2026-11-20 covers `awslabs.document-loader-mcp-server` 1.0.10 through 1.0.20. When `DOCUMENT_BASE_DIR` is unset or empty and CI or test environment variables are present, the base directory restriction is not enforced. Someone who can influence the documents the client processes could read supported files outside the directory, and in 1.0.12 through 1.0.20 write PNG slide images elsewhere. Version 1.0.21 fixes it. PyPI's newest was 1.0.27 when read on 2026-11-22. AWS's workaround is to set `DOCUMENT_BASE_DIR` to the documents directory, and not to `/`.
+
+## Update 2026-12-01: the Jupyter MCP Server fix was bypassed, CVE-2026-137189
+
+[CVE-2026-137189](https://cveawg.mitre.org/api/cve/CVE-2026-137189), published 2026-11-30, says the check added for CVE-2026-77359 and CVE-2026-77318 trusted the `Host` header. Versions before 2.1.3 are affected, so 1.0.3 is not a safe target. PyPI shows 2.1.3 uploaded 2026-09-01. Details are in [the 2026-11-30 batch](2026-12-mcp-server-advisories-november-30-december-1-jupyter-fix-bypass-codebase-memory-ssh-manager-claw-code.md).
 
 ## Am I affected?
 
