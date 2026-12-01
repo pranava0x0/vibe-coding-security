@@ -39,7 +39,7 @@ What each one is, in the advisories' words:
 
 Dates and records:
 
-- The tab dates all seven 2026-11-18. The six CVE ids were published by the GitHub CNA on 2026-11-30, and the advisory database listed three rows on 2026-12-01. Scanners start to flag from those dates.
+- The tab dates all seven 2026-11-18. Five of the six CVE records were published by the GitHub CNA on 2026-11-30, and the advisory database listed three rows on 2026-12-01. Scanners start to flag from those dates.
 - CVE Services returned `CVE_RECORD_DNE` for CVE-2026-139995 on 2026-12-01. The database row prints the id.
 - Six of the seven fixes were on npm between 2026-08-28 and 2026-10-27. The 7.x fix for GHSA-mp5r-736v-j8x9 shipped on 2026-11-18.
 
@@ -53,13 +53,13 @@ npm ls react-router @react-router/node @react-router/serve @react-router/dev
 
 - 7.x below 7.18.5, or `@react-router/node` below 7.18.6: yes.
 - 8.x below 8.5.1: yes.
-- 6.x: yes for the route-matching denial of service and the open redirect. The other five do not list 6.x.
+- 6.x: yes for the route-matching denial of service, and from 6.4.0 for the open redirect. The other five do not list 6.x.
 - A Declarative or Data mode app is in the Modes column for GHSA-x8j4-g9rr-8j87, and Data mode also for GHSA-7m2v-44vx-v55w.
 
 ## If you are affected
 
 1. Upgrade to 7.18.6 or later on 7.x, or 8.5.1 or later on 8.x. The registry's newest on 2026-12-01 were 7.18.7 and 8.5.3.
-2. On 6.x, no patched version is listed. Move to 7.x, or validate redirect destinations and limit path length at the proxy until you can.
+2. On 6.x, no patched version is listed and the advisories give no workaround. Move to 7.x. Until then, validating redirect destinations and limiting path length at the proxy are this file's suggestions, not the vendor's.
 3. Do not pass request input straight to `redirect()`.
 
 ## Prevention

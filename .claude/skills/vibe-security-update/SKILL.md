@@ -252,6 +252,8 @@ Each row is a shape of wrong-but-plausible data that has shipped from this routi
 | Bypass record leaves the home file's fixed version unsafe | CVE-2026-137189 bypasses the Jupyter MCP Server fix that a file of 2026-11-20 gave as 1.0.3 | grep the bypassed ids, add an Update to that file, and say which version is now the target |
 | Advisory text describes a release the registry lacks | the PyTables advisory describes options in 3.12 and says it keeps the unsafe default. PyPI stops at 3.11.1 and the CNA record says no fixed version | print each source's version line with the registry's newest. `active`. Give the future option as conditional on the upload |
 | Advisory text and its own range disagree on the last affected version | both Vite+ advisories say "through 1.4.0 inclusive" and their ranges say before 1.5.1 | print both and use the CNA record's range |
+| Advisory text cut by the sweep's own print | the Vite+ advisory was printed to 2,200 characters and the two conditions for CVE-2026-137191 sat below the cut. The codebase-memory-mcp conditions were read from titles only (caught in review) | print the whole `details` field of every advisory a file describes, or grep it for "condition", "requires", "only" and "recommended" before writing |
+| Listing date written as the maintainers' publication date | cross-spawn's page is dated 2026-11-28 and labelled High. The database listed it on 2026-12-01 as Critical (caught in review) | open the vendor page for its date and label even when OSV has the text. Date the file and its filename by the vendor page |
 ---
 
 

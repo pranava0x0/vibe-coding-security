@@ -1,6 +1,6 @@
 ---
 id: 2025-12-react2shell-rce
-title: "React2Shell — CVE-2025-55182 RCE in React Server Components (Dec 2025 → exploited through Apr 2026)"
+title: "React2Shell — CVE-2025-55182 RCE in React Server Components (Dec 2025 → exploited through Nov 2026)"
 date_disclosed: 2025-12-05
 last_updated: 2026-12-01
 severity: critical
@@ -78,7 +78,7 @@ Vite-only apps using React in classic client mode (no RSC) are **not affected**.
 
 This file's `status` is `active` from this date, because unpatched hosts were still being exploited in November 2026.
 
-Credential categories CloudSEK lists: AI provider keys, AWS, Azure and GCP keys and identities, database credentials for PostgreSQL, Redis and MongoDB, payment and registrar credentials, Slack, Telegram and GitHub tokens, SMTP credentials and secrets-manager credentials. Files it lists: `.env` and `.env.*` files, cloud credential files, SSH keys, Kubernetes service-account tokens and git archives of repositories.
+Credential categories CloudSEK lists: AI provider keys, AWS, Azure and GCP keys and identities, database credentials, payment and registrar credentials, cryptocurrency custody and exchange keys, Slack, Telegram and GitHub tokens, SMTP credentials and secrets-manager credentials. Files it lists: `.env` and `.env.*` files, cloud credential files, SSH keys, Kubernetes service-account tokens and git archives of repositories. SecurityWeek names PostgreSQL, Redis and MongoDB as the databases targeted.
 
 What CloudSEK tells defenders:
 

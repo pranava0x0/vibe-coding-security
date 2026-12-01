@@ -11,7 +11,7 @@ tags: [milvus, vector-database, rag, missing-authentication, management-port, op
 ---
 
 ## TL;DR
-Anyone who can reach a Milvus management port, normally 9091, can rewrite cluster configuration and switch authentication off, per [the vendor advisory](https://github.com/milvus-io/milvus/security/advisories/GHSA-v48h-wg8v-4qxq). The fix shipped in 2.6.25 and 3.0.3 behind a setting that defaults to `false`. The advisory says: "Upgrading alone does not protect a deployment: operators must enable the setting." A second flaw on the same port leaked stored secrets and is fixed by default. Neither has a CVE.
+Anyone who can reach the management port of a Milvus MixCoord or standalone process, normally 9091, can rewrite cluster configuration and switch authentication off, per [the vendor advisory](https://github.com/milvus-io/milvus/security/advisories/GHSA-v48h-wg8v-4qxq). The fix shipped in 2.6.25 and 3.0.3 behind a setting that defaults to `false`. The advisory says: "Upgrading alone does not protect a deployment: operators must enable the setting." A second flaw on the same port leaked stored secrets and is fixed by default. Neither has a CVE.
 
 ## What happened
 
@@ -46,7 +46,7 @@ Ids and versions:
 - Both vendor pages print "No known CVE". OSV had no record for either id on 2026-12-01.
 - Remedio's page prints each GHSA id in two spellings. The vendor tab's spellings are the ones in this file.
 - Docker Hub shows `milvusdb/milvus` tag `v2.6.25` pushed 2026-09-28 and `v3.0.3` on 2026-10-13. The newest tags on 2026-12-01 were `v2.6.27` and `v3.0.7`.
-- Remedio also cites CVE-2026-26190, an earlier flaw on the same port. This corpus has no file for it.
+- Remedio also cites CVE-2026-26190, an earlier flaw on the same port, and [CVE-2026-69111](https://cveawg.mitre.org/api/cve/CVE-2026-69111), a VulnCheck record for an unauthenticated stop route on it. This corpus has no file for either.
 
 ## Am I affected?
 

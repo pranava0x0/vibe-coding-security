@@ -4,6 +4,26 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-01 (sweep review)
+
+**Count that contradicts the file's own table** (cross-spawn, MCP batch, React Router)
+- Before: "why five more releases followed" beside a table row listing six. "The other seven products have fixed releases" for eight products, one with no fix.
+- After: "six more releases". "Seven products have fixed releases."
+- Why: counted by eye. Count from the table in code. No regex matches this shape.
+
+**Verb stronger than the source** (PyTables title, Coder)
+- Before: "reading an attribute of an untrusted HDF5 file runs code" / "may go unnoticed"
+- After: "can run code" / "can go unnoticed"
+- Why: the record says "can execute" and the advisory says "can go unnoticed". Copy the source's modal verb.
+
+**Scope wider than the advisory** (Milvus alert, PyTables prevention)
+- Before: "Anyone who reaches Milvus port 9091" / "Treat HDF5 like pickle"
+- After: "port 9091 on a Milvus MixCoord or standalone process" / "HDF5 files read through PyTables or pandas"
+
+**The file's own suggestion under the vendor's name** (React Router, If you are affected)
+- Before: "validate redirect destinations and limit path length at the proxy until you can."
+- After: "the advisories give no workaround ... are this file's suggestions, not the vendor's."
+
 ## 2026-12-01 (sweep self-review)
 
 **Hand-counted duration** (React2Shell update, MCP batch TL;DR)

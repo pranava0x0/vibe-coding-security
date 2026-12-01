@@ -29,7 +29,7 @@ First-user setup race:
 
 - Only a deployment with no users is affected. The caller must reach the server during setup and send requests while the administrator does.
 - The GitHub and OIDC first sign-in path had the same race, even with signups disabled.
-- The administrator's setup still succeeds, so the advisory says the extra owner may go unnoticed.
+- The administrator's setup still succeeds, so the advisory says the extra owner can go unnoticed.
 
 CSRF bypass:
 

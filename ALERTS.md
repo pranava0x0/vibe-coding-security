@@ -16,11 +16,7 @@
 Vite+ before 1.5.1 let a cloned repository's `.npmrc` make the `vp` CLI download and run code, per [CVE-2026-137191](https://cveawg.mitre.org/api/cve/CVE-2026-137191). A second flaw ran registry-supplied text in the shell. Upgrade to 1.5.1 or later.
 → [advisories/2026-12-vite-plus-cloned-repository-npmrc-code-execution-cve-2026-137190-137191-fixed-1-5-1.md](advisories/2026-12-vite-plus-cloned-repository-npmrc-code-execution-cve-2026-137190-137191-fixed-1-5-1.md)
 
-### 2026-12-01 — **cross-spawn: command injection on Windows through batch-file arguments (CVE-2026-137199); fixed in 7.1.0 and 6.0.7**
-On Windows, `cross-spawn` before 7.1.0 and 6.0.7 lets a crafted argument to a batch file run commands, per [the maintainers' advisory](https://api.osv.dev/v1/vulns/GHSA-ghv9-86vm-4v8m), CVE-2026-137199. Apps that pass untrusted text as arguments are affected. Upgrade, or add an override for transitive copies.
-→ [advisories/2026-12-cross-spawn-windows-batch-file-command-injection-cve-2026-137199-fixed-7-1-0-6-0-7.md](advisories/2026-12-cross-spawn-windows-batch-file-command-injection-cve-2026-137199-fixed-7-1-0-6-0-7.md)
-
-### 2026-11-30 — **React2Shell (CVE-2025-55182): React2Keys campaign took credentials from unpatched Next.js hosts in November 2026**
+### 2026-11-30 — **React2Shell (CVE-2025-55182): React2Keys campaign took credentials from unpatched hosts in November 2026**
 [CloudSEK](https://www.cloudsek.com/blog/react2keys-react2shell-ai-powered-credential-theft) reports an automated campaign that used React2Shell, CVE-2025-55182, to take over 50,000 credentials from 19,000+ victims. Patching alone is not enough. Patch React and Next.js, then rotate every secret an unpatched host held.
 → [advisories/2025-12-react2shell-rce.md](advisories/2025-12-react2shell-rce.md)
 
@@ -35,6 +31,10 @@ The OpenHands agent server through 1.64.1 turns confirmation mode off when it ca
 ### 2026-11-29 — **PicoClaw: a failed approval-hook reload leaves tools running with no approval (CVE-2026-138106); the fix is in the afjcjsbx fork, not sipeed/picoclaw**
 A failed approval-hook reload leaves PicoClaw running tools with no approval, per [issue 3456](https://github.com/sipeed/picoclaw/issues/3456), tracked as CVE-2026-138106. The record's fix, 0.5.4, exists only in the `afjcjsbx/picoclaw` fork. On `sipeed/picoclaw`, restart after config changes and do not reload.
 → [advisories/2026-11-picoclaw-approval-hook-reload-fails-open-cve-2026-138106-fix-only-in-afjcjsbx-fork.md](advisories/2026-11-picoclaw-approval-hook-reload-fails-open-cve-2026-138106-fix-only-in-afjcjsbx-fork.md)
+
+### 2026-11-28 — **cross-spawn: command injection on Windows through batch-file arguments (CVE-2026-137199); fixed in 7.1.0 and 6.0.7**
+On Windows, `cross-spawn` before 7.1.0 and 6.0.7 lets a crafted argument to a batch file run commands, per [the maintainers' advisory](https://api.osv.dev/v1/vulns/GHSA-ghv9-86vm-4v8m), CVE-2026-137199. Apps that pass untrusted text as arguments are affected. Upgrade, or add an override for transitive copies.
+→ [advisories/2026-11-cross-spawn-windows-batch-file-command-injection-cve-2026-137199-fixed-7-1-0-6-0-7.md](advisories/2026-11-cross-spawn-windows-batch-file-command-injection-cve-2026-137199-fixed-7-1-0-6-0-7.md)
 
 ### 2026-11-27 — **Altered Quorum marketing pixel and Seers consent banner settings on store checkouts: review your embeds and tell affected shoppers**
 [InfoHawk reports](https://www.infohawk.com/news/2026-11-27-black-friday-webrtc-skimmer) that an altered Quorum pixel, edited Seers banner settings and one retailer CDN file loaded unwanted code on five store checkouts, removed by 2026-11-25. Check your embeds for `Insds.js` or `gtage.js`.
@@ -72,12 +72,12 @@ Four Airflow providers rendered Jinja twice in TaskFlow decorators, so run conf 
 [AWS says](https://aws.amazon.com/security/security-bulletins/2026-202-aws/) tool-call markup in content a Kiro Web agent read could run as a command with five models, from 2026-05-18 through 2026-10-30. It is fixed service-side and AWS asks for no action. As a caution, review sessions from that window.
 → [advisories/2026-11-kiro-web-tool-call-markup-command-execution-cve-2026-136267-fixed-service-side.md](advisories/2026-11-kiro-web-tool-call-markup-command-execution-cve-2026-136267-fixed-service-side.md)
 
-### 2026-11-24 — **PyTables: reading an attribute of an untrusted HDF5 file runs code (CVE-2026-134019); no fixed release on PyPI**
-PyTables 3.11.1 and earlier runs code when an untrusted HDF5 file's attributes are read, per [CVE-2026-134019](https://cveawg.mitre.org/api/cve/CVE-2026-134019). The advisory says `pandas.read_hdf` builds on it. PyPI has no fixed release, so open only HDF5 files you trust.
+### 2026-11-24 — **PyTables: reading an attribute of an untrusted HDF5 file can run code (CVE-2026-134019); no fixed release on PyPI**
+PyTables 3.11.1 and earlier can run code when an untrusted HDF5 file's attributes are read, per [CVE-2026-134019](https://cveawg.mitre.org/api/cve/CVE-2026-134019). The advisory says `pandas.read_hdf` builds on it. PyPI has no fixed release, so open only HDF5 files you trust.
 → [advisories/2026-11-pytables-hdf5-attribute-unpickle-code-execution-cve-2026-134019-no-fixed-release.md](advisories/2026-11-pytables-hdf5-attribute-unpickle-code-execution-cve-2026-134019-no-fixed-release.md)
 
 ### 2026-11-24 — **Milvus: unauthenticated management port 9091 can switch off authentication; the fix in 2.6.25 and 3.0.3 is off by default**
-Anyone who reaches Milvus port 9091 can switch cluster authentication off, per [the vendor advisory](https://github.com/milvus-io/milvus/security/advisories/GHSA-v48h-wg8v-4qxq). The fix in 2.6.25 and 3.0.3 is off by default. Upgrade, enable `adminAuthEnabled` or `managementMetricsOnly`, and restrict the port.
+Anyone who reaches port 9091 on a Milvus MixCoord or standalone process can switch cluster authentication off, per [the vendor advisory](https://github.com/milvus-io/milvus/security/advisories/GHSA-v48h-wg8v-4qxq). The fix in 2.6.25 and 3.0.3 is off by default. Upgrade, enable `adminAuthEnabled` or `managementMetricsOnly`, and restrict the port.
 → [advisories/2026-11-milvus-management-port-9091-unauthenticated-config-write-fix-off-by-default-2-6-25-3-0-3.md](advisories/2026-11-milvus-management-port-9091-unauthenticated-config-write-fix-off-by-default-2-6-25-3-0-3.md)
 
 ### 2026-11-24 — **LM Studio before 0.4.16: five Pwn2Own flaws including unauthenticated code execution through MCP tool schemas (ZDI-26-1121, CVSS 9.8); fixed 2026-06-08**

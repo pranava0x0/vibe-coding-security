@@ -11,7 +11,7 @@ tags: [mcp, cve-batch, jupyter, incomplete-fix, command-injection, ssrf, credent
 ---
 
 ## TL;DR
-The advisory database listed 13 records for eight MCP servers and agent tools on 2026-11-30 and 2026-12-01. The lead is [CVE-2026-137189](https://cveawg.mitre.org/api/cve/CVE-2026-137189): a forged `Host` header passes the check that fixed two earlier Jupyter MCP Server flaws, and 2.1.3 fixes it. The other seven products have fixed releases, dated 2026-07-08 to 2026-10-23 on the registries. [CVE-2026-128115](https://cveawg.mitre.org/api/cve/CVE-2026-128115) in claw-code names no fix.
+Thirteen CVE records for eight MCP servers and agent tools appeared on 2026-11-30 and 2026-12-01, twelve on the advisory database listings and one in an AWS bulletin. The lead is [CVE-2026-137189](https://cveawg.mitre.org/api/cve/CVE-2026-137189): a forged `Host` header passes the check that fixed two earlier Jupyter MCP Server flaws, and 2.1.3 fixes it. Seven products have fixed releases, dated 2026-07-08 to 2026-10-23 on the registries. [CVE-2026-128115](https://cveawg.mitre.org/api/cve/CVE-2026-128115) in claw-code names no fix.
 
 ## What happened
 
@@ -23,7 +23,7 @@ Counted in code from the saved records: 13 records, eight products. Fix dates ar
 | codebase-memory-mcp (npm and PyPI) | [CVE-2026-114495](https://api.osv.dev/v1/vulns/GHSA-8xwq-xv2x-853r) | High | before 0.9.0 | 0.9.0, npm 2026-07-08 | heap overflow on artifact import |
 | codebase-memory-mcp | [CVE-2026-114494](https://api.osv.dev/v1/vulns/GHSA-vpgh-g3jg-ggx9) | High | before 0.9.0 | 0.9.0 | stack out-of-bounds write in `query_graph` |
 | codebase-memory-mcp | [CVE-2026-114496](https://api.osv.dev/v1/vulns/GHSA-2vj2-hwgx-6f23) | Moderate | before 0.9.0 | 0.9.0 | git option injection through `base_branch` writes a file outside the project |
-| codebase-memory-mcp | [CVE-2026-114497](https://api.osv.dev/v1/vulns/GHSA-r2qv-x3rg-p49m) | Moderate | npm before 0.9.1-rc.1, PyPI before 0.10.0 | 0.10.0, npm 2026-08-10 | a UI route on Windows can terminate arbitrary processes |
+| codebase-memory-mcp | [CVE-2026-114497](https://api.osv.dev/v1/vulns/GHSA-r2qv-x3rg-p49m) | Moderate | npm before 0.9.1-rc.1, PyPI before 0.10.0 | 0.10.0, npm 2026-08-10 | on Windows with the optional UI enabled, a route can terminate processes the server's user is permitted to end |
 | codebase-memory-mcp | [CVE-2026-114499](https://api.osv.dev/v1/vulns/GHSA-cjhf-76h2-4hwg) | Moderate | before 0.10.0 | 0.10.0 | a repository's `.gitignore` can stall the indexer |
 | mcp-ssh-manager (npm) | [CVE-2026-129995](https://api.osv.dev/v1/vulns/GHSA-qwwm-vrm9-4mw8) | High | before 3.8.5 | 3.8.5, 2026-08-28 | `ssh_backup_*` tool arguments reach the remote shell unescaped |
 | mcp-ssh-manager | [CVE-2026-77383](https://api.osv.dev/v1/vulns/GHSA-4jx9-2fwj-pg4j) | High | before 3.6.7 | 3.6.7, 2026-07-11 | the same in the `ssh_db_*` helpers |
@@ -40,7 +40,9 @@ Details that change what you do:
 - Strands Agents Tools. [AWS bulletin 2026-204](https://aws.amazon.com/security/security-bulletins/rss/2026-204-aws/) says the package was deprecated in 0.9.0 and "will not receive further updates". AWS says to move to the `http_request` tool in the Strands Agents SDK and to rotate keys configured through `HTTP_REQUEST_TOKEN_CONFIG` on earlier versions.
 - claw-code. The record names no fixed version. Its references are the Fluid Attacks advisory and two source files. Neither was opened for this file.
 
-Not in the table: database rows of 2026-11-30 and 2026-12-01 for mcp-use, Kimi Code, agent-zero, claude-devtools and claude-code-templates, all rated Low or Moderate.
+- codebase-memory-mcp. The advisory for CVE-2026-114497 says the recommended upgrade for every distribution is 0.12.1.
+
+Not in the table: rows of 2026-11-30 and 2026-12-01 on the `mcp`, `agent` and `claude` listings for mcp-use, Kimi Code, agent-zero, claude-devtools, claude-code-templates, agentdock and a JPMorgan documentation-search server, all rated Low or Moderate. One unreviewed High row, CVE-2026-93329, was not opened.
 
 ## Am I affected?
 
