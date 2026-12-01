@@ -4,7 +4,7 @@
 
 This repository tracks supply-chain attacks, malicious MCP servers, prompt-injection exploits, CVEs in AI coding frameworks, and data-exposure incidents specific to the "vibe coding" ecosystem. It is maintained by a community of security researchers and updated by automated sweeps using the vibe-security-update skill.
 
-**Last refreshed:** 2026-11-29
+**Last refreshed:** 2026-12-01
 
 ## Quick start
 
@@ -55,10 +55,14 @@ tags: [supply-chain, credential-theft, prompt-injection, ...]
 
 Followed by sections: TL;DR, What happened, Am I affected?, If you are affected, Prevention, Sources.
 
-## Active threat families (as of 2026-11-29)
+## Active threat families (as of 2026-12-01)
 
 The highest-risk ongoing threat families for vibe coders:
 
+- **A security fix that ships switched off (Milvus 2.6.25 and 3.0.3, 2026-11-24)** — The management port fix needs `adminAuthEnabled` or `managementMetricsOnly` set to true. After a security upgrade, read the advisory for settings to turn on.
+- **A toolchain that trusts a cloned repository's `.npmrc` (Vite+ before 1.5.1)** — A registry line in the project made the `vp` CLI download and run code. Read a repository's `.npmrc` before running tools in it.
+- **A transitive process-spawning library with a Windows command injection (cross-spawn before 7.1.0 and 6.0.7, CVE-2026-137199)** — Untrusted text passed as a batch-file argument could run commands. Add an override for transitive copies.
+- **Year-old flaw, new mass credential theft (React2Shell, CloudSEK's React2Keys report, 2026-11-30)** — Unpatched Next.js hosts lost AI provider, cloud and database keys in November 2026. Patch, then rotate every secret the host held.
 - **A local model app's fix shipped months before the coordinator's advisories (LM Studio before 0.4.16, ZDI 2026-11-24)** — Five Pwn2Own flaws, one unauthenticated code execution through MCP tool schemas. The vendor's notes say only "Security hardening". Keep local inference apps on the current release.
 - **A CVE's fixed version exists only in a fork (PicoClaw CVE-2026-138106)** — The record names the upstream project and a version the upstream never tagged. Confirm the fixed version exists in the repository you install from.
 - **Model servers open to the internet (Rapid7's Ollama scan, 2026-11-18)** — 4,209 of 7,675 exposed Ollama servers held models left by strangers. Bind model runtimes to localhost and read the model list.

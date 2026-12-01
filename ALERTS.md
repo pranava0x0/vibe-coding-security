@@ -2,11 +2,27 @@
 
 > Single scannable feed. Latest on top. Each entry links to a full advisory.
 >
-> **Last refreshed:** 2026-11-29. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
+> **Last refreshed:** 2026-12-01. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
 
 ---
 
 ## 🔴 ACTIVE — react now
+
+### 2026-12-01 — **Coder: three advisories on 2026-12-01; a first-user setup race lets an unauthenticated caller create a second owner (8.1); fixed 2.39.5**
+[Coder's advisory](https://github.com/coder/coder/security/advisories/GHSA-x9fv-q3m2-9q9h) says an unauthenticated caller who reaches a new deployment during first-user setup can create a second site owner. Upgrade to 2.39.5, 2.38.11, 2.37.15, 2.34.22 or 2.29.30. List owner accounts on deployments set up earlier.
+→ [advisories/2026-12-coder-december-1-three-advisories-first-user-setup-race-extra-owner-fixed-2-39-5.md](advisories/2026-12-coder-december-1-three-advisories-first-user-setup-race-extra-owner-fixed-2-39-5.md)
+
+### 2026-12-01 — **Vite+: a cloned repository's .npmrc could run code through the vp CLI (CVE-2026-137191, CVE-2026-137190); fixed in 1.5.1**
+Vite+ before 1.5.1 let a cloned repository's `.npmrc` make the `vp` CLI download and run code, per [CVE-2026-137191](https://cveawg.mitre.org/api/cve/CVE-2026-137191). A second flaw ran registry-supplied text in the shell. Upgrade to 1.5.1 or later.
+→ [advisories/2026-12-vite-plus-cloned-repository-npmrc-code-execution-cve-2026-137190-137191-fixed-1-5-1.md](advisories/2026-12-vite-plus-cloned-repository-npmrc-code-execution-cve-2026-137190-137191-fixed-1-5-1.md)
+
+### 2026-11-30 — **React2Shell (CVE-2025-55182): React2Keys campaign took credentials from unpatched hosts in November 2026**
+[CloudSEK](https://www.cloudsek.com/blog/react2keys-react2shell-ai-powered-credential-theft) reports an automated campaign that used React2Shell, CVE-2025-55182, to take over 50,000 credentials from 19,000+ victims. Patching alone is not enough. Patch React and Next.js, then rotate every secret an unpatched host held.
+→ [advisories/2025-12-react2shell-rce.md](advisories/2025-12-react2shell-rce.md)
+
+### 2026-11-30 — **MCP server CVEs, 2026-11-30 to 12-01: Jupyter MCP fix bypass (CVE-2026-137189), codebase-memory-mcp, mcp-ssh-manager, claw-code and four more**
+A forged `Host` header bypasses the earlier Jupyter MCP Server fix, per [CVE-2026-137189](https://cveawg.mitre.org/api/cve/CVE-2026-137189), fixed in 2.1.3. Twelve more records cover codebase-memory-mcp, mcp-ssh-manager, PowerShell MCP and four others. claw-code 0.1.11 to 0.1.16 has no named fix.
+→ [advisories/2026-12-mcp-server-advisories-november-30-december-1-jupyter-fix-bypass-codebase-memory-ssh-manager-claw-code.md](advisories/2026-12-mcp-server-advisories-november-30-december-1-jupyter-fix-bypass-codebase-memory-ssh-manager-claw-code.md)
 
 ### 2026-11-29 — **OpenHands agent server: an unreadable settings.json turns confirmation mode off (CVE-2026-138167); fix proposed, not merged**
 The OpenHands agent server through 1.64.1 turns confirmation mode off when it cannot read `settings.json`, per [issue 6370](https://github.com/OpenHands/software-agent-sdk/issues/6370), tracked as CVE-2026-138167. No release fixes it and the fix pull request is unmerged. Check that the file parses and watch the log for settings load errors.
@@ -15,6 +31,10 @@ The OpenHands agent server through 1.64.1 turns confirmation mode off when it ca
 ### 2026-11-29 — **PicoClaw: a failed approval-hook reload leaves tools running with no approval (CVE-2026-138106); the fix is in the afjcjsbx fork, not sipeed/picoclaw**
 A failed approval-hook reload leaves PicoClaw running tools with no approval, per [issue 3456](https://github.com/sipeed/picoclaw/issues/3456), tracked as CVE-2026-138106. The record's fix, 0.5.4, exists only in the `afjcjsbx/picoclaw` fork. On `sipeed/picoclaw`, restart after config changes and do not reload.
 → [advisories/2026-11-picoclaw-approval-hook-reload-fails-open-cve-2026-138106-fix-only-in-afjcjsbx-fork.md](advisories/2026-11-picoclaw-approval-hook-reload-fails-open-cve-2026-138106-fix-only-in-afjcjsbx-fork.md)
+
+### 2026-11-28 — **cross-spawn: command injection on Windows through batch-file arguments (CVE-2026-137199); fixed in 7.1.0 and 6.0.7**
+On Windows, `cross-spawn` before 7.1.0 and 6.0.7 lets a crafted argument to a batch file run commands, per [the maintainers' advisory](https://api.osv.dev/v1/vulns/GHSA-ghv9-86vm-4v8m), CVE-2026-137199. Apps that pass untrusted text as arguments are affected. Upgrade, or add an override for transitive copies.
+→ [advisories/2026-11-cross-spawn-windows-batch-file-command-injection-cve-2026-137199-fixed-7-1-0-6-0-7.md](advisories/2026-11-cross-spawn-windows-batch-file-command-injection-cve-2026-137199-fixed-7-1-0-6-0-7.md)
 
 ### 2026-11-27 — **Altered Quorum marketing pixel and Seers consent banner settings on store checkouts: review your embeds and tell affected shoppers**
 [InfoHawk reports](https://www.infohawk.com/news/2026-11-27-black-friday-webrtc-skimmer) that an altered Quorum pixel, edited Seers banner settings and one retailer CDN file loaded unwanted code on five store checkouts, removed by 2026-11-25. Check your embeds for `Insds.js` or `gtage.js`.
@@ -51,6 +71,14 @@ Four Airflow providers rendered Jinja twice in TaskFlow decorators, so run conf 
 ### 2026-11-25 — **Kiro Web: tool-call markup in content an agent read could run as a command with five models (CVE-2026-136267); fixed service-side 2026-10-30**
 [AWS says](https://aws.amazon.com/security/security-bulletins/2026-202-aws/) tool-call markup in content a Kiro Web agent read could run as a command with five models, from 2026-05-18 through 2026-10-30. It is fixed service-side and AWS asks for no action. As a caution, review sessions from that window.
 → [advisories/2026-11-kiro-web-tool-call-markup-command-execution-cve-2026-136267-fixed-service-side.md](advisories/2026-11-kiro-web-tool-call-markup-command-execution-cve-2026-136267-fixed-service-side.md)
+
+### 2026-11-24 — **PyTables: reading an attribute of an untrusted HDF5 file can run code (CVE-2026-134019); no fixed release on PyPI**
+PyTables 3.11.1 and earlier can run code when an untrusted HDF5 file's attributes are read, per [CVE-2026-134019](https://cveawg.mitre.org/api/cve/CVE-2026-134019). The advisory says `pandas.read_hdf` builds on it. PyPI has no fixed release, so open only HDF5 files you trust.
+→ [advisories/2026-11-pytables-hdf5-attribute-unpickle-code-execution-cve-2026-134019-no-fixed-release.md](advisories/2026-11-pytables-hdf5-attribute-unpickle-code-execution-cve-2026-134019-no-fixed-release.md)
+
+### 2026-11-24 — **Milvus: unauthenticated management port 9091 can switch off authentication; the fix in 2.6.25 and 3.0.3 is off by default**
+Anyone who reaches port 9091 on a Milvus MixCoord or standalone process can switch cluster authentication off, per [the vendor advisory](https://github.com/milvus-io/milvus/security/advisories/GHSA-v48h-wg8v-4qxq). The fix in 2.6.25 and 3.0.3 is off by default. Upgrade, enable `adminAuthEnabled` or `managementMetricsOnly`, and restrict the port.
+→ [advisories/2026-11-milvus-management-port-9091-unauthenticated-config-write-fix-off-by-default-2-6-25-3-0-3.md](advisories/2026-11-milvus-management-port-9091-unauthenticated-config-write-fix-off-by-default-2-6-25-3-0-3.md)
 
 ### 2026-11-24 — **LM Studio before 0.4.16: five Pwn2Own flaws including unauthenticated code execution through MCP tool schemas (ZDI-26-1121, CVSS 9.8); fixed 2026-06-08**
 LM Studio before 0.4.16 lets a remote attacker run code through MCP tool schemas with no authentication, per [ZDI-26-1121](https://www.zerodayinitiative.com/advisories/ZDI-26-1121/). ZDI published five LM Studio advisories on 2026-11-24. Update to the current release.
@@ -155,6 +183,10 @@ The [GitHub Advisory Database](https://github.com/advisories?query=mcp+sort%3Apu
 ### 2026-11-19 — **PHP 8.5.13, 8.4.28, 8.3.37 and 8.2.36 fix 17 issues, seven CVEs scored 9.2: PHP-FPM request smuggling, session and use-after-free code execution**
 [PHP's 2026-11-19 security releases](https://www.php.net/archive/2026.php) fix 17 issues by [AWS's count](https://aws.amazon.com/security/security-bulletins/2026-190-aws/), seven of them CVEs scored 9.2. One lets an unauthenticated request forge a PHP-FPM request when the proxy reuses backend connections. Upgrade to 8.5.13, 8.4.28, 8.3.37 or 8.2.36 and restart PHP.
 → [advisories/2026-11-php-november-19-security-release-eight-cves-fpm-request-smuggling-session-code-execution-fixed-8-5-13.md](advisories/2026-11-php-november-19-security-release-eight-cves-fpm-request-smuggling-session-code-execution-fixed-8-5-13.md)
+
+### 2026-11-18 — **React Router: seven advisories dated 2026-11-18, four High; denial of service, prototype pollution, CSRF; fixed by 7.18.6 and 8.5.1**
+[React Router's advisory tab](https://github.com/remix-run/react-router/security/advisories) lists seven advisories dated 2026-11-18, four High, covering denial of service, prototype pollution and CSRF. Upgrade to 7.18.6 or 8.5.1 or later. Two also cover 6.x, with no 6.x patch listed.
+→ [advisories/2026-11-react-router-seven-advisories-november-18-dos-prototype-pollution-csrf-fixed-7-18-6-8-5-1.md](advisories/2026-11-react-router-seven-advisories-november-18-dos-prototype-pollution-csrf-fixed-7-18-6-8-5-1.md)
 
 ### 2026-11-18 — **Rapid7 scan: 4,209 of 7,675 exposed Ollama servers held models left by strangers, and 79% listed a cloud-routed model**
 [Rapid7](https://www.rapid7.com/blog/post/tr-self-hosted-ai-renting-compute-exposed-servers/) found 7,675 Ollama servers open to the internet, and 4,209 held models left by strangers. A signed-in server can bill the owner's ollama.com account. Read your model list and bind Ollama to localhost.
@@ -2129,10 +2161,6 @@ Oasis Security disclosed **"Claudy Day"**: (1) invisible HTML in the `claude.ai/
 ### 2026-02-12 → 2026-03-05 — Zapocalypse — five-stage exploit chain turns a free Zapier account into NPM publish rights on zapier.com's own JS bundle (patched)
 Token Security chained five ordinary anti-patterns starting from a **free-tier Zapier account**: (1) confirmed command execution inside the "Code by Zapier" Python sandbox running on AWS Lambda; (2) recovered "orphaned" AWS STS session tokens from `/proc/self/mem` because Python's `del os.environ[k]` scrubbing doesn't zero heap memory; (3) used the over-permissioned `allow_nothing_role` to enumerate 1,111 ECR repos and pull images directly via the ECR API; (4) found a hardcoded Zapier Actions MCP API key in a customized LiteLLM container image; (5) found an NPM publish token (`"bypass_2fa": true`) in image metadata granting publish rights to `zapier-platform-core`/`-cli` and **`zapier-design-system`** — a private package whose JS loads on every authenticated `zapier.com` session. A malicious release would have meant platform-wide stored XSS → account takeover. Reported 2026-02-12, remediated by 2026-03-05, $3,000 bounty, no CVE, no evidence of in-the-wild exploitation. Sibling of the n8n Ni8mare "workflow-automation as credential hub" class above.
 → [advisories/2026-05-zapier-zapocalypse-exploit-chain.md](advisories/2026-05-zapier-zapocalypse-exploit-chain.md)
-
-### 2025-12-05 → ongoing — React2Shell (CVE-2025-55182, CVSS 10.0) — RCE in React Server Components; CISA KEV; 766+ hosts compromised
-**CVE-2025-55182 "React2Shell"** (CVSS 10.0, CISA KEV) is an unauthenticated RCE via **insecure deserialization in React's Flight protocol**. Any exposed React Server Component (RSC) endpoint is a one-request RCE — no credentials needed. Affects **Next.js, Waku, React Router (RSC mode), RedwoodSDK, Parcel RSC, Vite RSC plugin**. First exploited **2025-12-05**; a large-scale credential-harvesting campaign had compromised at least **766 hosts** through April 2026 (database creds, SSH keys, AWS secrets, Stripe API keys, GitHub tokens + cryptomining backdoors). The RondoDox botnet weaponized it in January 2026. **Patched in React 19.0.4/19.1.5/19.2.4** and corresponding Next.js versions. This is a historical backfill — if you haven't patched, patch now.
-→ [advisories/2025-12-react2shell-rce.md](advisories/2025-12-react2shell-rce.md)
 
 ### 2026-03-12 — TeamPCP breaches Trivy GitHub Actions → LiteLLM 1.82.7–1.82.8 backdoored (March 2026)
 TeamPCP **force-pushed malicious replacements onto 75 of 76 `aquasecurity/trivy-action` release tags**, injecting an `entrypoint.sh` that exfiltrated `$GITHUB_TOKEN`, masked CI secrets, and cloud creds from any pipeline running `trivy-action` by tag (not SHA). LiteLLM's release pipeline was hit: the stolen PyPI token was used to push **LiteLLM 1.82.7 + 1.82.8** (~3.4M daily downloads) live for ~3 hours. **1,705 dependent PyPI packages** had their CI pipelines exposed. Cisco internal source code was stolen in a related breach. **Novel pattern: security scanner as supply-chain attack vector** — `trivy-action` was running with the same CI permissions as any other action. **Update (2026-08-13):** CloudSEK's retrospective put the blast radius at **2,500+ organizations / 434,000 CI/CD pipelines**; Hudson Rock independently corroborated via direct analysis of the attacker's own 153GB/433,909-file exfil archive, attributing **118,829 CI-runner dumps to 2,488 corporate domains** — two independent methodologies landing on the same scale, five months after the original 3-hour exposure window. Upgrade LiteLLM to ≥ 1.83.0; pin all GitHub Actions to full commit SHAs, not tags.
