@@ -15,6 +15,21 @@
 
 ## Archived entries
 
+## 2026-11-23
+
+```yaml
+queries: {deep: 5, medium: 0, shallow: 0}
+new: [2026-11-budibase-4-0-0-thirty-advisories-seven-critical-unauthenticated-automation-litellm-key-fixed-4-0-0, 2026-11-database-mcp-read-only-bypasses-dbhub-arcadedb-mcp-server-kubernetes-lightdash-agent-token-leak, 2026-11-litellm-proxy-client-api-base-poisons-shared-deployments-ghsa-m8fp-3f3g-j5p7-fixed-1-103-0, 2026-11-openclaw-restricted-agent-config-change-without-approval-ghsa-pw3x-g8v8-fvj2-fixed-2026-11-4]
+updated: []
+sources_added: [repo1.maven.org]
+sources_weighted: [github.com/advisories, github.com, cveawg.mitre.org, registry.npmjs.org, api.osv.dev, hub.docker.com, pypi.org]
+blockers: [x-bluesky-search-snippets-only, socket-blog-403, zdi-not-fetched, certcc-not-fetched, msrc-not-fetched, vendor-tabs-partial]
+classifier_events: []
+deferred_after_classifier_stop: []
+```
+
+**Notes.** Routine daily sweep, all direct, no delegation, no stop. Read: KEV, the Algolia feed (32 terms, epoch 2026-11-22), the THN, SecurityWeek and Register front pages, the `mcp`, `agent`, `llm` and `claude` listings, the unfiltered reviewed npm and pip listings, the AWS bulletin index (newest still 2026-195), the Aikido, StepSecurity, SafeDep, Wiz and Cloudflare blog indexes, and page 1 of the Claude Code, Cursor, n8n, LiteLLM, Next.js, OpenClaw and Coder tabs. Five `WebSearch` calls returned nothing dated after 2026-11-02. **Sources that produced:** the LiteLLM tab (three rows dated 2026-11-23, out of date order at positions 2, 3 and 7), the OpenClaw tab (one row, four days old), the `mcp` and `agent` listings (VulnCheck records for DBHub, mcp-server-kubernetes, Lightdash), the reviewed npm listing plus the OSV package query (Budibase, third run). **Judgement calls:** Budibase is filed once, dated by the vendor tab, `critical` and `patched` on the vendor's patched version, with the npm gap in the TL;DR. All 13 tab pages were read because the rows are not date-ordered. Three of 30 advisories were opened. The four VulnCheck products share one file. Lightdash is in it because the token leaves when an AI agent reads a repository. LiteLLM's Moderate pair print 1.108.0 as both last affected and patched, and the file says so. **KEV in window:** unchanged from 2026-11-21. **Checked and unchanged:** AISI's Mythos 5 report on arXiv (2611.10030) is the technical report behind the blog cited on 2026-10-26; PHPAfterShell is in the PHP file; `@leadstack/crm-connect` is filed. **Declined:** binary-parser CVE-2026-134814 (THN lead; 31,002 weekly downloads; needs attacker-controlled parser definitions; fixed 2.3.1), Azure API Management (a blogger's account of a Norwegian NSM notice, NSM page not opened, candidate), Etherpad CVE-2026-114516, Mattermost CVE-2026-19531, Linux KVM CVE-2026-99312, GL.iNet, ScreenConnect, N-able, the ASP.NET anti-CSRF library, LocallyAI (one X post). **Offensive-use reports, no installable artifact:** THN on AI-assisted attacks at Indian banks; Wiz "Agentic Attacks: In The Wild" (not opened). **Open next run:** SafeDep's agent-framework post (updated 2026-11-23, not re-read; a rule 1 update); the other 27 Budibase advisories and its 3.50.0 line; the Azure APIM primary; Aikido's "AI incidents of 2026" (grep every organisation); names of OpenRouter's three removed providers; a Meta statement on Muse; a MONAI Label release; carried: antd-img-crop, Optimizely, Kokoro, Obot tab page 2, Contabo, bunny.net, Apify, Kong AI Gateway 2.3.0, aiohttp pins, `axon-mcp`. **Review:** round 1 (own read) fixed a miscounted list of Critical ids. Round 2 (one read-only agent against the live sources) corrected: the Public-role condition on Budibase GHSA-5rq2-4mjm-m7q2, a remediation step that did not match CVE-2026-122247, the ArcadeDB range and limits in the TL;DR and ALERTS entry, a six-sentence TL;DR, a third LiteLLM setting name the first fetch dropped, and "part of" other users' traffic. **Slop loop:** no pattern added; one pair is in `slop-examples.md`.
+
 ## 2026-11-22
 
 ```yaml

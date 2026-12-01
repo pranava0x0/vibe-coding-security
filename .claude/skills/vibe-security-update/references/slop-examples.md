@@ -4,6 +4,22 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-01 (sweep self-review)
+
+**Hand-counted duration** (React2Shell update, MCP batch TL;DR)
+- Before: "unpatched hosts were still being exploited eleven months after the fix" / "fixed releases between one and five months old"
+- After: "still being exploited in November 2026" / "fixed releases, dated 2026-07-08 to 2026-10-23 on the registries"
+- Why: the subtraction was done by hand. Print the dates. A regex for this shape hits 25 older lines, so none was added.
+
+**Command literal from memory** (Coder advisory, Am I affected?)
+- Before: a `curl` line with a session-token header name and two environment variables no fetched page showed.
+- After: "the advisory suggests `GET /api/v2/users?q=role:owner` to list owners"
+- Why: only the endpoint is on the vendor page. No regex matches this shape.
+
+**Sentence that says nothing** (MCP batch, claw-code)
+- Before: "The record's only description of a fix is absent."
+- After: "The record names no fixed version."
+
 ## 2026-11-29 (sweep review)
 
 **Detail credited to the wrong document** (PicoClaw and OpenHands advisories and alerts)

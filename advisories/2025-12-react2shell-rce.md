@@ -2,9 +2,9 @@
 id: 2025-12-react2shell-rce
 title: "React2Shell — CVE-2025-55182 RCE in React Server Components (Dec 2025 → exploited through Apr 2026)"
 date_disclosed: 2025-12-05
-last_updated: 2026-06-04
+last_updated: 2026-12-01
 severity: critical
-status: patched
+status: active
 ecosystems: [npm, react, nextjs, vite, react-router]
 tools_affected: [React 18/19 (RSC), Next.js, Waku, React Router (RSC mode), RedwoodSDK, Parcel RSC, Vite RSC plugin]
 tags: [rce, deserialization, unauthenticated, cisa-kev, active-exploitation, react-server-components]
@@ -72,6 +72,24 @@ Vite-only apps using React in classic client mode (no RSC) are **not affected**.
 - **Use a WAF** (Cloudflare, Vercel WAF, AWS WAF) with rules for abnormal RSC payload size/structure as a defense-in-depth layer.
 - **Monitor for RCE IOCs**: unexpected outbound connections (cryptomining C2, exfil endpoints), new users/cron jobs/SSH keys.
 
+## Update 2026-12-01: the React2Keys campaign, 2026-11-09 to 11-19
+
+[CloudSEK reported on 2026-11-30](https://www.cloudsek.com/blog/react2keys-react2shell-ai-powered-credential-theft) an automated campaign that used CVE-2025-55182 against unpatched hosts. Its counts are "over 50,000 credentials" from "19,000+ victims", and infrastructure "associated with over 400 organizations". [SecurityWeek's account of the report](https://www.securityweek.com/react2keys-campaign-steals-50000-credentials-via-react2shell-exploitation/) says mass exploitation ran from 2026-11-09 to 2026-11-18, with the last activity seen on 2026-11-19. CloudSEK's timeline is an image that the fetch did not return. One firm is the source for every figure.
+
+This file's `status` is `active` from this date, because unpatched hosts were still being exploited in November 2026.
+
+Credential categories CloudSEK lists: AI provider keys, AWS, Azure and GCP keys and identities, database credentials for PostgreSQL, Redis and MongoDB, payment and registrar credentials, Slack, Telegram and GitHub tokens, SMTP credentials and secrets-manager credentials. Files it lists: `.env` and `.env.*` files, cloud credential files, SSH keys, Kubernetes service-account tokens and git archives of repositories.
+
+What CloudSEK tells defenders:
+
+1. Patch React Server Components to 19.0.1, 19.1.2 or 19.2.1 or later, and Next.js to a release its vendor lists as patched. CloudSEK adds: "Because stolen credentials work independently of the vulnerable app, patching alone is insufficient."
+2. Rotate every secret on a host that was exposed while unpatched. See [rotating cloud credentials](../playbooks/rotating-cloud-credentials.md).
+3. Review every `authorized_keys` file, cron jobs and SSH logins.
+4. Check cloud audit logs and AI-platform usage for new IAM users, model-access changes and unexpected instances.
+5. CloudSEK runs a lookup at `exposure.cloudsek.com/react2keys`. This file has not opened it.
+
+Later React releases fixed further RSC flaws. Use the versions under "If you are affected" above as the target, not only the three CloudSEK names.
+
 ## Sources
 
 - [The Hacker News — "Critical RSC Bugs in React and Next.js Allow Unauthenticated Remote Code Execution"](https://thehackernews.com/2025/12/critical-rsc-bugs-in-react-and-nextjs.html) — initial disclosure, CVSS 10.0, affected frameworks.
@@ -82,3 +100,5 @@ Vite-only apps using React in classic client mode (no RSC) are **not affected**.
 - [CybersecurityNews — "Microsoft Details Mitigations Against React2Shell RCE Vulnerability"](https://cybersecuritynews.com/microsoft-details-mitigations-against-react2shell-rce-vulnerability/) — mitigation guidance.
 - [NVD CVE-2025-55182](https://nvd.nist.gov/vuln/detail/CVE-2025-55182) — official CVE record, CVSS 10.0.
 - [Vercel security bulletins](https://vercel.com/kb/bulletin) — Next.js patched version matrix.
+- [CloudSEK, "React2Keys", 2026-11-30](https://www.cloudsek.com/blog/react2keys-react2shell-ai-powered-credential-theft): counts, credential categories and remediation. Read 2026-12-01 through a restricted fetch.
+- [SecurityWeek, React2Keys](https://www.securityweek.com/react2keys-campaign-steals-50000-credentials-via-react2shell-exploitation/): the campaign dates, as the outlet's account of CloudSEK.
