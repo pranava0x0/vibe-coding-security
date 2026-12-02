@@ -21,7 +21,7 @@ Language Servers for AWS before 1.81.0 let crafted workspace content run command
 → [advisories/2026-12-amazon-q-language-servers-mcp-consent-command-injection-five-cves-fixed-1-81-0.md](advisories/2026-12-amazon-q-language-servers-mcp-consent-command-injection-five-cves-fixed-1-81-0.md)
 
 ### 2026-12-01 — **Agent and MCP CVE records, 2026-12-01 to 12-02: PraisonAI aiui auth bypass (CVE-2026-140348), Hermes Agent, Lumen, mcp-fetch-server and three more**
-PraisonAI's `aiui` before 0.3.155 serves agent routes with no authentication even with `AUTH_ENFORCE=true`, per [CVE-2026-140348](https://cveawg.mitre.org/api/cve/CVE-2026-140348). Six more records cover Hermes Agent, Lumen, mcp-fetch-server, markdownify-mcp, gitlab-mcp and ContextForge. Upgrade where a release exists. The registry packages for Hermes Agent and markdownify-mcp lack the fix.
+PraisonAI's `aiui` before 0.3.155 serves agent routes with no authentication even with `AUTH_ENFORCE=true`, per [CVE-2026-140348](https://cveawg.mitre.org/api/cve/CVE-2026-140348). Six more records cover Hermes Agent, Lumen, mcp-fetch-server, markdownify-mcp, gitlab-mcp and ContextForge. Upgrade where a release exists, because the registry packages for Hermes Agent and markdownify-mcp lack the fix.
 → [advisories/2026-12-agent-and-mcp-cve-records-december-1-2-praisonai-aiui-auth-bypass-hermes-agent-lumen-mcp-fetch-server.md](advisories/2026-12-agent-and-mcp-cve-records-december-1-2-praisonai-aiui-auth-bypass-hermes-agent-lumen-mcp-fetch-server.md)
 
 ### 2026-12-01 — **Coder: three advisories on 2026-12-01; a first-user setup race lets an unauthenticated caller create a second owner (8.1); fixed 2.39.5**
@@ -87,6 +87,10 @@ Four Airflow providers rendered Jinja twice in TaskFlow decorators, so run conf 
 ### 2026-11-26 — **n8n 2026-11-26: four advisories, one High expression sandbox escape to code execution; fixed in 1.123.102, 2.49.7, 2.50.2 and Docker 3.4.1**
 [n8n's 2026-11-26 bulletin](https://community.n8n.io/t/security-update-26-november-2026/331111) lists four advisories. One lets a user who can create and run workflows run code in the main n8n process. Upgrade to 1.123.102, 2.49.7, 2.50.2 or Docker 3.4.1.
 → [advisories/2026-11-n8n-security-update-november-26-expression-sandbox-escape-chroma-redaction-websocket.md](advisories/2026-11-n8n-security-update-november-26-expression-sandbox-escape-chroma-redaction-websocket.md)
+
+### 2026-11-25 — **Tampered Airbyte images on Docker Hub, 2026-11-25: replace platform 2.5.0 and nine connector images, rotate connection credentials**
+Airbyte platform images tagged 2.5.0 and nine connector images on Docker Hub were tampered with for hours on 2026-11-25, per [Airbyte's advisory](https://airbyte.com/blog/advisory-for-open-source). Upgrade to 2.6.0 and the listed connector versions. Rotate credentials for every connection that ran on one.
+→ [advisories/2026-11-airbyte-docker-hub-tampered-images-replace-and-rotate.md](advisories/2026-11-airbyte-docker-hub-tampered-images-replace-and-rotate.md)
 
 ### 2026-11-25 — **1Password: attacker used an employee GitHub account to push code to backend services and copy account records; vaults not affected**
 [1Password says](https://1password.com/blog/update-on-nov-2026-security-incident) an attacker used an employee's GitHub account to push code to backend services and copy names, sign-in emails and invitation tokens for a subset of customers. It says vaults were not accessed. Expect 1Password-themed phishing.

@@ -35,7 +35,7 @@ What the post says was and was not reached:
 
 The post says the intruder used "two main weaknesses related to public endpoints". It does not describe them further. Airbyte says an outside firm, IronGate Cybersecurity, supports its conclusion that the incident is contained, and that later attempts to return failed.
 
-Airbyte's [advisory for open-source users](https://airbyte.com/blog/advisory-for-open-source), dated 2026-11-25 and updated 2026-11-26, lists the tampered images by tag and digest. It says the platform images affected were tagged 2.5.0, and that instances "deployed between 10:35AM to 1:40PM PT, November 25th" are affected.
+Airbyte's [advisory for open-source users](https://airbyte.com/blog/advisory-for-open-source), dated 2026-11-25 and updated 2026-11-26, lists the tampered images by tag and digest. It says the platform images affected were tagged 2.5.0, and that instances "deployed between 10:35AM to 1:40PM PT, November 25th" are affected. The image list is in [the tampered images file](2026-11-airbyte-docker-hub-tampered-images-replace-and-rotate.md).
 
 ## Am I affected?
 
