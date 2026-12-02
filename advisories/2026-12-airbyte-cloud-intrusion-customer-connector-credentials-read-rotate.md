@@ -41,7 +41,7 @@ Airbyte's [advisory for open-source users](https://airbyte.com/blog/advisory-for
 
 - Airbyte Cloud customer: yes for rotation purposes. Airbyte told all users to rotate as a precaution on 2026-11-19, and told the affected customers directly.
 - Airbyte Core, self-hosted: check whether you deployed or upgraded on 2026-11-25, or ran a connector version listed in the open-source advisory after its listed time.
-- Airbyte Flex: the post says data planes on customer infrastructure were isolated.
+- Airbyte Flex: the post says data planes were not affected.
 
 The post gives one behaviour to look for in your own logs: use of a credential shared with Airbyte "from an IP outside Airbyte's published Cloud egress IPs, or bulk reads and listing calls that Airbyte syncs don't normally make". It also lists AWS role session names. Take those from the post.
 
@@ -50,7 +50,7 @@ The post gives one behaviour to look for in your own logs: use of a credential s
 1. Rotate every credential stored in an Airbyte source or destination: database users, API keys, OAuth tokens and cloud service accounts.
 2. Review each system's access log from 2026-11-16 until the time you rotated. The post asks for that window.
 3. Reconnect OAuth connectors after rotation. Airbyte revoked the old connections.
-4. Airbyte Core: upgrade to 2.6.0 and rotate the environment variables available to the platform if you deployed or upgraded in the 2026-11-25 window. Upgrade any listed connector and rotate what it used.
+4. Airbyte Core: upgrade to 2.6.0, the version the open-source advisory names, and rotate the environment variables available to the platform if you deployed or upgraded in the 2026-11-25 window. Upgrade any listed connector and rotate what it used.
 5. For cloud accounts, follow [rotating cloud credentials](../playbooks/rotating-cloud-credentials.md).
 
 ## Prevention

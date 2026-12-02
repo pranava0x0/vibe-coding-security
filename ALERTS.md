@@ -21,7 +21,7 @@ Language Servers for AWS before 1.81.0 let crafted workspace content run command
 → [advisories/2026-12-amazon-q-language-servers-mcp-consent-command-injection-five-cves-fixed-1-81-0.md](advisories/2026-12-amazon-q-language-servers-mcp-consent-command-injection-five-cves-fixed-1-81-0.md)
 
 ### 2026-12-01 — **Agent and MCP CVE records, 2026-12-01 to 12-02: PraisonAI aiui auth bypass (CVE-2026-140348), Hermes Agent, Lumen, mcp-fetch-server and three more**
-PraisonAI's `aiui` before 0.3.155 serves agent routes with no authentication even with `AUTH_ENFORCE=true`, per [CVE-2026-140348](https://cveawg.mitre.org/api/cve/CVE-2026-140348). Six more records cover Hermes Agent, Lumen, mcp-fetch-server, markdownify-mcp, gitlab-mcp and ContextForge. Upgrade each, and note that the registry packages for Hermes Agent and markdownify-mcp lack the fix.
+PraisonAI's `aiui` before 0.3.155 serves agent routes with no authentication even with `AUTH_ENFORCE=true`, per [CVE-2026-140348](https://cveawg.mitre.org/api/cve/CVE-2026-140348). Six more records cover Hermes Agent, Lumen, mcp-fetch-server, markdownify-mcp, gitlab-mcp and ContextForge. Upgrade where a release exists. The registry packages for Hermes Agent and markdownify-mcp lack the fix.
 → [advisories/2026-12-agent-and-mcp-cve-records-december-1-2-praisonai-aiui-auth-bypass-hermes-agent-lumen-mcp-fetch-server.md](advisories/2026-12-agent-and-mcp-cve-records-december-1-2-praisonai-aiui-auth-bypass-hermes-agent-lumen-mcp-fetch-server.md)
 
 ### 2026-12-01 — **Coder: three advisories on 2026-12-01; a first-user setup race lets an unauthenticated caller create a second owner (8.1); fixed 2.39.5**
@@ -52,7 +52,7 @@ The OpenHands agent server through 1.64.1 turns confirmation mode off when it ca
 A failed approval-hook reload leaves PicoClaw running tools with no approval, per [issue 3456](https://github.com/sipeed/picoclaw/issues/3456), tracked as CVE-2026-138106. The record's fix, 0.5.4, exists only in the `afjcjsbx/picoclaw` fork. On `sipeed/picoclaw`, restart after config changes and do not reload.
 → [advisories/2026-11-picoclaw-approval-hook-reload-fails-open-cve-2026-138106-fix-only-in-afjcjsbx-fork.md](advisories/2026-11-picoclaw-approval-hook-reload-fails-open-cve-2026-138106-fix-only-in-afjcjsbx-fork.md)
 
-### 2026-11-28 — **node-tar: 28 advisories on 2026-11-28, link escapes and forged headers; fixed in 8.0.0, and npm still bundles 7.x**
+### 2026-11-28 — **node-tar: 28 advisories on 2026-11-28, link escapes and forged headers; fixed in 8.0.x, and npm still bundles 7.x**
 `tar` before 8.0.0 lets a crafted archive create links outside the extraction directory or forge entry paths, per [the maintainer's advisories](https://github.com/isaacs/node-tar/security/advisories). npm 12.2.3, pacote and node-gyp still pin 7.x, which has one of the fixes. Upgrade direct uses to 8.0.5 on Node 22.
 → [advisories/2026-11-node-tar-28-advisories-link-escape-pax-header-forgery-fixed-8-0-0-no-7-x-fix.md](advisories/2026-11-node-tar-28-advisories-link-escape-pax-header-forgery-fixed-8-0-0-no-7-x-fix.md)
 

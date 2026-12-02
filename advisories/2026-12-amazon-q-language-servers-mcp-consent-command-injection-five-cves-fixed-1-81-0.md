@@ -11,7 +11,7 @@ tags: [amazon-q, language-servers, mcp, consent-bypass, command-injection, symli
 ---
 
 ## TL;DR
-Language Servers for AWS before 1.81.0, the runtime under the Amazon Q Developer IDE plugins, let crafted workspace content run commands as the developer, per [AWS bulletin 2026-206](https://aws.amazon.com/security/security-bulletins/rss/2026-206-aws/). Four more CVEs cover MCP server consent and symbolic links in the workspace. Three are remaining issues from fixes AWS shipped earlier. Update the plugin and restart the IDE.
+Language Servers for AWS before 1.81.0, the runtime under the Amazon Q Developer IDE plugins, let crafted workspace content make the agent run commands with the user's privileges, per [AWS bulletin 2026-206](https://aws.amazon.com/security/security-bulletins/rss/2026-206-aws/). Four more CVEs cover MCP server consent and symbolic links in the workspace. Three are remaining issues from fixes AWS shipped earlier. Update the plugin and restart the IDE.
 
 ## What happened
 
@@ -20,7 +20,7 @@ AWS published the bulletin on 2026-12-01. The runtime is on npm as `@aws/lsp-cod
 | CVE | What the bulletin says | Affected runtime | Fixed runtime | Fixed npm | CNA score, CVSS 4.0 |
 |---|---|---|---|---|---|
 | CVE-2026-137933 | The code review tool passed agent-supplied file paths to a shell command. Crafted content in an opened workspace could make the agent run commands. "The user does not need to request a code review." | before 1.81.0 | 1.81.0 | 0.0.130 | 8.5 |
-| CVE-2026-137931 | The MCP consent fingerprint missed some environment variables and headers. A changed configuration could run code "without a new consent prompt". Needs registry mode and an approved workspace MCP server from npm or PyPI | 1.65.0 to before 1.78.0 | 1.78.0 | 0.0.127 | 7.3 |
+| CVE-2026-137931 | The MCP consent fingerprint missed some environment variables and headers. A changed configuration could run code "without a new consent prompt". Needs registry mode and an approved workspace MCP server from npm or PyPI. | 1.65.0 to before 1.78.0 | 1.78.0 | 0.0.127 | 7.3 |
 | CVE-2026-137932 | The MCP consent check accepted the fingerprint or the workspace "instead of requiring both" | 1.65.0 to before 1.71.0 | 1.71.0 | 0.0.120 | 7.3 |
 | CVE-2026-137935 | A symbolic link whose outside target did not yet exist counted as inside the workspace, so a file write could land outside | 1.69.0 to before 1.74.0 | 1.74.0 | 0.0.123 | 8.5 |
 | CVE-2026-137934 | The shell tool's boundary check did not resolve symbolic links, so read-only commands could read outside files with no prompt | before 1.81.0 | 1.81.0 | 0.0.130 | 6.7 |
@@ -49,7 +49,7 @@ For a project that depends on the npm package:
 npm ls @aws/lsp-codewhisperer
 ```
 
-A version from 0.0.65 to below 0.0.130 is inside at least two of the five npm ranges the bulletin prints.
+The bulletin's npm ranges for CVE-2026-137933 and CVE-2026-137934 start at 0.0.65 and 0.0.33 and end below 0.0.130.
 
 ## If you are affected
 

@@ -1,6 +1,6 @@
 ---
 id: 2026-11-node-tar-28-advisories-link-escape-pax-header-forgery-fixed-8-0-0-no-7-x-fix
-title: "node-tar: 28 advisories on 2026-11-28, link escapes and forged headers; fixed in 8.0.0, and npm still bundles 7.x"
+title: "node-tar: 28 advisories on 2026-11-28, link escapes and forged headers; fixed in 8.0.x, and npm still bundles 7.x"
 date_disclosed: 2026-11-28
 last_updated: 2026-12-02
 severity: high
@@ -11,13 +11,13 @@ tags: [node-tar, tar, npm, archive-extraction, symlink, path-traversal, pax-head
 ---
 
 ## TL;DR
-`tar` (node-tar) before 8.0.0 lets a crafted archive create links that point outside the extraction directory, forge entry paths, or hang the process, per [the maintainer's advisories](https://github.com/isaacs/node-tar/security/advisories). The fixes are in 8.0.0 and later. The 7.x line has a fix for one of the 18 advisories in the database. npm 12.2.3, pacote, node-gyp and node-pre-gyp all pin 7.x. Upgrade direct uses to 8.0.5, which needs Node 22.
+`tar` (node-tar) before 8.0.0 lets a crafted archive create links that point outside the extraction directory, forge entry paths, or hang the process, per [the maintainer's advisories](https://github.com/isaacs/node-tar/security/advisories). The fixes are in 8.0.0 and 8.0.2. The 7.x line has a fix for one of the 18 advisories in the database. npm 12.2.3, pacote, node-gyp and node-pre-gyp all pin 7.x. Upgrade direct uses to 8.0.5, which needs Node 22.
 
 ## What happened
 
-The maintainer's advisory tab shows 28 advisories dated 2026-11-28, all labelled Moderate. It shows two more dated 2026-11-30 and three dated 2026-12-02, all Low. Four of the tab's six pages were read.
+The four pages read of the maintainer's six-page advisory tab show 28 advisories dated 2026-11-28, all labelled Moderate. They show two more dated 2026-11-30 and three dated 2026-12-02, all Low.
 
-The GitHub Advisory Database listed 18 of the 28 on 2026-12-01 and 2026-12-02. It labels 17 High and one Moderate, with CVSS 4.0 vectors. Scanners flag from those dates. The other ten rows of 2026-11-28 and the five Low rows had no database row when read on 2026-12-02.
+The GitHub Advisory Database listed 18 of the 28 on 2026-12-01 and 2026-12-02. It labels 17 High and one Moderate, with CVSS 4.0 vectors. The other ten advisories of 2026-11-28 and the five Low ones had no database entry when read on 2026-12-02.
 
 The 18 database rows, from [OSV](https://api.osv.dev/v1/vulns/GHSA-mpg7-vg3p-wc3m):
 
@@ -77,7 +77,7 @@ For the npm case, the maintainer's advisory names Windows and installing a malic
 ## If you are affected
 
 1. Direct dependency: upgrade to `tar` 8.0.5. It needs Node 22 and the promise-based API. The release notes point to a migration section in the README.
-2. Stuck on 7.x: move to 7.5.24, which fixes CVE-2026-140242 only. Stop extracting untrusted archives with it, or extract in a sandbox with no credentials and a throwaway directory.
+2. Stuck on 7.x: move to 7.5.24, which fixes CVE-2026-140242 only. Stop extracting untrusted archives with it, or extract in a sandbox with no credentials and a throwaway directory. The advisories read give no workaround, so this step and the next are cautions, not the maintainer's.
 3. Transitive copy under npm, pacote or node-gyp: an `overrides` entry to 8.x is not safe to assume, because 8.0.0 removed the callback and stream API. Wait for those packages to release, and watch their changelogs.
 4. On Windows, install only packages you already trust until npm ships a `tar` outside the range. This step is this file's caution. The advisory gives no workaround.
 5. If an untrusted archive was extracted, look for links in the output directory that resolve outside it: `find <dir> -type l -exec realpath {} \;`

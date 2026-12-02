@@ -4,6 +4,26 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-02 (sweep review)
+
+**Title narrower than the table** (node-tar)
+- Before: "fixed in 8.0.0" beside a row fixed in 8.0.2.
+- After: "fixed in 8.0.x"
+- Why: check the title's version against every row.
+
+**TL;DR detail the body never states** (Docker Sandboxes, Amazon Q)
+- Before: "could send the Anthropic, OpenAI or GitHub key" / "run commands as the developer"
+- After: "could send a stored provider key" / "make the agent run commands with the user's privileges"
+- Why: the first came from an outlet the body did not cite for it, and the second reworded the bulletin. Every TL;DR noun is in the body with its source.
+
+**"Affected by all" where one row has extra conditions** (Django, Am I affected?)
+- Before: "is affected by all seven."
+- After: "is inside the version range of all seven."
+
+**Action that cannot be taken** (agent and MCP batch alert)
+- Before: "Upgrade each" beside a package with no fixed release.
+- After: "Upgrade where a release exists."
+
 ## 2026-12-02 (sweep self-review)
 
 **Command literal from memory** (Docker Sandboxes and node-tar advisories, Am I affected?)
