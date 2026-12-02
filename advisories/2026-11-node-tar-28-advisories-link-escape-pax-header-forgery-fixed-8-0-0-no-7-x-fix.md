@@ -50,7 +50,7 @@ Version facts, from [the npm registry](https://registry.npmjs.org/tar) on 2026-1
 
 - 7.5.24 was published on 2026-11-26 and is the newest 7.x. Every range above that ends at 8.0.0 or 8.0.2 includes it.
 - 8.0.0 was published on 2026-11-28. `latest` is 8.0.5, published on 2026-12-02.
-- [The 8.0.0 release notes](https://github.com/isaacs/node-tar/releases) list "Drop support for node <22", remove callbacks and Node streams, and remove the `sync` option. The releases page says nothing about support or backports for 7.x.
+- [The 8.0.0 release notes](https://github.com/isaacs/node-tar/releases) drop support for Node below 22, remove callbacks and Node streams, and remove the `sync` option. The registry manifest for 8.0.0 gives `engines.node` as `>=22`, and 7.5.24 gives `>=18`. The releases page says nothing about support or backports for 7.x.
 
 Packages that pin 7.x, from the registry's `latest` manifests on 2026-12-02:
 
@@ -76,7 +76,7 @@ For the npm case, the maintainer's advisory names Windows and installing a malic
 
 ## If you are affected
 
-1. Direct dependency: upgrade to `tar` 8.0.5. It needs Node 22 and the promise-based API. Read "Migration from version 7" in the README first.
+1. Direct dependency: upgrade to `tar` 8.0.5. It needs Node 22 and the promise-based API. The release notes point to a migration section in the README.
 2. Stuck on 7.x: move to 7.5.24, which fixes CVE-2026-140242 only. Stop extracting untrusted archives with it, or extract in a sandbox with no credentials and a throwaway directory.
 3. Transitive copy under npm, pacote or node-gyp: an `overrides` entry to 8.x is not safe to assume, because 8.0.0 removed the callback and stream API. Wait for those packages to release, and watch their changelogs.
 4. On Windows, install only packages you already trust until npm ships a `tar` outside the range. This step is this file's caution. The advisory gives no workaround.
