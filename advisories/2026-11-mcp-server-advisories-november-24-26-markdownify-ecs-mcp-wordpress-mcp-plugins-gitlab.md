@@ -2,7 +2,7 @@
 id: 2026-11-mcp-server-advisories-november-24-26-markdownify-ecs-mcp-wordpress-mcp-plugins-gitlab
 title: "MCP advisories 2026-11-24 to 11-26: markdownify-mcp SSRF with no npm release of the fix, Amazon ECS MCP Server, two WordPress plugins, GitLab"
 date_disclosed: 2026-11-24
-last_updated: 2026-11-26
+last_updated: 2026-12-02
 severity: high
 status: active
 ecosystems: [mcp, npm, pypi, wordpress, gitlab, aws]
@@ -69,6 +69,10 @@ See [if an MCP server was malicious](../playbooks/if-an-mcp-server-was-malicious
 
 - Run URL-fetching MCP servers with no route to internal networks or metadata endpoints. See [MCP hygiene](../prevention/mcp-hygiene.md).
 - Keep secrets out of plaintext task-definition environment variables. See [credential hygiene](../prevention/credential-hygiene.md).
+
+## Update 2026-12-02: a second markdownify-mcp record, and npm still has no 1.2.0
+
+VulnCheck published [CVE-2026-140424](https://cveawg.mitre.org/api/cve/CVE-2026-140424) on 2026-12-01 for markdownify-mcp before 1.2.0. It covers a path allowlist bypass that lets local-file tools read outside `MD_ALLOWED_PATHS` and `MD_SHARE_DIR`. [The vendor advisory](https://github.com/zcaceres/markdownify-mcp/security/advisories/GHSA-wp59-q6fv-34rx), dated 2026-11-25, names npm `mcp-markdownify-server` and patched 1.2.0. npm's newest was still 1.1.0, published 2026-05-01, when read on 2026-12-02. The status stays `active`. The record is also in [the 2026-12-01 batch](2026-12-agent-and-mcp-cve-records-december-1-2-praisonai-aiui-auth-bypass-hermes-agent-lumen-mcp-fetch-server.md).
 
 ## Sources
 

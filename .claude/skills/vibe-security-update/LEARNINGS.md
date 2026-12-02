@@ -440,3 +440,15 @@ Five things from **2026-12-01**, a catch-up run for two days:
 
 The Hacker News URL for an OpenAI report returned 404 because a display column had cut it. The JSON field held the full URL. A Coder command drafted with a header name from memory was replaced by the endpoint the advisory prints. `WebSearch` was not run. X, Bluesky and Reddit stay "not covered".
 
+## 91. A fix can exist only in a new major that no consumer accepts; a CNA title can name the product while the vendor names another package; a database row can reissue a months-old malware record; and a tampered image keeps its tag
+
+Five things from **2026-12-02**:
+
+1. **node-tar's maintainer published 28 advisories on 2026-11-28, all Moderate. The database listed 18 on 2026-12-01 and 12-02, 17 of them High.** Sixteen are fixed only in 8.0.0, which drops Node below 22 and the callback API. `npm view <pkg>@latest dependencies.tar` showed npm 12.2.3, pacote, node-gyp and node-pre-gyp all on `^7`. **Rule:** when a primitive's fix is a new major, read the `latest` manifest of the package managers and build tools that carry it, print each pin, and set `mitigated`. Count tab rows against database rows in code and date the file by the tab.
+2. **VulnCheck's record says "PraisonAI before 0.3.155". The vendor advisory's package is pip `aiui`.** PyPI `praisonai` is at 4.8.7. The advisory was two weeks old and the fix was on PyPI before it. **Rule:** when a record's version does not fit the product's registry line, open the vendor advisory's package field before any upgrade line.
+3. **The reviewed pip listing showed "Malicious code in executor-engine" and "funcdesc" dated 2026-12-01.** `api.osv.dev/v1/query` showed `MAL-` records of 2026-06-06 for the same versions, gone from PyPI. **Rule:** run the OSV package query on every malware row before planning a rule 1 file. An old record with no new version is declined in the notes.
+4. **Airbyte's breach post was a 2-point Algolia item. Its tampered Docker Hub images kept their tags.** The vendor's advisory separates clean from tampered copies by digest and pull time. **Rule:** a breach at a data pipeline or integration vendor is in scope because it stores customers' database and cloud credentials. File the incident in the normal flow and the images as a rule 1 file, keyed to tag, time window and the vendor's page for digests.
+5. **AWS bulletin 2026-206 covers five CVEs that are remaining issues in June fixes.** The npm fix was eight weeks old. **Rule:** when a bulletin says "remaining issue in the fix for", grep the earlier ids and add an Update to that home file.
+
+Two command literals written from memory (`sbx version`, a path to npm's bundled `tar`) were removed before the gate. Five `WebSearch` calls returned nothing dated in the window. X, Bluesky and Reddit stay "not covered".
+
