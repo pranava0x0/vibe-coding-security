@@ -4,6 +4,28 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-02 (sweep self-review)
+
+**Command literal from memory** (Docker Sandboxes and node-tar advisories, Am I affected?)
+- Before: "`sbx version`" and a `node -p` line with a guessed path to npm's bundled `tar`.
+- After: "An installed version from 0.43.0 to below 0.55.0 is affected." / "npm carries its own copy of `tar` inside its install directory, so `npm ls` in a project does not show it."
+- Why: no fetched page showed either command. No regex matches this shape.
+
+**Hand-counted duration** (Amazon Q language servers advisory)
+- Before: "The newest fix was on npm about eight weeks before the bulletin."
+- After: "0.0.130 published on 2026-10-08 ... The bulletin followed on 2026-12-01."
+- Why: print the two dates. A regex for "about N weeks before" also hits five older lines that give a source's own duration, so none was added.
+
+**Step that names a channel no source showed** (agent and MCP batch, Hermes Agent)
+- Before: "update through the project's installer to 0.22.7 or later"
+- After: "take 0.22.7 or later from the project's releases. PyPI's newest, 0.19.0, is inside the range."
+- Why: no page read describes an installer.
+
+**Count that contradicts the file's own table** (agent and MCP batch TL;DR)
+- Before: "Six products have a fixed release. For two ... the registry package does not carry it."
+- After: "Five have a fixed release on their registry."
+- Why: seven rows, two without a registry release. Count from the table.
+
 ## 2026-12-01 (sweep review)
 
 **Count that contradicts the file's own table** (cross-spawn, MCP batch, React Router)

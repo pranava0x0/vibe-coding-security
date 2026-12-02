@@ -2,7 +2,7 @@
 id: 2026-06-amazon-q-mcp-workspace-rce
 title: "Amazon Q Developer CVE-2026-12957 + CVE-2026-12958 — auto-loading .amazonq/mcp.json runs attacker code with live cloud credentials on repo open (June 2026)"
 date_disclosed: 2026-06-26
-last_updated: 2026-06-27
+last_updated: 2026-12-02
 severity: high
 status: patched
 ecosystems: [mcp, aws, ide-extensions]
@@ -111,6 +111,10 @@ See also:
 - **Gate changes to AI-tool config files** behind `CODEOWNERS` review in any collaborative repo.
 - **Apply minimal-privilege IAM:** developer workstation roles should have session duration limits (e.g., 1-hour STS tokens) and `aws:SourceIp` conditions where practical — this limits the blast radius if credentials are exfiltrated.
 - See: [MCP hygiene](../prevention/mcp-hygiene.md), [Credential hygiene](../prevention/credential-hygiene.md)
+
+## Update 2026-12-02: AWS reports three remaining issues in these fixes
+
+[AWS bulletin 2026-206](https://aws.amazon.com/security/security-bulletins/rss/2026-206-aws/), published on 2026-12-01, calls CVE-2026-137931 and CVE-2026-137932 remaining issues in the fix for CVE-2026-12957. It calls CVE-2026-137935 a remaining issue in the fix for CVE-2026-12958. The bulletin gives Language Servers for AWS 1.81.0, npm `@aws/lsp-codewhisperer` 0.0.130, as the version that fixes all five of its CVEs. A runtime updated only for the June fixes is still affected. Details are in [the December file](2026-12-amazon-q-language-servers-mcp-consent-command-injection-five-cves-fixed-1-81-0.md).
 
 ## Sources
 

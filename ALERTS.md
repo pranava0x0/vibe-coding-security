@@ -2,11 +2,27 @@
 
 > Single scannable feed. Latest on top. Each entry links to a full advisory.
 >
-> **Last refreshed:** 2026-12-01. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
+> **Last refreshed:** 2026-12-02. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
 
 ---
 
 ## 🔴 ACTIVE — react now
+
+### 2026-12-02 — **Django 6.1.4, 6.0.11 and 5.2.20 fix seven CVEs: RasterField file write (CVE-2026-124827) and SQL injection in range and in lookups**
+Django before 6.1.4, 6.0.11 and 5.2.20 lets a user who can submit a `RasterField` value write a file to a chosen location, per [Django](https://www.djangoproject.com/weblog/2026/dec/02/security-releases/). The releases also fix an SQL injection and five lower issues. Upgrade, then clear response caches.
+→ [advisories/2026-12-django-6-1-4-rasterfield-file-write-cve-2026-124827-sql-injection-seven-cves.md](advisories/2026-12-django-6-1-4-rasterfield-file-write-cve-2026-124827-sql-injection-seven-cves.md)
+
+### 2026-12-01 — **Airbyte Cloud: an intruder read stored connector credentials on 2026-11-16; rotate what you stored, and check Airbyte Core images from 2026-11-25**
+An intruder read stored connector credentials in Airbyte Cloud on 2026-11-16, per [Airbyte](https://airbyte.com/blog/what-happened-in-november). About 20% of Cloud customers had credentials read or not ruled out. Rotate every credential you stored in Airbyte and review access logs from 2026-11-16.
+→ [advisories/2026-12-airbyte-cloud-intrusion-customer-connector-credentials-read-rotate.md](advisories/2026-12-airbyte-cloud-intrusion-customer-connector-credentials-read-rotate.md)
+
+### 2026-12-01 — **Amazon Q Developer language servers: five CVEs in MCP consent, code review and workspace checks; fixed in 1.81.0**
+Language Servers for AWS before 1.81.0 let crafted workspace content run commands through Amazon Q Developer in VS Code and JetBrains, per [AWS bulletin 2026-206](https://aws.amazon.com/security/security-bulletins/rss/2026-206-aws/). Four more CVEs cover MCP consent and symbolic links. Update the plugin and restart the IDE.
+→ [advisories/2026-12-amazon-q-language-servers-mcp-consent-command-injection-five-cves-fixed-1-81-0.md](advisories/2026-12-amazon-q-language-servers-mcp-consent-command-injection-five-cves-fixed-1-81-0.md)
+
+### 2026-12-01 — **Agent and MCP CVE records, 2026-12-01 to 12-02: PraisonAI aiui auth bypass (CVE-2026-140348), Hermes Agent, Lumen, mcp-fetch-server and three more**
+PraisonAI's `aiui` before 0.3.155 serves agent routes with no authentication even with `AUTH_ENFORCE=true`, per [CVE-2026-140348](https://cveawg.mitre.org/api/cve/CVE-2026-140348). Six more records cover Hermes Agent, Lumen, mcp-fetch-server, markdownify-mcp, gitlab-mcp and ContextForge. Upgrade each, and note that the registry packages for Hermes Agent and markdownify-mcp lack the fix.
+→ [advisories/2026-12-agent-and-mcp-cve-records-december-1-2-praisonai-aiui-auth-bypass-hermes-agent-lumen-mcp-fetch-server.md](advisories/2026-12-agent-and-mcp-cve-records-december-1-2-praisonai-aiui-auth-bypass-hermes-agent-lumen-mcp-fetch-server.md)
 
 ### 2026-12-01 — **Coder: three advisories on 2026-12-01; a first-user setup race lets an unauthenticated caller create a second owner (8.1); fixed 2.39.5**
 [Coder's advisory](https://github.com/coder/coder/security/advisories/GHSA-x9fv-q3m2-9q9h) says an unauthenticated caller who reaches a new deployment during first-user setup can create a second site owner. Upgrade to 2.39.5, 2.38.11, 2.37.15, 2.34.22 or 2.29.30. List owner accounts on deployments set up earlier.
@@ -15,6 +31,10 @@
 ### 2026-12-01 — **Vite+: a cloned repository's .npmrc could run code through the vp CLI (CVE-2026-137191, CVE-2026-137190); fixed in 1.5.1**
 Vite+ before 1.5.1 let a cloned repository's `.npmrc` make the `vp` CLI download and run code, per [CVE-2026-137191](https://cveawg.mitre.org/api/cve/CVE-2026-137191). A second flaw ran registry-supplied text in the shell. Upgrade to 1.5.1 or later.
 → [advisories/2026-12-vite-plus-cloned-repository-npmrc-code-execution-cve-2026-137190-137191-fixed-1-5-1.md](advisories/2026-12-vite-plus-cloned-repository-npmrc-code-execution-cve-2026-137190-137191-fixed-1-5-1.md)
+
+### 2026-11-30 — **Docker Sandboxes: a changed third-party kit could send a stored provider key to a new host (CVE-2026-136998); fixed in 0.55.0**
+Docker Sandboxes 0.43.0 to before 0.55.0 let a changed third-party kit send a stored provider key to a new host with no prompt, per [CVE-2026-136998](https://cveawg.mitre.org/api/cve/CVE-2026-136998). It needs an earlier approval of that kit. Upgrade to 0.55.0 and remove third-party bindings from `credentials.yaml`.
+→ [advisories/2026-11-docker-sandboxes-kit-update-reuses-credential-approval-cve-2026-136998-fixed-0-55-0.md](advisories/2026-11-docker-sandboxes-kit-update-reuses-credential-approval-cve-2026-136998-fixed-0-55-0.md)
 
 ### 2026-11-30 — **React2Shell (CVE-2025-55182): React2Keys campaign took credentials from unpatched hosts in November 2026**
 [CloudSEK](https://www.cloudsek.com/blog/react2keys-react2shell-ai-powered-credential-theft) reports an automated campaign that used React2Shell, CVE-2025-55182, to take over 50,000 credentials from 19,000+ victims. Patching alone is not enough. Patch React and Next.js, then rotate every secret an unpatched host held.
@@ -31,6 +51,10 @@ The OpenHands agent server through 1.64.1 turns confirmation mode off when it ca
 ### 2026-11-29 — **PicoClaw: a failed approval-hook reload leaves tools running with no approval (CVE-2026-138106); the fix is in the afjcjsbx fork, not sipeed/picoclaw**
 A failed approval-hook reload leaves PicoClaw running tools with no approval, per [issue 3456](https://github.com/sipeed/picoclaw/issues/3456), tracked as CVE-2026-138106. The record's fix, 0.5.4, exists only in the `afjcjsbx/picoclaw` fork. On `sipeed/picoclaw`, restart after config changes and do not reload.
 → [advisories/2026-11-picoclaw-approval-hook-reload-fails-open-cve-2026-138106-fix-only-in-afjcjsbx-fork.md](advisories/2026-11-picoclaw-approval-hook-reload-fails-open-cve-2026-138106-fix-only-in-afjcjsbx-fork.md)
+
+### 2026-11-28 — **node-tar: 28 advisories on 2026-11-28, link escapes and forged headers; fixed in 8.0.0, and npm still bundles 7.x**
+`tar` before 8.0.0 lets a crafted archive create links outside the extraction directory or forge entry paths, per [the maintainer's advisories](https://github.com/isaacs/node-tar/security/advisories). npm 12.2.3, pacote and node-gyp still pin 7.x, which has one of the fixes. Upgrade direct uses to 8.0.5 on Node 22.
+→ [advisories/2026-11-node-tar-28-advisories-link-escape-pax-header-forgery-fixed-8-0-0-no-7-x-fix.md](advisories/2026-11-node-tar-28-advisories-link-escape-pax-header-forgery-fixed-8-0-0-no-7-x-fix.md)
 
 ### 2026-11-28 — **cross-spawn: command injection on Windows through batch-file arguments (CVE-2026-137199); fixed in 7.1.0 and 6.0.7**
 On Windows, `cross-spawn` before 7.1.0 and 6.0.7 lets a crafted argument to a batch file run commands, per [the maintainers' advisory](https://api.osv.dev/v1/vulns/GHSA-ghv9-86vm-4v8m), CVE-2026-137199. Apps that pass untrusted text as arguments are affected. Upgrade, or add an override for transitive copies.
