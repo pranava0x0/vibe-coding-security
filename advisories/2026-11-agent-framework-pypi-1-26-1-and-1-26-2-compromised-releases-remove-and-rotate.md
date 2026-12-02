@@ -3,7 +3,7 @@ id: 2026-11-agent-framework-pypi-1-26-1-and-1-26-2-compromised-releases-remove-a
 title: "Compromised agent-framework 1.26.1 and 1.26.2 on PyPI: pin 1.26.0, rotate Azure, GitHub and registry credentials"
 kind: malicious-artifact
 date_disclosed: 2026-11-17
-last_updated: 2026-11-20
+last_updated: 2026-12-02
 severity: high
 status: contained
 ecosystems: [pypi, github-actions, azure]
@@ -66,7 +66,12 @@ Any hit means the environment is affected. Run the same search inside container 
 
 [SecurityWeek](https://www.securityweek.com/microsoft-agent-framework-releases-poisoned-with-credential-stealer/) reported on 2026-11-18 that Microsoft acknowledged the incident. It says an Agent Framework maintainer wrote in a GitHub discussion that the two releases were removed from PyPI and that an investigation is under way. This run did not open the discussion. The article gives 1.26.0 as the latest clean release, and no Microsoft post-mortem was found on 2026-11-20. The actions above are unchanged.
 
+## Update 2026-12-02: the repository is still offline, per The Register
+
+[The Register](https://www.theregister.com/cyber-crime/2026/11/30/microsoft-keeps-agent-framework-offline-after-malware-mess/5313365) reported on 2026-11-30 that the Agent Framework repository stays offline until Microsoft confirms it is safe to restore, with no date given. It quotes Microsoft's Dan Taylor: "Microsoft Agent Framework has not been discontinued." PyPI's newest `agent-framework` was still 1.26.0, uploaded 2026-11-12, when read on 2026-12-02. The pin and the rotation steps above are unchanged.
+
 ## Sources
+- [The Register](https://www.theregister.com/cyber-crime/2026/11/30/microsoft-keeps-agent-framework-offline-after-malware-mess/5313365): 2026-11-30, repository status and the quoted statement, read through a summarizing fetch.
 - [SecurityWeek](https://www.securityweek.com/microsoft-agent-framework-releases-poisoned-with-credential-stealer/): 2026-11-18, the maintainer's statement as relayed, clean version.
 
 - [PYSEC-2026-4388](https://osv.dev/vulnerability/PYSEC-2026-4388): PyPI's advisory, published 2026-11-17, modified 2026-11-18. Read through the OSV API on 2026-11-18.

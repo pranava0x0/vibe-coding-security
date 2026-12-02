@@ -4,7 +4,7 @@
 
 This repository tracks supply-chain attacks, malicious MCP servers, prompt-injection exploits, CVEs in AI coding frameworks, and data-exposure incidents specific to the "vibe coding" ecosystem. It is maintained by a community of security researchers and updated by automated sweeps using the vibe-security-update skill.
 
-**Last refreshed:** 2026-12-01
+**Last refreshed:** 2026-12-02
 
 ## Quick start
 
@@ -55,10 +55,13 @@ tags: [supply-chain, credential-theft, prompt-injection, ...]
 
 Followed by sections: TL;DR, What happened, Am I affected?, If you are affected, Prevention, Sources.
 
-## Active threat families (as of 2026-12-01)
+## Active threat families (as of 2026-12-02)
 
 The highest-risk ongoing threat families for vibe coders:
 
+- **A fix that exists only in a new major while the package manager bundles the old one (node-tar before 8.0.0, 2026-11-28)** — Crafted archives create links outside the extraction directory. npm 12.2.3, pacote and node-gyp pin 7.x. Upgrade direct uses to 8.0.5 and extract untrusted archives in a sandbox.
+- **An agent kit's credential approval that survives a kit update (Docker Sandboxes before 0.55.0, CVE-2026-136998)** — The approved host list was stored and not enforced. Upgrade, remove third-party bindings from `credentials.yaml`, and scope keys per sandbox.
+- **A data pipeline service breach reaches every credential stored in it (Airbyte Cloud, 2026-11-16)** — Connector credentials for about 20% of Cloud customers were read or not ruled out. Rotate database, API, OAuth and cloud credentials stored in Airbyte.
 - **A security fix that ships switched off (Milvus 2.6.25 and 3.0.3, 2026-11-24)** — The management port fix needs `adminAuthEnabled` or `managementMetricsOnly` set to true. After a security upgrade, read the advisory for settings to turn on.
 - **A toolchain that trusts a cloned repository's `.npmrc` (Vite+ before 1.5.1)** — A registry line in the project made the `vp` CLI download and run code. Read a repository's `.npmrc` before running tools in it.
 - **A transitive process-spawning library with a Windows command injection (cross-spawn before 7.1.0 and 6.0.7, CVE-2026-137199)** — Untrusted text passed as a batch-file argument could run commands. Add an override for transitive copies.
