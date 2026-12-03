@@ -2,7 +2,7 @@
 id: 2026-11-node-tar-28-advisories-link-escape-pax-header-forgery-fixed-8-0-0-no-7-x-fix
 title: "node-tar: 28 advisories on 2026-11-28, link escapes and forged headers; fixed in 8.0.x, and npm still bundles 7.x"
 date_disclosed: 2026-11-28
-last_updated: 2026-12-02
+last_updated: 2026-12-03
 severity: high
 status: mitigated
 ecosystems: [npm, nodejs]
@@ -86,6 +86,17 @@ For the npm case, the maintainer's advisory names Windows and installing a malic
 
 - Extract untrusted archives in a container or temporary directory with no secrets mounted. See [agent sandboxing](../prevention/agent-sandboxing.md).
 - Vet packages before install. See [the package vetting checklist](../prevention/package-vetting-checklist.md) and [npm hardening](../prevention/npm-hardening.md).
+
+## Update 2026-12-03
+
+The GitHub Advisory Database listed two more of the advisories on 2026-12-02, which makes 20 rows, per [OSV's package query](https://api.osv.dev/v1/vulns/GHSA-xm6h-2993-3ch9). Both are labelled High and fixed in 8.0.0.
+
+| GHSA | CVE | Kind | Affected | Fixed |
+|---|---|---|---|---|
+| GHSA-xm6h-2993-3ch9 | CVE-2026-140230 | Hang, crash or resource exhaustion | all versions | 8.0.0 |
+| GHSA-9hmx-4f52-v64x | CVE-2026-140231 | Hang, crash or resource exhaustion | all versions | 8.0.0 |
+
+The pins had not moved on 2026-12-03. The registry's `latest` manifests gave npm 12.2.3 `^7.5.22`, pacote 22.0.2 `^7.4.3` and node-gyp 13.1.0 `^7.5.7`. `tar` `latest` was 8.1.0, published on 2026-12-02.
 
 ## Sources
 
