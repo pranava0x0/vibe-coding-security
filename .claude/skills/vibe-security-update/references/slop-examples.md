@@ -4,6 +4,52 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-03 (sweep review)
+
+**Count from a parse that missed a label** (Langflow title, TL;DR, alert)
+- Before: "25 CVEs", "nine High"
+- After: "29 CVEs", "two at 9.9"
+- Why: four entries are labelled `ID`, not `CVEID`. Count distinct ids in the saved text and compare.
+
+**Verb stronger than the source** (TeamCity, Convex Auth, HealthOmics)
+- Before: "lets an unauthenticated caller ... impersonate" / "can load ... and run it"
+- After: "could let" / "could load ..., which might allow"
+- Why: JetBrains writes "may allow", Convex "could allow", AWS "could" and "might".
+
+**Score credited to a page that prints none** (Strands Box)
+- Before: "AWS bulletin 2026-207 and the vendor advisory score it 7.8"
+- After: "the vendor advisory and the record's CVSS 3.1 metric give 7.8. AWS bulletin 2026-207 prints no score."
+
+**One of two workarounds** (Strands Box)
+- Before: one workaround listed.
+- After: both, as the bulletin gives them.
+
+**Unmarked step** (batch file, four steps)
+- Before: "Keep the server off shared networks."
+- After: "As this file's suggestion, keep the server off shared networks."
+
+## 2026-12-03 (sweep self-review)
+
+**Category count made by eye** (Langflow TL;DR and check list)
+- Before: "Seven of those let an authenticated user without administrator rights run code or commands" / "Seven of the nine High rows need an account."
+- After: "Six of those let an authenticated user run code or commands" / "Eight of the nine High rows need an account."
+- Why: the table has six such rows, and "without administrator rights" is in three descriptions, not all. Filter the rows in code. No regex matches this shape.
+
+**Outcome the source does not state** (Convex Auth TL;DR)
+- Before: "A guessed code signs the caller in as that user."
+- After: sentence removed.
+- Why: the advisory says unlimited guesses and stops there.
+
+**Claim about what generated apps do** (Convex Auth, Prevention)
+- Before: "Generated apps often copy an OTP example with a 6-digit code."
+- After: "Check the code length and the attempt limit in any OTP flow an agent writes."
+- Why: no source read says it.
+
+**Hand-counted duration and rank** (batch file, Langflow)
+- Before: "The record was published three months later." / "This is the fifth IBM bulletin batch for Langflow in this corpus"
+- After: "The record was published on 2026-12-02." / "Earlier IBM bulletin batches for Langflow in this corpus are"
+- Why: print the date and list the files. Nothing was counted.
+
 ## 2026-12-02 (sweep review)
 
 **Title narrower than the table** (node-tar)
