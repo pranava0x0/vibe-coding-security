@@ -1,8 +1,8 @@
 ---
 id: 2026-11-mcp-server-advisories-november-24-26-markdownify-ecs-mcp-wordpress-mcp-plugins-gitlab
-title: "MCP advisories 2026-11-24 to 11-26: markdownify-mcp SSRF with no npm release of the fix, Amazon ECS MCP Server, two WordPress plugins, GitLab"
+title: "MCP advisories 2026-11-24 to 11-26: markdownify-mcp SSRF (npm 2.0.0 from 2026-12-03), Amazon ECS MCP Server, two WordPress plugins, GitLab"
 date_disclosed: 2026-11-24
-last_updated: 2026-12-02
+last_updated: 2026-12-03
 severity: high
 status: active
 ecosystems: [mcp, npm, pypi, wordpress, gitlab, aws]
@@ -12,7 +12,7 @@ tags: [cve-batch, mcp, ssrf, prompt-injection, redaction-bypass, privilege-escal
 
 ## TL;DR
 
-Five CVE records for MCP servers and products that ship one were published between 2026-11-24 and 2026-11-26. [CVE-2026-137308](https://cveawg.mitre.org/api/cve/CVE-2026-137308) says an injected prompt can make markdownify-mcp fetch internal hosts and cloud metadata endpoints. The vendor advisory says 1.2.0 fixes it. npm's newest `mcp-markdownify-server` was 1.1.0 on 2026-11-26. Amazon's ECS MCP Server returned task-definition secrets its redaction setting should hide, fixed in 0.1.36. Update the two WordPress plugins and GitLab.
+Five CVE records for MCP servers and products that ship one were published between 2026-11-24 and 2026-11-26. [CVE-2026-137308](https://cveawg.mitre.org/api/cve/CVE-2026-137308) says an injected prompt can make markdownify-mcp fetch internal hosts and cloud metadata endpoints. The vendor advisory says 1.2.0 fixes it. npm's newest `mcp-markdownify-server` was 1.1.0 until 2.0.0 arrived on 2026-12-03. Amazon's ECS MCP Server returned task-definition secrets its redaction setting should hide, fixed in 0.1.36. Update the two WordPress plugins and GitLab.
 
 ## What happened
 
@@ -48,7 +48,7 @@ PyPI shows 0.1.36 uploaded on 2026-09-22 and 0.1.39 as the newest on 2026-11-17.
 
 ## Am I affected?
 
-- `npm ls mcp-markdownify-server`, or check the version in your MCP client's server configuration. Every npm release is inside the range.
+- `npm ls mcp-markdownify-server`, or check the version in your MCP client's server configuration. Every npm release before 2.0.0 is inside the range.
 - `pip show awslabs.ecs-mcp-server`. Below 0.1.36 is affected.
 - In WordPress, check the plugin versions under Plugins. miniOrange Secure MCP Server 1.5.8 or earlier and AI Engine 3.9.4 or earlier are affected.
 - Self-managed GitLab EE from 18.10 on a version below the three fixed releases is affected.
@@ -57,7 +57,7 @@ PyPI shows 0.1.36 uploaded on 2026-09-22 and 0.1.39 as the newest on 2026-11-17.
 
 The vendor sources give upgrade steps only. The removal and review steps below are cautions beyond them.
 
-1. markdownify-mcp: no npm release carries the fix as of 2026-11-26. Remove the server from agents that read untrusted content, or run it where it cannot reach internal hosts or a cloud metadata endpoint. Check npm again before reinstalling.
+1. markdownify-mcp: upgrade to npm 2.0.0, published 2026-12-03. Before that date no npm release carried the fix. If you cannot upgrade, remove the server from agents that read untrusted content, or run it where it cannot reach internal hosts or a cloud metadata endpoint. Check npm again before reinstalling.
 2. ECS MCP Server: upgrade to 0.1.36 or later. AWS says to "rotate any credentials stored as plaintext task definition environment variables".
 3. miniOrange Secure MCP Server: update to the newest version on WordPress.org, then revoke and reissue every MCP bearer token and review the Administrator list.
 4. AI Engine: update to the newest version and review the uploads directory for files Editors added through the plugin.
@@ -73,6 +73,10 @@ See [if an MCP server was malicious](../playbooks/if-an-mcp-server-was-malicious
 ## Update 2026-12-02: a second markdownify-mcp record, and npm still has no 1.2.0
 
 VulnCheck published [CVE-2026-140424](https://cveawg.mitre.org/api/cve/CVE-2026-140424) on 2026-12-01 for markdownify-mcp before 1.2.0. It covers a path allowlist bypass that lets local-file tools read outside `MD_ALLOWED_PATHS` and `MD_SHARE_DIR`. [The vendor advisory](https://github.com/zcaceres/markdownify-mcp/security/advisories/GHSA-wp59-q6fv-34rx), dated 2026-11-25, names npm `mcp-markdownify-server` and patched 1.2.0. npm's newest was still 1.1.0, published 2026-05-01, when read on 2026-12-02. The status stays `active`. The record is also in [the 2026-12-01 batch](2026-12-agent-and-mcp-cve-records-december-1-2-praisonai-aiui-auth-bypass-hermes-agent-lumen-mcp-fetch-server.md).
+
+## Update 2026-12-03: npm has 2.0.0
+
+npm published `mcp-markdownify-server` 2.0.0 on 2026-12-03, the first npm release since 1.1.0. npm still has no 1.2.0. [The repository's releases page](https://github.com/zcaceres/markdownify-mcp/releases) lists v1.2.0, dated 25 November, with the fixes for CVE-2026-137308 and CVE-2026-140424, and v2.0.0, dated 3 December. The v2.0.0 notes add a fix for a DNS rebinding bypass of the request-forgery guard, GHSA-fq99-42vp-565f, and require Node.js 22 or later. The notes do not restate the 1.2.0 fixes. Upgrade to 2.0.0. Lines above that say npm has no fixed release were true until 2026-12-02.
 
 ## Sources
 
