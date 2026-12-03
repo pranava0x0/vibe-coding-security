@@ -27,7 +27,7 @@ The second flaw differed in each case, per the post:
 | Social network's advertising platform | The consent step accepted a cross-site POST, so a page the attacker controls approved access with the victim's session |
 | Payment service | Consent given to the service's official MCP client was reused for the attacker's client. Only users who had connected the official client were exposed |
 
-Salt says it confirmed each case by calling the service's API or an MCP tool with the token it received.
+Salt says it used the token it received in each case.
 
 Salt says the newer MCP authorization specification recommends Client ID Metadata Documents over dynamic registration, and that this change "would not have stopped the attacks described here on its own".
 
@@ -45,7 +45,7 @@ Salt's test list for server operators:
 3. Submit the authorization request from another origin.
 4. Approve the official client, then try a second client with the same account.
 
-Salt says that if any of these completes without the user approving the new client, the flow is exposed. Run these only against a server you operate.
+Salt says that if any of these completes without the user approving the new client, the flow is exposed. This file adds: run these only against a server you operate.
 
 ## If you are affected
 

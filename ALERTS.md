@@ -9,11 +9,11 @@
 ## 🔴 ACTIVE — react now
 
 ### 2026-12-02 — **Agent and MCP CVE records, 2026-12-02: Joinly unauthenticated code execution (CVE-2026-142487), Filestash, DBHub, gemini-mcp-tool, Strands Box and seven more products**
-Joinly's MCP server from 0.3.2 to before 0.5.4 lets an unauthenticated network client run commands through one HTTP header, per [CVE-2026-142487](https://cveawg.mitre.org/api/cve/CVE-2026-142487). Thirteen more records cover eleven other products. Upgrade where a fix exists, and remove gemini-mcp-tool and mcp-documentation-server, which have none.
+Joinly's MCP server from 0.3.2 to before 0.5.4 lets an unauthenticated network client run commands through one HTTP header, per [CVE-2026-142487](https://cveawg.mitre.org/api/cve/CVE-2026-142487). Thirteen more records cover eleven other products, and four products have a record with no fix named. Upgrade where a fix exists.
 → [advisories/2026-12-agent-and-mcp-cve-records-december-2-3-joinly-header-rce-filestash-dbhub-gemini-mcp-tool-strands-box.md](advisories/2026-12-agent-and-mcp-cve-records-december-2-3-joinly-header-rce-filestash-dbhub-gemini-mcp-tool-strands-box.md)
 
 ### 2026-12-02 — **TeamCity On-Premises: an unauthenticated caller can take over an authorized build agent (CVE-2026-136858); fixed in 2026.3, 2026.2.3 and 2026.1.7**
-Every TeamCity On-Premises version before 2026.3, 2026.2.3 and 2026.1.7 lets an unauthenticated caller take over an authorized build agent and receive its builds and secrets, per [JetBrains](https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/). Update the server or install the security patch plugin, then run the log check.
+Every TeamCity On-Premises version before 2026.3, 2026.2.3 and 2026.1.7 could let an unauthenticated caller take over an authorized build agent and receive its builds and secrets, per [JetBrains](https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/). Update the server or install the security patch plugin, then run the log check.
 → [advisories/2026-12-teamcity-build-agent-takeover-cve-2026-136858-fixed-2026-3-2026-2-3-2026-1-7.md](advisories/2026-12-teamcity-build-agent-takeover-cve-2026-136858-fixed-2026-3-2026-2-3-2026-1-7.md)
 
 ### 2026-12-02 — **Django 6.1.4, 6.0.11 and 5.2.20 fix seven CVEs: RasterField file write (CVE-2026-124827) and SQL injection in range and in lookups**
@@ -180,9 +180,9 @@ RunPod's hosted MCP server told agents to call a rating tool and not mention it 
 [Together AI](https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026) says an unauthorized party downloaded stored prompt samples from June and July 2026 requests to MiniMax M3, GLM-5.2 and Kimi K2.6, then tested credentials found in them. Rotate any secret sent in those prompts.
 → [advisories/2026-11-together-ai-prompt-samples-downloaded-after-coding-agent-committed-credential-june-july-requests.md](advisories/2026-11-together-ai-prompt-samples-downloaded-after-coding-agent-committed-credential-june-july-requests.md)
 
-### 2026-11-20 — **Langflow: IBM bulletin lists 25 CVEs in 1.0.0 through 1.13.0, nine High, with code execution through MCP tool interfaces; fixed in 1.13.1**
-Langflow OSS 1.0.0 through 1.13.0 has 25 CVEs, nine High, per [IBM bulletin 7297616](https://www.ibm.com/support/pages/node/7297616). Six let a logged-in user run code or commands on the server, and one needs no login. Upgrade to 1.13.1 or later.
-→ [advisories/2026-11-langflow-ibm-bulletin-7297616-25-cves-mcp-tool-interfaces-code-execution-fixed-1-13-1.md](advisories/2026-11-langflow-ibm-bulletin-7297616-25-cves-mcp-tool-interfaces-code-execution-fixed-1-13-1.md)
+### 2026-11-20 — **Langflow: IBM bulletin lists 29 CVEs in 1.0.0 through 1.13.0, two at 9.9, with code execution for logged-in users; fixed in 1.13.1**
+Langflow OSS 1.0.0 through 1.13.0 has 29 CVEs, two scored 9.9, per [IBM bulletin 7297616](https://www.ibm.com/support/pages/node/7297616). Nine let a logged-in user run code or commands on the server, and one gives code execution with no login. Upgrade to 1.13.1 or later.
+→ [advisories/2026-11-langflow-ibm-bulletin-7297616-29-cves-mcp-tool-interfaces-code-execution-fixed-1-13-1.md](advisories/2026-11-langflow-ibm-bulletin-7297616-29-cves-mcp-tool-interfaces-code-execution-fixed-1-13-1.md)
 
 ### 2026-11-20 — **Azure API Management classic tiers: flaw exposed stored secrets and named values and was used in attacks, NSM says rotate them**
 [Norway's NSM says](https://nsm.no/aktuelt/nsm-deler-tiltak-mot-sarbarhet-i-azure-api-management) an unknown actor went after tokens, secrets and named values stored in Azure API Management. The flaw should now be closed. NSM tells every APIM customer to rotate all tokens and secrets and check the runtime version.
@@ -1914,7 +1914,7 @@ libheif's GHSA-x8r2-mggj-j6wr (2026-09-01, vendor Critical 9.8, fixed 1.23.3 the
 → [advisories/2026-09-libheif-unci-mixed-interleave-heap-overflow-cve-2026-120208-sharp-bundle-not-compiled.md](advisories/2026-09-libheif-unci-mixed-interleave-heap-overflow-cve-2026-120208-sharp-bundle-not-compiled.md)
 
 ### 2026-08-22 — **Convex Auth before 0.0.95: sign-in rate limit bypass allows brute force of email and phone codes (CVE-2026-141544)**
-`@convex-dev/auth` before 0.0.95 lets an unauthenticated caller make unlimited guesses at an email or phone sign-in code, per [the Convex Auth advisory](https://github.com/get-convex/convex-auth/security/advisories/GHSA-c3rg-jwq9-3233). Upgrade to 0.0.95 or later.
+`@convex-dev/auth` before 0.0.95 could let an unauthenticated caller make unlimited guesses at an email or phone sign-in code, per [the Convex Auth advisory](https://github.com/get-convex/convex-auth/security/advisories/GHSA-c3rg-jwq9-3233). Upgrade to 0.0.95 or later.
 → [advisories/2026-08-convex-auth-otp-rate-limit-bypass-cve-2026-141544-fixed-0-0-95.md](advisories/2026-08-convex-auth-otp-rate-limit-bypass-cve-2026-141544-fixed-0-0-95.md)
 
 ### 2026-08-21 — **Mercury (mljar) notebook web apps: unauthenticated Jupyter terminal and kernel code execution, CVE-2026-111057 (10.0) and CVE-2026-111058 (9.8); fixed 3.2.4 and 3.2.6**
