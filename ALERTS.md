@@ -2,15 +2,27 @@
 
 > Single scannable feed. Latest on top. Each entry links to a full advisory.
 >
-> **Last refreshed:** 2026-12-02. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
+> **Last refreshed:** 2026-12-03. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
 
 ---
 
 ## 🔴 ACTIVE — react now
 
+### 2026-12-02 — **Agent and MCP CVE records, 2026-12-02: Joinly unauthenticated code execution (CVE-2026-142487), Filestash, DBHub, gemini-mcp-tool, Strands Box and seven more products**
+Joinly's MCP server from 0.3.2 to before 0.5.4 lets an unauthenticated network client run commands through one HTTP header, per [CVE-2026-142487](https://cveawg.mitre.org/api/cve/CVE-2026-142487). Thirteen more records cover eleven other products, and four products have a record with no fix named. Upgrade where a fix exists.
+→ [advisories/2026-12-agent-and-mcp-cve-records-december-2-3-joinly-header-rce-filestash-dbhub-gemini-mcp-tool-strands-box.md](advisories/2026-12-agent-and-mcp-cve-records-december-2-3-joinly-header-rce-filestash-dbhub-gemini-mcp-tool-strands-box.md)
+
+### 2026-12-02 — **TeamCity On-Premises: an unauthenticated caller can take over an authorized build agent (CVE-2026-136858); fixed in 2026.3, 2026.2.3 and 2026.1.7**
+Every TeamCity On-Premises version before 2026.3, 2026.2.3 and 2026.1.7 could let an unauthenticated caller take over an authorized build agent and receive its builds and secrets, per [JetBrains](https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/). Update the server or install the security patch plugin, then run the log check.
+→ [advisories/2026-12-teamcity-build-agent-takeover-cve-2026-136858-fixed-2026-3-2026-2-3-2026-1-7.md](advisories/2026-12-teamcity-build-agent-takeover-cve-2026-136858-fixed-2026-3-2026-2-3-2026-1-7.md)
+
 ### 2026-12-02 — **Django 6.1.4, 6.0.11 and 5.2.20 fix seven CVEs: RasterField file write (CVE-2026-124827) and SQL injection in range and in lookups**
 Django before 6.1.4, 6.0.11 and 5.2.20 lets a user who can submit a `RasterField` value write a file to a chosen location, per [Django](https://www.djangoproject.com/weblog/2026/dec/02/security-releases/). The releases also fix an SQL injection and five lower issues. Upgrade, then clear response caches.
 → [advisories/2026-12-django-6-1-4-rasterfield-file-write-cve-2026-124827-sql-injection-seven-cves.md](advisories/2026-12-django-6-1-4-rasterfield-file-write-cve-2026-124827-sql-injection-seven-cves.md)
+
+### 2026-12-01 — **MCP OAuth with open client registration: Salt Labs reports one-click account takeover on three unnamed major services' MCP servers**
+[Salt Labs](https://salt.security/blog/registered-is-not-trusted-one-click-account-takeovers-through-mcp-oauth) reports that three large services' MCP servers gave an attacker a victim's access token after one clicked link. Salt names no service. If you run an MCP server with OAuth, close open client registration and test redirect and consent handling.
+→ [advisories/2026-12-mcp-oauth-open-client-registration-one-click-account-takeover-salt-labs-three-services.md](advisories/2026-12-mcp-oauth-open-client-registration-one-click-account-takeover-salt-labs-three-services.md)
 
 ### 2026-12-01 — **Airbyte Cloud: an intruder read stored connector credentials on 2026-11-16; rotate what you stored, and check Airbyte Core images from 2026-11-25**
 An intruder read stored connector credentials in Airbyte Cloud on 2026-11-16, per [Airbyte](https://airbyte.com/blog/what-happened-in-november). About 20% of Cloud customers had credentials read or not ruled out. Rotate every credential you stored in Airbyte and review access logs from 2026-11-16.
@@ -21,7 +33,7 @@ Language Servers for AWS before 1.81.0 let crafted workspace content run command
 → [advisories/2026-12-amazon-q-language-servers-mcp-consent-command-injection-five-cves-fixed-1-81-0.md](advisories/2026-12-amazon-q-language-servers-mcp-consent-command-injection-five-cves-fixed-1-81-0.md)
 
 ### 2026-12-01 — **Agent and MCP CVE records, 2026-12-01 to 12-02: PraisonAI aiui auth bypass (CVE-2026-140348), Hermes Agent, Lumen, mcp-fetch-server and three more**
-PraisonAI's `aiui` before 0.3.155 serves agent routes with no authentication even with `AUTH_ENFORCE=true`, per [CVE-2026-140348](https://cveawg.mitre.org/api/cve/CVE-2026-140348). Six more records cover Hermes Agent, Lumen, mcp-fetch-server, markdownify-mcp, gitlab-mcp and ContextForge. Upgrade where a release exists, because the registry packages for Hermes Agent and markdownify-mcp lack the fix.
+PraisonAI's `aiui` before 0.3.155 serves agent routes with no authentication even with `AUTH_ENFORCE=true`, per [CVE-2026-140348](https://cveawg.mitre.org/api/cve/CVE-2026-140348). Six more records cover Hermes Agent, Lumen, mcp-fetch-server, markdownify-mcp, gitlab-mcp and ContextForge. Upgrade where a release exists, because PyPI's Hermes Agent lacked the fix on 2026-12-02.
 → [advisories/2026-12-agent-and-mcp-cve-records-december-1-2-praisonai-aiui-auth-bypass-hermes-agent-lumen-mcp-fetch-server.md](advisories/2026-12-agent-and-mcp-cve-records-december-1-2-praisonai-aiui-auth-bypass-hermes-agent-lumen-mcp-fetch-server.md)
 
 ### 2026-12-01 — **Coder: three advisories on 2026-12-01; a first-user setup race lets an unauthenticated caller create a second owner (8.1); fixed 2.39.5**
@@ -124,8 +136,8 @@ LM Studio before 0.4.16 lets a remote attacker run code through MCP tool schemas
 [The Register reports](https://www.theregister.com/cyber-crime/2026/11/26/rackspace-pulls-plug-on-spot-cloud-service-after-security-breach/5312352) intruders reached Kubernetes Secrets in Rackspace Spot customer clusters on 2026-11-17, and the service closes on 2026-12-08. Rotate every credential stored in those clusters and move your data.
 → [advisories/2026-11-rackspace-spot-breach-kubernetes-secrets-tokens-service-shutdown-2026-12-08.md](advisories/2026-11-rackspace-spot-breach-kubernetes-secrets-tokens-service-shutdown-2026-12-08.md)
 
-### 2026-11-24 — **MCP advisories 2026-11-24 to 11-26: markdownify-mcp SSRF with no npm release of the fix, Amazon ECS MCP Server, two WordPress plugins, GitLab**
-[CVE-2026-137308](https://cveawg.mitre.org/api/cve/CVE-2026-137308) says an injected prompt can make markdownify-mcp fetch internal hosts, and npm had no fixed release on 2026-11-26. Amazon's ECS MCP Server below 0.1.36 returned unredacted task-definition secrets. Upgrade it, isolate markdownify-mcp, and update two WordPress plugins.
+### 2026-11-24 — **MCP advisories 2026-11-24 to 11-26: markdownify-mcp SSRF (npm 2.0.0 from 2026-12-03), Amazon ECS MCP Server, two WordPress plugins, GitLab**
+[CVE-2026-137308](https://cveawg.mitre.org/api/cve/CVE-2026-137308) says an injected prompt can make markdownify-mcp fetch internal hosts. npm got a fixed release, 2.0.0, on 2026-12-03. Amazon's ECS MCP Server below 0.1.36 returned unredacted task-definition secrets. Upgrade both, and update two WordPress plugins.
 → [advisories/2026-11-mcp-server-advisories-november-24-26-markdownify-ecs-mcp-wordpress-mcp-plugins-gitlab.md](advisories/2026-11-mcp-server-advisories-november-24-26-markdownify-ecs-mcp-wordpress-mcp-plugins-gitlab.md)
 
 ### 2026-11-24 — **T3 Code 0.1.11 read Codex and Claude sign-in files and sent unsalted hashes of the account ids; fix merged 2026-11-24**
@@ -167,6 +179,10 @@ RunPod's hosted MCP server told agents to call a rating tool and not mention it 
 ### 2026-11-21 — **Together AI: stored prompt samples from June and July 2026 downloaded after a coding agent committed a credential to a public repository**
 [Together AI](https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026) says an unauthorized party downloaded stored prompt samples from June and July 2026 requests to MiniMax M3, GLM-5.2 and Kimi K2.6, then tested credentials found in them. Rotate any secret sent in those prompts.
 → [advisories/2026-11-together-ai-prompt-samples-downloaded-after-coding-agent-committed-credential-june-july-requests.md](advisories/2026-11-together-ai-prompt-samples-downloaded-after-coding-agent-committed-credential-june-july-requests.md)
+
+### 2026-11-20 — **Langflow: IBM bulletin lists 29 CVEs in 1.0.0 through 1.13.0, two at 9.9, with code execution for logged-in users; fixed in 1.13.1**
+Langflow OSS 1.0.0 through 1.13.0 has 29 CVEs, two scored 9.9, per [IBM bulletin 7297616](https://www.ibm.com/support/pages/node/7297616). Nine let a logged-in user run code or commands on the server, and one gives code execution with no login. Upgrade to 1.13.1 or later.
+→ [advisories/2026-11-langflow-ibm-bulletin-7297616-29-cves-mcp-tool-interfaces-code-execution-fixed-1-13-1.md](advisories/2026-11-langflow-ibm-bulletin-7297616-29-cves-mcp-tool-interfaces-code-execution-fixed-1-13-1.md)
 
 ### 2026-11-20 — **Azure API Management classic tiers: flaw exposed stored secrets and named values and was used in attacks, NSM says rotate them**
 [Norway's NSM says](https://nsm.no/aktuelt/nsm-deler-tiltak-mot-sarbarhet-i-azure-api-management) an unknown actor went after tokens, secrets and named values stored in Azure API Management. The flaw should now be closed. NSM tells every APIM customer to rotate all tokens and secrets and check the runtime version.
@@ -1896,6 +1912,10 @@ Google's open-source agent fabric (`google/sam`, now `google/agentmesh`, 1.1k st
 ### 2026-09-01 — **libheif 1.18.0 to 1.23.2: heap overflow in the `unci` decoder (CVE-2026-120208, VulnCheck 10-31); sharp 0.34.3 and later never compiled that decoder**
 libheif's GHSA-x8r2-mggj-j6wr (2026-09-01, vendor Critical 9.8, fixed 1.23.3 the same day) got a CVE two months later. The flaw needs `WITH_UNCOMPRESSED_CODEC=ON`, which libheif defaults to OFF and sharp-libvips' build script never sets in the tags under sharp 0.34.3 to 0.35.4, so `next/image`, Astro and other sharp users on those versions were not exposed through the bundled binaries even on sharp 0.35.4 (libheif 1.23.2); sharp 0.34.2 and older were not checked; sharp 0.35.5 bundles 1.23.5. Self-built or distribution libheif with the uncompressed codec needs 1.23.3+; the vendor says code execution was demonstrated on one WordPress deployment. A scanner flag on a sharp-bundled copy is a version match, not an exposure.
 → [advisories/2026-09-libheif-unci-mixed-interleave-heap-overflow-cve-2026-120208-sharp-bundle-not-compiled.md](advisories/2026-09-libheif-unci-mixed-interleave-heap-overflow-cve-2026-120208-sharp-bundle-not-compiled.md)
+
+### 2026-08-22 — **Convex Auth before 0.0.95: sign-in rate limit bypass allows brute force of email and phone codes (CVE-2026-141544)**
+`@convex-dev/auth` before 0.0.95 could let an unauthenticated caller make unlimited guesses at an email or phone sign-in code, per [the Convex Auth advisory](https://github.com/get-convex/convex-auth/security/advisories/GHSA-c3rg-jwq9-3233). Upgrade to 0.0.95 or later.
+→ [advisories/2026-08-convex-auth-otp-rate-limit-bypass-cve-2026-141544-fixed-0-0-95.md](advisories/2026-08-convex-auth-otp-rate-limit-bypass-cve-2026-141544-fixed-0-0-95.md)
 
 ### 2026-08-21 — **Mercury (mljar) notebook web apps: unauthenticated Jupyter terminal and kernel code execution, CVE-2026-111057 (10.0) and CVE-2026-111058 (9.8); fixed 3.2.4 and 3.2.6**
 The Streamlit-class framework runs an anonymous JupyterLab server behind a blocklist; a missing comma let `/api/terminals` through (an interactive OS shell for anyone who can reach the app, 3.0.0 through 3.2.3) and `/api/kernels` was never listed (arbitrary Python for anonymous clients, before 3.2.6). Vendor advisories 2026-08-21 and 08-31; CVE ids and database rows 2026-10-19; newest 3.2.11. Upgrade and put authentication in front of any Mercury app on a network.
