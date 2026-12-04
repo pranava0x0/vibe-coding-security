@@ -4,6 +4,18 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-04 (sweep self-review)
+
+**Date window built from two post dates** (Alibaba Cloud advisory, TL;DR and Am I affected?)
+- Before: "Check agent transcripts from 2026-11-30 onward" / "on or after 2026-11-30"
+- After: "Check agent transcripts for the request" / "The developer's report dates the response to 2026-12-01. No source gives a start or end date."
+- Why: no source states a window. No regex matches this shape.
+
+**"Has given no" from a partial read** (Acquia advisory)
+- Before: "Acquia has given no customer count."
+- After: "No Acquia text read for this file gives a customer count."
+- Why: the status updates read end on 2026-11-27.
+
 ## 2026-12-03 (sweep review)
 
 **Count from a parse that missed a label** (Langflow title, TL;DR, alert)

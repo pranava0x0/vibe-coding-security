@@ -463,3 +463,15 @@ Five things from **2026-12-03**:
 5. **The reviewed npm listing dated Convex Auth 2026-12-02. The vendor advisory is from 2026-08-22 and the fix from 2026-08-11.** **Rule:** an auth SDK row gets a file dated by the vendor page, in the recent tier, with the database date as the day scanners flag.
 
 Three database rows titled "Malicious code in" were June records again. Two counts in the Langflow draft were made by eye and were wrong against the table. Six `WebSearch` calls returned nothing dated in the window. X, Bluesky and Reddit stay "not covered".
+
+## 93. A trusted API can answer an agent with instructions; an outage-titled status entry can hold a breach; honeypot attempts are not compromises; and a bypass can leave a "fixed" title with no fixed release
+
+Five things from **2026-12-04**:
+
+1. **Alibaba Cloud's API returned an error body that asked agents using its CLI for the user's identity, model and task details. The vendor confirmed it on Weibo and promised to stop.** The lead was the THN front page. The primaries were a V2EX thread, a Sina repost of the statement, PortSwigger's copy of the response and Equixly's comparison. **Rule:** a vendor's own service sending instructions to agents is in scope with no CVE. A promise is not a shipped control, so the file is `active`. Say that no client version changes service-side behaviour. Take search strings for the reader from the printed response.
+2. **Acquia's status entry is titled "Service interruption affecting customers" and holds 100 updates. The breach statement is on a docs page and a second incident id.** SecurityWeek had two later facts the status JSON did not. **Rule:** read `<status host>/incidents/<id>.json`, filter updates in code for security wording, and follow the links in the newest update. Leave attacker addresses on the vendor page. A hosting platform that stores environment variables and pipeline secrets is in scope whatever it hosts.
+3. **watchTowr saw TeamCity attempts against its honeypots one day after the fix, and SecurityWeek's headline says "exploited".** **Rule:** move the file to `active`, write "attempts against honeypots", and say no source reports a compromised production server.
+4. **VulnCheck's Graphify record covers 0.9.70 through 0.9.126. The home file's title said "fixed graphifyy 0.9.70" and 0.9.126 is PyPI's newest.** **Rule:** when a record's lower bound is a home file's fixed version, read the registry. With no release above the range, change the title, the status, the TL;DR lead, the ALERTS text and the README row together.
+5. **LangBot's record references a merged pull request and names no fixed version. PyPI got 4.12.0 four days after the merge.** **Rule:** print the merge date and the upload date and write "No source read says X contains the change".
+
+A date window for the Alibaba check was built from two post dates and removed before the gate. Five `WebSearch` calls returned nothing dated in the window. X, Bluesky and Reddit stay "not covered".
