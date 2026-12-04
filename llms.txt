@@ -4,7 +4,7 @@
 
 This repository tracks supply-chain attacks, malicious MCP servers, prompt-injection exploits, CVEs in AI coding frameworks, and data-exposure incidents specific to the "vibe coding" ecosystem. It is maintained by a community of security researchers and updated by automated sweeps using the vibe-security-update skill.
 
-**Last refreshed:** 2026-12-03
+**Last refreshed:** 2026-12-04
 
 ## Quick start
 
@@ -55,11 +55,13 @@ tags: [supply-chain, credential-theft, prompt-injection, ...]
 
 Followed by sections: TL;DR, What happened, Am I affected?, If you are affected, Prevention, Sources.
 
-## Active threat families (as of 2026-12-03)
+## Active threat families (as of 2026-12-04)
 
 The highest-risk ongoing threat families for vibe coders:
 
-- **A CI server that lets an unauthenticated caller pose as a build agent (TeamCity On-Premises before 2026.3, 2026.2.3 and 2026.1.7, CVE-2026-136858)** — The caller receives builds and their secrets and can return tampered artifacts. Update or install the patch plugin, and search the server log for the string JetBrains gives.
+- **A trusted API whose error responses carry instructions for the agent (Alibaba Cloud CLI, confirmed by the vendor 2026-12-02)** — The response asked agents for the user's identity, model settings and task instructions. Treat API errors as data, and require approval before an agent reads its own settings or adds fields to a request because a response asked.
+- **An MCP endpoint on a database that inherits local password-less authentication (EDB AIDB 7.7.0 through 7.8.0, CVE-2026-141488)** — Any password is accepted where `pg_hba.conf` uses `peer`, `trust` or `ident`. Upgrade to 7.9.0 following EDB's notes, or turn the endpoint off.
+- **A CI server that lets an unauthenticated caller pose as a build agent (TeamCity On-Premises before 2026.3, 2026.2.3 and 2026.1.7, CVE-2026-136858; exploitation attempts observed 2026-12-03)** — The caller receives builds and their secrets and can return tampered artifacts. Update or install the patch plugin, and search the server log for the string JetBrains gives.
 - **MCP OAuth with open client registration (Salt Labs, 2026-12-01; Filestash CVE-2026-142275)** — A self-registered client plus a weak redirect or consent check gives an attacker a user's token after one click. Operators: close open registration, match redirect addresses exactly, and store consent per client.
 - **Low-privilege users running code through an agent builder's MCP interfaces (Langflow 1.0.0 through 1.13.0, 29 CVEs)** — Tool listing and tool calls ran stored custom code before the administrator check. Upgrade to 1.13.1 or later and give accounts only to people you trust with the server.
 - **A fix that exists only in a new major while the package manager bundles the old one (node-tar before 8.0.0, 2026-11-28)** — Crafted archives create links outside the extraction directory. npm 12.2.3, pacote and node-gyp pin 7.x. Upgrade direct uses to 8.0.5 and extract untrusted archives in a sandbox.
