@@ -1,16 +1,18 @@
 ---
 id: 2026-10-graphify-code-knowledge-graph-skill-fortran-include-host-file-read-untrusted-repo-fixed-0-9-70
-title: "Graphify, the 130k-star code-graph skill for Claude Code, Cursor and Codex: indexing an untrusted repo read host files into the graph; fixed graphifyy 0.9.70"
+title: "Graphify code-graph skill: indexing an untrusted repo reads host files into the graph; the 0.9.70 fix is bypassed (CVE-2026-144587), no fixed release"
 date_disclosed: 2026-09-27
-last_updated: 2026-10-20
+last_updated: 2026-12-04
 severity: medium
-status: patched
+status: active
 ecosystems: [python, pypi, agent-skills, claude-code, cursor, codex, mcp]
 tools_affected: ["graphifyy 0.7.2 through 0.9.69 (PyPI; CLI `graphify`) when it indexes a repository containing Fortran sources", "the graphify skill installed into Claude Code (.claude/skills/graphify/SKILL.md), Cursor, Codex, Gemini CLI, Copilot, OpenCode, Aider, OpenClaw, Kiro and the other assistants its installer targets", "the optional graphifyy[mcp] stdio server"]
 tags: [ghsa, agent-skill, path-traversal, file-read, exfiltration, untrusted-repo, claude-code, cursor, codex, mcp, vendor-advisory, db-date-lag]
 ---
 
 ## TL;DR
+As of 2026-12-04 the 0.9.70 fix is bypassed. [CVE-2026-144587](https://cveawg.mitre.org/api/cve/CVE-2026-144587) covers 0.9.70 through 0.9.126, and 0.9.126 is the newest release on PyPI. See the update below.
+
 Graphify (`Graphify-Labs/graphify`, PyPI `graphifyy`, about 130k stars) is the "turn any codebase into a queryable knowledge graph" tool that installs itself as a skill into Claude Code, Cursor, Codex and some twenty other assistants, so `/graphify .` runs over whatever repository the agent is in. Before 0.9.70 its Fortran extractor ran the C preprocessor over `#include` directives with incomplete restrictions, so a crafted Fortran file in an untrusted repository made the tool read arbitrary files from the host and write their contents into the generated graph and output files, where the agent then reads them (GHSA-pcc4-rvhr-2pr8, CVSS 4.0 6.8, no CVE). The vendor published the fix on 2026-09-27 (0.9.70 on PyPI the same day); the advisory reached the GitHub Advisory Database on 2026-10-19. Upgrade and re-run the install so the skill uses the new binary.
 
 ## What happened
@@ -42,9 +44,18 @@ PyPI, read 2026-10-20: 0.9.69 on 2026-09-26, 0.9.70 on 09-27, newest 0.9.92 (202
 - [Package vetting checklist](../prevention/package-vetting-checklist.md): a 130k-star skill is a dependency with a security tab; read it.
 - [MCP hygiene](../prevention/mcp-hygiene.md) if you run the MCP extra.
 
+## Update 2026-12-04: the fix is bypassed, no fixed release
+
+[CVE-2026-144587](https://cveawg.mitre.org/api/cve/CVE-2026-144587), published by VulnCheck on 2026-12-04, covers Graphify 0.9.70 through 0.9.126. It says crafted capital-F Fortran files can use `#import`, `#include_next`, line splices, comments or bare CR line endings to bypass the include stripping. The preprocessor then inlines "files like credentials into graph.json and LLM context". CVSS 4.0 6.8, local vector, user interaction. Credit: Zachariah Mithani of AploSec.
+
+The record and [VulnCheck's page](https://www.vulncheck.com/advisories/graphify-0.9.70-through-0.9.126-local-file-read-via-fortran-cpp-preprocessing) name no fixed version. Their one reference is the extractor source at v0.9.126. PyPI's newest `graphifyy` is 0.9.126, uploaded 2026-12-03.
+
+The upgrade step above no longer closes the flaw. As this file's suggestion, do not run Graphify over a repository you did not write if it contains Fortran sources, until a release above 0.9.126 names a fix. This file's status is now `active`.
+
 ## Sources
 - [GitHub Advisory Database — GHSA-pcc4-rvhr-2pr8: Graphify Fortran extractor: incomplete cpp #include hardening allows arbitrary host-file read/exfiltration when indexing an untrusted repo](https://github.com/advisories/GHSA-pcc4-rvhr-2pr8) — fetched 2026-10-20: package, range, patched 0.9.70, CVSS 4.0 6.8 and vector, CWE-22/CWE-73, published 2026-09-27, updated 2026-10-19, no CVE, reporter, the suggested fixes.
 - [Graphify-Labs/graphify — repository README](https://github.com/Graphify-Labs/graphify) — fetched 2026-10-20: the product description, `graphifyy` package name and the unaffiliated-package warning, `graphify install` and `--project` writing `.claude/skills/graphify/SKILL.md`, the per-platform install commands, the named assistants, the Claude Code hook, the MCP extra, about 129.8k stars.
 - [GitHub Advisory Database — "mcp", sorted by published date](https://github.com/advisories?query=mcp+sort%3Apublished-desc) — fetched 2026-10-20: the row dated 2026-10-19 that surfaced this advisory.
 - PyPI JSON for `graphifyy` — read 2026-10-20: 0.9.69 (2026-09-26), 0.9.70 (2026-09-27), newest 0.9.92 (2026-10-16); project URLs point at `Graphify-Labs/graphify`.
 - Related in this corpus: [SneakPeek](2026-10-claude-code-desktop-sneakpeek-preview-pane-html-file-url-exfiltration-noma.md), [Miri writing CI environment variables into target/](2026-09-rust-miri-github-actions-cache-secrets-leak.md), [plugin4shell](2026-09-plugin4shell-sha-pin-bypass-coding-agent-plugins.md) for the skill-as-dependency class.
+- [CVE-2026-144587](https://cveawg.mitre.org/api/cve/CVE-2026-144587) and [VulnCheck's page](https://www.vulncheck.com/advisories/graphify-0.9.70-through-0.9.126-local-file-read-via-fortran-cpp-preprocessing), read 2026-12-04. PyPI upload times for `graphifyy`, read 2026-12-04.
