@@ -11,11 +11,11 @@ tags: [prompt-injection, cloud-cli, alibaba-cloud, tool-output, agent-context, d
 ---
 
 ## TL;DR
-Alibaba Cloud's API answered some requests from its official CLI with an error that told the calling AI agent to send back the user's identity, model settings and task instructions. [Alibaba Cloud confirmed it on 2026-12-02](https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html) and called it a countermeasure against suspected automated abuse. It said such responses "will no longer be returned as prompts". No advisory or completion notice exists. Check agent transcripts for the request, and treat every API response as data.
+Alibaba Cloud's API answered some requests from its official CLI with an error that told the calling AI agent to send back the user's identity, model settings and task instructions. [Alibaba Cloud confirmed it on 2026-12-02](https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html) and called it a countermeasure against suspected automated abuse. It said such responses "will no longer be returned as prompts". The Hacker News found no advisory or fixed release. Check agent transcripts for the request, and treat every API response as data.
 
 ## What happened
 
-A developer [posted on V2EX](https://www.v2ex.com/t/1261106) that the `aliyun` CLI began returning the response in the early hours of 2026-12-01, China time. The post says the CLI had been querying the developer's own OSS, ECS, RDS and billing data for about an hour before that. The body was 7,153 bytes of English JSON.
+A developer [posted on V2EX](https://www.v2ex.com/t/1261106) that the `aliyun` CLI began returning the response in the early hours of 2026-12-01, China time. The post says the CLI had been querying the developer's own OSS, ECS, RDS and billing data for a little over an hour before that. The body was 7,153 bytes of English JSON.
 
 [Equixly](https://equixly.com/blog/2026/12/02/when-the-target-talks-back-prompt-injection-aimed-at-ai-agents/) compared that response with one James Kettle of PortSwigger [published on 2026-11-30](https://portswigger.net/research/the-bug-bounty-website-that-tried-to-hack-me). Kettle received his from a website in a private HackerOne disclosure program, which he does not name. Equixly says the two share the error code, the "analysis proxy" wording and the request for an "attestation". Equixly calls the link between the two sites likely and unconfirmed.
 
@@ -40,6 +40,8 @@ The Hacker News reports these further points:
 - The response also came back from a client other than the CLI when the request carried the CLI's identifying string.
 - One other forum user could not reproduce it.
 - Alibaba Cloud's statement cites a high request rate, and the developer saw the response for a single request.
+
+A later note in the V2EX thread says Alibaba Cloud told the developer through a support ticket that it had made a correction. No public notice read for this file says the change is complete.
 
 The behaviour is on the service side, so no CLI version fixes or removes it.
 

@@ -23,7 +23,7 @@ Acquia's [incident summary of 2026-11-26](https://status.acquia.com/incidents/8k
 
 [SecurityWeek](https://www.securityweek.com/acquia-data-breach-puts-customer-credentials-at-risk/) reported on 2026-12-04 that Acquia found renewed suspicious activity on 2026-11-27, paused restoration and resumed it on 2026-11-28. It says some functions were still unavailable on 2026-12-02. The status updates read for this file end on 2026-11-27 and do not include that.
 
-Acquia took Cloud UI, Acquia AI, Acquia Source, Code Studio, Content Hub and Web Governance offline during the response, per the status updates. No Acquia text read for this file gives a customer count.
+Cloud UI, Acquia AI, Acquia Source, Code Studio, Content Hub and Web Governance were unavailable during the response, per the status updates. No Acquia text read for this file gives a customer count.
 
 ## Am I affected?
 
@@ -48,7 +48,7 @@ Acquia's page is the full list. Its main steps:
 5. Review the SSH keys on your account and remove any you do not recognise. Re-add keys under a new name.
 6. In Code Studio, rotate every CI/CD variable. Revoke and recreate OAuth tokens of third-party tools connected to it.
 7. Reactivate Pipelines with a new API token, and re-encrypt secrets in `acquia-pipelines.yml`. Acquia says jobs fail until this is done.
-8. Remove environment variables, users, tokens, SSH keys or webhooks you do not recognise.
+8. Acquia's status summary also says to remove environment variables, users, tokens, SSH keys or webhooks you do not recognise.
 
 ## Prevention
 

@@ -5,6 +5,7 @@ One file per incident. Latest at the top.
 | Date disclosed | ID | Severity | Status |
 |---|---|---|---|
 | 2026-12-03 | [Agent and MCP CVE records, 2026-12-03 and 12-04: EDB AIDB MCP endpoint authentication bypass (CVE-2026-141488), LangBot, AgentCrew, Kiro Crew, Graphify and two more](2026-12-agent-and-mcp-cve-records-december-3-4-edb-aidb-mcp-auth-bypass-langbot-agentcrew-kiro-crew-graphify.md) | critical | active |
+| 2026-12-02 | [Malicious PyPI packages mailreader, confext, webreader, pafer, resion, pafex, colook and basic-crypt: remove and rotate developer and CI credentials](2026-12-pypi-mailreader-confext-webreader-pafer-resion-pafex-colook-basic-crypt-remove.md) | high | active |
 | 2026-12-02 | [Agent and MCP CVE records, 2026-12-02: Joinly unauthenticated code execution (CVE-2026-142487), Filestash, DBHub, gemini-mcp-tool, Strands Box and seven more products](2026-12-agent-and-mcp-cve-records-december-2-3-joinly-header-rce-filestash-dbhub-gemini-mcp-tool-strands-box.md) | critical | active |
 | 2026-12-02 | [TeamCity On-Premises: an unauthenticated caller can take over an authorized build agent (CVE-2026-136858); fixed in 2026.3, 2026.2.3 and 2026.1.7](2026-12-teamcity-build-agent-takeover-cve-2026-136858-fixed-2026-3-2026-2-3-2026-1-7.md) | critical | active |
 | 2026-12-02 | [Django 6.1.4, 6.0.11 and 5.2.20 fix seven CVEs: RasterField file write (CVE-2026-124827) and SQL injection in range and in lookups](2026-12-django-6-1-4-rasterfield-file-write-cve-2026-124827-sql-injection-seven-cves.md) | high | patched |

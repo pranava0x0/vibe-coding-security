@@ -9,8 +9,12 @@
 ## 🔴 ACTIVE — react now
 
 ### 2026-12-03 — **Agent and MCP CVE records, 2026-12-03 and 12-04: EDB AIDB MCP endpoint authentication bypass (CVE-2026-141488), LangBot, AgentCrew, Kiro Crew, Graphify and two more**
-EDB's AIDB MCP endpoint 7.7.0 through 7.8.0 accepts any password where `pg_hba.conf` skips the password check, per [EDB](https://www.enterprisedb.com/docs/security/advisories/cve2026141488/). Six more records cover LangBot, AgentCrew, greptimedb-mcp-server, Kiro Crew, Agenta and Graphify. Upgrade where a release exists.
+EDB's AIDB MCP endpoint 7.7.0 through 7.8.0 accepts any password where a matching `pg_hba.conf` line checks none, per [EDB](https://www.enterprisedb.com/docs/security/advisories/cve2026141488/). Six more records cover LangBot, AgentCrew, greptimedb-mcp-server, Kiro Crew, Agenta and Graphify. Upgrade where a release exists.
 → [advisories/2026-12-agent-and-mcp-cve-records-december-3-4-edb-aidb-mcp-auth-bypass-langbot-agentcrew-kiro-crew-graphify.md](advisories/2026-12-agent-and-mcp-cve-records-december-3-4-edb-aidb-mcp-auth-bypass-langbot-agentcrew-kiro-crew-graphify.md)
+
+### 2026-12-02 — **Malicious PyPI packages mailreader, confext, webreader, pafer, resion, pafex, colook and basic-crypt: remove and rotate developer and CI credentials**
+Eight PyPI packages, including `mailreader`, `confext`, `colook` and `basic-crypt`, are malicious, per [Island](https://www.island.io/blog/devgating-the-pypi-malware-that-stays-silent-until-it-finds-a-developer). Four were still on PyPI on 2026-12-04. Remove them and the files they leave, then rotate cloud, API and CI/CD credentials.
+→ [advisories/2026-12-pypi-mailreader-confext-webreader-pafer-resion-pafex-colook-basic-crypt-remove.md](advisories/2026-12-pypi-mailreader-confext-webreader-pafer-resion-pafex-colook-basic-crypt-remove.md)
 
 ### 2026-12-02 — **Agent and MCP CVE records, 2026-12-02: Joinly unauthenticated code execution (CVE-2026-142487), Filestash, DBHub, gemini-mcp-tool, Strands Box and seven more products**
 Joinly's MCP server from 0.3.2 to before 0.5.4 lets an unauthenticated network client run commands through one HTTP header, per [CVE-2026-142487](https://cveawg.mitre.org/api/cve/CVE-2026-142487). Thirteen more records cover eleven other products, and four products have a record with no fix named. Upgrade where a fix exists.
