@@ -2,23 +2,35 @@
 
 > Single scannable feed. Latest on top. Each entry links to a full advisory.
 >
-> **Last refreshed:** 2026-12-03. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
+> **Last refreshed:** 2026-12-04. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
 
 ---
 
 ## 🔴 ACTIVE — react now
+
+### 2026-12-03 — **Agent and MCP CVE records, 2026-12-03 and 12-04: EDB AIDB MCP endpoint authentication bypass (CVE-2026-141488), LangBot, AgentCrew, Kiro Crew, Graphify and two more**
+EDB's AIDB MCP endpoint 7.7.0 through 7.8.0 accepts any password where a matching `pg_hba.conf` line checks none, per [EDB](https://www.enterprisedb.com/docs/security/advisories/cve2026141488/). Six more records cover LangBot, AgentCrew, greptimedb-mcp-server, Kiro Crew, Agenta and Graphify. Upgrade where a release exists.
+→ [advisories/2026-12-agent-and-mcp-cve-records-december-3-4-edb-aidb-mcp-auth-bypass-langbot-agentcrew-kiro-crew-graphify.md](advisories/2026-12-agent-and-mcp-cve-records-december-3-4-edb-aidb-mcp-auth-bypass-langbot-agentcrew-kiro-crew-graphify.md)
+
+### 2026-12-02 — **Malicious PyPI packages mailreader, confext, webreader, pafer, resion, pafex, colook and basic-crypt: remove and rotate developer and CI credentials**
+Eight PyPI packages, including `mailreader`, `confext`, `colook` and `basic-crypt`, are malicious, per [Island](https://www.island.io/blog/devgating-the-pypi-malware-that-stays-silent-until-it-finds-a-developer). Four were still on PyPI on 2026-12-04. Remove them and the files they leave, then rotate cloud, API and CI/CD credentials.
+→ [advisories/2026-12-pypi-mailreader-confext-webreader-pafer-resion-pafex-colook-basic-crypt-remove.md](advisories/2026-12-pypi-mailreader-confext-webreader-pafer-resion-pafex-colook-basic-crypt-remove.md)
 
 ### 2026-12-02 — **Agent and MCP CVE records, 2026-12-02: Joinly unauthenticated code execution (CVE-2026-142487), Filestash, DBHub, gemini-mcp-tool, Strands Box and seven more products**
 Joinly's MCP server from 0.3.2 to before 0.5.4 lets an unauthenticated network client run commands through one HTTP header, per [CVE-2026-142487](https://cveawg.mitre.org/api/cve/CVE-2026-142487). Thirteen more records cover eleven other products, and four products have a record with no fix named. Upgrade where a fix exists.
 → [advisories/2026-12-agent-and-mcp-cve-records-december-2-3-joinly-header-rce-filestash-dbhub-gemini-mcp-tool-strands-box.md](advisories/2026-12-agent-and-mcp-cve-records-december-2-3-joinly-header-rce-filestash-dbhub-gemini-mcp-tool-strands-box.md)
 
 ### 2026-12-02 — **TeamCity On-Premises: an unauthenticated caller can take over an authorized build agent (CVE-2026-136858); fixed in 2026.3, 2026.2.3 and 2026.1.7**
-Every TeamCity On-Premises version before 2026.3, 2026.2.3 and 2026.1.7 could let an unauthenticated caller take over an authorized build agent and receive its builds and secrets, per [JetBrains](https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/). Update the server or install the security patch plugin, then run the log check.
+Every TeamCity On-Premises version before 2026.3, 2026.2.3 and 2026.1.7 could let an unauthenticated caller take over a build agent and receive its builds and secrets, per [JetBrains](https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/). watchTowr observed exploitation attempts on 2026-12-03. Update or install the patch plugin, then run the log check.
 → [advisories/2026-12-teamcity-build-agent-takeover-cve-2026-136858-fixed-2026-3-2026-2-3-2026-1-7.md](advisories/2026-12-teamcity-build-agent-takeover-cve-2026-136858-fixed-2026-3-2026-2-3-2026-1-7.md)
 
 ### 2026-12-02 — **Django 6.1.4, 6.0.11 and 5.2.20 fix seven CVEs: RasterField file write (CVE-2026-124827) and SQL injection in range and in lookups**
 Django before 6.1.4, 6.0.11 and 5.2.20 lets a user who can submit a `RasterField` value write a file to a chosen location, per [Django](https://www.djangoproject.com/weblog/2026/dec/02/security-releases/). The releases also fix an SQL injection and five lower issues. Upgrade, then clear response caches.
 → [advisories/2026-12-django-6-1-4-rasterfield-file-write-cve-2026-124827-sql-injection-seven-cves.md](advisories/2026-12-django-6-1-4-rasterfield-file-write-cve-2026-124827-sql-injection-seven-cves.md)
+
+### 2026-12-01 — **Alibaba Cloud API returned error responses that told AI agents using its CLI to send local identity, model and task details**
+Alibaba Cloud's API returned errors that told AI agents using its CLI to send the user's identity, model and task details. [Alibaba Cloud confirmed it](https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html) and said it will stop. Search agent transcripts for `attestation`.
+→ [advisories/2026-12-alibaba-cloud-cli-api-error-responses-prompt-agents-for-local-data-vendor-confirms.md](advisories/2026-12-alibaba-cloud-cli-api-error-responses-prompt-agents-for-local-data-vendor-confirms.md)
 
 ### 2026-12-01 — **MCP OAuth with open client registration: Salt Labs reports one-click account takeover on three unnamed major services' MCP servers**
 [Salt Labs](https://salt.security/blog/registered-is-not-trusted-one-click-account-takeovers-through-mcp-oauth) reports that three large services' MCP servers gave an attacker a victim's access token after one clicked link. Salt names no service. If you run an MCP server with OAuth, close open client registration and test redirect and consent handling.
@@ -123,6 +135,10 @@ Anyone who reaches port 9091 on a Milvus MixCoord or standalone process can swit
 ### 2026-11-24 — **LM Studio before 0.4.16: five Pwn2Own flaws including unauthenticated code execution through MCP tool schemas (ZDI-26-1121, CVSS 9.8); fixed 2026-06-08**
 LM Studio before 0.4.16 lets a remote attacker run code through MCP tool schemas with no authentication, per [ZDI-26-1121](https://www.zerodayinitiative.com/advisories/ZDI-26-1121/). ZDI published five LM Studio advisories on 2026-11-24. Update to the current release.
 → [advisories/2026-11-lm-studio-pwn2own-five-zdi-advisories-mcp-tool-schema-rce-cve-2026-133995-fixed-0-4-16.md](advisories/2026-11-lm-studio-pwn2own-five-zdi-advisories-mcp-tool-schema-rce-cve-2026-133995-fixed-0-4-16.md)
+
+### 2026-11-23 — **Acquia security incident: environment variables, Pipelines secrets and Code Studio CI/CD variables may have been copied; rotate them**
+Intruders may have copied environment variables and other configuration from Acquia customer environments, per [Acquia](https://docs.acquia.com/resources/help/102016-customer-actions-november-2026-security-incident). Malicious activity began on 2026-11-19. Delete and reissue every credential stored in Acquia environments, Pipelines and Code Studio.
+→ [advisories/2026-11-acquia-security-incident-environment-variables-pipelines-secrets-rotate.md](advisories/2026-11-acquia-security-incident-environment-variables-pipelines-secrets-rotate.md)
 
 ### 2026-11-23 — **13 malicious NuGet packages in fake .NET take-home assessments: remove them, reimage the machine and rotate developer credentials**
 [Socket](https://socket.dev/blog/malicious-nuget-packages-fake-job-assessments) lists 13 malicious NuGet package ids delivered through fake .NET job assessments, all gone from NuGet on 2026-11-26. If you built such a project, reimage the machine and rotate GitHub, registry and cloud credentials.
@@ -1893,8 +1909,8 @@ AG2's `SandboxShellTool` filter for `allowed=[...]` and `readonly=True` checked 
 From 4.4.0, an image carrying `io.podman.annotations.checkpoint.runtime.name` was restored as a checkpoint with its own settings and the caller's `--cap-drop=ALL` and the rest were silently ignored, so the image chose its sandbox; rootful only, rootless unaffected. The maintainers removed checkpoint images from `podman run`. Found by ADA Logics using Claude; vendor 09-29, CVE 10-13, database 10-15. Any agent sandbox or self-hosted runner that runs images chosen by repository content on rootful Podman in the range should treat those runs as unsandboxed.
 → [advisories/2026-10-podman-run-checkpoint-annotation-disables-sandboxing-cve-2026-94603.md](advisories/2026-10-podman-run-checkpoint-annotation-disables-sandboxing-cve-2026-94603.md)
 
-### 2026-09-27 — **Graphify, the 130k-star code-graph skill for Claude Code, Cursor and Codex: indexing an untrusted repo read host files into the graph; fixed graphifyy 0.9.70**
-Before 0.9.70 the Fortran extractor's preprocessor honoured `#include` paths outside the repository, so a crafted file in a cloned repository put host files into the generated graph the agent then reads (GHSA-pcc4-rvhr-2pr8, CVSS 4.0 6.8, no CVE; vendor 2026-09-27, database 2026-10-19). The tool installs itself as a skill into Claude Code (`.claude/skills/graphify/SKILL.md`), Cursor, Codex and some twenty other assistants, with an optional MCP server. Upgrade `graphifyy` and re-run `graphify install`; check graphs built from untrusted repositories for host content.
+### 2026-09-27 — **Graphify code-graph skill: indexing an untrusted repo reads host files into the graph; the 0.9.70 fix is bypassed (CVE-2026-144587), no fixed release**
+Graphify's Fortran extractor reads host files into the graph when it indexes a crafted repository. The 0.9.70 fix is bypassed in 0.9.70 through 0.9.126, the newest release, per [CVE-2026-144587](https://cveawg.mitre.org/api/cve/CVE-2026-144587). Do not index untrusted repositories that contain Fortran.
 → [advisories/2026-10-graphify-code-knowledge-graph-skill-fortran-include-host-file-read-untrusted-repo-fixed-0-9-70.md](advisories/2026-10-graphify-code-knowledge-graph-skill-fortran-include-host-file-read-untrusted-repo-fixed-0-9-70.md)
 
 ### 2026-09-21 — **Zod, nub and standard-schema repositories took malicious install-hook commits from a stolen git push credential (2026-09-21); no zod release reached npm; nub release blocked**

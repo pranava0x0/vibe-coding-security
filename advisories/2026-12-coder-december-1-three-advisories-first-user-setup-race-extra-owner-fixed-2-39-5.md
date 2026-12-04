@@ -2,7 +2,7 @@
 id: 2026-12-coder-december-1-three-advisories-first-user-setup-race-extra-owner-fixed-2-39-5
 title: "Coder: three advisories on 2026-12-01; a first-user setup race lets an unauthenticated caller create a second owner (8.1); fixed 2.39.5"
 date_disclosed: 2026-12-01
-last_updated: 2026-12-01
+last_updated: 2026-12-04
 severity: high
 status: patched
 ecosystems: [coder, go, cloud-dev-environment]
@@ -65,8 +65,21 @@ For the SSH prefix, check that the Coder section of `~/.ssh/config` has no `Host
 - Finish first-user setup before a control plane is reachable from any network you do not trust.
 - See [credential hygiene](../prevention/credential-hygiene.md) for limiting what one owner account can read.
 
+## Update 2026-12-04: four more advisories, one Moderate
+
+Coder's tab showed four advisories dated 2026-12-04, none with a CVE. One is Moderate and three are Low.
+
+[GHSA-r3vq-3m7g-cww5](https://github.com/coder/coder/security/advisories/GHSA-r3vq-3m7g-cww5), Moderate, CVSS 3.1 5.4: the workspace agent API did not check whether the workspace owner was suspended. A suspended user with a shell in a workspace that was still running could keep fetching their Coder-managed Git SSH private key and refreshed external auth tokens, such as GitHub tokens. The advisory says they "gained no access beyond what they had before suspension".
+
+Affected: below 2.34.9, 2.35.0 to below 2.35.7, and 2.36.0 to below 2.36.4. The advisory says the fix is also in 2.37.0, 2.38.0, 2.39.0 and 2.40.0, and that lines 2.29 through 2.33 are end of life and get no patch. A deployment on 2.39.5 for the 2026-12-01 advisories is past this one.
+
+Coder's workaround: when suspending a user, also stop their running workspaces, and revoke or rotate their Git SSH key and external auth tokens.
+
+The three Low rows were not opened. Their titles are "Markdown in user-supplied values lets users add links to notifications" (GHSA-f7wq-hp5c-37ff), "Rate limits bypassed by repeated slashes in the request path" (GHSA-2pqm-6qq9-h4qp) and "Open redirect in GitHub device flow sign-in via the `redirect` parameter" (GHSA-xrxh-8542-73g6).
+
 ## Sources
 
 - [Coder advisory tab](https://github.com/coder/coder/security/advisories): page 1, read 2026-12-01.
 - [GHSA-x9fv-q3m2-9q9h](https://github.com/coder/coder/security/advisories/GHSA-x9fv-q3m2-9q9h), [GHSA-9632-c46p-9xhm](https://github.com/coder/coder/security/advisories/GHSA-9632-c46p-9xhm) and [GHSA-9c6q-59rp-6fcm](https://github.com/coder/coder/security/advisories/GHSA-9c6q-59rp-6fcm): ranges, preconditions, workarounds. Each was read through a summarizing fetch, so this file paraphrases them.
 - [Go module proxy, v2.39.5](https://proxy.golang.org/github.com/coder/coder/v2/@v/v2.39.5.info): release times for the five patched versions.
+- [GHSA-r3vq-3m7g-cww5](https://github.com/coder/coder/security/advisories/GHSA-r3vq-3m7g-cww5) and [Coder's advisory tab](https://github.com/coder/coder/security/advisories), read 2026-12-04.

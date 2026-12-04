@@ -4,6 +4,42 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-04 (sweep review)
+
+**Example list written as the whole condition** (agent and MCP batch, EDB AIDB)
+- Before: "when a matching `pg_hba.conf` line uses `peer`, `trust` or `ident`"
+- After: "uses a method that checks no password, such as `peer`, `trust` or `ident`"
+- Why: EDB writes "such as".
+
+**Quotation taken from the neighbouring paragraph** (agent and MCP batch, EDB AIDB)
+- Before: 'AIDB 7.10.0 ... upgrading AIDB alone "can leave Postgres unable to start"'
+- After: 'EDB says to update the server packages with it, "or Postgres can fail to start"'
+- Why: the first quotation is in the Agent Factory paragraph.
+
+**"Took offline" where the source says "unavailable"** (Acquia)
+- Before: "Acquia took Cloud UI ... offline during the response"
+- After: "Cloud UI ... were unavailable during the response"
+
+**Step from one vendor page listed under another** (Acquia, step 8)
+- Before: listed under "Acquia's page ... Its main steps"
+- After: "Acquia's status summary also says to remove ..."
+
+**"None exists" from one outlet's search** (Alibaba Cloud TL;DR)
+- Before: "No advisory or completion notice exists."
+- After: "The Hacker News found no advisory or fixed release." The body adds the developer's note that support said a correction was made.
+
+## 2026-12-04 (sweep self-review)
+
+**Date window built from two post dates** (Alibaba Cloud advisory, TL;DR and Am I affected?)
+- Before: "Check agent transcripts from 2026-11-30 onward" / "on or after 2026-11-30"
+- After: "Check agent transcripts for the request" / "The developer's report dates the response to 2026-12-01. No source gives a start or end date."
+- Why: no source states a window. No regex matches this shape.
+
+**"Has given no" from a partial read** (Acquia advisory)
+- Before: "Acquia has given no customer count."
+- After: "No Acquia text read for this file gives a customer count."
+- Why: the status updates read end on 2026-11-27.
+
 ## 2026-12-03 (sweep review)
 
 **Count from a parse that missed a label** (Langflow title, TL;DR, alert)
