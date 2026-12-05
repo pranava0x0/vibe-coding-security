@@ -12,7 +12,7 @@ tags: [breach, workflow-automation, connector-broker, api-keys, credential-rotat
 
 ## TL;DR
 
-[Pipedream](https://status.pipedream.com/incidents/b0z0nrj3gdk9) says "API keys belonging to end users of a subset of our customers were compromised" and has taken its whole service down. [Perplexity](https://status.perplexity.com/incidents/01M915PACNW98P5015NZ4NTQHE) disabled the Pipedream-powered connectors in Perplexity Computer and tells users who connected static API keys through them to rotate those keys immediately. Rotate every static API key you or your users stored in Pipedream. The investigation is ongoing.
+[Pipedream](https://status.pipedream.com/incidents/b0z0nrj3gdk9) says "API keys belonging to end users of a subset of our customers were compromised" and has temporarily disabled its service. [Perplexity](https://status.perplexity.com/incidents/01M915PACNW98P5015NZ4NTQHE) disabled the Pipedream-powered connectors in Perplexity Computer and tells users who connected static API keys through them to rotate those keys immediately. Rotate every static API key you or your users stored in Pipedream. The investigation is ongoing.
 
 ## What happened
 
@@ -24,7 +24,7 @@ The update of 2026-12-04 21:37 UTC says: "On December 3, we became aware of a cy
 
 Perplexity's status entry, titled "Third-party Computer connectors unavailable", says: "Last night we detected malicious activity from static API keys stored on Pipedream’s platform and promptly notified Pipedream. There is no current indication that user OAuth tokens were affected." It also says "User data and credentials stored on Perplexity are not compromised." Its later update says: "We have contacted all customers with affected credentials. Pipedream connectors remain disabled."
 
-The status entry was still marked investigating when read on 2026-12-05. No Pipedream text read for this file gives a customer count, names an affected customer, or says how access was gained.
+Pipedream's status entry was still marked investigating when read on 2026-12-05. Perplexity's was marked monitoring. No Pipedream text read for this file gives a customer count, names an affected customer, or says how access was gained.
 
 ## Am I affected?
 
@@ -36,8 +36,8 @@ Pipedream and Perplexity both say they contacted affected customers. Pipedream's
 
 ## If you are affected
 
-1. Rotate every static API key stored in Pipedream at the service that issued it. Perplexity asks for this from its users. The steps below are this file's suggestions, not the vendors'.
-2. Review each service's logs for use of the old key from 2026-12-03, the day Pipedream says it became aware.
+1. If you connected a static API key through a Pipedream-powered connector in Perplexity Computer, rotate it. Perplexity asks for this. The remaining steps, including this one for other Pipedream users, are this file's suggestions: rotate every static API key stored in Pipedream at the service that issued it.
+2. Review each service's logs for use of the old key. Pipedream says it became aware on 2026-12-03. Neither source gives a start date for the access.
 3. If your product passes users' keys to Pipedream, tell those users to rotate. Pipedream says it is "exploring ways to mitigate the potential impact on end users".
 4. Workflows do not run while the service is down. Check anything that depended on a Pipedream trigger or schedule.
 5. Watch the status page for the scope of data reached before deciding that OAuth connections are safe.

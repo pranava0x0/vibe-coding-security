@@ -8,7 +8,7 @@
 
 ## 🔴 ACTIVE — react now
 
-### 2026-12-05 — **OpenHands Cloud: email relayed by a user reports unauthorized access on 2026-12-03 and agent traces searched for tokens; rotate connected keys**
+### 2026-12-05 — **OpenHands Cloud: email relayed by a user reports unauthorized access detected on 2026-12-03 and agent traces searched for tokens; rotate connected keys**
 An email relayed on [Hacker News](https://news.ycombinator.com/item?id=50770897) says OpenHands detected unauthorized access to OpenHands Cloud on 2026-12-03 and that the attacker searched agent traces for tokens. No vendor page was found. Rotate secrets, MCP variables and LLM keys connected to OpenHands Cloud.
 → [advisories/2026-12-openhands-cloud-unauthorized-access-agent-traces-searched-for-tokens-rotate-keys.md](advisories/2026-12-openhands-cloud-unauthorized-access-agent-traces-searched-for-tokens-rotate-keys.md)
 
@@ -25,7 +25,7 @@ A crafted Table Editor link runs SQL on the project database when a member opens
 → [advisories/2026-12-supabase-studio-table-editor-link-sql-injection-cve-2026-144665-self-hosted-image.md](advisories/2026-12-supabase-studio-table-editor-link-sql-injection-cve-2026-144665-self-hosted-image.md)
 
 ### 2026-12-04 — **Mixpanel security incident: a subset of customers affected through a flaw in third-party open-source software; OAuth access revoked, project-secret API auth disabled**
-[Mixpanel](https://trust.mixpanel.com) says an incident reached a subset of customers through a flaw in third-party open-source software. It signed out all users, revoked OAuth access and disabled project API secrets on the export and query APIs. Move integrations to a service account.
+[Mixpanel](https://trust.mixpanel.com) says an incident reached a subset of customers through a flaw in third-party open-source software. It signed out all users, revoked OAuth access and disabled project API secrets on the export and query APIs. Export and query integrations need a service account.
 → [advisories/2026-12-mixpanel-security-incident-third-party-open-source-flaw-oauth-revoked-project-secrets-disabled.md](advisories/2026-12-mixpanel-security-incident-third-party-open-source-flaw-oauth-revoked-project-secrets-disabled.md)
 
 ### 2026-12-03 — **Agent and MCP CVE records, 2026-12-03 and 12-04: EDB AIDB MCP endpoint authentication bypass (CVE-2026-141488), LangBot, AgentCrew, Kiro Crew, Graphify and two more**
@@ -221,7 +221,7 @@ Langflow OSS 1.0.0 through 1.13.0 has 29 CVEs, two scored 9.9, per [IBM bulletin
 → [advisories/2026-11-langflow-ibm-bulletin-7297616-29-cves-mcp-tool-interfaces-code-execution-fixed-1-13-1.md](advisories/2026-11-langflow-ibm-bulletin-7297616-29-cves-mcp-tool-interfaces-code-execution-fixed-1-13-1.md)
 
 ### 2026-11-20 — **Azure API Management classic tiers: flaw exposed stored secrets and named values and was used in attacks, NSM says rotate them**
-[Norway's NSM says](https://nsm.no/aktuelt/nsm-deler-tiltak-mot-sarbarhet-i-azure-api-management) an unknown actor went after tokens, secrets and named values stored in Azure API Management. Microsoft published [CVE-2026-139934](https://cveawg.mitre.org/api/cve/CVE-2026-139934) at 9.8 and CISA added it to KEV on 2026-12-04. Rotate secrets stored in APIM and Key Vault secrets it references.
+[Norway's NSM says](https://nsm.no/aktuelt/nsm-deler-tiltak-mot-sarbarhet-i-azure-api-management) an unknown actor went after tokens, secrets and named values stored in Azure API Management. Microsoft published [CVE-2026-139934](https://cveawg.mitre.org/api/cve/CVE-2026-139934) at 9.8 and CISA added it to KEV on 2026-12-04. For exposed instances, rotate secrets stored in APIM and Key Vault secrets it references.
 → [advisories/2026-11-azure-api-management-classic-flaw-exposed-stored-secrets-named-values-nsm-rotate.md](advisories/2026-11-azure-api-management-classic-flaw-exposed-stored-secrets-named-values-nsm-rotate.md)
 
 ### 2026-11-20 — **1984 Hosting: all services suspended on 2026-11-20 after an attack on its infrastructure; scope still under investigation, most VPS and sites back by 2026-11-27**

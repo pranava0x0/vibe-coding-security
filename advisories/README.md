@@ -4,7 +4,7 @@ One file per incident. Latest at the top.
 
 | Date disclosed | ID | Severity | Status |
 |---|---|---|---|
-| 2026-12-05 | [OpenHands Cloud: email relayed by a user reports unauthorized access on 2026-12-03 and agent traces searched for tokens; rotate connected keys](2026-12-openhands-cloud-unauthorized-access-agent-traces-searched-for-tokens-rotate-keys.md) | high | unconfirmed |
+| 2026-12-05 | [OpenHands Cloud: email relayed by a user reports unauthorized access detected on 2026-12-03 and agent traces searched for tokens; rotate connected keys](2026-12-openhands-cloud-unauthorized-access-agent-traces-searched-for-tokens-rotate-keys.md) | high | unconfirmed |
 | 2026-12-04 | [Pipedream breach: API keys of customers' end users compromised, service disabled; Perplexity Computer turned off its Pipedream connectors](2026-12-pipedream-breach-end-user-api-keys-compromised-service-disabled-perplexity-computer-connectors.md) | high | active |
 | 2026-12-04 | [Agent and MCP CVE records, 2026-12-04: PraisonAI insecure server defaults (CVE-2026-145055), MCPJungle, LangChain4j, Nginx UI, mcp-proxy and four more](2026-12-agent-and-mcp-cve-records-december-4-praisonai-insecure-defaults-mcpjungle-langchain4j-nginx-ui-mcp-proxy.md) | critical | active |
 | 2026-12-04 | [Supabase Studio: a crafted Table Editor link runs SQL on the project database (CVE-2026-144665); fixed in image 2026.06.01-sha-a4334a2](2026-12-supabase-studio-table-editor-link-sql-injection-cve-2026-144665-self-hosted-image.md) | high | patched |

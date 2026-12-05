@@ -49,7 +49,7 @@ npm ls -g openclaw 2>/dev/null; openclaw --version 2>/dev/null
 
 ## Update 2026-12-05: CVE-2026-145077
 
-VulnCheck published [CVE-2026-145077](https://cveawg.mitre.org/api/cve/CVE-2026-145077) for this advisory on 2026-12-04, with a CVSS 4.0 score of 8.7. The record's ranges match this file: 2026.9.2 to before 2026.10.33, and 2026.11.1 to before 2026.11.4. Scanners keyed on the CVE flag from 2026-12-04. An install updated for this file needs no further step. On 2026-12-05 npm's `latest` was 2026.12.3 and `extended-stable` was 2026.10.35.
+VulnCheck published [CVE-2026-145077](https://cveawg.mitre.org/api/cve/CVE-2026-145077) for this advisory on 2026-12-04, with a CVSS 4.0 score of 8.7. The record's ranges match this file: 2026.9.2 to before 2026.10.33, and 2026.11.1 to before 2026.11.4. An install updated for this file needs no further step. On 2026-12-05 npm's `latest` was 2026.12.3 and `extended-stable` was 2026.10.35.
 
 ## Sources
 

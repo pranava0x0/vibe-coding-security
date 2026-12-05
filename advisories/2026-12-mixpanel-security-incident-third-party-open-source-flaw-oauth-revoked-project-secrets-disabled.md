@@ -12,7 +12,7 @@ tags: [breach, analytics, saas, oauth-revocation, api-secret, third-party-softwa
 
 ## TL;DR
 
-[Mixpanel's trust center](https://trust.mixpanel.com) posted a Security Update on 2026-12-04. It says an incident affecting a subset of customers began earlier that week through a vulnerability in third-party open-source software used by its web application. Mixpanel signed out all users, revoked OAuth access for connected apps and turned off project API secret authentication for the export and query APIs. Reconnect integrations with a service account. The investigation is ongoing.
+[Mixpanel's trust center](https://trust.mixpanel.com) posted a Security Update on 2026-12-04. It says an incident affecting a subset of customers began in the week of the post through a vulnerability in third-party open-source software used by its web application. Mixpanel signed out all users, revoked OAuth access for connected apps and turned off project API secret authentication for the export and query APIs. Export and query integrations that use a project secret now need a service account. The investigation is ongoing.
 
 ## What happened
 
@@ -20,7 +20,7 @@ The trust center page was read through a summarizing fetch, so this section para
 
 Mixpanel says it patched the vulnerability, blocked the unauthorized party, signed out all users and rotated its internal credentials. It revoked OAuth access for connected third-party apps and purged cached content. It does not name the open-source software.
 
-One change affects every integration: "Disabled project API secret authentication for the export/query APIs; these APIs now accept service accounts only".
+One change affects integrations that call the export or query APIs with a project secret: "Disabled project API secret authentication for the export/query APIs; these APIs now accept service accounts only".
 
 Mixpanel says it contacted customers directly where it found evidence their accounts were affected. The post does not say what data, tokens or keys the unauthorized party reached.
 
@@ -35,11 +35,10 @@ A [Hacker News submission](https://news.ycombinator.com/item?id=50770491) of 202
 
 ## If you are affected
 
-1. Read any message from Mixpanel's security-notice address and follow its steps. Reach Mixpanel by your own bookmark, not by a link in an email.
-2. Replace project API secrets in export and query integrations with a service account.
-3. Reconnect the OAuth apps you still need.
+1. Read any message from Mixpanel's security-notice address and follow its steps. As this file's suggestion, reach Mixpanel by your own bookmark, not by a link in an email.
+2. As this file's suggestion, replace project API secrets in export and query integrations with a service account, and reconnect the OAuth apps you still need. Mixpanel states the changes and gives no step for them.
+3. Watch for phishing that asks for credentials or payment. Mixpanel says it will not ask for your password.
 4. As this file's suggestion, treat old project API secrets and service account secrets as exposed and rotate them. No Mixpanel text read for this file asks for that.
-5. Mixpanel warns of phishing that asks for credentials or payment, and says it will not ask for your password.
 
 ## Prevention
 

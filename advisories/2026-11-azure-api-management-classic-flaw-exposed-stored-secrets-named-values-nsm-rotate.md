@@ -69,7 +69,7 @@ Microsoft published [CVE-2026-139934](https://cveawg.mitre.org/api/cve/CVE-2026-
 
 Microsoft's advisory FAQ, read through the MSRC API on 2026-12-05, states:
 
-- Customers on the Classic Developer, Basic, Standard or Premium tiers should review the Azure Service Health notifications of 2026-11-21 and 2026-11-24, tracking ID MZK9-GH0, for exposure criteria.
+- Customers on the Classic Developer, Basic, Standard or Premium tiers should review the Azure Service Health notification sent 2026-11-24, tracking ID MZK9-GH0, for exposure criteria. The FAQ also lists a 2026-11-21 notification under the same ID.
 - "For exposed instances, rotate credentials and secrets stored in APIM, and rotate secrets stored in Azure Key Vault that are referenced by APIM."
 - "Microsoft remediated the platform issue on November 19, 2026, but that remediation does not invalidate previously exposed credentials."
 - Credentials rotated after the first or second notification do not need to be rotated again.
@@ -77,7 +77,7 @@ Microsoft's advisory FAQ, read through the MSRC API on 2026-12-05, states:
 
 Successful exploitation "could allow an actor to perform administrative operations, including secrets management", per the FAQ. The Developer tier and the Key Vault step are new to this file. `severity` moves from high to critical on Microsoft's own 9.8 and the catalog entry. `status` stays `contained`: the platform issue is remediated and the remaining work is the customer's rotation.
 
-[The Hacker News](https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html) reported the catalog addition on 2026-12-04 and says neither CISA nor Microsoft has released indicators or victim details.
+[The Hacker News](https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html) reported the catalog addition.
 
 ## Sources
 
@@ -85,4 +85,4 @@ Successful exploitation "could allow an actor to perform administrative operatio
 - [SecurityWeek, 2026-11-23](https://www.securityweek.com/azure-flaw-exploited-to-target-secrets-at-norwegian-energy-firms/), read 2026-11-28. The Microsoft quotation, the 2026-11-18 and 2026-11-19 dates from a customer's copy of the notification, the data list, the Equinor and Skagerak Energi dates.
 - [Anders Kristiansen, "Azure API Management advisory: what to check and how to hunt after recent attacks"](https://anderskristiansen.com/post/2026/apim-legacy-access/), modified 2026-11-21, read 2026-11-28. The tiers, the extra rotation and hardening steps. The post says it is the author's understanding from public sources.
 - Not opened: Microsoft's customer notification, the Reddit post that carries it, Equinor's and Skagerak Energi's statements.
-- [CVE-2026-139934](https://cveawg.mitre.org/api/cve/CVE-2026-139934), Microsoft, published 2026-12-03, and its advisory FAQ read through `api.msrc.microsoft.com/sug/v2.0/en-US/vulnerability/CVE-2026-139934` on 2026-12-05. The CISA KEV JSON feed, entry added 2026-12-04. [The Hacker News](https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html), 2026-12-04.
+- [CVE-2026-139934](https://cveawg.mitre.org/api/cve/CVE-2026-139934), Microsoft, published 2026-12-03, and its advisory FAQ read through `api.msrc.microsoft.com/sug/v2.0/en-US/vulnerability/CVE-2026-139934` on 2026-12-05. The CISA KEV JSON feed, entry added 2026-12-04. [The Hacker News](https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html), on the catalog addition.

@@ -275,6 +275,7 @@ Each row is a shape of wrong-but-plausible data that has shipped from this routi
 | Breach email known only as a forum post with no URL | the OpenHands Cloud notice of 2026-12-03 is a 1-point Hacker News text item, and no vendor page was found | `unconfirmed`. Quote it as relayed, list the vendor pages checked, and send readers to the product by their own bookmark |
 | Record names a repository release, the registry package is unpublished or another project | open-multi-agent 1.27.0 with npm `open-multi-agent` unpublished. PyPI `mcp-proxy` with npm `mcp-proxy` from another repository | read the registry `time` field and `repository.url`. Name the artifact that carries the fix and say what the registry holds |
 | Listing fallback read as full coverage | the NVD keyword search replaced the advisory listings on 2026-12-05 and cannot show no-CVE vendor rows | log the listings and tabs as not covered and carry them to the next run |
+| Multi-product article sentence credited to the wrong vendor | a fetch asked about Azure API Management returned "neither CISA nor Microsoft has released indicators", and the article's sentence names Ping Identity (caught in review) | for an article that covers several products, take only sentences that name the product, and check the subject of each one in the page text |
 ---
 
 
