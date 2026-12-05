@@ -4,6 +4,13 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-05 (sweep self-review)
+
+**Hand-counted duration** (Supabase Studio TL;DR)
+- Before: "The record was published on 2026-12-04, six months after the fixed image."
+- After: "The record was published on 2026-12-04. The fixed image is dated 2026-06-01."
+- Why: print the two dates. No regex was added, for the reason given on 2026-12-01.
+
 ## 2026-12-04 (sweep review)
 
 **Example list written as the whole condition** (agent and MCP batch, EDB AIDB)

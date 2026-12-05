@@ -2,11 +2,31 @@
 
 > Single scannable feed. Latest on top. Each entry links to a full advisory.
 >
-> **Last refreshed:** 2026-12-04. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
+> **Last refreshed:** 2026-12-05. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
 
 ---
 
 ## 🔴 ACTIVE — react now
+
+### 2026-12-05 — **OpenHands Cloud: email relayed by a user reports unauthorized access on 2026-12-03 and agent traces searched for tokens; rotate connected keys**
+An email relayed on [Hacker News](https://news.ycombinator.com/item?id=50770897) says OpenHands detected unauthorized access to OpenHands Cloud on 2026-12-03 and that the attacker searched agent traces for tokens. No vendor page was found. Rotate secrets, MCP variables and LLM keys connected to OpenHands Cloud.
+→ [advisories/2026-12-openhands-cloud-unauthorized-access-agent-traces-searched-for-tokens-rotate-keys.md](advisories/2026-12-openhands-cloud-unauthorized-access-agent-traces-searched-for-tokens-rotate-keys.md)
+
+### 2026-12-04 — **Pipedream breach: API keys of customers' end users compromised, service disabled; Perplexity Computer turned off its Pipedream connectors**
+[Pipedream](https://status.pipedream.com/incidents/b0z0nrj3gdk9) says API keys of some customers' end users were compromised and has disabled its service. Perplexity turned off the Pipedream-powered connectors in Perplexity Computer. Rotate every static API key stored in Pipedream or connected through those connectors.
+→ [advisories/2026-12-pipedream-breach-end-user-api-keys-compromised-service-disabled-perplexity-computer-connectors.md](advisories/2026-12-pipedream-breach-end-user-api-keys-compromised-service-disabled-perplexity-computer-connectors.md)
+
+### 2026-12-04 — **Agent and MCP CVE records, 2026-12-04: PraisonAI insecure server defaults (CVE-2026-145055), MCPJungle, LangChain4j, Nginx UI, mcp-proxy and four more**
+PraisonAI servers before `praisonai` 4.8.0 may bind all interfaces or accept requests without a token, per [CVE-2026-145055](https://cveawg.mitre.org/api/cve/CVE-2026-145055). Eight more records cover MCPJungle, LangChain4j, Nginx UI, mcp-proxy and others, and two products have no fix named. Upgrade where a release exists.
+→ [advisories/2026-12-agent-and-mcp-cve-records-december-4-praisonai-insecure-defaults-mcpjungle-langchain4j-nginx-ui-mcp-proxy.md](advisories/2026-12-agent-and-mcp-cve-records-december-4-praisonai-insecure-defaults-mcpjungle-langchain4j-nginx-ui-mcp-proxy.md)
+
+### 2026-12-04 — **Supabase Studio: a crafted Table Editor link runs SQL on the project database (CVE-2026-144665); fixed in image 2026.06.01-sha-a4334a2**
+A crafted Table Editor link runs SQL on the project database when a member opens it in Supabase Studio before image 2026.06.01-sha-a4334a2, per [CVE-2026-144665](https://cveawg.mitre.org/api/cve/CVE-2026-144665). Self-hosted stacks should pull a Studio image tagged 2026.06.01 or later.
+→ [advisories/2026-12-supabase-studio-table-editor-link-sql-injection-cve-2026-144665-self-hosted-image.md](advisories/2026-12-supabase-studio-table-editor-link-sql-injection-cve-2026-144665-self-hosted-image.md)
+
+### 2026-12-04 — **Mixpanel security incident: a subset of customers affected through a flaw in third-party open-source software; OAuth access revoked, project-secret API auth disabled**
+[Mixpanel](https://trust.mixpanel.com) says an incident reached a subset of customers through a flaw in third-party open-source software. It signed out all users, revoked OAuth access and disabled project API secrets on the export and query APIs. Move integrations to a service account.
+→ [advisories/2026-12-mixpanel-security-incident-third-party-open-source-flaw-oauth-revoked-project-secrets-disabled.md](advisories/2026-12-mixpanel-security-incident-third-party-open-source-flaw-oauth-revoked-project-secrets-disabled.md)
 
 ### 2026-12-03 — **Agent and MCP CVE records, 2026-12-03 and 12-04: EDB AIDB MCP endpoint authentication bypass (CVE-2026-141488), LangBot, AgentCrew, Kiro Crew, Graphify and two more**
 EDB's AIDB MCP endpoint 7.7.0 through 7.8.0 accepts any password where a matching `pg_hba.conf` line checks none, per [EDB](https://www.enterprisedb.com/docs/security/advisories/cve2026141488/). Six more records cover LangBot, AgentCrew, greptimedb-mcp-server, Kiro Crew, Agenta and Graphify. Upgrade where a release exists.
@@ -201,7 +221,7 @@ Langflow OSS 1.0.0 through 1.13.0 has 29 CVEs, two scored 9.9, per [IBM bulletin
 → [advisories/2026-11-langflow-ibm-bulletin-7297616-29-cves-mcp-tool-interfaces-code-execution-fixed-1-13-1.md](advisories/2026-11-langflow-ibm-bulletin-7297616-29-cves-mcp-tool-interfaces-code-execution-fixed-1-13-1.md)
 
 ### 2026-11-20 — **Azure API Management classic tiers: flaw exposed stored secrets and named values and was used in attacks, NSM says rotate them**
-[Norway's NSM says](https://nsm.no/aktuelt/nsm-deler-tiltak-mot-sarbarhet-i-azure-api-management) an unknown actor went after tokens, secrets and named values stored in Azure API Management. The flaw should now be closed. NSM tells every APIM customer to rotate all tokens and secrets and check the runtime version.
+[Norway's NSM says](https://nsm.no/aktuelt/nsm-deler-tiltak-mot-sarbarhet-i-azure-api-management) an unknown actor went after tokens, secrets and named values stored in Azure API Management. Microsoft published [CVE-2026-139934](https://cveawg.mitre.org/api/cve/CVE-2026-139934) at 9.8 and CISA added it to KEV on 2026-12-04. Rotate secrets stored in APIM and Key Vault secrets it references.
 → [advisories/2026-11-azure-api-management-classic-flaw-exposed-stored-secrets-named-values-nsm-rotate.md](advisories/2026-11-azure-api-management-classic-flaw-exposed-stored-secrets-named-values-nsm-rotate.md)
 
 ### 2026-11-20 — **1984 Hosting: all services suspended on 2026-11-20 after an attack on its infrastructure; scope still under investigation, most VPS and sites back by 2026-11-27**
