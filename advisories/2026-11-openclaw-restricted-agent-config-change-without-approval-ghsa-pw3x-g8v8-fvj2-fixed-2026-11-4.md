@@ -2,7 +2,7 @@
 id: 2026-11-openclaw-restricted-agent-config-change-without-approval-ghsa-pw3x-g8v8-fvj2-fixed-2026-11-4
 title: "OpenClaw: a restricted agent could change configuration without approval and enable host command execution (GHSA-pw3x-g8v8-fvj2); fixed 2026.11.4 and 2026.10.33"
 date_disclosed: 2026-11-19
-last_updated: 2026-11-23
+last_updated: 2026-12-05
 severity: high
 status: patched
 ecosystems: [npm, openclaw, ai-agent]
@@ -46,6 +46,10 @@ npm ls -g openclaw 2>/dev/null; openclaw --version 2>/dev/null
 
 - Keep channel and tool allowlists narrow and do not share one gateway between users who do not trust each other. Both are the vendor's hardening notes.
 - See [prevention/agent-sandboxing.md](../prevention/agent-sandboxing.md).
+
+## Update 2026-12-05: CVE-2026-145077
+
+VulnCheck published [CVE-2026-145077](https://cveawg.mitre.org/api/cve/CVE-2026-145077) for this advisory on 2026-12-04, with a CVSS 4.0 score of 8.7. The record's ranges match this file: 2026.9.2 to before 2026.10.33, and 2026.11.1 to before 2026.11.4. An install updated for this file needs no further step. On 2026-12-05 npm's `latest` was 2026.12.3 and `extended-stable` was 2026.10.35.
 
 ## Sources
 
