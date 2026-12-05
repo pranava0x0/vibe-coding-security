@@ -2,7 +2,7 @@
 id: 2026-11-mcp-server-advisories-november-24-26-markdownify-ecs-mcp-wordpress-mcp-plugins-gitlab
 title: "MCP advisories 2026-11-24 to 11-26: markdownify-mcp SSRF (npm 2.0.0 from 2026-12-03), Amazon ECS MCP Server, two WordPress plugins, GitLab"
 date_disclosed: 2026-11-24
-last_updated: 2026-12-03
+last_updated: 2026-12-05
 severity: high
 status: active
 ecosystems: [mcp, npm, pypi, wordpress, gitlab, aws]
@@ -77,6 +77,10 @@ VulnCheck published [CVE-2026-140424](https://cveawg.mitre.org/api/cve/CVE-2026-
 ## Update 2026-12-03: npm has 2.0.0
 
 npm published `mcp-markdownify-server` 2.0.0 on 2026-12-03, the first npm release since 1.1.0. npm still has no 1.2.0. [The repository's releases page](https://github.com/zcaceres/markdownify-mcp/releases) lists v1.2.0, dated 25 November, with the fixes for CVE-2026-137308 and CVE-2026-140424, and v2.0.0, dated 3 December. The v2.0.0 notes add a fix for a DNS rebinding bypass of the request-forgery guard, GHSA-fq99-42vp-565f, and require Node.js 22 or later. The notes do not restate the 1.2.0 fixes. Upgrade to 2.0.0. Lines above that say npm has no fixed release were true until 2026-12-02.
+
+## Update 2026-12-05: a third markdownify-mcp record names 2.0.0
+
+VulnCheck published [CVE-2026-145358](https://cveawg.mitre.org/api/cve/CVE-2026-145358) on 2026-12-04, scored 7.1 on CVSS 4.0. It says markdownify-mcp before 2.0.0 buffers URL responses with no size limit or timeout, so a prompt-injected fetch can crash the server. The record references the v2.0.0 release. npm `mcp-markdownify-server` 2.0.0 is the upgrade target for all three records. It is tabled in [the 2026-12-04 batch](2026-12-agent-and-mcp-cve-records-december-4-praisonai-insecure-defaults-mcpjungle-langchain4j-nginx-ui-mcp-proxy.md).
 
 ## Sources
 

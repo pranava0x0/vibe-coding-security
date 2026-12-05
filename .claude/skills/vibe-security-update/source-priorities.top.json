@@ -5,8 +5,8 @@
   {
    "domain": "thehackernews.com",
    "weight": 20.0,
-   "hits": 139,
-   "last_hit": "2026-12-04"
+   "hits": 140,
+   "last_hit": "2026-12-05"
   },
   {
    "domain": "github.com/advisories",
@@ -17,8 +17,8 @@
   {
    "domain": "github.com",
    "weight": 20.0,
-   "hits": 88,
-   "last_hit": "2026-12-04"
+   "hits": 89,
+   "last_hit": "2026-12-05"
   },
   {
    "domain": "securityweek.com",
@@ -41,26 +41,26 @@
   {
    "domain": "registry.npmjs.org",
    "weight": 20.0,
-   "hits": 60,
-   "last_hit": "2026-12-03"
+   "hits": 61,
+   "last_hit": "2026-12-05"
   },
   {
    "domain": "cveawg.mitre.org",
    "weight": 20.0,
-   "hits": 56,
-   "last_hit": "2026-12-04"
+   "hits": 57,
+   "last_hit": "2026-12-05"
   },
   {
    "domain": "vulncheck.com",
    "weight": 20.0,
-   "hits": 48,
-   "last_hit": "2026-12-04"
+   "hits": 49,
+   "last_hit": "2026-12-05"
   },
   {
    "domain": "hn.algolia.com",
    "weight": 20.0,
-   "hits": 47,
-   "last_hit": "2026-12-04"
+   "hits": 48,
+   "last_hit": "2026-12-05"
   },
   {
    "domain": "cybersecuritynews.com",
@@ -71,8 +71,8 @@
   {
    "domain": "pypi.org",
    "weight": 20.0,
-   "hits": 42,
-   "last_hit": "2026-12-04"
+   "hits": 43,
+   "last_hit": "2026-12-05"
   },
   {
    "domain": "stepsecurity.io",
@@ -93,16 +93,16 @@
    "last_hit": "2026-10-26"
   },
   {
+   "domain": "cisa.gov",
+   "weight": 20.0,
+   "hits": 31,
+   "last_hit": "2026-12-05"
+  },
+  {
    "domain": "aws.amazon.com",
    "weight": 20.0,
    "hits": 30,
    "last_hit": "2026-12-04"
-  },
-  {
-   "domain": "cisa.gov",
-   "weight": 20.0,
-   "hits": 30,
-   "last_hit": "2026-11-24"
   },
   {
    "domain": "safedep.io",

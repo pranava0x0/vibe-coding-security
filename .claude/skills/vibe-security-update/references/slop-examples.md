@@ -4,6 +4,41 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-05 (sweep review)
+
+**Sentence about another vendor credited to this one** (Azure API Management update)
+- Before: "says neither CISA nor Microsoft has released indicators or victim details"
+- After: sentence removed.
+- Why: the article's sentence names Ping Identity. A summarizing fetch asked about one product returned it under that product. Check the subject of any "neither ... nor" line in a multi-product article.
+
+**Detection date written as the access date** (OpenHands title, Pipedream and OpenHands steps)
+- Before: "reports unauthorized access on 2026-12-03" / "Review ... logs ... from 2026-12-03"
+- After: "unauthorized access detected on 2026-12-03" / "became aware on 2026-12-03. Neither source gives a start date"
+
+**Downstream vendor's request widened to every user** (Pipedream, step 1)
+- Before: "Rotate every static API key stored in Pipedream ... Perplexity asks for this from its users."
+- After: Perplexity's request is limited to keys connected through its connectors. The wider step is marked as this file's.
+
+**Step the vendor does not give** (Mixpanel TL;DR and alert)
+- Before: "Reconnect integrations with a service account."
+- After: "Export and query integrations that use a project secret now need a service account."
+
+**Inference credited to the record** (Supabase Studio, batch file)
+- Before: "This is a silent fix per the CNA record." / "Scanners keyed on the CVE flag from 2026-12-04."
+- After: "No Supabase text read for this file calls the change a security fix." / removed.
+
+**Count narrower than the record's list** (batch file, LangChain4j)
+- Before: "five embedding stores"
+- After: "six embedding store artifacts"
+- Why: the record lists `langchain4j-milvus-v2` as its own artifact. Count `affected.product` values in code.
+
+## 2026-12-05 (sweep self-review)
+
+**Hand-counted duration** (Supabase Studio TL;DR)
+- Before: "The record was published on 2026-12-04, six months after the fixed image."
+- After: "The record was published on 2026-12-04. The fixed image is dated 2026-06-01."
+- Why: print the two dates. No regex was added, for the reason given on 2026-12-01.
+
 ## 2026-12-04 (sweep review)
 
 **Example list written as the whole condition** (agent and MCP batch, EDB AIDB)
