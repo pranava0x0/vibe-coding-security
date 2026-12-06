@@ -4,9 +4,9 @@ One file per incident. Latest at the top.
 
 | Date disclosed | ID | Severity | Status |
 |---|---|---|---|
-| 2026-12-06 | [Agent and MCP CVE records, 2026-12-04 to 12-06: SiYuan MCP OAuth mix-up (CVE-2026-145600) and agent-title XSS, ag-ui-adk, Crawl4AI](2026-12-agent-and-mcp-cve-records-december-5-6-siyuan-mcp-oauth-mix-up-agent-title-xss-ag-ui-adk-crawl4ai.md) | high | patched |
+| 2026-12-06 | [Agent and MCP CVE records, 2026-12-06: SiYuan MCP OAuth mix-up (CVE-2026-145600) and agent-title XSS, ag-ui-adk, Crawl4AI](2026-12-agent-and-mcp-cve-records-december-5-6-siyuan-mcp-oauth-mix-up-agent-title-xss-ag-ui-adk-crawl4ai.md) | high | patched |
 | 2026-12-05 | [Reference MCP servers: 32 advisories on 2026-12-05, five Critical in mcp-server-git; fixed in 2026.12.5](2026-12-reference-mcp-servers-december-5-32-advisories-five-critical-mcp-server-git-fixed-2026-12-5.md) | critical | patched |
-| 2026-12-05 | [Holistics security incident: data source credentials and Embedded Analytics secret keys exposed; rotate database credentials](2026-12-holistics-security-incident-data-source-credentials-embed-secret-keys-rotate.md) | high | active |
+| 2026-12-05 | [Holistics breach: stored data source credentials and their encryption key taken from an internal warehouse; rotate database credentials](2026-12-holistics-security-incident-data-source-credentials-embed-secret-keys-rotate.md) | critical | active |
 | 2026-12-05 | [Infomaniak: unauthorised download of some customers' website database backups, detected 2026-12-04; affected customers emailed](2026-12-infomaniak-unauthorised-download-of-website-database-backups-customers-notified.md) | medium | contained |
 | 2026-12-05 | [OpenHands Cloud: email relayed by a user reports unauthorized access detected on 2026-12-03 and agent traces searched for tokens; rotate connected keys](2026-12-openhands-cloud-unauthorized-access-agent-traces-searched-for-tokens-rotate-keys.md) | high | unconfirmed |
 | 2026-12-04 | [Pipedream breach: API keys of customers' end users compromised, service disabled; Perplexity Computer turned off its Pipedream connectors](2026-12-pipedream-breach-end-user-api-keys-compromised-service-disabled-perplexity-computer-connectors.md) | high | active |

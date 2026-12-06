@@ -4,6 +4,29 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-06 (sweep review)
+
+**Status page printed to 80 lines, the main entry below the cut** (Holistics title, TL;DR, steps, alert)
+- Before: "customers reported suspicious activity involving data source credentials" and three steps marked as this file's.
+- After: "confirms unauthorized access to an internal data warehouse that held copies of customer data source credentials", with the vendor's three actions listed as the vendor's.
+- Why: the oldest entry is last on the page and was the longest. Print a status page whole, or read its JSON.
+
+**Detection date written as the event date** (Infomaniak alert)
+- Before: "were downloaded without authorisation on 2026-12-04"
+- After: "it detected on 2026-12-04 an unauthorised download"
+
+**Half of a source's steps listed, one of them marked as this file's** (Gemini CLI)
+- Before: three SOCRadar steps and "As this file's suggestion ... give triage jobs a read-only token."
+- After: all six SOCRadar steps. Only replacing copied files is this file's.
+
+**Comparison made by eye** (Obot)
+- Before: "The CNA scores for the two OAuth and CSRF rows are higher than the vendor labels."
+- After: "The CNA scores for the OAuth row and the header row sit one level above the vendor labels."
+
+**Hedge dropped in an alert** (SiYuan, Bito)
+- Before: "could obtain a user's tokens" / "until a fix is named"
+- After: "could obtain tokens for scopes the user approved" / "until a fix is available"
+
 ## 2026-12-06 (sweep self-review)
 
 **One page's condition written for all the pages read** (reference MCP servers TL;DR and check list)

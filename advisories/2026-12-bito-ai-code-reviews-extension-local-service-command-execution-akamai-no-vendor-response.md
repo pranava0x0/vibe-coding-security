@@ -16,7 +16,7 @@ tags: [ide-extension, localhost-service, command-execution, session-token, no-cv
 
 ## What happened
 
-The post is by Aviad Gispan of LayerX, which is now part of Akamai. It reports more than 952,000 installs on the Visual Studio Marketplace. Akamai's timeline:
+The post is by Aviad Gispan. It says LayerX, now part of Akamai, ran the disclosure. It reports more than 952,000 installs on the Visual Studio Marketplace. Akamai's timeline:
 
 | Date | Event per Akamai |
 |---|---|
@@ -59,12 +59,12 @@ If you find such changes, follow [if your local AI agent was exploited](../playb
 
 ## Prevention
 
-- Remove IDE extensions you do not use.
-- Akamai suggests browser and endpoint controls that stop web content and extensions from reaching localhost services.
+- Akamai suggests removing unused or unmaintained IDE and browser extensions.
+- It also suggests browser and endpoint controls that stop web content and extensions from reaching localhost services.
 
 ## Sources
 
-- [Akamai: Bito flaw, 950K installs, command execution](https://www.akamai.com/blog/security-research/akamai-bito-flaw-950k-installs-command-execution), 2026-12-03, read 2026-12-06 through a summarizing fetch. Only the two quoted phrases are verbatim.
+- [Akamai: Bito AI Code Reviews research post](https://www.akamai.com/blog/security-research/akamai-bito-flaw-950k-installs-command-execution), 2026-12-03, read 2026-12-06 through a summarizing fetch. Only the two quoted phrases are verbatim.
 - [SecurityWeek: In Other News](https://www.securityweek.com/in-other-news-exploited-veeam-bugs-ai-assisted-linux-hacking-plc2shell-vulnerabilities/), 2026-12-04.
 - Visual Studio Marketplace `extensionquery` API, search text "Bito", read 2026-12-06.
 - Single research source. Outlet coverage of the same post is not a second source.

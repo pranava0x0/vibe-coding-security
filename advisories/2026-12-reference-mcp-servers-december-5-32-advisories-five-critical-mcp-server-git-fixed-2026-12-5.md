@@ -54,7 +54,7 @@ The advisory pages for the fetch, filesystem, memory and everything rows were no
 ## Am I affected?
 
 - `pip show mcp-server-git` or `uvx` cache: a version below 2026.12.5 is inside the range of both Critical pages read.
-- Two of the three High pages read need a repository whose `.git` contents someone else wrote, plus a call to one of the named tools. One page gives an unpacked archive, a shared folder and a vendored tree as examples.
+- Two of the three High pages read need a repository whose `.git` contents someone else wrote, plus a call to one of the named tools.
 - GHSA-f3r7-67gq-3pp6 needs a local account that can write in the parent directory of the configured repository.
 - GHSA-j4hr-p3xr-v32q applies only with Git 2.54 or later. `git --version` shows it.
 - The two Critical pages print no conditions. Treat any agent that points `mcp-server-git` at a repository it did not create as in scope.

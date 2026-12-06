@@ -281,6 +281,7 @@ Each row is a shape of wrong-but-plausible data that has shipped from this routi
 | Release a day after a researcher's post, vendor silent | Bito 1.7.1 reached the Visual Studio Marketplace on 2026-12-04, one day after Akamai named 1.6.8 and 1.7.0 | print the versions with dates and write "No source read says 1.7.1 contains a fix". Keep `unconfirmed` |
 | CVE range that is a date | Google's CVE-2026-85259 lists Gemini CLI and `run-gemini-cli` as affected below "2026-05-12" | print the date as the range and the registry versions around it as facts. Name no fixed version. Say copied workflow files need replacing |
 | Steps taken from an advisory the page does not print | Holistics' status entry says an advisory went to administrators and prints only later updates | list only the steps on the page as the vendor's. Say the emailed advisory was not opened. Mark the rest as this file's |
+| Status page read to a line limit | the Holistics page was printed to 80 lines. Its first and longest entry, with the confirmed access, the encryption key and three vendor steps, sat below the cut (caught in review) | print a status page whole or read `incidents/<id>.json`. The oldest entry is last and often holds the scope |
 | Condition of one page written for several | a draft said the High pages read all need an untrusted checkout. One needs a local account that can write beside the repository (caught before commit) | attribute each condition to its advisory id, and write "N of M pages" from a count |
 ---
 

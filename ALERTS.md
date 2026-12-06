@@ -8,20 +8,20 @@
 
 ## 🔴 ACTIVE — react now
 
-### 2026-12-06 — **Agent and MCP CVE records, 2026-12-04 to 12-06: SiYuan MCP OAuth mix-up (CVE-2026-145600) and agent-title XSS, ag-ui-adk, Crawl4AI**
-SiYuan before 3.8.12 accepts MCP OAuth responses with no issuer, so a malicious MCP operator could obtain a user's tokens, per [CVE-2026-145600](https://cveawg.mitre.org/api/cve/CVE-2026-145600). Three more records cover SiYuan, `ag-ui-adk` and Crawl4AI. Upgrade to SiYuan 3.8.12, `ag-ui-adk` 0.14.0 and Crawl4AI 0.9.6.
+### 2026-12-06 — **Agent and MCP CVE records, 2026-12-06: SiYuan MCP OAuth mix-up (CVE-2026-145600) and agent-title XSS, ag-ui-adk, Crawl4AI**
+SiYuan before 3.8.12 accepts MCP OAuth responses with no issuer, so a malicious MCP operator could obtain tokens for scopes the user approved, per [CVE-2026-145600](https://cveawg.mitre.org/api/cve/CVE-2026-145600). Three more records cover SiYuan, `ag-ui-adk` and Crawl4AI. Upgrade to SiYuan 3.8.12, `ag-ui-adk` 0.14.0 and Crawl4AI 0.9.6.
 → [advisories/2026-12-agent-and-mcp-cve-records-december-5-6-siyuan-mcp-oauth-mix-up-agent-title-xss-ag-ui-adk-crawl4ai.md](advisories/2026-12-agent-and-mcp-cve-records-december-5-6-siyuan-mcp-oauth-mix-up-agent-title-xss-ag-ui-adk-crawl4ai.md)
 
 ### 2026-12-05 — **Reference MCP servers: 32 advisories on 2026-12-05, five Critical in mcp-server-git; fixed in 2026.12.5**
 The [reference MCP servers tab](https://github.com/modelcontextprotocol/servers/security/advisories) lists 32 advisories dated 2026-12-05, five Critical on `mcp-server-git`, where a repository's own Git settings make the server run programs. Upgrade `mcp-server-git` and `mcp-server-fetch` to 2026.12.5 and the npm servers to that day's releases.
 → [advisories/2026-12-reference-mcp-servers-december-5-32-advisories-five-critical-mcp-server-git-fixed-2026-12-5.md](advisories/2026-12-reference-mcp-servers-december-5-32-advisories-five-critical-mcp-server-git-fixed-2026-12-5.md)
 
-### 2026-12-05 — **Holistics security incident: data source credentials and Embedded Analytics secret keys exposed; rotate database credentials**
-[Holistics](https://status.holistics.io/cmxarbzq1004r1mnrmjfemtlb) reports suspicious activity involving data source credentials and exposure of Embedded Analytics secret keys. Rotate the database credentials stored in Holistics and update your backend with the embed keys Holistics rotated.
+### 2026-12-05 — **Holistics breach: stored data source credentials and their encryption key taken from an internal warehouse; rotate database credentials**
+[Holistics](https://status.holistics.io/cmxarbzq1004r1mnrmjfemtlb) confirms unauthorized access to an internal warehouse holding copies of customer data source credentials and their encryption key. All customers should rotate database credentials and cloud keys connected to Holistics, review IP allowlisting and check access logs.
 → [advisories/2026-12-holistics-security-incident-data-source-credentials-embed-secret-keys-rotate.md](advisories/2026-12-holistics-security-incident-data-source-credentials-embed-secret-keys-rotate.md)
 
 ### 2026-12-05 — **Infomaniak: unauthorised download of some customers' website database backups, detected 2026-12-04; affected customers emailed**
-[Infomaniak](https://infomaniakstatus.com/en/l1jPWM4PEW/) says some backup copies of customers' website databases were downloaded without authorisation on 2026-12-04, and that it emailed the affected customers. If you got the email, rotate secrets and sessions stored in that database.
+[Infomaniak](https://infomaniakstatus.com/en/l1jPWM4PEW/) says it detected on 2026-12-04 an unauthorised download of some backup copies of customers' website databases, and that it emailed the affected customers. If you got the email, rotate secrets and sessions stored in that database.
 → [advisories/2026-12-infomaniak-unauthorised-download-of-website-database-backups-customers-notified.md](advisories/2026-12-infomaniak-unauthorised-download-of-website-database-backups-customers-notified.md)
 
 ### 2026-12-05 — **OpenHands Cloud: email relayed by a user reports unauthorized access detected on 2026-12-03 and agent traces searched for tokens; rotate connected keys**
@@ -45,7 +45,7 @@ A crafted Table Editor link runs SQL on the project database when a member opens
 → [advisories/2026-12-mixpanel-security-incident-third-party-open-source-flaw-oauth-revoked-project-secrets-disabled.md](advisories/2026-12-mixpanel-security-incident-third-party-open-source-flaw-oauth-revoked-project-secrets-disabled.md)
 
 ### 2026-12-03 — **Bito AI Code Reviews extension 1.6.8 and 1.7.0: Akamai reports command execution through its local service, no vendor response**
-[Akamai](https://www.akamai.com/blog/security-research/akamai-bito-flaw-950k-installs-command-execution) reports command execution through the local service of the Bito AI Code Reviews extension 1.6.8 and 1.7.0 for VS Code and Cursor. Bito has not responded and there is no CVE. Disable the extension until a fix is named.
+[Akamai](https://www.akamai.com/blog/security-research/akamai-bito-flaw-950k-installs-command-execution) reports command execution through the local service of the Bito AI Code Reviews extension 1.6.8 and 1.7.0 for VS Code and Cursor. Bito has not responded and there is no CVE. Disable the extension until a fix is available.
 → [advisories/2026-12-bito-ai-code-reviews-extension-local-service-command-execution-akamai-no-vendor-response.md](advisories/2026-12-bito-ai-code-reviews-extension-local-service-command-execution-akamai-no-vendor-response.md)
 
 ### 2026-12-03 — **Agent and MCP CVE records, 2026-12-03 and 12-04: EDB AIDB MCP endpoint authentication bypass (CVE-2026-141488), LangBot, AgentCrew, Kiro Crew, Graphify and two more**

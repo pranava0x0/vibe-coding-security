@@ -18,7 +18,7 @@ Researchers at the University of Illinois Chicago say an unprivileged app on the
 
 The post is dated 2026-11-14 and the [paper](https://arxiv.org/abs/2611.04291) was submitted to arXiv on 2026-11-03. The authors are Jyotirmay Chauhan, Rownak Islam and Jason Polakis. The post says the paper is accepted at IEEE S&P 2027.
 
-The post says a desktop app registers for Native Messaging with a manifest file, that "any app can write any manifest file", and that the protocol gives neither side a way to authenticate the other. It reports results on macOS.
+The post says a desktop app registers for Native Messaging with a manifest file, that "any app can write any manifest file", and that the protocol gives neither side a way to authenticate the other. Its examples are on macOS.
 
 | Product | What the post says an attacker gets |
 |---|---|
