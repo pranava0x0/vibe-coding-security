@@ -2,11 +2,27 @@
 
 > Single scannable feed. Latest on top. Each entry links to a full advisory.
 >
-> **Last refreshed:** 2026-12-05. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
+> **Last refreshed:** 2026-12-06. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
 
 ---
 
 ## 🔴 ACTIVE — react now
+
+### 2026-12-06 — **Agent and MCP CVE records, 2026-12-04 to 12-06: SiYuan MCP OAuth mix-up (CVE-2026-145600) and agent-title XSS, ag-ui-adk, Crawl4AI**
+SiYuan before 3.8.12 accepts MCP OAuth responses with no issuer, so a malicious MCP operator could obtain a user's tokens, per [CVE-2026-145600](https://cveawg.mitre.org/api/cve/CVE-2026-145600). Three more records cover SiYuan, `ag-ui-adk` and Crawl4AI. Upgrade to SiYuan 3.8.12, `ag-ui-adk` 0.14.0 and Crawl4AI 0.9.6.
+→ [advisories/2026-12-agent-and-mcp-cve-records-december-5-6-siyuan-mcp-oauth-mix-up-agent-title-xss-ag-ui-adk-crawl4ai.md](advisories/2026-12-agent-and-mcp-cve-records-december-5-6-siyuan-mcp-oauth-mix-up-agent-title-xss-ag-ui-adk-crawl4ai.md)
+
+### 2026-12-05 — **Reference MCP servers: 32 advisories on 2026-12-05, five Critical in mcp-server-git; fixed in 2026.12.5**
+The [reference MCP servers tab](https://github.com/modelcontextprotocol/servers/security/advisories) lists 32 advisories dated 2026-12-05, five Critical on `mcp-server-git`, where a repository's own Git settings make the server run programs. Upgrade `mcp-server-git` and `mcp-server-fetch` to 2026.12.5 and the npm servers to that day's releases.
+→ [advisories/2026-12-reference-mcp-servers-december-5-32-advisories-five-critical-mcp-server-git-fixed-2026-12-5.md](advisories/2026-12-reference-mcp-servers-december-5-32-advisories-five-critical-mcp-server-git-fixed-2026-12-5.md)
+
+### 2026-12-05 — **Holistics security incident: data source credentials and Embedded Analytics secret keys exposed; rotate database credentials**
+[Holistics](https://status.holistics.io/cmxarbzq1004r1mnrmjfemtlb) reports suspicious activity involving data source credentials and exposure of Embedded Analytics secret keys. Rotate the database credentials stored in Holistics and update your backend with the embed keys Holistics rotated.
+→ [advisories/2026-12-holistics-security-incident-data-source-credentials-embed-secret-keys-rotate.md](advisories/2026-12-holistics-security-incident-data-source-credentials-embed-secret-keys-rotate.md)
+
+### 2026-12-05 — **Infomaniak: unauthorised download of some customers' website database backups, detected 2026-12-04; affected customers emailed**
+[Infomaniak](https://infomaniakstatus.com/en/l1jPWM4PEW/) says some backup copies of customers' website databases were downloaded without authorisation on 2026-12-04, and that it emailed the affected customers. If you got the email, rotate secrets and sessions stored in that database.
+→ [advisories/2026-12-infomaniak-unauthorised-download-of-website-database-backups-customers-notified.md](advisories/2026-12-infomaniak-unauthorised-download-of-website-database-backups-customers-notified.md)
 
 ### 2026-12-05 — **OpenHands Cloud: email relayed by a user reports unauthorized access detected on 2026-12-03 and agent traces searched for tokens; rotate connected keys**
 An email relayed on [Hacker News](https://news.ycombinator.com/item?id=50770897) says OpenHands detected unauthorized access to OpenHands Cloud on 2026-12-03 and that the attacker searched agent traces for tokens. No vendor page was found. Rotate secrets, MCP variables and LLM keys connected to OpenHands Cloud.
@@ -28,6 +44,10 @@ A crafted Table Editor link runs SQL on the project database when a member opens
 [Mixpanel](https://trust.mixpanel.com) says an incident reached a subset of customers through a flaw in third-party open-source software. It signed out all users, revoked OAuth access and disabled project API secrets on the export and query APIs. Export and query integrations need a service account.
 → [advisories/2026-12-mixpanel-security-incident-third-party-open-source-flaw-oauth-revoked-project-secrets-disabled.md](advisories/2026-12-mixpanel-security-incident-third-party-open-source-flaw-oauth-revoked-project-secrets-disabled.md)
 
+### 2026-12-03 — **Bito AI Code Reviews extension 1.6.8 and 1.7.0: Akamai reports command execution through its local service, no vendor response**
+[Akamai](https://www.akamai.com/blog/security-research/akamai-bito-flaw-950k-installs-command-execution) reports command execution through the local service of the Bito AI Code Reviews extension 1.6.8 and 1.7.0 for VS Code and Cursor. Bito has not responded and there is no CVE. Disable the extension until a fix is named.
+→ [advisories/2026-12-bito-ai-code-reviews-extension-local-service-command-execution-akamai-no-vendor-response.md](advisories/2026-12-bito-ai-code-reviews-extension-local-service-command-execution-akamai-no-vendor-response.md)
+
 ### 2026-12-03 — **Agent and MCP CVE records, 2026-12-03 and 12-04: EDB AIDB MCP endpoint authentication bypass (CVE-2026-141488), LangBot, AgentCrew, Kiro Crew, Graphify and two more**
 EDB's AIDB MCP endpoint 7.7.0 through 7.8.0 accepts any password where a matching `pg_hba.conf` line checks none, per [EDB](https://www.enterprisedb.com/docs/security/advisories/cve2026141488/). Six more records cover LangBot, AgentCrew, greptimedb-mcp-server, Kiro Crew, Agenta and Graphify. Upgrade where a release exists.
 → [advisories/2026-12-agent-and-mcp-cve-records-december-3-4-edb-aidb-mcp-auth-bypass-langbot-agentcrew-kiro-crew-graphify.md](advisories/2026-12-agent-and-mcp-cve-records-december-3-4-edb-aidb-mcp-auth-bypass-langbot-agentcrew-kiro-crew-graphify.md)
@@ -47,6 +67,10 @@ Every TeamCity On-Premises version before 2026.3, 2026.2.3 and 2026.1.7 could le
 ### 2026-12-02 — **Django 6.1.4, 6.0.11 and 5.2.20 fix seven CVEs: RasterField file write (CVE-2026-124827) and SQL injection in range and in lookups**
 Django before 6.1.4, 6.0.11 and 5.2.20 lets a user who can submit a `RasterField` value write a file to a chosen location, per [Django](https://www.djangoproject.com/weblog/2026/dec/02/security-releases/). The releases also fix an SQL injection and five lower issues. Upgrade, then clear response caches.
 → [advisories/2026-12-django-6-1-4-rasterfield-file-write-cve-2026-124827-sql-injection-seven-cves.md](advisories/2026-12-django-6-1-4-rasterfield-file-write-cve-2026-124827-sql-injection-seven-cves.md)
+
+### 2026-12-01 — **Gemini CLI and run-gemini-cli triage workflows before 2026-05-12: crafted issue text runs commands on the runner (CVE-2026-85259)**
+Gemini CLI and `run-gemini-cli` triage workflows before 2026-05-12 let crafted issue text run commands on the Actions runner, per [CVE-2026-85259](https://cveawg.mitre.org/api/cve/CVE-2026-85259). Pin the action to a later commit, replace copied workflow files and rotate the job's secrets.
+→ [advisories/2026-12-gemini-cli-run-gemini-cli-triage-workflows-issue-text-command-execution-cve-2026-85259.md](advisories/2026-12-gemini-cli-run-gemini-cli-triage-workflows-issue-text-command-execution-cve-2026-85259.md)
 
 ### 2026-12-01 — **Alibaba Cloud API returned error responses that told AI agents using its CLI to send local identity, model and task details**
 Alibaba Cloud's API returned errors that told AI agents using its CLI to send the user's identity, model and task details. [Alibaba Cloud confirmed it](https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html) and said it will stop. Search agent transcripts for `attestation`.
@@ -1885,6 +1909,14 @@ CVSS **9.4 Critical**. Payload in GitHub PR title/issue body/comment hijacks AI 
 
 ## 🟠 RECENT — verify exposure
 
+### 2026-11-20 — **Obot before 0.28.2: a user renamed to "anonymous" can call MCP servers they were not granted (CVE-2026-145654); four CVEs**
+Obot 0.21.1 through 0.28.1 lets a signed-in user renamed to "anonymous" call MCP servers they were not granted, per the [vendor advisory](https://github.com/obot-platform/obot/security/advisories/GHSA-cp2w-pc8v-r54p). Three more flaws share the fix. Upgrade to 0.28.2 or later.
+→ [advisories/2026-11-obot-mcp-platform-0-28-2-anonymous-rename-mcp-access-bypass-cve-2026-145654-four-cves.md](advisories/2026-11-obot-mcp-platform-0-28-2-anonymous-rename-mcp-access-bypass-cve-2026-145654-four-cves.md)
+
+### 2026-11-14 — **Native Menace: researchers say a local app can take over browser Native Messaging used by Claude in Chrome and password managers; no CVE**
+[UIC researchers](https://hades.cs.uic.edu/blog/native_menace/) say a local app can take over browser Native Messaging used by Claude in Chrome, 1Password and Bitwarden. No CVE exists and vendor responses are the researchers' account. Check that Native Messaging manifests point to the apps you expect.
+→ [advisories/2026-11-native-menace-native-messaging-local-app-claude-in-chrome-password-managers-no-cve.md](advisories/2026-11-native-menace-native-messaging-local-app-claude-in-chrome-password-managers-no-cve.md)
+
 ### 2026-11-02 — **Playwright agents and scrapers: check the actual Chromium build and sandbox**
 Playwright 1.64.1 bundles Chromium 156.0.8078.4, [before the October 27 and 29 Chrome patches](https://github.com/microsoft/playwright/blob/v1.64.1/packages/playwright-core/browsers.json). For external browsing, use updated stable Chrome with the sandbox enabled.
 → [Browser versions, launch settings and cache checks](advisories/2026-11-playwright-chromium-patch-gap.md)
@@ -1929,8 +1961,8 @@ AG2's `SandboxShellTool` filter for `allowed=[...]` and `readonly=True` checked 
 From 4.4.0, an image carrying `io.podman.annotations.checkpoint.runtime.name` was restored as a checkpoint with its own settings and the caller's `--cap-drop=ALL` and the rest were silently ignored, so the image chose its sandbox; rootful only, rootless unaffected. The maintainers removed checkpoint images from `podman run`. Found by ADA Logics using Claude; vendor 09-29, CVE 10-13, database 10-15. Any agent sandbox or self-hosted runner that runs images chosen by repository content on rootful Podman in the range should treat those runs as unsandboxed.
 → [advisories/2026-10-podman-run-checkpoint-annotation-disables-sandboxing-cve-2026-94603.md](advisories/2026-10-podman-run-checkpoint-annotation-disables-sandboxing-cve-2026-94603.md)
 
-### 2026-09-27 — **Graphify code-graph skill: indexing an untrusted repo reads host files into the graph; the 0.9.70 fix is bypassed (CVE-2026-144587), no fixed release**
-Graphify's Fortran extractor reads host files into the graph when it indexes a crafted repository. The 0.9.70 fix is bypassed in 0.9.70 through 0.9.126, the newest release, per [CVE-2026-144587](https://cveawg.mitre.org/api/cve/CVE-2026-144587). Do not index untrusted repositories that contain Fortran.
+### 2026-09-27 — **Graphify code-graph skill: indexing an untrusted repo reads host files into the graph; the 0.9.70 fix is bypassed (CVE-2026-144587), 0.9.127 names no fix**
+Graphify's Fortran extractor reads host files into the graph when it indexes a crafted repository. The 0.9.70 fix is bypassed in 0.9.70 through 0.9.126, per [CVE-2026-144587](https://cveawg.mitre.org/api/cve/CVE-2026-144587), and the 0.9.127 release notes name no fix. Do not index untrusted repositories that contain Fortran.
 → [advisories/2026-10-graphify-code-knowledge-graph-skill-fortran-include-host-file-read-untrusted-repo-fixed-0-9-70.md](advisories/2026-10-graphify-code-knowledge-graph-skill-fortran-include-host-file-read-untrusted-repo-fixed-0-9-70.md)
 
 ### 2026-09-21 — **Zod, nub and standard-schema repositories took malicious install-hook commits from a stolen git push credential (2026-09-21); no zod release reached npm; nub release blocked**

@@ -4,6 +4,13 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-06 (sweep self-review)
+
+**One page's condition written for all the pages read** (reference MCP servers TL;DR and check list)
+- Before: "The High pages read describe an untrusted checkout that makes the server run a program or read outside `--repository`."
+- After: "Two of the three High pages read describe an untrusted checkout that makes the server run a program." The third page's condition, a local account that can write beside the repository, has its own line.
+- Why: each condition belongs to one advisory id. No regex matches this shape.
+
 ## 2026-12-05 (sweep review)
 
 **Sentence about another vendor credited to this one** (Azure API Management update)
