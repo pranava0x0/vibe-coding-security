@@ -2,7 +2,7 @@
 id: 2026-11-obot-mcp-platform-five-cves-oauth-token-theft-ssrf-fixed-0-27-0-mssql-mcp-core-sql-injection
 title: "Obot before 0.27.0: five CVEs, including access token theft by a remote MCP server (CVE-2026-130766). Also mssql-mcp-core SQL injection"
 date_disclosed: 2026-10-31
-last_updated: 2026-11-19
+last_updated: 2026-12-06
 severity: high
 status: patched
 ecosystems: [mcp, self-hosted, docker, go, npm]
@@ -72,6 +72,10 @@ npm ls @connorbritain/mssql-mcp-core @connorbritain/mssql-mcp-server @connorbrit
 
 - Limit who can add remote MCP servers to a shared platform. Three of the five Obot records need a Power User or an authenticated user.
 - A database MCP server's safety comes from the database login's permissions, not from tool-level confirmation. See [MCP hygiene](../prevention/mcp-hygiene.md).
+
+## Update 2026-12-06: four more CVEs, fixed in 0.28.2
+
+VulnCheck published four more Obot records on 2026-12-06 for vendor advisories dated 2026-11-20. All four ranges end below 0.28.2, so an install on 0.27.0 is affected. They are in [the 0.28.2 file](2026-11-obot-mcp-platform-0-28-2-anonymous-rename-mcp-access-bypass-cve-2026-145654-four-cves.md). Upgrade to 0.28.2 or later.
 
 ## Sources
 

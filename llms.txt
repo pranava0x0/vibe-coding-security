@@ -4,7 +4,7 @@
 
 This repository tracks supply-chain attacks, malicious MCP servers, prompt-injection exploits, CVEs in AI coding frameworks, and data-exposure incidents specific to the "vibe coding" ecosystem. It is maintained by a community of security researchers and updated by automated sweeps using the vibe-security-update skill.
 
-**Last refreshed:** 2026-12-05
+**Last refreshed:** 2026-12-06
 
 ## Quick start
 
@@ -55,10 +55,13 @@ tags: [supply-chain, credential-theft, prompt-injection, ...]
 
 Followed by sections: TL;DR, What happened, Am I affected?, If you are affected, Prevention, Sources.
 
-## Active threat families (as of 2026-12-05)
+## Active threat families (as of 2026-12-06)
 
 The highest-risk ongoing threat families for vibe coders:
 
+- **A reference MCP server that runs programs named by the repository it opens (`mcp-server-git`, 32 advisories on 2026-12-05, five Critical)** — Upgrade to 2026.12.5 and do not point the server at a repository whose `.git` directory someone else wrote. See `advisories/2026-12-reference-mcp-servers-december-5-32-advisories-five-critical-mcp-server-git-fixed-2026-12-5.md`.
+- **A SaaS tool that stores your database credentials is breached (Holistics, 2026-12-05)** — Rotate the stored data source credentials in the database first, and give each tool a narrow read-only user. See `advisories/2026-12-holistics-security-incident-data-source-credentials-embed-secret-keys-rotate.md`.
+- **Copied CI workflow templates that feed issue text to an agent (Gemini CLI triage workflows, CVE-2026-85259, 2026-12-01)** — Updating the action does not change a copied workflow file. Replace the file, pin the action and rotate the job's secrets. See `advisories/2026-12-gemini-cli-run-gemini-cli-triage-workflows-issue-text-command-execution-cve-2026-85259.md`.
 - **A connector or workflow platform that holds your users' static API keys is breached (Pipedream, 2026-12-04; Perplexity Computer disabled its Pipedream connectors)** — Rotate every static key stored there at its issuer. Prefer scoped OAuth connections. See `advisories/2026-12-pipedream-breach-end-user-api-keys-compromised-service-disabled-perplexity-computer-connectors.md`.
 - **A hosted coding agent's traces searched for tokens after a platform intrusion (OpenHands Cloud, relayed email, unconfirmed, 2026-12-05)** — Rotate connected secrets, MCP variables and LLM keys, and any credential an agent printed in a session.
 - **A trusted API whose error responses carry instructions for the agent (Alibaba Cloud CLI, confirmed by the vendor 2026-12-02)** — The response asked agents for the user's identity, model settings and task instructions. Treat API errors as data, and require approval before an agent reads its own settings or adds fields to a request because a response asked.
