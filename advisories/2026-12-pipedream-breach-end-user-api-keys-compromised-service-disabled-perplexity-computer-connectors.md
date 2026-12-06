@@ -2,7 +2,7 @@
 id: 2026-12-pipedream-breach-end-user-api-keys-compromised-service-disabled-perplexity-computer-connectors
 title: "Pipedream breach: API keys of customers' end users compromised, service disabled; Perplexity Computer turned off its Pipedream connectors"
 date_disclosed: 2026-12-04
-last_updated: 2026-12-05
+last_updated: 2026-12-06
 severity: high
 status: active
 ecosystems: [pipedream, workflow-automation, perplexity, ai-agent]
@@ -50,9 +50,24 @@ See [rotating cloud credentials](../playbooks/rotating-cloud-credentials.md).
 - Keep a list of every key a workflow or connector platform holds, per platform, so a notice like this one is a list to work through.
 - An agent product's connectors can be run by a third party. Check which vendor stores the key before you connect one.
 
+## Update 2026-12-06: Pipedream gives a timeline
+
+A [status update](https://status.pipedream.com/incidents/b0z0nrj3gdk9) dated 2026-12-05 20:22 UTC gives Pipedream's initial findings. The incident state was still "investigating" when read on 2026-12-06.
+
+| Date | What Pipedream says |
+|---|---|
+| 2026-12-02 | An attacker exploited a vulnerability to reach the development environment and "a copy of some of our code". Pipedream says it detected and mitigated this the same day. |
+| 2026-12-03 | The attacker exploited "a separate vulnerability in our Workspace Invitation system", joined "a limited number of Pipedream workspaces" and exfiltrated "some static API keys". The attacker also made calls "on behalf of some end users to third-party systems". Pipedream says it mitigated the flaw, removed known attacker access and rotated credentials. |
+| 2026-12-04 | Pipedream saw "additional suspicious attempts to regain access" and took the service offline. |
+
+Pipedream says its logging identified the specific customers affected. It has asked those customers to notify their impacted end users, and it is asking vendors to revoke impacted end-user API keys. The update gives no customer count and no restoration date.
+
+For readers: a key that a vendor revokes on Pipedream's request stops working without notice. As this file's suggestion, review third-party audit logs for calls made on 2026-12-03 through connected accounts, the date Pipedream gives for the calls.
+
 ## Sources
 
 - [Pipedream status: incident b0z0nrj3gdk9](https://status.pipedream.com/incidents/b0z0nrj3gdk9), JSON copy read 2026-12-05. Four updates from 2026-12-04 17:27 UTC to 21:37 UTC.
 - [Perplexity status: Third-party Computer connectors unavailable](https://status.perplexity.com/incidents/01M915PACNW98P5015NZ4NTQHE), read 2026-12-05. Two updates dated 2026-12-04.
 - [Hacker News item 50770684](https://news.ycombinator.com/item?id=50770684), 2026-12-05. A commenter quotes the notice on the Pipedream homepage.
 - Two primaries: the vendor and one downstream customer. No outlet coverage was found on 2026-12-05.
+- Pipedream status update of 2026-12-05 20:22 UTC, JSON copy read 2026-12-06.

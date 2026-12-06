@@ -2,7 +2,7 @@
 id: 2026-11-node-tar-28-advisories-link-escape-pax-header-forgery-fixed-8-0-0-no-7-x-fix
 title: "node-tar: 28 advisories on 2026-11-28, link escapes and forged headers; fixed in 8.0.x, and npm still bundles 7.x"
 date_disclosed: 2026-11-28
-last_updated: 2026-12-03
+last_updated: 2026-12-06
 severity: high
 status: mitigated
 ecosystems: [npm, nodejs]
@@ -98,6 +98,12 @@ The GitHub Advisory Database listed two more of the advisories on 2026-12-02, wh
 
 The pins had not moved on 2026-12-03. The registry's `latest` manifests gave npm 12.2.3 `^7.5.22`, pacote 22.0.2 `^7.4.3` and node-gyp 13.1.0 `^7.5.7`. `tar` `latest` was 8.1.0, published on 2026-12-02.
 
+## Update 2026-12-06
+
+The GitHub Advisory Database listed one more of the advisories on 2026-12-05: GHSA-9239-v992-p74f, [CVE-2026-140229](https://cveawg.mitre.org/api/cve/CVE-2026-140229). The record is dated 2026-12-01 and scores it 7.1 (CVSS 4.0). It says compressed input can exhaust memory despite the `maxDecompressionRatio` limit, and that 8.0.0 fixes it.
+
+The pins had not moved on 2026-12-06. The registry's `latest` manifests gave npm 12.2.3 `^7.5.22`, pacote 22.0.2 `^7.4.3` and node-gyp 13.1.0 `^7.5.7`. `tar` `latest` was 8.1.3, published on 2026-12-05.
+
 ## Sources
 
 - [isaacs/node-tar advisory tab](https://github.com/isaacs/node-tar/security/advisories): pages 1 to 4 of 6 read on 2026-12-02 for id, label and date.
@@ -107,3 +113,4 @@ The pins had not moved on 2026-12-03. The registry's `latest` manifests gave npm
 - [node-tar releases](https://github.com/isaacs/node-tar/releases): 8.0.0 to 8.0.5 notes.
 - [npm registry, tar](https://registry.npmjs.org/tar): publish times and dist-tags. The `latest` manifests of npm, pacote, node-gyp and @mapbox/node-pre-gyp gave the pins.
 - Not opened: the other 27 vendor pages of 2026-11-28, tab pages 5 and 6, and any npm CLI statement.
+- [CVE-2026-140229](https://cveawg.mitre.org/api/cve/CVE-2026-140229), GitHub CNA, read 2026-12-06. npm registry `latest` manifests for `npm`, `pacote`, `node-gyp` and `tar`, read 2026-12-06.
