@@ -2,7 +2,7 @@
 id: 2026-10-litellm-enterprise-unauthenticated-file-read-master-key-leak-ghsa-w4c7-34wj-hqm8
 title: "LiteLLM Enterprise proxy: an unauthenticated request reads a local file and leaks the master key (GHSA-w4c7-34wj-hqm8, 10.0); fixed 1.106.5 and three backports"
 date_disclosed: 2026-10-27
-last_updated: 2026-10-28
+last_updated: 2026-12-07
 severity: critical
 status: patched
 ecosystems: [pypi, ai-gateway, ai-agents, mcp]
@@ -49,6 +49,10 @@ Upgrade to the patched version on your line, then rotate in this order: `LITELLM
 - Egress-restrict the gateway to its provider endpoints, which turns a file-read-and-send bug into a file read.
 - Keep the master key and salt key in a secret manager, not the environment, and make them different values.
 - [credential-hygiene](../prevention/credential-hygiene.md) and [agent-sandboxing](../prevention/agent-sandboxing.md).
+
+## Update 2026-12-07: CVE-2026-145672
+
+VulnCheck published [CVE-2026-145672](https://cveawg.mitre.org/api/cve/CVE-2026-145672) for this advisory on 2026-12-06 and scores it 10.0 on CVSS 4.0 and 3.1. The record's fixed versions are 1.103.10, 1.104.8, 1.105.6 and 1.106.5. PyPI shows all four uploaded on 2026-10-27. The same day's five other LiteLLM ids are in the [2026-12-07 batch file](2026-12-agent-and-stack-cve-records-december-5-7-litellm-six-ids-pydantic-ai-nbconvert-undici-vue-i18n-submarine.md).
 
 ## Sources
 

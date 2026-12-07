@@ -4,7 +4,7 @@
 
 This repository tracks supply-chain attacks, malicious MCP servers, prompt-injection exploits, CVEs in AI coding frameworks, and data-exposure incidents specific to the "vibe coding" ecosystem. It is maintained by a community of security researchers and updated by automated sweeps using the vibe-security-update skill.
 
-**Last refreshed:** 2026-12-06
+**Last refreshed:** 2026-12-07
 
 ## Quick start
 
@@ -55,10 +55,12 @@ tags: [supply-chain, credential-theft, prompt-injection, ...]
 
 Followed by sections: TL;DR, What happened, Am I affected?, If you are affected, Prevention, Sources.
 
-## Active threat families (as of 2026-12-06)
+## Active threat families (as of 2026-12-07)
 
 The highest-risk ongoing threat families for vibe coders:
 
+- **A vendor's CI bot accounts push code that takes release signing credentials (HashiCorp, 2026-12-05)** — No release changed, but a valid signature on a new release is not enough until the vendor confirms rotation. Pin provider and binary versions and hold upgrades. See `advisories/2026-12-hashicorp-ci-bot-accounts-secrets-taken-12-repositories-release-signing-credentials-pin-versions.md`.
+- **A browser deadline for certificate chains (Chrome distrusts ECDSA P-256 CA keys on 2027-03-15)** — Check every certificate in the chain, not only the leaf, and replace it through your CA or host. See `advisories/2026-12-chrome-distrusts-ecdsa-p-256-ca-keys-2027-03-15-replace-certificates-google-trust-services-rsa-default.md`.
 - **A reference MCP server that runs programs named by the repository it opens (`mcp-server-git`, 32 advisories on 2026-12-05, five Critical)** — Upgrade to 2026.12.5 and do not point the server at a repository whose `.git` directory someone else wrote. See `advisories/2026-12-reference-mcp-servers-december-5-32-advisories-five-critical-mcp-server-git-fixed-2026-12-5.md`.
 - **A SaaS tool that stores your database credentials is breached (Holistics, 2026-12-05)** — Rotate the stored data source credentials in the database first, and give each tool a narrow read-only user. See `advisories/2026-12-holistics-security-incident-data-source-credentials-embed-secret-keys-rotate.md`.
 - **Copied CI workflow templates that feed issue text to an agent (Gemini CLI triage workflows, CVE-2026-85259, 2026-12-01)** — Updating the action does not change a copied workflow file. Replace the file, pin the action and rotate the job's secrets. See `advisories/2026-12-gemini-cli-run-gemini-cli-triage-workflows-issue-text-command-execution-cve-2026-85259.md`.

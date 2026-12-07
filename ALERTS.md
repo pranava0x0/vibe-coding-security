@@ -2,11 +2,19 @@
 
 > Single scannable feed. Latest on top. Each entry links to a full advisory.
 >
-> **Last refreshed:** 2026-12-06. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
+> **Last refreshed:** 2026-12-07. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
 
 ---
 
 ## 🔴 ACTIVE — react now
+
+### 2026-12-07 — **HashiCorp CI: two bot accounts pushed code to 12 repositories on 2026-12-05 and CI secrets left, per Aikido and SafeDep; pin versions**
+[Aikido](https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk) reports CI credentials, apparently including release signing keys, left at least six HashiCorp repositories on 2026-12-05. No release or default branch changed, and no HashiCorp statement was found. Pin Terraform provider, Vault, Consul and Packer versions and hold upgrades.
+→ [advisories/2026-12-hashicorp-ci-bot-accounts-secrets-taken-12-repositories-release-signing-credentials-pin-versions.md](advisories/2026-12-hashicorp-ci-bot-accounts-secrets-taken-12-repositories-release-signing-credentials-pin-versions.md)
+
+### 2026-12-06 — **Agent and stack CVE records, 2026-12-05 to 12-07: six LiteLLM ids, Pydantic AI, nbconvert, undici, Vue I18n, MCPHub, Apache Submarine**
+VulnCheck issued six LiteLLM ids on 2026-12-06, one at 10.0 ([CVE-2026-145672](https://cveawg.mitre.org/api/cve/CVE-2026-145672)), with fixes on PyPI. Other records cover Pydantic AI, undici and Vue I18n. nbconvert 7.17.2, WeKnora 0.9.1 and Apache Submarine have no fix. Upgrade where a release exists.
+→ [advisories/2026-12-agent-and-stack-cve-records-december-5-7-litellm-six-ids-pydantic-ai-nbconvert-undici-vue-i18n-submarine.md](advisories/2026-12-agent-and-stack-cve-records-december-5-7-litellm-six-ids-pydantic-ai-nbconvert-undici-vue-i18n-submarine.md)
 
 ### 2026-12-06 — **Agent and MCP CVE records, 2026-12-06: SiYuan MCP OAuth mix-up (CVE-2026-145600) and agent-title XSS, ag-ui-adk, Crawl4AI**
 SiYuan before 3.8.12 accepts MCP OAuth responses with no issuer, so a malicious MCP operator could obtain tokens for scopes the user approved, per [CVE-2026-145600](https://cveawg.mitre.org/api/cve/CVE-2026-145600). Three more records cover SiYuan, `ag-ui-adk` and Crawl4AI. Upgrade to SiYuan 3.8.12, `ag-ui-adk` 0.14.0 and Crawl4AI 0.9.6.
@@ -43,6 +51,10 @@ A crafted Table Editor link runs SQL on the project database when a member opens
 ### 2026-12-04 — **Mixpanel security incident: a subset of customers affected through a flaw in third-party open-source software; OAuth access revoked, project-secret API auth disabled**
 [Mixpanel](https://trust.mixpanel.com) says an incident reached a subset of customers through a flaw in third-party open-source software. It signed out all users, revoked OAuth access and disabled project API secrets on the export and query APIs. Export and query integrations need a service account.
 → [advisories/2026-12-mixpanel-security-incident-third-party-open-source-flaw-oauth-revoked-project-secrets-disabled.md](advisories/2026-12-mixpanel-security-incident-third-party-open-source-flaw-oauth-revoked-project-secrets-disabled.md)
+
+### 2026-12-03 — **Chrome will stop trusting ECDSA P-256 CA keys on 2027-03-15; sites whose certificate chain has one need a new certificate**
+[Chrome](https://blog.google/security/keeping-https-connections-safe-in-chrome/) intends to stop trusting CA keys on ECDSA P-256 on 2027-03-15, and sites chaining to one will show a full-page warning. Check every certificate in your chain and get a replacement from your CA or host before that date.
+→ [advisories/2026-12-chrome-distrusts-ecdsa-p-256-ca-keys-2027-03-15-replace-certificates-google-trust-services-rsa-default.md](advisories/2026-12-chrome-distrusts-ecdsa-p-256-ca-keys-2027-03-15-replace-certificates-google-trust-services-rsa-default.md)
 
 ### 2026-12-03 — **Bito AI Code Reviews extension 1.6.8 and 1.7.0: Akamai reports command execution through its local service, no vendor response**
 [Akamai](https://www.akamai.com/blog/security-research/akamai-bito-flaw-950k-installs-command-execution) reports command execution through the local service of the Bito AI Code Reviews extension 1.6.8 and 1.7.0 for VS Code and Cursor. Bito has not responded and there is no CVE. Disable the extension until a fix is available.
@@ -1909,6 +1921,10 @@ CVSS **9.4 Critical**. Payload in GitHub PR title/issue body/comment hijacks AI 
 
 ## 🟠 RECENT — verify exposure
 
+### 2026-11-20 — **pnpm 12.0.0 to 12.9.x: a dependency's version string writes files outside the global virtual store (CVE-2026-145650); fixed in 12.10.0**
+With `enable-global-virtual-store` on, which is not the default, a malicious dependency can write files such as git hooks outside the pnpm store, per the [pnpm advisory](https://github.com/pnpm/pnpm/security/advisories/GHSA-jg5c-8mvg-5wph). It affects 12.0.0 to below 12.10.0. Upgrade to 12.10.0 or later.
+→ [advisories/2026-11-pnpm-12-global-virtual-store-manifest-version-path-traversal-cve-2026-145650-fixed-12-10-0.md](advisories/2026-11-pnpm-12-global-virtual-store-manifest-version-path-traversal-cve-2026-145650-fixed-12-10-0.md)
+
 ### 2026-11-20 — **Obot before 0.28.2: a user renamed to "anonymous" can call MCP servers they were not granted (CVE-2026-145654); four CVEs**
 Obot 0.21.1 through 0.28.1 lets a signed-in user renamed to "anonymous" call MCP servers they were not granted, per the [vendor advisory](https://github.com/obot-platform/obot/security/advisories/GHSA-cp2w-pc8v-r54p). Three more flaws share the fix. Upgrade to 0.28.2 or later.
 → [advisories/2026-11-obot-mcp-platform-0-28-2-anonymous-rename-mcp-access-bypass-cve-2026-145654-four-cves.md](advisories/2026-11-obot-mcp-platform-0-28-2-anonymous-rename-mcp-access-bypass-cve-2026-145654-four-cves.md)
@@ -1916,6 +1932,10 @@ Obot 0.21.1 through 0.28.1 lets a signed-in user renamed to "anonymous" call MCP
 ### 2026-11-14 — **Native Menace: researchers say a local app can take over browser Native Messaging used by Claude in Chrome and password managers; no CVE**
 [UIC researchers](https://hades.cs.uic.edu/blog/native_menace/) say a local app can take over browser Native Messaging used by Claude in Chrome, 1Password and Bitwarden. No CVE exists and vendor responses are the researchers' account. Check that Native Messaging manifests point to the apps you expect.
 → [advisories/2026-11-native-menace-native-messaging-local-app-claude-in-chrome-password-managers-no-cve.md](advisories/2026-11-native-menace-native-messaging-local-app-claude-in-chrome-password-managers-no-cve.md)
+
+### 2026-11-11 — **Apache HTTP Server 2.4.55 to 2.4.70: mod_http2 heap corruption can lead to code execution (CVE-2026-119618); fixed in 2.4.71**
+A race in mod_http2 in Apache HTTP Server 2.4.55 through 2.4.70 can lead to code execution, per the [Apache security page](https://httpd.apache.org/security/vulnerabilities_24.html), which rates it critical. Upgrade to 2.4.71 or later, including in container images that bundle httpd.
+→ [advisories/2026-11-apache-http-server-2-4-71-mod-http2-heap-corruption-rce-cve-2026-119618.md](advisories/2026-11-apache-http-server-2-4-71-mod-http2-heap-corruption-rce-cve-2026-119618.md)
 
 ### 2026-11-02 — **Playwright agents and scrapers: check the actual Chromium build and sandbox**
 Playwright 1.64.1 bundles Chromium 156.0.8078.4, [before the October 27 and 29 Chrome patches](https://github.com/microsoft/playwright/blob/v1.64.1/packages/playwright-core/browsers.json). For external browsing, use updated stable Chrome with the sandbox enabled.
