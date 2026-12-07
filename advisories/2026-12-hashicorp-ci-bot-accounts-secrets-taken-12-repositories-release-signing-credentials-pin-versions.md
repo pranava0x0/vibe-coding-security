@@ -12,7 +12,7 @@ tags: [supply-chain, ci-cd, github-actions, signing-keys, vendor-breach, no-vend
 
 ## TL;DR
 
-[Aikido](https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk) reports that two HashiCorp bot accounts pushed branches to 12 HashiCorp repositories on 2026-12-05, and that CI credentials left at least six of them. Aikido says the credentials appear to include release keys and signing-service credentials. Aikido and [SafeDep](https://safedep.io/blog/hashicorp-ci-bot-secret-theft) found no change to a default branch or a release. No HashiCorp statement was found on 2026-12-07. Pin the versions you run now and hold upgrades of the affected projects.
+[Aikido](https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk) reports that two HashiCorp bot accounts pushed branches to 12 HashiCorp repositories on 2026-12-05, and that CI credentials left at least six of them. Aikido says the credentials appear to include release keys and signing-service credentials. Aikido found no malicious code on a default branch or in a release at the time of writing. [SafeDep](https://safedep.io/blog/hashicorp-ci-bot-secret-theft) says no default branch changed. No HashiCorp statement was found on 2026-12-07. Pin the versions you run now and hold upgrades of the affected projects.
 
 ## What happened
 

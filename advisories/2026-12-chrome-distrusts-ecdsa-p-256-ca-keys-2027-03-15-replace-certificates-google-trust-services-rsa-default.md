@@ -1,12 +1,12 @@
 ---
 id: 2026-12-chrome-distrusts-ecdsa-p-256-ca-keys-2027-03-15-replace-certificates-google-trust-services-rsa-default
-title: "Chrome will stop trusting ECDSA P-256 CA keys on 2027-03-15; sites whose certificate chain has one need a new certificate"
+title: "Chrome intends to stop trusting ECDSA P-256 CA keys on 2027-03-15; sites whose certificate chain has one need a new certificate"
 date_disclosed: 2026-12-03
 last_updated: 2026-12-07
 severity: medium
 status: ongoing
 ecosystems: [web, tls, chrome, acme]
-tools_affected: ["any HTTPS site whose certificate chain contains a CA key on ECDSA P-256", "sites with certificates from Google Trust Services chains under GTSR4 or GlobalSign ECC Root CA - R4", "ACME clients that request ECDSA P-256 certificates"]
+tools_affected: ["any HTTPS site whose certificate chain contains a CA key on ECDSA P-256", "sites with certificates from Google Trust Services chains under GTSR4 or GlobalSign ECC Root CA - R4"]
 tags: [tls, certificates, deadline, cryptography, hosting]
 ---
 
@@ -19,7 +19,7 @@ tags: [tls, certificates, deadline, cryptography, hosting]
 | Vendor | Date | Statement |
 |---|---|---|
 | [Chrome](https://blog.google/security/keeping-https-connections-safe-in-chrome/) | 2026-12-03 | From 2027-03-15 it "intends to stop trusting" CA keys using ECDSA P-256 (secp256r1). The new certificate "must be issued by a CA that does not use an ECDSA P-256 key". It has contacted all CAs using impacted keys. |
-| [Google Trust Services](https://status.pki.goog/incidents/VSQyEJ7pzBoGYGBAkbUG) | read 2026-12-07 | It "highly discourages" intermediates chaining up to GTSR4 and GlobalSign ECC Root CA - R4, recommends RSA certificates under GTS R1, and is making GTS R1 the default issuance profile "until further notice". |
+| [Google Trust Services](https://status.pki.goog/incidents/VSQyEJ7pzBoGYGBAkbUG) | 2026-12-03 | It "highly discourages" intermediates chaining up to GTSR4 and GlobalSign ECC Root CA - R4, recommends RSA certificates under GTS R1, and is making GTS R1 the default issuance profile "until further notice". It is limiting issuance from the discouraged chains "with a goal of preventing further issuance by the end of next week". |
 | [Let's Encrypt](https://letsencrypt.org/2026/12/03/crypto-algorithms) | 2026-12-03 | It recommends ACME clients that request ECDSA certificates default to 384 bits, and those that request RSA default to 3072 bits. It aims to offer post-quantum certificates in early February 2027 and gives no fixed date. |
 
 Chrome also "strongly" encourages operators to move their own server keys off ECDSA P-256 and to adopt X25519MLKEM768 key agreement. Those are separate from the chain requirement.
@@ -48,7 +48,7 @@ Chrome's post states no reason beyond "increased urgency". This file does not co
 ## Sources
 
 - [Chrome: Keeping HTTPS connections safe in Chrome](https://blog.google/security/keeping-https-connections-safe-in-chrome/), 2026-12-03.
-- [Google Trust Services status incident](https://status.pki.goog/incidents/VSQyEJ7pzBoGYGBAkbUG), read 2026-12-07. The text read carries no date.
+- [Google Trust Services status incident](https://status.pki.goog/incidents/VSQyEJ7pzBoGYGBAkbUG), incident began 2026-12-03, read 2026-12-07.
 - [Let's Encrypt: Cryptographic Algorithm Plans and Recommendations](https://letsencrypt.org/2026/12/03/crypto-algorithms), 2026-12-03.
 - [The Hacker News](https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html), read 2026-12-07. The WE1 detail and the ctlogs.dev figure.
 - Not opened: ctlogs.dev, the Sulat check, Mozilla's and Cloudflare's posts.

@@ -9,11 +9,15 @@
 ## 🔴 ACTIVE — react now
 
 ### 2026-12-07 — **HashiCorp CI: two bot accounts pushed code to 12 repositories on 2026-12-05 and CI secrets left, per Aikido and SafeDep; pin versions**
-[Aikido](https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk) reports CI credentials, apparently including release signing keys, left at least six HashiCorp repositories on 2026-12-05. No release or default branch changed, and no HashiCorp statement was found. Pin Terraform provider, Vault, Consul and Packer versions and hold upgrades.
+[Aikido](https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk) reports CI credentials, apparently including release signing keys, left at least six HashiCorp repositories on 2026-12-05. Aikido found no malicious code in a release at the time of writing, and no HashiCorp statement was found. Pin Terraform provider, Vault and Consul versions and hold upgrades.
 → [advisories/2026-12-hashicorp-ci-bot-accounts-secrets-taken-12-repositories-release-signing-credentials-pin-versions.md](advisories/2026-12-hashicorp-ci-bot-accounts-secrets-taken-12-repositories-release-signing-credentials-pin-versions.md)
 
-### 2026-12-06 — **Agent and stack CVE records, 2026-12-05 to 12-07: six LiteLLM ids, Pydantic AI, nbconvert, undici, Vue I18n, MCPHub, Apache Submarine**
-VulnCheck issued six LiteLLM ids on 2026-12-06, one at 10.0 ([CVE-2026-145672](https://cveawg.mitre.org/api/cve/CVE-2026-145672)), with fixes on PyPI. Other records cover Pydantic AI, undici and Vue I18n. nbconvert 7.17.2, WeKnora 0.9.1 and Apache Submarine have no fix. Upgrade where a release exists.
+### 2026-12-06 — **Fake MIT free AI API repository and Blender MCP add-on lures on GitHub: remove the provider entry and rotate credentials**
+[SafeDep](https://safedep.io/blog/fake-mit-ai-api-coding-agents-stealc) reports that the GitHub repository `rinbayconra1977/mit-institute-free-ai-api` advertises a fake model API aimed at OpenCode and Codex. One firm reports it. Remove any agent configuration pointing at that API and rotate credentials on Windows machines that used it.
+→ [advisories/2026-12-fake-mit-free-ai-api-github-repository-coding-agents-remove-and-rotate.md](advisories/2026-12-fake-mit-free-ai-api-github-repository-coding-agents-remove-and-rotate.md)
+
+### 2026-12-06 — **Agent and stack CVE records read on 2026-12-07: six LiteLLM ids, Pydantic AI, nbconvert, undici, Vue I18n, MCPHub, Apache Submarine**
+VulnCheck issued six LiteLLM ids on 2026-12-06, one at 10.0 ([CVE-2026-145672](https://cveawg.mitre.org/api/cve/CVE-2026-145672)), with stable fixes on PyPI. nbconvert 7.17.2 and Apache Submarine have no fix, and other records cover Pydantic AI, undici and Vue I18n. Upgrade where a release exists.
 → [advisories/2026-12-agent-and-stack-cve-records-december-5-7-litellm-six-ids-pydantic-ai-nbconvert-undici-vue-i18n-submarine.md](advisories/2026-12-agent-and-stack-cve-records-december-5-7-litellm-six-ids-pydantic-ai-nbconvert-undici-vue-i18n-submarine.md)
 
 ### 2026-12-06 — **Agent and MCP CVE records, 2026-12-06: SiYuan MCP OAuth mix-up (CVE-2026-145600) and agent-title XSS, ag-ui-adk, Crawl4AI**
@@ -52,7 +56,7 @@ A crafted Table Editor link runs SQL on the project database when a member opens
 [Mixpanel](https://trust.mixpanel.com) says an incident reached a subset of customers through a flaw in third-party open-source software. It signed out all users, revoked OAuth access and disabled project API secrets on the export and query APIs. Export and query integrations need a service account.
 → [advisories/2026-12-mixpanel-security-incident-third-party-open-source-flaw-oauth-revoked-project-secrets-disabled.md](advisories/2026-12-mixpanel-security-incident-third-party-open-source-flaw-oauth-revoked-project-secrets-disabled.md)
 
-### 2026-12-03 — **Chrome will stop trusting ECDSA P-256 CA keys on 2027-03-15; sites whose certificate chain has one need a new certificate**
+### 2026-12-03 — **Chrome intends to stop trusting ECDSA P-256 CA keys on 2027-03-15; sites whose certificate chain has one need a new certificate**
 [Chrome](https://blog.google/security/keeping-https-connections-safe-in-chrome/) intends to stop trusting CA keys on ECDSA P-256 on 2027-03-15, and sites chaining to one will show a full-page warning. Check every certificate in your chain and get a replacement from your CA or host before that date.
 → [advisories/2026-12-chrome-distrusts-ecdsa-p-256-ca-keys-2027-03-15-replace-certificates-google-trust-services-rsa-default.md](advisories/2026-12-chrome-distrusts-ecdsa-p-256-ca-keys-2027-03-15-replace-certificates-google-trust-services-rsa-default.md)
 
