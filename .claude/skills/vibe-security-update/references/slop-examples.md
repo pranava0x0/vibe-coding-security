@@ -4,6 +4,35 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-07 (sweep review)
+
+**One firm's finding credited to two** (HashiCorp TL;DR and alert)
+- Before: "Aikido and SafeDep found no change to a default branch or a release." / "No release or default branch changed"
+- After: "Aikido found no malicious code on a default branch or in a release at the time of writing. SafeDep says no default branch changed."
+- Why: SafeDep says nothing about releases, and the alert dropped "found" and "at the time of writing".
+
+**Title verb stronger than the vendor's** (Chrome P-256)
+- Before: "Chrome will stop trusting"
+- After: "Chrome intends to stop trusting"
+
+**"No date" from a partial read** (Chrome P-256, Google Trust Services row)
+- Before: "The text read carries no date."
+- After: "incident began 2026-12-03"
+- Why: the date is on the page, outside the lines printed.
+
+**Range narrower than the record** (batch file, Vue I18n)
+- Before: "Range 11.1.10 to below 11.4.19"
+- After: the same, plus "The records also list 9.14.5 and 10.0.8 as affected"
+- Why: the range came from one package's first events in the OSV query. Read every `affected` entry.
+
+**"Newest upload" where a later upload exists on an older line** (batch file, LiteLLM)
+- Before: "PyPI's newest stable upload is 1.112.2"
+- After: "PyPI's highest stable version is 1.112.2"
+
+**Step wider than the source's** (HashiCorp alert)
+- Before: "Pin Terraform provider, Vault, Consul and Packer versions"
+- After: "Pin Terraform provider, Vault and Consul versions"
+
 ## 2026-12-06 (sweep review)
 
 **Status page printed to 80 lines, the main entry below the cut** (Holistics title, TL;DR, steps, alert)

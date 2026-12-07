@@ -15,6 +15,23 @@
 
 ## Archived entries
 
+## 2026-11-29
+
+```yaml
+queries: {deep: 3, medium: 2, shallow: 1}
+new: [2026-11-lm-studio-pwn2own-five-zdi-advisories-mcp-tool-schema-rce-cve-2026-133995-fixed-0-4-16, 2026-11-picoclaw-approval-hook-reload-fails-open-cve-2026-138106-fix-only-in-afjcjsbx-fork, 2026-11-openhands-agent-server-unreadable-settings-confirmation-off-cve-2026-138167-no-fix, 2026-11-exposed-ollama-servers-rapid7-scan-third-party-models-cloud-routed-subscription-use]
+updated: [2026-10-openhands-software-agent-sdk-sandbox-agent-server-unauthenticated-root-rce-cve-2026-112346]
+sources_added: [starlabs.sg]
+sources_weighted: [zerodayinitiative.com, rapid7.com, lmstudio.ai, cveawg.mitre.org, vuldb.com, thehackernews.com, trendmicro.com, proxy.golang.org, pypi.org, github.com, github.com/advisories]
+blockers: [fake-mcp-repositories-apiiro-primary-not-opened-outlet-names-no-repository-not-filed, x-bluesky-reddit-not-covered, websearch-returned-nothing-in-window, certcc-not-fetched, vendor-blog-indexes-not-fetched, agent-listing-page-2-not-fetched, codex-and-cursor-listings-not-fetched, register-article-links-did-not-parse, lm-studio-cve-records-dne-2026-11-29]
+classifier_events: []
+deferred_after_classifier_stop: []
+```
+
+**Notes.** Routine daily sweep on a quiet Sunday, all direct, no delegation. Read: KEV (no row after 2026-11-27), the Algolia feed (63 terms, epoch 2026-11-28 10:00 UTC, 478 items), the three front pages, the 2026-11-26 ThreatsDay roundup, the `mcp`, `agent`, `llm` and `claude` listings, the unfiltered reviewed npm and pip listings, page 1 of the reference-servers, Claude Code, Cursor, n8n, LiteLLM, Next.js, OpenClaw, Coder and OpenHands tabs, the ZDI index and the AWS bulletin feed. No tab had a row after 2026-11-27. Six `WebSearch` calls returned nothing dated in the window. **Sources that produced:** the ZDI index (five LM Studio rows from 2026-11-24, unseen for five days because the 11-26 to 11-28 runs did not fetch it), the `agent` listing (two VulDB records dated today), the ThreatsDay roundup (Rapid7's 2026-11-18 post). **Judgement calls:** LM Studio is `high`, not `critical`: ZDI scores the lead flaw 9.8, no page states the setting or network position needed, and the fix shipped on 2026-06-08. CVE Services had none of the five ids. PicoClaw is `active`: VulDB's fixed version exists only in a 68-star fork, and upstream's issue was closed by the stale bot with no maintainer reply. The OpenHands record got its own `active` file because the home file is `patched` for another id. Rapid7's scan is `unconfirmed` on one firm. **Declined:** the Claude Code task-framing study (971 points, model behaviour, third run, and Anthropic's reply is an X post), PocketBase leaving GitHub (the maintainer gives no reason), Pentest-Swarm-AI CVE-2026-138111, Net-SNMP, Jagex, College Board, pCloud Pass, SAP, NFS2ROOT, Xen Orchestra (KEV 2026-11-25), `@waline/client`. **Offensive-use reports, no installable artifact:** the Hermes agent report on epyhia.com, The Register's six-minute access-key story. **Checked and unchanged:** `mcp-markdownify-server` (npm newest 1.1.0), the easyDNS blog, the Algolia feed for Vast.ai, Defang, Fireworks, OpenRouter and Bitrise. PolinRider's THN article of 2026-11-26 adds nothing to the home file. No rule 1 file was written. **Slop loop:** see the last line. **Open next run:** CVE records for the five LM Studio ids; a merge of OpenHands pull request 6435; a Sipeed reply on PicoClaw; an Ollama statement on the Rapid7 scan; a second source for the checkout scripts; CERT/CC; the vendor blog indexes; the carried items from 2026-11-26.
+
+Slop loop 2026-11-29: no pattern added. Four pairs are in `slop-examples.md`. **Review:** one round, one read-only agent against the live sources. It corrected two issue details credited to the CNA record, a finding count written as a server count, "had no" for "could not find", an unsupported "outside contributor", and an affected range ZDI does not state.
+
 ## 2026-11-28
 
 ```yaml

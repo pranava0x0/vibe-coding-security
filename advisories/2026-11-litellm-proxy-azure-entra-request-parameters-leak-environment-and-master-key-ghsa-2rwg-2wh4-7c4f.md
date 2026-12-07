@@ -2,7 +2,7 @@
 id: 2026-11-litellm-proxy-azure-entra-request-parameters-leak-environment-and-master-key-ghsa-2rwg-2wh4-7c4f
 title: "LiteLLM proxy: an authenticated caller can read server environment values, including the master key, through Azure Entra request parameters (GHSA-2rwg-2wh4-7c4f); fixed 1.109.1"
 date_disclosed: 2026-11-12
-last_updated: 2026-11-14
+last_updated: 2026-12-07
 severity: high
 status: patched
 ecosystems: [pypi, python, litellm, llm-gateway, azure]
@@ -46,6 +46,10 @@ No CVE exists, so a scanner keyed on CVE ids will not flag this.
 
 - Keep the proxy's environment small. A key the proxy does not hold cannot leak from it.
 - See [prevention/credential-hygiene.md](../prevention/credential-hygiene.md).
+
+## Update 2026-12-07: CVE-2026-145671
+
+VulnCheck published [CVE-2026-145671](https://cveawg.mitre.org/api/cve/CVE-2026-145671) for this advisory on 2026-12-06 and scores it 8.3 on CVSS 4.0 and 7.7 on CVSS 3.1. The record's fixed versions are 1.106.9, 1.108.6, 1.109.1 and 1.110.0-rc.2. PyPI shows the first three uploaded on 2026-11-12 and has no `1.110.0rc2`. The same day's five other LiteLLM ids are in the [2026-12-07 batch file](2026-12-agent-and-stack-cve-records-december-5-7-litellm-six-ids-pydantic-ai-nbconvert-undici-vue-i18n-submarine.md).
 
 ## Sources
 
