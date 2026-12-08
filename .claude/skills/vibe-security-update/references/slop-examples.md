@@ -4,6 +4,28 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-08 (sweep self-review)
+
+**Count made by eye** (Lightdash advisory, Prevention)
+- Before: "Eight of the ten rows on page 1 of this tab were dated between 2026-11-17 and 2026-11-23."
+- After: "Nine of the ten rows"
+- Why: five rows are dated 2026-11-23, two 2026-11-20 and two 2026-11-17. Count the saved rows in code.
+
+**Read time written from memory** (Lightdash and Latitude.sh, Sources)
+- Before: "read as JSON on 2026-12-08 at 15:40 UTC"
+- After: "read as JSON on 2026-12-08"
+- Why: the clock was not checked at the fetch. No regex matches this shape.
+
+**Literal no fetched page showed** (Cursor, Am I affected?)
+- Before: "Check the version under Cursor's About dialog." / "from a `.vsix` file, a link, or a registry other than Cursor's marketplace"
+- After: "Check the installed Cursor version." / "from outside Cursor's marketplace. An extension file someone sent you is one such case."
+- Why: the advisory names no menu and no file type.
+
+**Inference written as the record's condition** (batch file, Dify)
+- Before: "a self-hosted instance at 1.18.0 or below whose sandbox service is reachable from other hosts"
+- After: "a self-hosted instance at 1.18.0 or below is inside the record's range"
+- Why: neither the record nor the ZDI page states a reachability condition.
+
 ## 2026-12-07 (sweep review)
 
 **One firm's finding credited to two** (HashiCorp TL;DR and alert)

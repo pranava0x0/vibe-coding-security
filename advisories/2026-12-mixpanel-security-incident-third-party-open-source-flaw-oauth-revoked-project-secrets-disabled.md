@@ -2,7 +2,7 @@
 id: 2026-12-mixpanel-security-incident-third-party-open-source-flaw-oauth-revoked-project-secrets-disabled
 title: "Mixpanel security incident: a subset of customers affected through a flaw in third-party open-source software; OAuth access revoked, project-secret API auth disabled"
 date_disclosed: 2026-12-04
-last_updated: 2026-12-05
+last_updated: 2026-12-08
 severity: medium
 status: active
 ecosystems: [mixpanel, analytics, saas]
@@ -12,7 +12,7 @@ tags: [breach, analytics, saas, oauth-revocation, api-secret, third-party-softwa
 
 ## TL;DR
 
-[Mixpanel's trust center](https://trust.mixpanel.com) posted a Security Update on 2026-12-04. It says an incident affecting a subset of customers began in the week of the post through a vulnerability in third-party open-source software used by its web application. Mixpanel signed out all users, revoked OAuth access for connected apps and turned off project API secret authentication for the export and query APIs. Export and query integrations that use a project secret now need a service account. The investigation is ongoing.
+[Mixpanel's trust center](https://trust.mixpanel.com) posted a Security Update on 2026-12-04. It says an incident affecting a subset of customers came through a vulnerability in third-party open-source software used by its web application. [SecurityWeek](https://www.securityweek.com/mixpanel-resets-credentials-in-response-to-cyberattack/) dates the first exploitation to 2026-11-26. Mixpanel signed out all users, revoked OAuth access for connected apps and turned off project API secret authentication for the export and query APIs. Export and query integrations that use a project secret now need a service account. The investigation is ongoing.
 
 ## What happened
 
@@ -45,8 +45,25 @@ A [Hacker News submission](https://news.ycombinator.com/item?id=50770491) of 202
 - Use service accounts with the narrowest role for analytics exports. See [credential hygiene](../prevention/credential-hygiene.md).
 - Keep a list of the OAuth apps connected to each SaaS account, so a mass revocation is a list to work through.
 
+## Update 2026-12-08: SecurityWeek prints the dates
+
+[SecurityWeek](https://www.securityweek.com/mixpanel-resets-credentials-in-response-to-cyberattack/) reported on 2026-12-07, from Mixpanel's updates, a timeline this file did not have:
+
+| Date | Event, per SecurityWeek's account of Mixpanel's updates |
+|---|---|
+| 2026-11-26 | A threat actor started exploiting a media upload endpoint. |
+| 2026-11-30 | Mixpanel identified the activity and blocked the attacker's address. |
+| 2026-12-01 | Mixpanel fixed the flaw and brought in outside investigators. It has seen no related unauthorized activity since. |
+| 2026-12-04 | Authentication issues from the credential reset were resolved, and email notifications began. |
+| 2026-12-05 | Mixpanel noted that only a subset of customers was impacted. |
+
+SecurityWeek quotes Mixpanel's status page: "Previous API secrets, GDPR tokens/OAuth tokens, and service accounts will not be restored. Requests that use the old credentials will continue to fail".
+
+SecurityWeek writes that Mixpanel has not shared the number of impacted customers and "did not say if any customer data was compromised". The outlet asked Mixpanel and printed no reply. The status stays `active` and the severity `medium`.
+
 ## Sources
 
+- [SecurityWeek: Mixpanel Resets Credentials in Response to Cyberattack](https://www.securityweek.com/mixpanel-resets-credentials-in-response-to-cyberattack/), 2026-12-07. The dates in the 2026-12-08 update.
 - [Mixpanel Trust Center](https://trust.mixpanel.com), Security Update dated 2026-12-04, read 2026-12-05 through a summarizing fetch, twice.
 - [Hacker News item 50770491](https://news.ycombinator.com/item?id=50770491), 2026-12-05. Not opened: the Reddit post it links.
 - Single source for the incident: the vendor.

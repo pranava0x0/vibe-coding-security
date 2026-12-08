@@ -1,18 +1,18 @@
 ---
 id: 2026-12-hashicorp-ci-bot-accounts-secrets-taken-12-repositories-release-signing-credentials-pin-versions
-title: "HashiCorp CI: two bot accounts pushed code to 12 repositories on 2026-12-05 and CI secrets left, per Aikido and SafeDep; pin versions"
+title: "HashiCorp CI breach (HCSEC-2026-64): signing and release credentials under investigation, new releases restricted; pin versions and pause automated upgrades"
 date_disclosed: 2026-12-07
-last_updated: 2026-12-07
+last_updated: 2026-12-08
 severity: high
 status: active
 ecosystems: [terraform, vault, packer, consul, github-actions]
 tools_affected: ["Terraform providers for AWS, Google, Azure and HCP", "Vault", "Packer", "Consul", "install instructions on developer.hashicorp.com", "coding agents and CI jobs that run `terraform init -upgrade` or pull `latest` images"]
-tags: [supply-chain, ci-cd, github-actions, signing-keys, vendor-breach, no-vendor-statement]
+tags: [supply-chain, ci-cd, github-actions, signing-keys, vendor-breach, vendor-bulletin]
 ---
 
 ## TL;DR
 
-[Aikido](https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk) reports that two HashiCorp bot accounts pushed branches to 12 HashiCorp repositories on 2026-12-05, and that CI credentials left at least six of them. Aikido says the credentials appear to include release keys and signing-service credentials. Aikido found no malicious code on a default branch or in a release at the time of writing. [SafeDep](https://safedep.io/blog/hashicorp-ci-bot-secret-theft) says no default branch changed. No HashiCorp statement was found on 2026-12-07. Pin the versions you run now and hold upgrades of the affected projects.
+[HashiCorp bulletin HCSEC-2026-64](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844), dated 2026-12-07, says it identified potentially malicious activity in its CI systems on 2026-12-05. It is assessing unauthorized access to credentials used to build, sign and distribute its software. HashiCorp says it has "not identified evidence that published community or enterprise releases of HashiCorp products have been compromised". It is restricting new releases. Pin Terraform providers with lock files and pause automated upgrades of HashiCorp software, as the bulletin asks.
 
 ## What happened
 
@@ -31,7 +31,7 @@ Aikido says the credentials "appear to include" HashiCorp's release keys, creden
 
 Neither post says how the two accounts were taken over. Neither links the event to another campaign.
 
-HashiCorp's [security bulletin category](https://discuss.hashicorp.com/c/security/52) showed HCSEC-2026-63, dated 2026-12-02, as its newest topic when read on 2026-12-07. No HashiCorp or IBM statement about this event was found.
+HashiCorp's [security bulletin category](https://discuss.hashicorp.com/c/security/52) showed HCSEC-2026-63, dated 2026-12-02, as its newest topic when first read on 2026-12-07. The bulletin for this event was posted at 18:51 UTC that day and is in the update below.
 
 ## Am I affected?
 
@@ -41,7 +41,7 @@ HashiCorp's [security bulletin category](https://discuss.hashicorp.com/c/securit
 
 ## If you are affected
 
-Aikido's steps, until HashiCorp confirms the credentials are rotated:
+HashiCorp's four precautions are in the 2026-12-08 update below. Aikido's steps, until HashiCorp confirms the credentials are rotated:
 
 1. Pin exact versions of the affected providers, and of Vault and Consul, and commit `.terraform.lock.hcl`.
 2. Hold automatic upgrades for these projects. Aikido names Dependabot, Renovate, `terraform init -upgrade` and image tags such as `latest`.
@@ -50,17 +50,50 @@ Aikido's steps, until HashiCorp confirms the credentials are rotated:
 5. Check published checksums before installing, and use only packages published before 2026-12-05.
 6. Do not copy install commands or download links from the developer site without checking them against another source.
 
-As this file's suggestion, tell coding agents that manage infrastructure not to upgrade these providers or binaries until a HashiCorp statement exists.
+As this file's suggestion, tell coding agents that manage infrastructure not to upgrade these providers or binaries until HashiCorp says the signing credentials are rotated.
 
 ## Prevention
 
 - SafeDep's controls for maintainers: keep release secrets in environments with deployment-branch rules, require approval for workflow runs triggered by bot accounts, and give bots short-lived tokens with the least access they need.
 - See [CI/CD hardening](../prevention/ci-cd-hardening.md) and [supply-chain attack surface](../prevention/supply-chain-attack-surface.md).
 
+## Update 2026-12-08: HashiCorp bulletin HCSEC-2026-64
+
+HashiCorp posted [HCSEC-2026-64](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844) on 2026-12-07 at 18:51 UTC. The topic held one post when read on 2026-12-08.
+
+| Point | HashiCorp's bulletin |
+|---|---|
+| Detection | "On December 5, 2026, HashiCorp identified potentially malicious activity involving our continuous integration (CI) systems." |
+| Scope under investigation | "potential unauthorized access to credentials used in our software build, signing, and distribution processes, as well as any potential impact on published software releases" |
+| Releases | "we have not identified evidence that published community or enterprise releases of HashiCorp products have been compromised" |
+| Vendor action | restrictions on new software releases while it completes validation and credential remediation |
+
+The bulletin's recommended precautions:
+
+1. Review activity logs for suspicious or unauthorized activity, including activity tied to the indicators the bulletin lists.
+2. Pin Terraform dependencies with dependency lock files.
+3. Use official distribution channels for Terraform providers, including the Terraform Registry.
+4. Temporarily avoid automated upgrades of Terraform, providers and other HashiCorp software while it rotates potentially affected signing credentials.
+
+The bulletin lists three addresses and two domains as indicators. This file does not reproduce them. Take them from the bulletin.
+
+The bulletin does not say which credentials left, whether any was used, or how the accounts were taken over. It does not say the signing credentials have been rotated.
+
+[SecurityWeek](https://www.securityweek.com/hashicorp-restricts-software-releases-following-cyberattack/) and [The Hacker News](https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html) add findings from a third firm, StepSecurity, whose post was not opened for this file. Per The Hacker News, StepSecurity checked 30 HashiCorp GitHub Actions repositories and found no tag pushes, tag moves or new releases. Per SecurityWeek, StepSecurity had observed no new release from the affected projects as of 2026-12-08. The Hacker News also reports that one attack wave referenced a branch in the private `vault-enterprise` repository and that public records cannot show whether anything was pushed there.
+
+The Hacker News writes that every credential in the researchers' lists belongs to HashiCorp's own CI environment and that nothing in the public findings involves secrets customers keep in their own Vault servers.
+
+The status stays `active`. The vendor's investigation is open and no source says the signing credentials are rotated.
+
 ## Sources
 
 - [Aikido: Stolen HashiCorp release keys put Terraform and Vault users at risk](https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk), 2026-12-07. Accounts, repositories, credential list and user steps.
 - [SafeDep: Two HashiCorp Bots Pushed Secret-Stealing Code to 12 Repositories](https://safedep.io/blog/hashicorp-ci-bot-secret-theft), 2026-12-07. Times, counts and maintainer controls. It credits Aikido with the first report and bases its counts on run logs.
-- [HashiCorp security bulletins](https://discuss.hashicorp.com/c/security/52), read 2026-12-07. No topic about this event.
+- [HashiCorp HCSEC-2026-64](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844), 2026-12-07, read as JSON on 2026-12-08.
+- [HashiCorp security bulletins](https://discuss.hashicorp.com/c/security/52), read 2026-12-07 before the bulletin was posted, and again on 2026-12-08.
+- [SecurityWeek: HashiCorp Restricts Software Releases Following Cyberattack](https://www.securityweek.com/hashicorp-restricts-software-releases-following-cyberattack/), 2026-12-08.
+- [The Hacker News: HashiCorp Urges Users to Pause Automated Terraform and Vault Upgrades After CI Attack](https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html), 2026-12-08.
+- [Hacker News item 50807594](https://news.ycombinator.com/item?id=50807594), 2026-12-08, 422 points.
+- Not opened: the StepSecurity post.
 - [Hacker News item 50793412](https://news.ycombinator.com/item?id=50793412), 2026-12-07, 9 points.
 - `status.hashicorp.com/history.json` returned 404. The HashiCorp blog was not opened.
