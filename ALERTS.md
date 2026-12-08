@@ -2,14 +2,30 @@
 
 > Single scannable feed. Latest on top. Each entry links to a full advisory.
 >
-> **Last refreshed:** 2026-12-07. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
+> **Last refreshed:** 2026-12-08. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
 
 ---
 
 ## 🔴 ACTIVE — react now
 
-### 2026-12-07 — **HashiCorp CI: two bot accounts pushed code to 12 repositories on 2026-12-05 and CI secrets left, per Aikido and SafeDep; pin versions**
-[Aikido](https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk) reports CI credentials, apparently including release signing keys, left at least six HashiCorp repositories on 2026-12-05. Aikido found no malicious code in a release at the time of writing, and no HashiCorp statement was found. Pin Terraform provider, Vault and Consul versions and hold upgrades.
+### 2026-12-07 — **Lightdash Cloud breach identified on 2026-12-06: cached query results of some customers read; tokens expired, rotate warehouse credentials**
+[Lightdash](https://status.lightdash.com/incidents/mc8958y1wjmm) says an attacker read cached query results from some Cloud customers and found no evidence its secret storage was reached. All sessions and tokens were expired. Recreate tokens, rotate warehouse credentials, and upgrade self-hosted instances to 3.547.5 or later.
+→ [advisories/2026-12-lightdash-cloud-security-incident-cached-query-results-read-tokens-expired-rotate-warehouse-credentials.md](advisories/2026-12-lightdash-cloud-security-incident-cached-query-results-read-tokens-expired-rotate-warehouse-credentials.md)
+
+### 2026-12-07 — **Latitude.sh security incident: virtual machines suspended and API offline since 2026-12-07; change root passwords, review SSH keys, rotate secrets**
+[Latitude.sh](https://status.latitude.sh/) suspended virtual machine access and took its API offline while forensic investigations continue. It has not stated a cause. It asks all customers to change root passwords, review SSH keys and rotate secrets kept on servers.
+→ [advisories/2026-12-latitude-sh-security-incident-virtual-machines-suspended-rotate-root-passwords-ssh-keys-secrets.md](advisories/2026-12-latitude-sh-security-incident-virtual-machines-suspended-rotate-root-passwords-ssh-keys-secrets.md)
+
+### 2026-12-07 — **MLflow: eight ZDI advisories on code execution when loading a model; 3.18.0 adds a refusal setting that is off by default**
+[ZDI](https://www.zerodayinitiative.com/advisories/ZDI-26-1201/) published eight advisories, each 7.8, on code that runs when MLflow loads a crafted model. Upgrading to 3.18.0 alone changes nothing. Set `MLFLOW_ALLOW_MODEL_CODE_EXECUTION=false` where untrusted models are loaded.
+→ [advisories/2026-12-mlflow-eight-zdi-advisories-model-loading-code-execution-opt-in-setting-in-3-18-0.md](advisories/2026-12-mlflow-eight-zdi-advisories-model-loading-code-execution-opt-in-setting-in-3-18-0.md)
+
+### 2026-12-07 — **Agent and stack records read on 2026-12-08: RAGFlow and Dify ZDI pages, Nextcloud MCP, LiteLLM, Repowise, LLM Council, PDM, unzipper, Microsoft Copilot**
+[ZDI-26-1199](https://www.zerodayinitiative.com/advisories/ZDI-26-1199/) covers code execution as root in RAGFlow by an authenticated user, with no fixed version named. Repowise 0.63.0 has no fix for a provider-key disclosure. Upgrade Nextcloud MCP Server, LLM Council, LiteLLM, PDM and unzipper.
+→ [advisories/2026-12-agent-and-stack-records-december-7-8-ragflow-zdi-dify-sandbox-nextcloud-mcp-litellm-repowise-pdm-unzipper.md](advisories/2026-12-agent-and-stack-records-december-7-8-ragflow-zdi-dify-sandbox-nextcloud-mcp-litellm-repowise-pdm-unzipper.md)
+
+### 2026-12-07 — **HashiCorp CI breach (HCSEC-2026-64): signing and release credentials under investigation, new releases restricted; pin versions and pause automated upgrades**
+[HashiCorp](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844) says it identified potentially malicious activity in its CI on 2026-12-05 and is assessing potential access to build and signing credentials. It has found no evidence of a compromised release. Pin Terraform providers with lock files and pause automated upgrades.
 → [advisories/2026-12-hashicorp-ci-bot-accounts-secrets-taken-12-repositories-release-signing-credentials-pin-versions.md](advisories/2026-12-hashicorp-ci-bot-accounts-secrets-taken-12-repositories-release-signing-credentials-pin-versions.md)
 
 ### 2026-12-06 — **Fake MIT free AI API repository and Blender MCP add-on lures on GitHub: remove the provider entry and rotate credentials**
@@ -40,6 +56,10 @@ The [reference MCP servers tab](https://github.com/modelcontextprotocol/servers/
 An email relayed on [Hacker News](https://news.ycombinator.com/item?id=50770897) says OpenHands detected unauthorized access to OpenHands Cloud on 2026-12-03 and that the attacker searched agent traces for tokens. No vendor page was found. Rotate secrets, MCP variables and LLM keys connected to OpenHands Cloud.
 → [advisories/2026-12-openhands-cloud-unauthorized-access-agent-traces-searched-for-tokens-rotate-keys.md](advisories/2026-12-openhands-cloud-unauthorized-access-agent-traces-searched-for-tokens-rotate-keys.md)
 
+### 2026-12-04 — **Cursor Desktop: extension signature verification not consistently enforced for sideloaded extensions (GHSA-9c7f-cw7v-hw39); fixed in 3.32.25**
+[Cursor](https://github.com/cursor/cursor/security/advisories/GHSA-9c7f-cw7v-hw39) says versions below 3.32.25 did not consistently enforce extension signature verification, when enabled, for extensions from outside its marketplace. Such an extension could run code with the user's privileges. Update to 3.32.25 or later.
+→ [advisories/2026-12-cursor-desktop-extension-signature-verification-bypass-ghsa-9c7f-cw7v-hw39-fixed-3-32-25.md](advisories/2026-12-cursor-desktop-extension-signature-verification-bypass-ghsa-9c7f-cw7v-hw39-fixed-3-32-25.md)
+
 ### 2026-12-04 — **Pipedream breach: API keys of customers' end users compromised, service disabled; Perplexity Computer turned off its Pipedream connectors**
 [Pipedream](https://status.pipedream.com/incidents/b0z0nrj3gdk9) says API keys of some customers' end users were compromised and has disabled its service. Perplexity turned off the Pipedream-powered connectors in Perplexity Computer. Rotate every static API key stored in Pipedream or connected through those connectors.
 → [advisories/2026-12-pipedream-breach-end-user-api-keys-compromised-service-disabled-perplexity-computer-connectors.md](advisories/2026-12-pipedream-breach-end-user-api-keys-compromised-service-disabled-perplexity-computer-connectors.md)
@@ -52,8 +72,8 @@ PraisonAI servers before `praisonai` 4.8.0 may bind all interfaces or accept req
 A crafted Table Editor link runs SQL on the project database when a member opens it in Supabase Studio before image 2026.06.01-sha-a4334a2, per [CVE-2026-144665](https://cveawg.mitre.org/api/cve/CVE-2026-144665). Self-hosted stacks should pull a Studio image tagged 2026.06.01 or later.
 → [advisories/2026-12-supabase-studio-table-editor-link-sql-injection-cve-2026-144665-self-hosted-image.md](advisories/2026-12-supabase-studio-table-editor-link-sql-injection-cve-2026-144665-self-hosted-image.md)
 
-### 2026-12-04 — **Mixpanel security incident: a subset of customers affected through a flaw in third-party open-source software; OAuth access revoked, project-secret API auth disabled**
-[Mixpanel](https://trust.mixpanel.com) says an incident reached a subset of customers through a flaw in third-party open-source software. It signed out all users, revoked OAuth access and disabled project API secrets on the export and query APIs. Export and query integrations need a service account.
+### 2026-12-04 — **Mixpanel security incident: a subset of customers affected through a flaw in third-party open-source software; API secrets, service accounts and OAuth access revoked**
+[Mixpanel](https://trust.mixpanel.com) says an incident reached a subset of customers through a flaw in third-party open-source software. It signed out all users and revoked OAuth access, pre-incident API secrets and service account credentials. Create new credentials and update integrations.
 → [advisories/2026-12-mixpanel-security-incident-third-party-open-source-flaw-oauth-revoked-project-secrets-disabled.md](advisories/2026-12-mixpanel-security-incident-third-party-open-source-flaw-oauth-revoked-project-secrets-disabled.md)
 
 ### 2026-12-03 — **Chrome intends to stop trusting ECDSA P-256 CA keys on 2027-03-15; sites whose certificate chain has one need a new certificate**
@@ -164,6 +184,10 @@ On Windows, `cross-spawn` before 7.1.0 and 6.0.7 lets a crafted argument to a ba
 `mcp-server-git` below 2026.11.27 runs programs named in a repository's `.git/config` through the Git LFS filter, per [GHSA-6663-fm5v-gqm5](https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-6663-fm5v-gqm5). It needs Git LFS and a repository received with its `.git` directory. Upgrade to 2026.11.27.
 → [advisories/2026-11-reference-mcp-servers-november-27-eight-advisories-mcp-server-git-lfs-filter-fixed-2026-11-27.md](advisories/2026-11-reference-mcp-servers-november-27-eight-advisories-mcp-server-git-lfs-filter-fixed-2026-11-27.md)
 
+### 2026-11-26 — **TrojanPony fake coding-agent skills and plugins on GitHub and skills.sh: remove them and rotate GitHub tokens**
+[AIR Research](https://www.air.security/blog-posts/trojanpony) lists fake "improved" coding-agent skills from the deleted GitHub account `0xwilliamortiz`, with 413 forks still public. Remove any listed skill. If one ran on Windows, reimage the machine and rotate its credentials, starting with GitHub tokens.
+→ [advisories/2026-11-trojanpony-fake-coding-agent-skill-forks-github-skills-sh-remove-and-rotate.md](advisories/2026-11-trojanpony-fake-coding-agent-skill-forks-github-skills-sh-remove-and-rotate.md)
+
 ### 2026-11-26 — **Apache Airflow: text passed to @task.llm, @task.agent, @task.bash and similar decorators runs commands on the worker (CVE-2026-120353); fixed in four provider releases**
 Four Airflow providers rendered Jinja twice in TaskFlow decorators, so run conf or text given to `@task.llm` or `@task.bash` could run commands on the worker, per [CVE-2026-120353](https://cveawg.mitre.org/api/cve/CVE-2026-120353). Upgrade the standard, cncf-kubernetes, common-sql and common-ai providers.
 → [advisories/2026-11-apache-airflow-taskflow-llm-agent-decorators-jinja-double-render-worker-code-execution-cve-2026-120353.md](advisories/2026-11-apache-airflow-taskflow-llm-agent-decorators-jinja-double-render-worker-code-execution-cve-2026-120353.md)
@@ -195,6 +219,10 @@ Anyone who reaches port 9091 on a Milvus MixCoord or standalone process can swit
 ### 2026-11-24 — **LM Studio before 0.4.16: five Pwn2Own flaws including unauthenticated code execution through MCP tool schemas (ZDI-26-1121, CVSS 9.8); fixed 2026-06-08**
 LM Studio before 0.4.16 lets a remote attacker run code through MCP tool schemas with no authentication, per [ZDI-26-1121](https://www.zerodayinitiative.com/advisories/ZDI-26-1121/). ZDI published five LM Studio advisories on 2026-11-24. Update to the current release.
 → [advisories/2026-11-lm-studio-pwn2own-five-zdi-advisories-mcp-tool-schema-rce-cve-2026-133995-fixed-0-4-16.md](advisories/2026-11-lm-studio-pwn2own-five-zdi-advisories-mcp-tool-schema-rce-cve-2026-133995-fixed-0-4-16.md)
+
+### 2026-11-23 — **Lightdash self-hosted: unauthenticated code execution through request logging (GHSA-x9v4-5wxh-c3w7), exploited; fixed in 3.327.2**
+[Lightdash](https://github.com/lightdash/lightdash/security/advisories/GHSA-x9v4-5wxh-c3w7) says an unauthenticated request can run code in self-hosted Lightdash 1.92.0 to below 3.327.2, and that unpatched instances are being exploited. Upgrade, and search request logs for `{{`.
+→ [advisories/2026-11-lightdash-unauthenticated-rce-request-logging-ghsa-x9v4-5wxh-c3w7-exploited-fixed-3-327-2.md](advisories/2026-11-lightdash-unauthenticated-rce-request-logging-ghsa-x9v4-5wxh-c3w7-exploited-fixed-3-327-2.md)
 
 ### 2026-11-23 — **Acquia security incident: environment variables, Pipelines secrets and Code Studio CI/CD variables may have been copied; rotate them**
 Intruders may have copied environment variables and other configuration from Acquia customer environments, per [Acquia](https://docs.acquia.com/resources/help/102016-customer-actions-november-2026-security-incident). Malicious activity began on 2026-11-19. Delete and reissue every credential stored in Acquia environments, Pipelines and Code Studio.
@@ -232,8 +260,8 @@ Two [VulnCheck records](https://cveawg.mitre.org/api/cve/CVE-2026-136453) say cr
 [Todoist says](https://www.todoist.com/help/todoist/get-started/security-incident-in-november-2026-cG0EIACNU) an attacker reached production on 2026-11-23, took legacy password hashes for about 6% of users, and for small groups took API tokens and searched tasks for credentials. If Todoist emailed you, replace your API token and every secret stored in Todoist.
 → [advisories/2026-11-todoist-production-breach-api-tokens-credentials-in-tasks-outlook-add-in.md](advisories/2026-11-todoist-production-breach-api-tokens-credentials-in-tasks-outlook-add-in.md)
 
-### 2026-11-24 — **Hex.pm: attacker ran commands on the registry's web servers on 2026-11-23 (CVE-2026-129514); no package changes found; change password, reset 2FA**
-[Hex.pm says](https://hex.pm/blog/security-incident-on-hexpm) an attacker ran commands on its web servers on 2026-11-23 and may have read password hashes and 2FA secrets. It found no changed packages. Change your password, reset 2FA, and fetch only from repo.hex.pm.
+### 2026-11-24 — **Hex.pm: a researcher's AI agent ran commands on the registry's web servers on 2026-11-23 (CVE-2026-129514); change password, reset 2FA, update Hex**
+[Hex.pm says](https://hex.pm/blog/security-incident-follow-up) the commands run on its web servers on 2026-11-23 came from a security researcher's AI agent, and it found no command that touched user data. Change your password and reset 2FA if you have not. Update Hex to 2.8.0.
 → [advisories/2026-11-hex-pm-registry-web-servers-command-execution-cve-2026-129514-change-password-reset-2fa.md](advisories/2026-11-hex-pm-registry-web-servers-command-execution-cve-2026-129514-change-password-reset-2fa.md)
 
 ### 2026-11-23 — **Pomerium 0.30.0 to below 0.34.0: MCP token endpoint skips the secret check for client_secret_basic clients (CVE-2026-135300); fixed in 0.34.0**
