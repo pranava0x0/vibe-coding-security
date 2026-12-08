@@ -26,7 +26,7 @@ All times are UTC and come from the incident's updates in the status page JSON, 
 | 2026-12-08 01:16 | All customers are asked to take four precautionary measures. |
 | 2026-12-08 10:17 | Forensic investigations continue with an external cybersecurity firm. Work continues to restore virtual machines, API and control plane access. |
 
-None of the five updates uses the word "security". The 10:17 update names the forensic investigations and the outside firm.
+None of the five updates calls the event a security incident. The 10:17 update names "forensic investigations" and an "external cybersecurity firm".
 
 [The Hacker News](https://thehackernews.com/2026/12/cloud-infra-provider-latitude-shuts.html) reports that the parent company, Megaport, halted trading in its shares on 2026-12-08 "pending an announcement by Megaport in relation to a security incident". The outlet says the notice does not name Latitude.sh and that Reuters connected the two. The outlet also reports that Fly.io, which rents bare metal servers from Latitude.sh, is checking those machines and has "not confirmed any impact on Fly.io hosts or customer workloads".
 

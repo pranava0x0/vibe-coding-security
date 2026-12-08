@@ -37,7 +37,7 @@ The LiteLLM advisory was read through a summarizing fetch. It says requests that
 ## Am I affected?
 
 - RAGFlow: any instance where users you do not trust can register or sign in. The second CNA record says any normal user can register.
-- Dify: a self-hosted instance at 1.18.0 or below is inside the record's range.
+- Dify: a self-hosted instance at 1.18.0 or below, or at 2.0.0-beta.2 or below on that line, is inside the record's range.
 - Repowise: every release from 0.57.0, when tokens are issued to people who should not see the operator's provider keys.
 - LiteLLM: `pip show litellm`. From 1.87.0 to below 1.108.25, or from 1.109.0 to below 1.112.2, with `/v1beta/agents` reachable by key holders you do not trust. The advisory also lists 1.113.0.dev1 to below 1.113.0rc2.
 - Nextcloud MCP Server below 0.126.4 with its management API reachable.

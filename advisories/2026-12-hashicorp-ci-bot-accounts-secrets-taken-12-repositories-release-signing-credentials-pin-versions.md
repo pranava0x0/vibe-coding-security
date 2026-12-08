@@ -12,7 +12,7 @@ tags: [supply-chain, ci-cd, github-actions, signing-keys, vendor-breach, vendor-
 
 ## TL;DR
 
-[HashiCorp bulletin HCSEC-2026-64](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844), dated 2026-12-07, says it identified potentially malicious activity in its CI systems on 2026-12-05. It is assessing unauthorized access to credentials used to build, sign and distribute its software. HashiCorp says it has "not identified evidence that published community or enterprise releases of HashiCorp products have been compromised". It is restricting new releases. Pin Terraform providers with lock files and pause automated upgrades of HashiCorp software, as the bulletin asks.
+[HashiCorp bulletin HCSEC-2026-64](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844), dated 2026-12-07, says it identified potentially malicious activity in its CI systems on 2026-12-05. It is assessing potential unauthorized access to credentials used to build, sign and distribute its software. HashiCorp says it has "not identified evidence that published community or enterprise releases of HashiCorp products have been compromised". It is restricting new releases. Pin Terraform providers with lock files and pause automated upgrades of HashiCorp software, as the bulletin asks.
 
 ## What happened
 
@@ -79,7 +79,7 @@ The bulletin lists three addresses and two domains as indicators. This file does
 
 The bulletin does not say which credentials left, whether any was used, or how the accounts were taken over. It does not say the signing credentials have been rotated.
 
-[SecurityWeek](https://www.securityweek.com/hashicorp-restricts-software-releases-following-cyberattack/) and [The Hacker News](https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html) add findings from a third firm, StepSecurity, whose post was not opened for this file. Per The Hacker News, StepSecurity checked 30 HashiCorp GitHub Actions repositories and found no tag pushes, tag moves or new releases. Per SecurityWeek, StepSecurity had observed no new release from the affected projects as of 2026-12-08. The Hacker News also reports that one attack wave referenced a branch in the private `vault-enterprise` repository and that public records cannot show whether anything was pushed there.
+[SecurityWeek](https://www.securityweek.com/hashicorp-restricts-software-releases-following-cyberattack/) and [The Hacker News](https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html) add findings from a third firm, StepSecurity, whose post was not opened for this file. Per The Hacker News, StepSecurity checked 30 HashiCorp GitHub Actions repositories and found no tag pushes, tag moves or new releases. Per SecurityWeek, StepSecurity had observed no new release from the affected projects as of 2026-12-08. The Hacker News also reports that one attack wave referenced a branch in the private `vault-enterprise` repository, that the run failed instantly, and that public records cannot show whether anything was pushed there.
 
 The Hacker News writes that every credential in the researchers' lists belongs to HashiCorp's own CI environment and that nothing in the public findings involves secrets customers keep in their own Vault servers.
 
@@ -93,7 +93,7 @@ The status stays `active`. The vendor's investigation is open and no source says
 - [HashiCorp security bulletins](https://discuss.hashicorp.com/c/security/52), read 2026-12-07 before the bulletin was posted, and again on 2026-12-08.
 - [SecurityWeek: HashiCorp Restricts Software Releases Following Cyberattack](https://www.securityweek.com/hashicorp-restricts-software-releases-following-cyberattack/), 2026-12-08.
 - [The Hacker News: HashiCorp Urges Users to Pause Automated Terraform and Vault Upgrades After CI Attack](https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html), 2026-12-08.
-- [Hacker News item 50807594](https://news.ycombinator.com/item?id=50807594), 2026-12-08, 422 points.
+- [Hacker News item 50807594](https://news.ycombinator.com/item?id=50807594), 2026-12-08, 422 points when first read.
 - Not opened: the StepSecurity post.
 - [Hacker News item 50793412](https://news.ycombinator.com/item?id=50793412), 2026-12-07, 9 points.
 - `status.hashicorp.com/history.json` returned 404. The HashiCorp blog was not opened.

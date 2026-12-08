@@ -12,7 +12,7 @@ tags: [mlflow, model-loading, code-execution, zdi, opt-in-fix, untrusted-model, 
 
 ## TL;DR
 
-[ZDI published eight MLflow advisories](https://www.zerodayinitiative.com/advisories/ZDI-26-1201/) on 2026-12-07, ZDI-26-1201 to ZDI-26-1208, each scored 7.8. Each says loading a crafted model can run code in the loading process. The mitigation text on the pages reads says to upgrade to MLflow 3.18.0 and set `MLFLOW_ALLOW_MODEL_CODE_EXECUTION=false`. [MLflow's documentation](https://mlflow.org/docs/latest/ml/tracking/pickle-free-models/) says "The default is true for backward compatibility", so upgrading alone changes nothing. Load only models from sources you trust.
+[ZDI published eight MLflow advisories](https://www.zerodayinitiative.com/advisories/ZDI-26-1201/) on 2026-12-07, ZDI-26-1201 to ZDI-26-1208, each scored 7.8. Each says loading a crafted model can run code in the loading process. The mitigation text on the pages says to upgrade to MLflow 3.18.0 and set `MLFLOW_ALLOW_MODEL_CODE_EXECUTION=false`. [MLflow's documentation](https://mlflow.org/docs/latest/ml/tracking/pickle-free-models/) says "The default is true for backward compatibility", so upgrading alone changes nothing. Load only models from sources you trust.
 
 ## What happened
 
@@ -29,9 +29,9 @@ The index row for each advisory was read on 2026-12-08. All eight pages were fet
 | ZDI-26-1207 | CVE-2026-134003 | XGBoost `model_class` | 27000 | 2026-03-30 |
 | ZDI-26-1208 | CVE-2026-134004 | PyTorch `pickle_module_info` | 26863 | 2026-03-30 |
 
-Every row scores 7.8 with the vector `AV:L/AC:L/PR:N/UI:R`. Each page says the target "must open a malicious file". ZDI credits Mat Powell of its own team on five pages and Bongeun Koo on three.
+Every row scores 7.8 with the vector `AV:L/AC:L/PR:N/UI:R`. Each page says the target "must open a malicious file". ZDI credits Mat Powell of its own team on five pages. The other three credit the handle @kiddo_pwn, as Bongeun Koo on one page and Ben Koo on two.
 
-CVE Services returned `CVE_RECORD_DNE` for CVE-2026-133997, CVE-2026-134000 and CVE-2026-134004 on 2026-12-08. The other five ids were not queried. Scanners keyed on CVE records do not flag these yet.
+CVE Services returned `CVE_RECORD_DNE` for CVE-2026-133997, CVE-2026-133998, CVE-2026-134000 and CVE-2026-134004 on 2026-12-08. The other four ids were not queried. Scanners keyed on CVE records do not flag these yet.
 
 ### What 3.18.0 does
 
@@ -46,6 +46,8 @@ MLflow's documentation says `MLFLOW_ALLOW_MODEL_CODE_EXECUTION` "was introduced 
 - a model stored inside a directory on the Python path
 - a Transformers model with a custom architecture or component
 - a LlamaIndex model whose saved Settings name objects such as an LLM or embedding model
+
+The same page says: "In Databricks Runtime and Databricks Model Serving, these checks are skipped". The setting does not protect loads there.
 
 The documentation says the older `MLFLOW_ALLOW_PICKLE_DESERIALIZATION=false` "refuses only pickle and cloudpickle models". The ZDI mitigation text says that setting "does not cover this issue".
 
@@ -76,5 +78,5 @@ The three linked pull requests were not opened.
 - [ZDI published advisories index](https://www.zerodayinitiative.com/advisories/published/), read 2026-12-08, for scores and vectors.
 - [MLflow documentation: pickle-free models](https://mlflow.org/docs/latest/ml/tracking/pickle-free-models/), read 2026-12-08. The setting, its default and what it refuses.
 - PyPI simple index for `mlflow`, read 2026-12-08.
-- `cveawg.mitre.org`, three ids queried on 2026-12-08, all `CVE_RECORD_DNE`.
+- `cveawg.mitre.org`, four ids queried on 2026-12-08, all `CVE_RECORD_DNE`.
 - Earlier MLflow file in this corpus: [the webhook SSRF and authorization batch](2026-08-mlflow-webhook-ssrf-authz-batch.md).

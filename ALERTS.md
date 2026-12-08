@@ -8,12 +8,12 @@
 
 ## 🔴 ACTIVE — react now
 
-### 2026-12-07 — **Lightdash Cloud breach: cached query results of some customers read on 2026-12-06; tokens expired, rotate warehouse credentials**
+### 2026-12-07 — **Lightdash Cloud breach identified on 2026-12-06: cached query results of some customers read; tokens expired, rotate warehouse credentials**
 [Lightdash](https://status.lightdash.com/incidents/mc8958y1wjmm) says an attacker read cached query results from some Cloud customers and found no evidence its secret storage was reached. All sessions and tokens were expired. Recreate tokens, rotate warehouse credentials, and upgrade self-hosted instances to 3.547.5 or later.
 → [advisories/2026-12-lightdash-cloud-security-incident-cached-query-results-read-tokens-expired-rotate-warehouse-credentials.md](advisories/2026-12-lightdash-cloud-security-incident-cached-query-results-read-tokens-expired-rotate-warehouse-credentials.md)
 
 ### 2026-12-07 — **Latitude.sh security incident: virtual machines suspended and API offline since 2026-12-07; change root passwords, review SSH keys, rotate secrets**
-[Latitude.sh](https://status.latitude.sh/) suspended virtual machine access and took its API and Terraform provider offline while forensic investigations continue. It has not stated a cause. It asks all customers to change root passwords, review SSH keys and rotate secrets kept on servers.
+[Latitude.sh](https://status.latitude.sh/) suspended virtual machine access and took its API offline while forensic investigations continue. It has not stated a cause. It asks all customers to change root passwords, review SSH keys and rotate secrets kept on servers.
 → [advisories/2026-12-latitude-sh-security-incident-virtual-machines-suspended-rotate-root-passwords-ssh-keys-secrets.md](advisories/2026-12-latitude-sh-security-incident-virtual-machines-suspended-rotate-root-passwords-ssh-keys-secrets.md)
 
 ### 2026-12-07 — **MLflow: eight ZDI advisories on code execution when loading a model; 3.18.0 adds a refusal setting that is off by default**
@@ -25,7 +25,7 @@
 → [advisories/2026-12-agent-and-stack-records-december-7-8-ragflow-zdi-dify-sandbox-nextcloud-mcp-litellm-repowise-pdm-unzipper.md](advisories/2026-12-agent-and-stack-records-december-7-8-ragflow-zdi-dify-sandbox-nextcloud-mcp-litellm-repowise-pdm-unzipper.md)
 
 ### 2026-12-07 — **HashiCorp CI breach (HCSEC-2026-64): signing and release credentials under investigation, new releases restricted; pin versions and pause automated upgrades**
-[HashiCorp](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844) says it found malicious activity in its CI on 2026-12-05 and is assessing access to build and signing credentials. It has found no evidence of a compromised release. Pin Terraform providers with lock files and pause automated upgrades.
+[HashiCorp](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844) says it identified potentially malicious activity in its CI on 2026-12-05 and is assessing potential access to build and signing credentials. It has found no evidence of a compromised release. Pin Terraform providers with lock files and pause automated upgrades.
 → [advisories/2026-12-hashicorp-ci-bot-accounts-secrets-taken-12-repositories-release-signing-credentials-pin-versions.md](advisories/2026-12-hashicorp-ci-bot-accounts-secrets-taken-12-repositories-release-signing-credentials-pin-versions.md)
 
 ### 2026-12-06 — **Fake MIT free AI API repository and Blender MCP add-on lures on GitHub: remove the provider entry and rotate credentials**
@@ -57,7 +57,7 @@ An email relayed on [Hacker News](https://news.ycombinator.com/item?id=50770897)
 → [advisories/2026-12-openhands-cloud-unauthorized-access-agent-traces-searched-for-tokens-rotate-keys.md](advisories/2026-12-openhands-cloud-unauthorized-access-agent-traces-searched-for-tokens-rotate-keys.md)
 
 ### 2026-12-04 — **Cursor Desktop: extension signature verification not consistently enforced for sideloaded extensions (GHSA-9c7f-cw7v-hw39); fixed in 3.32.25**
-[Cursor](https://github.com/cursor/cursor/security/advisories/GHSA-9c7f-cw7v-hw39) says versions below 3.32.25 did not consistently enforce extension signature verification for extensions from outside its marketplace. Such an extension could run code with the user's privileges. Update to 3.32.25 or later.
+[Cursor](https://github.com/cursor/cursor/security/advisories/GHSA-9c7f-cw7v-hw39) says versions below 3.32.25 did not consistently enforce extension signature verification, when enabled, for extensions from outside its marketplace. Such an extension could run code with the user's privileges. Update to 3.32.25 or later.
 → [advisories/2026-12-cursor-desktop-extension-signature-verification-bypass-ghsa-9c7f-cw7v-hw39-fixed-3-32-25.md](advisories/2026-12-cursor-desktop-extension-signature-verification-bypass-ghsa-9c7f-cw7v-hw39-fixed-3-32-25.md)
 
 ### 2026-12-04 — **Pipedream breach: API keys of customers' end users compromised, service disabled; Perplexity Computer turned off its Pipedream connectors**
@@ -72,8 +72,8 @@ PraisonAI servers before `praisonai` 4.8.0 may bind all interfaces or accept req
 A crafted Table Editor link runs SQL on the project database when a member opens it in Supabase Studio before image 2026.06.01-sha-a4334a2, per [CVE-2026-144665](https://cveawg.mitre.org/api/cve/CVE-2026-144665). Self-hosted stacks should pull a Studio image tagged 2026.06.01 or later.
 → [advisories/2026-12-supabase-studio-table-editor-link-sql-injection-cve-2026-144665-self-hosted-image.md](advisories/2026-12-supabase-studio-table-editor-link-sql-injection-cve-2026-144665-self-hosted-image.md)
 
-### 2026-12-04 — **Mixpanel security incident: a subset of customers affected through a flaw in third-party open-source software; OAuth access revoked, project-secret API auth disabled**
-[Mixpanel](https://trust.mixpanel.com) says an incident reached a subset of customers through a flaw in third-party open-source software. It signed out all users, revoked OAuth access and disabled project API secrets on the export and query APIs. Export and query integrations need a service account.
+### 2026-12-04 — **Mixpanel security incident: a subset of customers affected through a flaw in third-party open-source software; API secrets, service accounts and OAuth access revoked**
+[Mixpanel](https://trust.mixpanel.com) says an incident reached a subset of customers through a flaw in third-party open-source software. It signed out all users and revoked OAuth access, pre-incident API secrets and service account credentials. Create new credentials and update integrations.
 → [advisories/2026-12-mixpanel-security-incident-third-party-open-source-flaw-oauth-revoked-project-secrets-disabled.md](advisories/2026-12-mixpanel-security-incident-third-party-open-source-flaw-oauth-revoked-project-secrets-disabled.md)
 
 ### 2026-12-03 — **Chrome intends to stop trusting ECDSA P-256 CA keys on 2027-03-15; sites whose certificate chain has one need a new certificate**

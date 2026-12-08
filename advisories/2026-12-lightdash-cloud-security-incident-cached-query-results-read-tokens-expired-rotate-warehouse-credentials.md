@@ -1,6 +1,6 @@
 ---
 id: 2026-12-lightdash-cloud-security-incident-cached-query-results-read-tokens-expired-rotate-warehouse-credentials
-title: "Lightdash Cloud breach: cached query results of some customers read on 2026-12-06; tokens expired, rotate warehouse credentials"
+title: "Lightdash Cloud breach identified on 2026-12-06: cached query results of some customers read; tokens expired, rotate warehouse credentials"
 date_disclosed: 2026-12-07
 last_updated: 2026-12-08
 severity: high
@@ -21,8 +21,8 @@ All times are UTC and come from the updates in the status entry's JSON, read on 
 | Time | Lightdash's update |
 |---|---|
 | 2026-12-06 22:00 | Lightdash identified unauthorised access to parts of Lightdash Cloud. |
-| 2026-12-07 02:28 | Status entry opened. Lightdash Cloud was taken offline in the EU and US regions. |
-| 2026-12-07 09:59 | "We have confirmed that some customer files stored by Lightdash Cloud were accessed." Affected customers are contacted directly. |
+| 2026-12-07 02:28 | Status entry opened. |
+| 2026-12-07 09:59 | Lightdash says it took Lightdash Cloud offline in the EU and US regions as a precaution. "We have confirmed that some customer files stored by Lightdash Cloud were accessed." Affected customers are contacted directly. |
 | 2026-12-07 11:32 | Customers are told to rotate credentials stored in Lightdash and to check audit logs "from 09:00 UTC on 6 December onwards". Self-hosted users are told to upgrade to 3.547.5 or later. |
 | 2026-12-07 13:16 | An attacker used "two different attacks on lightdash (both now fixed)" to reach privileged actions in Lightdash's infrastructure, and read cached query results from some customers. |
 | 2026-12-08 00:06 | Both regions are back online. The entry's state is "monitoring". |
@@ -56,9 +56,9 @@ Lightdash's action list, from the 2026-12-08 00:06 update:
 
 Its recommended security steps:
 
-4. Rotate warehouse credentials. Create a new password, key or service-account key in the warehouse, update it in each project's connection settings, and revoke the old one in the warehouse. Update personal warehouse credentials too.
+4. Rotate warehouse credentials, if not already done. Create a new password, key or service-account key in the warehouse, update it in each project's connection settings, and revoke the old one in the warehouse. Update personal warehouse credentials too.
 5. Check each provider's audit logs for Lightdash activity from 2026-12-06 onwards.
-6. Reconnect or rotate third-party integrations and revoke old grants on the provider side. Lightdash lists GitHub and GitLab app installs and dbt project tokens, Slack, dbt Cloud, Google, Microsoft Teams, Jira, Linear, AI provider keys and MCP clients.
+6. Reconnect or rotate third-party integrations and revoke old grants on the provider side. Lightdash lists GitHub and GitLab app installs and dbt project tokens, Slack, Live Sources, External Connections, dbt Cloud, Google, Microsoft Teams, Jira, Linear, AI provider keys and MCP clients.
 
 Self-hosted: upgrade to 3.547.5 or later, per the 11:32 update.
 

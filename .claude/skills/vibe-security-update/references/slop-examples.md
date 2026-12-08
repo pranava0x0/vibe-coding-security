@@ -4,6 +4,33 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-08 (sweep review)
+
+**Quoted vendor sentence no longer on the page** (Mixpanel title, TL;DR, steps, alert)
+- Before: "turned off project API secret authentication ... now need a service account"
+- After: "revoked all pre-incident project API secrets and service account credentials", with the status page's "create new credentials" as the step.
+- Why: the trust center text changed after 2026-12-05 and the status page said rotated secrets work. Re-read the vendor page before adding an Update to a file that quotes it.
+
+**Detection date written as the event date** (Lightdash title, alert, `llms.txt`)
+- Before: "cached query results of some customers read on 2026-12-06"
+- After: "breach identified on 2026-12-06: cached query results of some customers read"
+
+**"Breached" for a vendor that states no cause** (`llms.txt`, Latitude.sh)
+- Before: "a host you rent from is breached"
+- After: "reports an incident (... cause not stated)"
+
+**"Potential" dropped** (HashiCorp TL;DR and alert)
+- Before: "assessing unauthorized access" / "found malicious activity"
+- After: "assessing potential unauthorized access" / "identified potentially malicious activity"
+
+**Exception in the vendor documentation dropped** (MLflow)
+- Before: the list of what the setting refuses, with no exception.
+- After: adds "In Databricks Runtime and Databricks Model Serving, these checks are skipped".
+
+**Inference unmarked** (Lightdash advisory, Am I affected?)
+- Before: "A deployment that tracks `latest` and has been pulled since 2026-11-23 is past the fix."
+- After: "The advisory gives no release date for that version."
+
 ## 2026-12-08 (sweep self-review)
 
 **Count made by eye** (Lightdash advisory, Prevention)
