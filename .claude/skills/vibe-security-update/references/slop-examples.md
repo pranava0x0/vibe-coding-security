@@ -4,6 +4,55 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-08 (sweep review)
+
+**Quoted vendor sentence no longer on the page** (Mixpanel title, TL;DR, steps, alert)
+- Before: "turned off project API secret authentication ... now need a service account"
+- After: "revoked all pre-incident project API secrets and service account credentials", with the status page's "create new credentials" as the step.
+- Why: the trust center text changed after 2026-12-05 and the status page said rotated secrets work. Re-read the vendor page before adding an Update to a file that quotes it.
+
+**Detection date written as the event date** (Lightdash title, alert, `llms.txt`)
+- Before: "cached query results of some customers read on 2026-12-06"
+- After: "breach identified on 2026-12-06: cached query results of some customers read"
+
+**"Breached" for a vendor that states no cause** (`llms.txt`, Latitude.sh)
+- Before: "a host you rent from is breached"
+- After: "reports an incident (... cause not stated)"
+
+**"Potential" dropped** (HashiCorp TL;DR and alert)
+- Before: "assessing unauthorized access" / "found malicious activity"
+- After: "assessing potential unauthorized access" / "identified potentially malicious activity"
+
+**Exception in the vendor documentation dropped** (MLflow)
+- Before: the list of what the setting refuses, with no exception.
+- After: adds "In Databricks Runtime and Databricks Model Serving, these checks are skipped".
+
+**Inference unmarked** (Lightdash advisory, Am I affected?)
+- Before: "A deployment that tracks `latest` and has been pulled since 2026-11-23 is past the fix."
+- After: "The advisory gives no release date for that version."
+
+## 2026-12-08 (sweep self-review)
+
+**Count made by eye** (Lightdash advisory, Prevention)
+- Before: "Eight of the ten rows on page 1 of this tab were dated between 2026-11-17 and 2026-11-23."
+- After: "Nine of the ten rows"
+- Why: five rows are dated 2026-11-23, two 2026-11-20 and two 2026-11-17. Count the saved rows in code.
+
+**Read time written from memory** (Lightdash and Latitude.sh, Sources)
+- Before: "read as JSON on 2026-12-08 at 15:40 UTC"
+- After: "read as JSON on 2026-12-08"
+- Why: the clock was not checked at the fetch. No regex matches this shape.
+
+**Literal no fetched page showed** (Cursor, Am I affected?)
+- Before: "Check the version under Cursor's About dialog." / "from a `.vsix` file, a link, or a registry other than Cursor's marketplace"
+- After: "Check the installed Cursor version." / "from outside Cursor's marketplace. An extension file someone sent you is one such case."
+- Why: the advisory names no menu and no file type.
+
+**Inference written as the record's condition** (batch file, Dify)
+- Before: "a self-hosted instance at 1.18.0 or below whose sandbox service is reachable from other hosts"
+- After: "a self-hosted instance at 1.18.0 or below is inside the record's range"
+- Why: neither the record nor the ZDI page states a reachability condition.
+
 ## 2026-12-07 (sweep review)
 
 **One firm's finding credited to two** (HashiCorp TL;DR and alert)
