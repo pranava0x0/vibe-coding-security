@@ -184,6 +184,10 @@ On Windows, `cross-spawn` before 7.1.0 and 6.0.7 lets a crafted argument to a ba
 `mcp-server-git` below 2026.11.27 runs programs named in a repository's `.git/config` through the Git LFS filter, per [GHSA-6663-fm5v-gqm5](https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-6663-fm5v-gqm5). It needs Git LFS and a repository received with its `.git` directory. Upgrade to 2026.11.27.
 → [advisories/2026-11-reference-mcp-servers-november-27-eight-advisories-mcp-server-git-lfs-filter-fixed-2026-11-27.md](advisories/2026-11-reference-mcp-servers-november-27-eight-advisories-mcp-server-git-lfs-filter-fixed-2026-11-27.md)
 
+### 2026-11-26 — **TrojanPony fake coding-agent skills and plugins on GitHub and skills.sh: remove them and rotate GitHub tokens**
+[AIR Research](https://www.air.security/blog-posts/trojanpony) lists fake "improved" coding-agent skills from the deleted GitHub account `0xwilliamortiz`, with 413 forks still public. Remove any listed skill. If one ran on Windows, reimage the machine and rotate its credentials, starting with GitHub tokens.
+→ [advisories/2026-11-trojanpony-fake-coding-agent-skill-forks-github-skills-sh-remove-and-rotate.md](advisories/2026-11-trojanpony-fake-coding-agent-skill-forks-github-skills-sh-remove-and-rotate.md)
+
 ### 2026-11-26 — **Apache Airflow: text passed to @task.llm, @task.agent, @task.bash and similar decorators runs commands on the worker (CVE-2026-120353); fixed in four provider releases**
 Four Airflow providers rendered Jinja twice in TaskFlow decorators, so run conf or text given to `@task.llm` or `@task.bash` could run commands on the worker, per [CVE-2026-120353](https://cveawg.mitre.org/api/cve/CVE-2026-120353). Upgrade the standard, cncf-kubernetes, common-sql and common-ai providers.
 → [advisories/2026-11-apache-airflow-taskflow-llm-agent-decorators-jinja-double-render-worker-code-execution-cve-2026-120353.md](advisories/2026-11-apache-airflow-taskflow-llm-agent-decorators-jinja-double-render-worker-code-execution-cve-2026-120353.md)
