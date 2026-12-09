@@ -1,8 +1,8 @@
 ---
 id: 2026-12-hashicorp-ci-bot-accounts-secrets-taken-12-repositories-release-signing-credentials-pin-versions
-title: "HashiCorp CI breach (HCSEC-2026-64): signing and release credentials under investigation, new releases restricted; pin versions and pause automated upgrades"
+title: "HashiCorp CI breach (HCSEC-2026-64): no evidence the Signore1 signing key was taken or releases compromised, investigation continues; keep versions pinned"
 date_disclosed: 2026-12-07
-last_updated: 2026-12-08
+last_updated: 2026-12-09
 severity: high
 status: active
 ecosystems: [terraform, vault, packer, consul, github-actions]
@@ -12,7 +12,7 @@ tags: [supply-chain, ci-cd, github-actions, signing-keys, vendor-breach, vendor-
 
 ## TL;DR
 
-[HashiCorp bulletin HCSEC-2026-64](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844), dated 2026-12-07, says it identified potentially malicious activity in its CI systems on 2026-12-05. It is assessing potential unauthorized access to credentials used to build, sign and distribute its software. HashiCorp says it has "not identified evidence that published community or enterprise releases of HashiCorp products have been compromised". It is restricting new releases. Pin Terraform providers with lock files and pause automated upgrades of HashiCorp software, as the bulletin asks.
+[HashiCorp bulletin HCSEC-2026-64](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844), updated on 2026-12-08, says it identified malicious activity in its CI systems on 2026-12-05. Its review of the Signore1 signing key "did not identify evidence that the key was compromised or exfiltrated", and it found "no unauthorized successful release-signing activity" from December 4 through December 8. HashiCorp says it has "not identified evidence that published community or enterprise releases of HashiCorp products have been compromised". The assessment of other credentials, releases and distribution processes "remains ongoing". Keep Terraform providers pinned with lock files and automated upgrades of HashiCorp software paused, as the bulletin still asks.
 
 ## What happened
 
@@ -85,8 +85,26 @@ The Hacker News writes that every credential in the researchers' lists belongs t
 
 The status stays `active`. The vendor's investigation is open and no source says the signing credentials are rotated.
 
+## Update 2026-12-09: bulletin revised with four findings
+
+HashiCorp edited the bulletin on 2026-12-08 at 21:49 UTC. Its title now ends "(Updated: December 8, 2026)". The topic still held one post when read on 2026-12-09. The 2026-12-07 text stays on the page below the update.
+
+| Area | HashiCorp's finding, 2026-12-08 |
+|---|---|
+| Signing key | The investigation into exposure of the Signore1 signing key "is complete and did not identify evidence that the key was compromised or exfiltrated". |
+| Release signing | A review of recorded release-signing activity "from December 4 through December 8, 2026, identified no unauthorized successful release-signing activity". |
+| Repositories | The review of identified commits and merges on main and release branches, with workflow logs, "did not identify evidence that published releases were compromised". |
+| Vault | Integrity verification of the Vault Enterprise and Vault Community Edition binaries "included in our review" found "no integrity issues". |
+
+The bulletin limits these findings to "the specific systems, credentials, and software artifacts examined". It says work continues on other releases, "prioritizing HashiCorp-maintained Terraform providers and Vault credential engines". It also says: "The completion of the specific forensic assessments described above does not constitute completion of the overall incident investigation."
+
+The 2026-12-08 text describes the event as "malicious activity" where the 2026-12-07 text said "potentially malicious activity". The update repeats the four precautions and says the 2026-12-07 guidance "remains applicable". The update does not repeat the sentence about restrictions on new releases, and does not say credentials have been rotated.
+
+The status stays `active` on the vendor's sentence that the investigation is not complete.
+
 ## Sources
 
+- [HashiCorp HCSEC-2026-64](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844), re-read as JSON on 2026-12-09: post version 3, edited 2026-12-08 21:49 UTC.
 - [Aikido: Stolen HashiCorp release keys put Terraform and Vault users at risk](https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk), 2026-12-07. Accounts, repositories, credential list and user steps.
 - [SafeDep: Two HashiCorp Bots Pushed Secret-Stealing Code to 12 Repositories](https://safedep.io/blog/hashicorp-ci-bot-secret-theft), 2026-12-07. Times, counts and maintainer controls. It credits Aikido with the first report and bases its counts on run logs.
 - [HashiCorp HCSEC-2026-64](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844), 2026-12-07, read as JSON on 2026-12-08.
