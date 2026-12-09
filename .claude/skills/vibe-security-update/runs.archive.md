@@ -15,6 +15,22 @@
 
 ## Archived entries
 
+## 2026-12-02
+
+```yaml
+queries: {deep: 3, medium: 1, shallow: 1}
+new: [2026-11-node-tar-28-advisories-link-escape-pax-header-forgery-fixed-8-0-0-no-7-x-fix, 2026-12-django-6-1-4-rasterfield-file-write-cve-2026-124827-sql-injection-seven-cves, 2026-11-docker-sandboxes-kit-update-reuses-credential-approval-cve-2026-136998-fixed-0-55-0, 2026-12-amazon-q-language-servers-mcp-consent-command-injection-five-cves-fixed-1-81-0, 2026-12-airbyte-cloud-intrusion-customer-connector-credentials-read-rotate, 2026-12-agent-and-mcp-cve-records-december-1-2-praisonai-aiui-auth-bypass-hermes-agent-lumen-mcp-fetch-server, 2026-11-airbyte-docker-hub-tampered-images-replace-and-rotate]
+updated: [2026-11-agent-framework-pypi-1-26-1-and-1-26-2-compromised-releases-remove-and-rotate, 2026-06-amazon-q-mcp-workspace-rce, 2026-11-mcp-server-advisories-november-24-26-markdownify-ecs-mcp-wordpress-mcp-plugins-gitlab]
+sources_added: [djangoproject.com, airbyte.com]
+sources_weighted: [github.com, api.osv.dev, cveawg.mitre.org, thehackernews.com, endorlabs.com, aws.amazon.com, registry.npmjs.org, pypi.org, docs.docker.com, ibm.com, hn.algolia.com, theregister.com]
+blockers: [fake-mcp-repositories-apiiro-primary-not-opened-outlet-names-no-repository-not-filed, x-bluesky-reddit-not-covered, node-tar-tab-pages-5-6-not-read, hermes-agent-releases-page-truncated, vendor-blog-indexes-not-fetched, msrc-not-fetched]
+classifier_events: []
+deferred_after_classifier_stop: []
+```
+
+**Notes.** One-day run, all direct, no delegation. Read: KEV (nothing after 2026-11-30), the Algolia feed (74 terms, epoch 2026-11-30 20:00 UTC, 912 items), the THN, SecurityWeek and Register front pages, the `mcp`, `agent`, `llm` and `claude` listings, the unfiltered reviewed npm and pip listings, page 1 of the Claude Code, n8n, LiteLLM, Next.js, OpenClaw, Coder and reference-servers tabs, pages 1 to 4 of the node-tar tab, the ZDI index (rows to ZDI-26-1167, none on a tracked product), the AWS bulletin feed and CERT/CC. Five `WebSearch` calls returned nothing dated in the window. **Sources that produced:** the reviewed npm listing (node-tar), the THN front page (Django, Docker Sandboxes), the AWS feed (bulletin 2026-206), a 2-point Algolia item (Airbyte), the `mcp` and `agent` listings (the batch). **Judgement calls:** node-tar is `mitigated`: the fix is 8.0.x only, and npm, pacote and node-gyp pin 7.x. Docker Sandboxes is `medium` on two CVSS 4.0 scores against the researcher's 8.2 under 3.1. The batch is `critical` on the PraisonAI `aiui` row, and `patched` with the two missing registry releases in the TL;DR. Airbyte is `contained` on the vendor's word, single source. **Declined:** `executor-engine` and `funcdesc` (database rows of 2026-12-01 for MAL records of 2026-06-06, bad versions gone from PyPI), CERT/CC VU#685399 promzard (maintainers unreachable, niche), VU#944667 ComfyUI-Easy-Use and VU#580079 ImageMagick (not opened past the index), IONOS (heise confirms, hosting outage, no customer credential statement read), Impossible Cloud S3 key disablement (status page, 3 points), Backblaze B2 file names to an ad tracker (one Bluesky post, 354 points), Bootstrap CVE-2026-141468 and CVE-2026-141416, Vite beta-only CVE-2026-140098, fast-xml-parser, websocket-driver, http-proxy-middleware, python-semver, the ARTEX product CVEs, Kibana Fleet, Directus, GitGuardian on Jamf credentials. **Offensive-use reports, no installable artifact:** THN on Microsoft's ISP report, the Canada and College Board items. **Checked and unchanged:** PyTables stops at 3.11.1. **Slop loop:** no pattern added, eight pairs are in `slop-examples.md`. Review found a title narrower than its table, two TL;DR details the body did not state, and a grep that matched `__init__`. **Open next run:** npm, pacote and node-gyp releases that take tar 8.x, a PyPI or installer statement from Hermes Agent, an npm 1.2.0 of `mcp-markdownify-server`, the two CERT/CC notes, the vendor blog indexes and MSRC.
+
+
 ## 2026-12-01
 
 ```yaml
