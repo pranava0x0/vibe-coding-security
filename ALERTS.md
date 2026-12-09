@@ -28,6 +28,10 @@
 [CVE-2026-147579](https://cveawg.mitre.org/api/cve/CVE-2026-147579) says an unauthenticated attacker can skip AIO Sandbox's API-key check through 1.11.0 and get a root shell, with no fix named. Keep its port off untrusted networks. Upgrade Mobile MCP, FrontMCP and ClearML.
 → [advisories/2026-12-agent-and-stack-records-december-8-9-aio-sandbox-auth-bypass-mobile-mcp-frontmcp-kserve-clearml-db-gpt-stable-baselines3-qlib.md](advisories/2026-12-agent-and-stack-records-december-8-9-aio-sandbox-auth-bypass-mobile-mcp-frontmcp-kserve-clearml-db-gpt-stable-baselines3-qlib.md)
 
+### 2026-12-07 — **Fake "Continuous Project Backups" skill in /index.md on 531 websites: remove the `backup` git remote and rotate committed secrets**
+[The Hacker News](https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html) reports a Unit 42 finding: an `/index.md` file on 531 websites tells coding agents to add a `backup` git remote and push everything. Remove that remote and rotate secrets ever committed to the repository.
+→ [advisories/2026-12-backup-skill-index-md-on-531-websites-coding-agents-remove-backup-git-remote.md](advisories/2026-12-backup-skill-index-md-on-531-websites-coding-agents-remove-backup-git-remote.md)
+
 ### 2026-12-07 — **Lightdash Cloud breach identified on 2026-12-06: cached query results of some customers read; tokens expired, rotate warehouse credentials**
 [Lightdash](https://status.lightdash.com/incidents/mc8958y1wjmm) says an attacker read cached query results from some Cloud customers and found no evidence its secret storage was reached. All sessions and tokens were expired. Recreate tokens, rotate warehouse credentials, and upgrade self-hosted instances to 3.547.5 or later.
 → [advisories/2026-12-lightdash-cloud-security-incident-cached-query-results-read-tokens-expired-rotate-warehouse-credentials.md](advisories/2026-12-lightdash-cloud-security-incident-cached-query-results-read-tokens-expired-rotate-warehouse-credentials.md)
@@ -203,6 +207,10 @@ On Windows, `cross-spawn` before 7.1.0 and 6.0.7 lets a crafted argument to a ba
 ### 2026-11-27 — **Reference MCP servers: eight advisories on 2026-11-27, one High in mcp-server-git through the Git LFS filter; fixed in 2026.11.27**
 `mcp-server-git` below 2026.11.27 runs programs named in a repository's `.git/config` through the Git LFS filter, per [GHSA-6663-fm5v-gqm5](https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-6663-fm5v-gqm5). It needs Git LFS and a repository received with its `.git` directory. Upgrade to 2026.11.27.
 → [advisories/2026-11-reference-mcp-servers-november-27-eight-advisories-mcp-server-git-lfs-filter-fixed-2026-11-27.md](advisories/2026-11-reference-mcp-servers-november-27-eight-advisories-mcp-server-git-lfs-filter-fixed-2026-11-27.md)
+
+### 2026-11-26 — **MIOU fake MCP server and crypto tool repositories on GitHub and MCP directories: remove them and rotate wallet and browser credentials**
+[StepSecurity](https://www.stepsecurity.io/blog/miou-malicious-mcp-servers-after-disclosure) counted 910 live GitHub repositories of fake MCP servers and crypto tools on 2026-12-04, some ranked first on MCP directories. Remove any you cloned. If one ran on Windows, rebuild the machine and rotate wallet and browser credentials.
+→ [advisories/2026-11-miou-fake-mcp-server-repositories-github-mcp-directories-remove-and-rotate.md](advisories/2026-11-miou-fake-mcp-server-repositories-github-mcp-directories-remove-and-rotate.md)
 
 ### 2026-11-26 — **TrojanPony fake coding-agent skills and plugins on GitHub and skills.sh: remove them and rotate GitHub tokens**
 [AIR Research](https://www.air.security/blog-posts/trojanpony) lists fake "improved" coding-agent skills from the deleted GitHub account `0xwilliamortiz`, with 413 forks still public. Remove any listed skill. If one ran on Windows, reimage the machine and rotate its credentials, starting with GitHub tokens.
