@@ -12,12 +12,12 @@
 [Node.js](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases) fixed 17 CVEs, four rated high, including a remote crash of HTTP/2 servers that serve files with `respondWithFD()`. The post describes seven as incomplete fixes of earlier CVEs. Upgrade to 26.15.0, 24.24.0 or 22.24.0.
 → [advisories/2026-12-nodejs-december-9-security-release-seventeen-cves-http2-crash-tls-client-cert-bypass-permission-model.md](advisories/2026-12-nodejs-december-9-security-release-seventeen-cves-http2-crash-tls-client-cert-bypass-permission-model.md)
 
-### 2026-12-08 — **Microsoft December 2026 updates: six VS Code CVEs fixed in 1.149.1, Copilot CLI 1.0.60, Teams SDK token leak, ASP.NET CVE-2026-142748**
-[Microsoft's December updates](https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Dec) carry six VS Code CVEs, two of them bypasses of the agent's command confirmation and network restrictions. A Teams SDK flaw can disclose a bot's access token. Update VS Code, Copilot CLI and the Teams SDK, and patch ASP.NET hosts.
+### 2026-12-08 — **Microsoft December 2026 updates: six VS Code CVEs, five fixed in 1.149.1, Copilot CLI 1.0.60, Teams SDK token leak, ASP.NET CVE-2026-142748**
+[Microsoft's December updates](https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Dec) carry six VS Code CVEs, two of them bypasses of the agent's command confirmation and network restrictions. A Teams SDK bot that downloads attachments can disclose its access token. Update VS Code, Copilot CLI and the Teams SDK, and patch ASP.NET hosts.
 → [advisories/2026-12-microsoft-december-patch-tuesday-vs-code-six-cves-copilot-cli-teams-sdk-token-leak-aspnet-cve-2026-142748.md](advisories/2026-12-microsoft-december-patch-tuesday-vs-code-six-cves-copilot-cli-teams-sdk-token-leak-aspnet-cve-2026-142748.md)
 
-### 2026-12-08 — **orjson through 3.13.0: two heap out-of-bounds writes in `orjson.dumps()` (VU#691395, CVE-2026-120506), no fixed release**
-[CERT/CC](https://kb.cert.org/vuls/id/691395) reports that deeply nested arrays or NumPy float64 arrays passed to `orjson.dumps()` write past a heap buffer. PyPI's newest release, 3.13.0, is affected and the maintainer has not responded. Cap nesting depth on untrusted input or use another serializer.
+### 2026-12-08 — **orjson: two heap out-of-bounds writes in `orjson.dumps()`, one ranged through 3.13.0 (VU#691395, CVE-2026-120506), no fixed release**
+[CERT/CC](https://kb.cert.org/vuls/id/691395) reports that deeply nested arrays or NumPy float64 arrays passed to `orjson.dumps()` can write past a heap buffer. PyPI's newest release, 3.13.0, is affected and the maintainer has not responded. Cap nesting depth on untrusted input or use another serializer.
 → [advisories/2026-12-orjson-heap-out-of-bounds-write-vu-691395-cve-2026-120506-no-fixed-release.md](advisories/2026-12-orjson-heap-out-of-bounds-write-vu-691395-cve-2026-120506-no-fixed-release.md)
 
 ### 2026-12-08 — **gVisor: four chained bugs let a container image reach host root; fixed in release-20261130.0, a bypass of one fix is under review**
@@ -32,8 +32,8 @@
 [Lightdash](https://status.lightdash.com/incidents/mc8958y1wjmm) says an attacker read cached query results from some Cloud customers and found no evidence its secret storage was reached. All sessions and tokens were expired. Recreate tokens, rotate warehouse credentials, and upgrade self-hosted instances to 3.547.5 or later.
 → [advisories/2026-12-lightdash-cloud-security-incident-cached-query-results-read-tokens-expired-rotate-warehouse-credentials.md](advisories/2026-12-lightdash-cloud-security-incident-cached-query-results-read-tokens-expired-rotate-warehouse-credentials.md)
 
-### 2026-12-07 — **Latitude.sh incident: 20 customer servers accessed and five compromised in logs analysed so far; change root passwords, review SSH keys, rotate secrets**
-[Latitude.sh](https://status.latitude.sh/) said on 2026-12-09 that logs for about 13,000 of its customer servers show 20 accessed and five compromised, and that a back-office database appears accessed. It has not stated a cause. Change root passwords, review SSH keys and rotate secrets kept on servers.
+### 2026-12-07 — **Latitude.sh incident: 20 customer servers accessed, five of them compromised, in logs analysed so far; change root passwords, review SSH keys, rotate secrets**
+[Latitude.sh](https://status.latitude.sh/) said on 2026-12-09 that logs for about 13,000 of its customer servers show 20 accessed, five of them compromised, and that a back-office database appears accessed. It has not stated a cause. Change root passwords, review SSH keys and rotate secrets kept on servers.
 → [advisories/2026-12-latitude-sh-security-incident-virtual-machines-suspended-rotate-root-passwords-ssh-keys-secrets.md](advisories/2026-12-latitude-sh-security-incident-virtual-machines-suspended-rotate-root-passwords-ssh-keys-secrets.md)
 
 ### 2026-12-07 — **MLflow: eight ZDI advisories on code execution when loading a model; 3.18.0 adds a refusal setting that is off by default**
@@ -44,8 +44,8 @@
 [ZDI-26-1199](https://www.zerodayinitiative.com/advisories/ZDI-26-1199/) covers code execution as root in RAGFlow by an authenticated user, with no fixed version named. Repowise 0.63.0 has no fix for a provider-key disclosure. Upgrade Nextcloud MCP Server, LLM Council, LiteLLM, PDM and unzipper.
 → [advisories/2026-12-agent-and-stack-records-december-7-8-ragflow-zdi-dify-sandbox-nextcloud-mcp-litellm-repowise-pdm-unzipper.md](advisories/2026-12-agent-and-stack-records-december-7-8-ragflow-zdi-dify-sandbox-nextcloud-mcp-litellm-repowise-pdm-unzipper.md)
 
-### 2026-12-07 — **HashiCorp CI breach (HCSEC-2026-64): no evidence the signing key was taken or releases compromised, investigation continues; keep versions pinned**
-[HashiCorp](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844) updated its bulletin on 2026-12-08: it found no evidence that its signing key was compromised or that a published release was. The investigation of other credentials and releases continues. Keep Terraform providers pinned with lock files and automated upgrades paused.
+### 2026-12-07 — **HashiCorp CI breach (HCSEC-2026-64): no evidence the Signore1 signing key was taken or releases compromised, investigation continues; keep versions pinned**
+[HashiCorp](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844) updated its bulletin on 2026-12-08: it found no evidence that its Signore1 signing key was compromised or that a published release was. The investigation of other credentials and releases continues. Keep Terraform providers pinned with lock files and automated upgrades paused.
 → [advisories/2026-12-hashicorp-ci-bot-accounts-secrets-taken-12-repositories-release-signing-credentials-pin-versions.md](advisories/2026-12-hashicorp-ci-bot-accounts-secrets-taken-12-repositories-release-signing-credentials-pin-versions.md)
 
 ### 2026-12-06 — **Fake MIT free AI API repository and Blender MCP add-on lures on GitHub: remove the provider entry and rotate credentials**

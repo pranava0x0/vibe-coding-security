@@ -1,6 +1,6 @@
 ---
 id: 2026-12-latitude-sh-security-incident-virtual-machines-suspended-rotate-root-passwords-ssh-keys-secrets
-title: "Latitude.sh incident: 20 customer servers accessed and five compromised in logs analysed so far; change root passwords, review SSH keys, rotate secrets"
+title: "Latitude.sh incident: 20 customer servers accessed, five of them compromised, in logs analysed so far; change root passwords, review SSH keys, rotate secrets"
 date_disclosed: 2026-12-07
 last_updated: 2026-12-09
 severity: high

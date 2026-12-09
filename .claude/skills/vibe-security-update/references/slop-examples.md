@@ -4,6 +4,41 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-09 (sweep review)
+
+**Title gives one fixed build for a batch whose rows differ** (Microsoft December file, title, alert, `tools_affected`)
+- Before: "six VS Code CVEs fixed in 1.149.1"
+- After: "six VS Code CVEs, five fixed in 1.149.1"
+
+**Release lines written for every id** (Node.js)
+- Before: "Anything below 26.15.0, 24.24.0 or 22.24.0 on its line is affected" with no per-id scope.
+- After: adds "CVE-2026-143936 and CVE-2026-143949 are scoped to 26.x and 24.x, and CVE-2026-143946 to 26.x only."
+- Why: split the post by id in code and print each section's scope sentence.
+
+**Range of one flaw in a title about two** (orjson)
+- Before: "orjson through 3.13.0: two heap out-of-bounds writes"
+- After: "orjson: two heap out-of-bounds writes ..., one ranged through 3.13.0"
+
+**One named key written as "the signing key"** (HashiCorp title, alert, `llms.txt`)
+- Before: "no evidence the signing key was taken"
+- After: "no evidence the Signore1 signing key was taken"
+
+**Vendor's FAQ credited to the outlet, and one outlet written as "outlets"** (Microsoft file)
+- Before: "The outlet says .NET 5 and later and .NET Core are not affected." / "which outlets report"
+- After: the FAQ sentence quoted as Microsoft's / "which The Hacker News reports"
+
+**Condition dropped in the TL;DR and alert** (Teams SDK)
+- Before: "A bot built on the Teams SDK can be made to send its access token"
+- After: "A Teams SDK bot that uses the attachment-download feature can be made to send its access token"
+
+**Claim about seven pages from three read** (batch file, Stable Baselines3 and Qlib)
+- Before: "after the vendors disputed or declined the reports"
+- After: "On the three pages read, the vendors disputed or declined the reports."
+
+**"Can" dropped in an alert, and a subset written as a second count** (orjson, Latitude.sh)
+- Before: "write past a heap buffer" / "20 accessed and five compromised"
+- After: "can write past a heap buffer" / "20 accessed, five of them compromised"
+
 ## 2026-12-09 (sweep self-review)
 
 **Prevalence claim no fetched page states** (MongoDB driver, Am I affected?)

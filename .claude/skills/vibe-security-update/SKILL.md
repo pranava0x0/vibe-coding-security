@@ -306,6 +306,9 @@ Each row is a shape of wrong-but-plausible data that has shipped from this routi
 | Inline code dropped by the text extractor and filled from memory | a tag-stripper removed short lines, so a Node.js sentence lost `requestCert` and `rejectUnauthorized`, and a draft supplied one name from memory (caught before commit) | turn `<code>` spans into backticks before stripping tags. When a fetched sentence has a gap where a name belongs, re-read the HTML |
 | Release index date differs from the post title | the Node.js post is titled December 9 and the release index dates all three versions 2026-12-07 | print both with their source. Date the file by the post |
 | Count of a category taken from titles | a draft said five Node.js ids were incomplete fixes. Seven sections name an earlier CVE (caught before commit) | split the post by id in code and search each section for the phrase |
+| Release post scopes some ids to fewer lines | the Node.js post of 2026-12-09 scopes 14 ids to 26.x, 24.x and 22.x, two to 26.x and 24.x, and one to 26.x only. The draft wrote all 17 for every line (caught in review) | split the post by id in code, print each section's "affects" sentence, and count the distinct scopes |
+| Title claims more than the rows or the record | "six CVEs fixed in 1.149.1" where one row prints another build, "through 3.13.0: two writes" where the range covers one flaw, "the signing key" where the bulletin clears one named key (caught in review) | after the body is written, check each noun and number in the title, the ALERTS heading and the `llms.txt` bullet against the body's table |
+| Claim about a set of pages from the ones opened | a TL;DR said the vendors disputed seven ZDI reports when three pages were read and one says "did not meet the bar for immediate servicing" (caught in review) | scope the sentence to the pages read, with the count, and quote each vendor's own words |
 ---
 
 

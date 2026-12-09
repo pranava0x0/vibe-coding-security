@@ -20,7 +20,7 @@ The post is titled "Wednesday, December 9, 2026 Security Releases". The Node.js 
 
 The post lists 17 ids: four high, twelve medium and one low, counted from the post's text in code. Seven sections name an earlier CVE whose fix was incomplete: CVE-2026-106072, CVE-2026-123865, CVE-2026-123868, CVE-2026-123871, CVE-2026-123867, CVE-2026-58040 and CVE-2026-48934.
 
-| CVE | Severity | The post's title |
+| CVE | Severity | Title, shortened |
 |---|---|---|
 | CVE-2026-143941 | high | HTTP/2: use-after-free of an in-flight file read when a `respondWithFD()` stream is reset (remote crash) |
 | CVE-2026-143942 | high | TLS clients who renegotiate to switch their client certificate leave `authorized: true` even if unauthorized |
@@ -40,6 +40,8 @@ The post lists 17 ids: four high, twelve medium and one low, counted from the po
 | CVE-2026-144283 | medium | A server that refuses a client with `socket.destroy()` in a `secureConnection` listener still runs that client's request handler |
 | CVE-2026-123873 | low | Permission Model bypass: `v8.setHeapSnapshotNearHeapLimit()` writes heap snapshots outside `--allow-fs-write` |
 
+The post scopes 14 of the 17 to all three lines. CVE-2026-143936 and CVE-2026-143949 are scoped to 26.x and 24.x, and CVE-2026-143946 to 26.x only.
+
 The post says the HTTP/2 crash "works over TLS and cleartext HTTP/2 with default settings". It says the client-certificate bypass applies to a server configured with `requestCert`, a `ca` and `rejectUnauthorized` set to false, which checks `authorized` together with the certificate identity.
 
 The releases also update the bundled llhttp, OpenSSL, undici and zstd "to address public vulnerabilities". The post does not list ids for those.
@@ -47,9 +49,9 @@ The releases also update the bundled llhttp, OpenSSL, undici and zstd "to addres
 ## Am I affected?
 
 - Run `node --version` on every host, image and CI runner. Anything below 26.15.0, 24.24.0 or 22.24.0 on its line is affected.
-- A line older than 22.x is end of life. The post says end-of-life versions "are always affected when a security release occurs".
+- Lines other than 26.x, 24.x and 22.x get no fix in this release. The post says end-of-life versions "are always affected when a security release occurs".
 - A tool that bundles its own Node.js has its own version. Desktop apps, IDEs and some coding agents do this.
-- The two Permission Model ids concern code confined with `--allow-fs-read` and `--allow-fs-write`.
+- The two Permission Model ids concern code confined with `--allow-fs-read` and `--allow-fs-write`. The race, CVE-2026-143946, is scoped to 26.x.
 - CVE-2026-143942 applies if your server requests client certificates with `rejectUnauthorized` set to false and decides access from `authorized`.
 
 ## If you are affected

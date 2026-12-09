@@ -37,7 +37,7 @@ Xint's timeline:
 | 2026-12-02 | release-20261130.0, with pull requests 18072, 18073 and 18074. |
 | 2026-12-02 | Xint reported a bypass of pull request 15597. "It's currently under vendor review." |
 
-Xint says bug 4 was treated as a duplicate of an issue reported earlier by Mohammed Hanan M T P and Parsa Babadi. It also says the same release added device cgroup restrictions, pull request 16485, as another layer against the last stage of the chain. The release notes read for this file do not list that number.
+Xint says bug 4 was treated as a duplicate of an issue reported earlier by Mohammed Hanan M T P and Parsa Babadi. It also says "the same release included #16485", which added device cgroup restrictions as another layer against the last stage of the chain. The release notes read for this file do not list that number.
 
 The outcome Xint reports is read and write access to the host's root block device, then code execution as UID 0 on the host. The result is from Xint's own tests. No source read reports use in an attack.
 

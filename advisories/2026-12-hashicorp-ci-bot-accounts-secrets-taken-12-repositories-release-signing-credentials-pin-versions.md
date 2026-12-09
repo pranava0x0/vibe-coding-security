@@ -1,6 +1,6 @@
 ---
 id: 2026-12-hashicorp-ci-bot-accounts-secrets-taken-12-repositories-release-signing-credentials-pin-versions
-title: "HashiCorp CI breach (HCSEC-2026-64): no evidence the signing key was taken or releases compromised, investigation continues; keep versions pinned"
+title: "HashiCorp CI breach (HCSEC-2026-64): no evidence the Signore1 signing key was taken or releases compromised, investigation continues; keep versions pinned"
 date_disclosed: 2026-12-07
 last_updated: 2026-12-09
 severity: high

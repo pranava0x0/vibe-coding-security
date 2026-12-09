@@ -12,7 +12,7 @@ tags: [cve, batch, agent-sandbox, auth-bypass, mcp, path-traversal, ssrf, model-
 
 ## TL;DR
 
-[VulnCheck's record CVE-2026-147579](https://cveawg.mitre.org/api/cve/CVE-2026-147579) says an unauthenticated remote attacker can skip the API-key check of AIO Sandbox through 1.11.0, read files and get a root shell. No fixed version is named. Do not expose an AIO Sandbox port to any network you do not control. Upgrade Mobile MCP, FrontMCP and the ClearML SDK. ZDI published seven 0-day pages on Stable Baselines3 and Microsoft Qlib with no fix, after the vendors disputed or declined the reports.
+[VulnCheck's record CVE-2026-147579](https://cveawg.mitre.org/api/cve/CVE-2026-147579) says an unauthenticated remote attacker can skip the API-key check of AIO Sandbox through 1.11.0, read files and get a root shell. No fixed version is named. Do not expose an AIO Sandbox port to any network you do not control. Upgrade Mobile MCP, FrontMCP and the ClearML SDK. ZDI published seven 0-day pages on Stable Baselines3 and Microsoft Qlib with no fix. On the three pages read, the vendors disputed or declined the reports.
 
 ## What happened
 
@@ -27,8 +27,8 @@ Nine items from the advisory database listings and the ZDI index, read on 2026-1
 | ClearML Python SDK (`clearml`) | CVE-2026-147433 | VulnCheck, 5.1 | before 2.4.0 | 2.4.0, on PyPI since 2026-12-08 |
 | DB-GPT | CVE-2026-147354 | VulDB, 6.9 | 0.8.0 through 0.8.3 | pull request not merged, per the record |
 | llm-d-router | CVE-2026-147571 | VulnCheck, 6.9 | 0.4.0 through 1.1.0 | none named |
-| Stable Baselines3 | ZDI-26-1215 to ZDI-26-1218 | ZDI, 7.8 each | not stated | none. Vendor disputes |
-| Microsoft Qlib | ZDI-26-1211 to ZDI-26-1213 | ZDI, 7.8 each | not stated | none. Vendor disputes |
+| Stable Baselines3 | ZDI-26-1215 to ZDI-26-1218 | ZDI, 7.8 each | not stated | none. Vendor disputes (one page read) |
+| Microsoft Qlib | ZDI-26-1211 to ZDI-26-1213 | ZDI, 7.8 each | not stated | none. Vendor declined or disputed (two pages read) |
 
 **AIO Sandbox.** The record names protected endpoints for file download and a shell, and says the attacker ends with "a gem user shell with passwordless sudo to root". [Issue 261](https://github.com/agent-infra/sandbox/issues/261) in the vendor repository was opened on 2026-12-08, is open, and has no maintainer reply. Its author says a fix was sent privately two weeks earlier. The record's references include reproduction material, which this file does not link.
 
@@ -42,7 +42,7 @@ Nine items from the advisory database listings and the ZDI index, read on 2026-1
 
 **DB-GPT.** [The record](https://cveawg.mitre.org/api/cve/CVE-2026-147354) describes improper authentication in the Agent API through the `user-id` argument, and says "The pull request to fix this issue awaits acceptance." PyPI's newest `dbgpt` is 0.8.2 from 2026-08-26. The record lists 0.8.3, which PyPI does not have.
 
-**llm-d-router.** [The record](https://cveawg.mitre.org/api/cve/CVE-2026-147571) says the routing sidecar's `--enable-ssrf-protection` "defaults to false". An unauthenticated client that reaches the sidecar port can make the decode pod send requests to internal services. The record references a commit tagged as related. No fixed version is named.
+**llm-d-router.** [The record](https://cveawg.mitre.org/api/cve/CVE-2026-147571) says the routing sidecar's `--enable-ssrf-protection` "defaults to false". An unauthenticated client that reaches the sidecar port can make the decode pod send requests to internal services. The record references a commit tagged `related` and `patch`. No fixed version is named.
 
 **Stable Baselines3.** [ZDI-26-1218](https://www.zerodayinitiative.com/advisories/ZDI-26-1218/) describes deserialization of untrusted data in `BaseModel.load`, which runs code when a user opens a crafted file. ZDI's timeline says it reported on 2026-06-18 and that on 2026-11-04 "the vendor communicated that the reported behavior was not a vulnerability". The index lists three sibling pages for `load_from_pkl`, `VecNormalize` and `json_to_data`. PyPI's newest release is 2.9.2 from 2026-10-26.
 
