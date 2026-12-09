@@ -367,3 +367,15 @@ Five things from **2026-12-08**:
 
 Hex.pm's follow-up said the 2026-11-23 commands came from a researcher's AI agent run against production by mistake: the title and TL;DR changed and the status did not. SecurityWeek's front page again listed a 2026-11-12 article with no date. The THN recap's "Around the Cyber World" section named a fake-skill campaign (TrojanPony) eleven days after the primary: read that section item by item as well as the CVE list. Apiiro's post returned navigation only for a third run and was dropped. X, Bluesky and Reddit stay "not covered".
 
+## 98. A coordinator note and its own CVE record can disagree on which flaw an id names; one row of a vendor batch can print a lower fixed build; an old driver line can get one fix of two; and a status page already cited can gain the counts
+
+Five things from **2026-12-09**:
+
+1. **CERT/CC's orjson note (VU#691395) maps CVE-2026-120505 to the nested-array flaw and CVE-2026-120506 to the NumPy flaw. The record for CVE-2026-120506 describes the nested-array flaw, and CVE-2026-120505 had no record.** The maintainer had not answered and PyPI's newest release is inside the range. **Rule:** fetch every id a coordinator note prints. Print both mappings. Take the range from the record that exists, say which flaw has no range, and check the registry and the repository page before writing `active`.
+2. **The MSRC December document was complete when read at the start of the run. Five VS Code rows print 1.149.1 and one prints 1.132.1. Two "Azure CLI" rows link an extension's history file.** **Rule:** print each row's fixed build and remediation URL as read. The FAQ note is where Microsoft says "agent", "confirmation" and "network restrictions": filter FAQ text for those words as well as titles.
+3. **MongoDB's two driver records were published on 2026-11-03 and 2026-11-12 and reached the reviewed npm listing on 2026-12-08.** The 6.x line has a fix for one id only. **Rule:** date the file and its filename by the CNA record. Compare fixed versions per id, and read `<consumer>@latest` manifests for pins on the old line.
+4. **Latitude.sh's status entry gained server counts and HashiCorp's bulletin gained four findings, both as edits to pages already cited.** **Rule:** read `incidents.json` and the Discourse topic JSON (`updated_at`, `version`) for every `active` incident file at the start of the run. Change the title, TL;DR, steps, ALERTS entry, README row and `llms.txt` bullet together, and date the superseded sentences in the body.
+5. **The tag-stripper used on fetched pages dropped inline code, and a draft filled a setting name from memory.** **Rule:** convert `<code>` to backticks before stripping. Count any "N of M" in code from the saved page.
+
+gVisor's escape had no CVE and no vendor advisory: the release notes confirmed three fixes by number, and the researcher's bypass report kept the status at `mitigated`. Two X posts claiming a Cloudflare breach had no vendor page behind them and were logged, not filed. Two rule 1 files were written after the review round, with no stop. X, Bluesky and Reddit stay "not covered".
+
