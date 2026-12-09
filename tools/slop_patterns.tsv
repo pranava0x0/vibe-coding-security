@@ -15,3 +15,4 @@ relative-date	\b(in today's|today's (three|two|four|release|releases|batch)|earl
 closing-moral	\b(the lesson (here )?is|the takeaway is|key takeaways?|in conclusion|the bottom line)\b	Cut it. End on the last fact or action.
 file-version-meta	\b(the first|an earlier|a previous|the original) version of this file\b	State the dated fact: "This file listed eight records on YYYY-MM-DD."
 paperwork-aside-2026-11-21-monai	\b(in (a|the|your) ticket|close the ticket|mark (it|this) (as )?(done|resolved))\b	Cut it. State the version fact or the action on the system.
+unsourced-prevalence-2026-12-09-mongodb	\b(commonly|typically) (use|uses|ships?)\b	Cut it, or cite the page that states how common it is.

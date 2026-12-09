@@ -4,6 +4,39 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-09 (sweep self-review)
+
+**Prevalence claim no fetched page states** (MongoDB driver, Am I affected?)
+- Before: "Search your configuration for `mongodb+srv://`. MongoDB Atlas connection strings commonly use this form."
+- After: "Search your configuration for `mongodb+srv://`."
+- Pattern added: `unsourced-prevalence-2026-12-09-mongodb`.
+
+**Two vendors' positions merged into one** (batch file TL;DR, Stable Baselines3 and Qlib)
+- Before: "which both vendors told ZDI are not vulnerabilities"
+- After: "after the vendors disputed or declined the reports"
+- Why: one Qlib page says the report "did not meet the bar for immediate servicing". No regex was added: the one tried matched a sourced sentence in a 2026-10 file whose outlets report one shared vendor position.
+
+**Count of a category made from titles** (Node.js TL;DR)
+- Before: "Five ids are incomplete fixes of earlier CVEs."
+- After: "The post describes seven of the 17 as incomplete fixes of earlier CVEs."
+- Why: two sections say it in the body, not the title. Split the post by id in code. No regex matches this shape.
+
+**Setting name filled from memory after the extractor dropped code spans** (Node.js, client-certificate row)
+- Before: "a server with `rejectUnauthorized` set to false that checks the `authorized` flag"
+- After: "a server configured with `requestCert`, a `ca` and `rejectUnauthorized` set to false, which checks `authorized` together with the certificate identity"
+
+**Command no fetched page showed** (Microsoft file and gVisor file, Am I affected?)
+- Before: "Run `az extension list` and look for `aosm` below 2.0.0b7." / "`runsc --version` prints it."
+- After: "Check the installed version of the `aosm` extension against 2.0.0b7." / the sentence removed.
+
+**Hand-counted interval** (MongoDB driver, the 6.x line)
+- Before: "npm published 6.22.0 on 2026-11-03, four days after 7.8.0"
+- After: "npm published 7.8.0 on 2026-10-30 and 6.22.0 on 2026-11-03."
+
+**Inference written as the researcher's table** (gVisor, Am I affected?)
+- Before: "release-20261116.0 and the 20261123 releases carry the three systrap bugs, per Xint's table."
+- After: "The three systrap fixes first appear in release-20261130.0."
+
 ## 2026-12-08 (sweep review)
 
 **Quoted vendor sentence no longer on the page** (Mixpanel title, TL;DR, steps, alert)
