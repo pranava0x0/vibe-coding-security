@@ -1,6 +1,6 @@
 ---
 id: 2026-12-fivetran-terraform-provider-ci-secrets-taken-signing-key-possibly-exposed-hold-versions
-title: "Fivetran Terraform provider: CI secrets taken on 2026-12-08, release-signing key possibly among them, per StepSecurity; stay on v1.9.58 and commit the lock file"
+title: "Fivetran Terraform provider: CI secrets taken on 2026-12-08 and 2026-12-09, release-signing key possibly among them, per StepSecurity; stay on v1.9.58"
 date_disclosed: 2026-12-10
 last_updated: 2026-12-10
 severity: high
@@ -12,7 +12,7 @@ tags: [supply-chain, ci-cd, github-actions, signing-keys, vendor-ci, terraform-p
 
 ## TL;DR
 
-[StepSecurity](https://www.stepsecurity.io/blog/fivetran-ci-secret-theft-timeline) reports that three accounts with write access pushed code to Fivetran's Terraform provider repository on 2026-12-08 and 2026-12-09 that took CI secrets. It says one data set's size "suggests it holds the release-signing key". No release changed: the provider's newest is v1.9.58 from 2026-12-02. StepSecurity found no statement from Fivetran. Commit `.terraform.lock.hcl` and do not move past v1.9.58 or go-fivetran v1.3.22 until Fivetran says the key is rotated.
+[StepSecurity](https://www.stepsecurity.io/blog/fivetran-ci-secret-theft-timeline) reports that three accounts with write access pushed code to Fivetran's Terraform provider repository on 2026-12-08 and 2026-12-09 that took CI secrets. It says one data set's size "suggests it holds the release-signing key". No release changed: the provider's newest is v1.9.58 from 2026-12-02. StepSecurity found no statement from Fivetran. Commit `.terraform.lock.hcl` and stay on v1.9.58 until Fivetran says the key is rotated. Stay on go-fivetran v1.3.22 until it says the accounts are secured.
 
 ## What happened
 
@@ -24,7 +24,7 @@ What the post reports:
 - Four of six attempts ran in CI. None of the code was merged. Every pull request was closed within six minutes and its branch deleted.
 - The test jobs held staging API keys and secrets. One attempt also passed the release-signing key and its passphrase to the test job.
 - The provider's last release is v1.9.58 from 2026-12-02. go-fivetran's is v1.3.22 from 09:23 UTC on 2026-12-08, before the activity.
-- On 2026-12-09 the repositories' test and release workflows were disabled, and a ruleset restricting `v*` tags was added to both.
+- On 2026-12-09 the provider's test and release workflows and go-fivetran's test workflow were disabled, and a ruleset restricting `v*` tags was added to both.
 - The Terraform Registry still listed the same signing key for the provider when StepSecurity wrote.
 
 StepSecurity says: "We couldn't find a statement or advisory from Fivetran, and issue #705 has no reply." It also says it "found nothing that ties" this to the [HashiCorp CI incident](2026-12-hashicorp-ci-bot-accounts-secrets-taken-12-repositories-release-signing-credentials-pin-versions.md) of 2026-12-05.

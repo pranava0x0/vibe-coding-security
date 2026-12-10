@@ -8,8 +8,8 @@
 
 ## 🔴 ACTIVE — react now
 
-### 2026-12-10 — **Fivetran Terraform provider: CI secrets taken on 2026-12-08, release-signing key possibly among them, per StepSecurity; stay on v1.9.58 and commit the lock file**
-[StepSecurity](https://www.stepsecurity.io/blog/fivetran-ci-secret-theft-timeline) reports that CI secrets, possibly including the release-signing key, were taken from Fivetran's Terraform provider repository on 2026-12-08. No release changed and Fivetran has not commented. Stay on v1.9.58 and commit `.terraform.lock.hcl`.
+### 2026-12-10 — **Fivetran Terraform provider: CI secrets taken on 2026-12-08 and 2026-12-09, release-signing key possibly among them, per StepSecurity; stay on v1.9.58**
+[StepSecurity](https://www.stepsecurity.io/blog/fivetran-ci-secret-theft-timeline) reports that CI secrets, possibly including the release-signing key, were taken from Fivetran's Terraform provider repository on 2026-12-08 and 2026-12-09. No release changed and StepSecurity found no Fivetran statement. Stay on v1.9.58 and commit `.terraform.lock.hcl`.
 → [advisories/2026-12-fivetran-terraform-provider-ci-secrets-taken-signing-key-possibly-exposed-hold-versions.md](advisories/2026-12-fivetran-terraform-provider-ci-secrets-taken-signing-key-possibly-exposed-hold-versions.md)
 
 ### 2026-12-09 — **Apache HTTP Server 2.4.72 fixes 14 CVEs: mod_http2 heap corruption on servers that do reverse DNS lookups (CVE-2026-137827, critical)**
@@ -29,7 +29,7 @@
 → [advisories/2026-12-agent-and-mcp-records-december-9-10-enclave-sandbox-escapes-metamcp-witsy-context-mode-platformatic-mcp-litellm.md](advisories/2026-12-agent-and-mcp-records-december-9-10-enclave-sandbox-escapes-metamcp-witsy-context-mode-platformatic-mcp-litellm.md)
 
 ### 2026-12-08 — **Microsoft December 2026 updates: six VS Code CVEs, five fixed in 1.149.1, Copilot CLI 1.0.60, Teams SDK token leak, ASP.NET CVE-2026-142748**
-[Microsoft's December updates](https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Dec) carry six VS Code CVEs, two of them bypasses of the agent's command confirmation and network restrictions. CISA lists ASP.NET CVE-2026-142748 as exploited since 2026-12-09. Update VS Code, Copilot CLI and the Teams SDK, patch ASP.NET hosts and rotate machine keys.
+[Microsoft's December updates](https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Dec) carry six VS Code CVEs, two of them bypasses of the agent's command confirmation and network restrictions. CISA lists ASP.NET CVE-2026-142748 as exploited since 2026-12-09. Update VS Code, Copilot CLI and the Teams SDK, patch ASP.NET hosts and rotate machine keys on exposed ones.
 → [advisories/2026-12-microsoft-december-patch-tuesday-vs-code-six-cves-copilot-cli-teams-sdk-token-leak-aspnet-cve-2026-142748.md](advisories/2026-12-microsoft-december-patch-tuesday-vs-code-six-cves-copilot-cli-teams-sdk-token-leak-aspnet-cve-2026-142748.md)
 
 ### 2026-12-08 — **orjson: unpatched memory corruption in `dumps()` and a parsing flaw in `loads()`, code execution shown in tests (VU#691395, CVE-2026-120506); no upstream fix**
@@ -64,8 +64,8 @@
 [ZDI-26-1199](https://www.zerodayinitiative.com/advisories/ZDI-26-1199/) covers code execution as root in RAGFlow by an authenticated user, with no fixed version named. Repowise 0.63.0 has no fix for a provider-key disclosure. Upgrade Nextcloud MCP Server, LLM Council, LiteLLM, PDM and unzipper.
 → [advisories/2026-12-agent-and-stack-records-december-7-8-ragflow-zdi-dify-sandbox-nextcloud-mcp-litellm-repowise-pdm-unzipper.md](advisories/2026-12-agent-and-stack-records-december-7-8-ragflow-zdi-dify-sandbox-nextcloud-mcp-litellm-repowise-pdm-unzipper.md)
 
-### 2026-12-07 — **HashiCorp reports unauthorized access to HCP Terraform and suspends the service (HCSEC-2026-64); product releases verified as authentic; keep versions pinned**
-[HashiCorp](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844) said on 2026-12-09 that it identified unauthorized access within HCP Terraform and suspended the service. It says self-managed products are not impacted and releases were verified as authentic. Keep providers pinned, and list the credentials your HCP Terraform workspaces hold.
+### 2026-12-07 — **HashiCorp reports unauthorized access to HCP Terraform and suspends the service (HCSEC-2026-64); releases verified as authentic so far; keep versions pinned**
+[HashiCorp](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844) said on 2026-12-09 that it identified unauthorized access within HCP Terraform and suspended the service. It says that, on its investigation to date, self-managed products are not impacted and releases were verified as authentic. Keep providers pinned, and list the credentials your HCP Terraform workspaces hold.
 → [advisories/2026-12-hashicorp-ci-bot-accounts-secrets-taken-12-repositories-release-signing-credentials-pin-versions.md](advisories/2026-12-hashicorp-ci-bot-accounts-secrets-taken-12-repositories-release-signing-credentials-pin-versions.md)
 
 ### 2026-12-06 — **Fake MIT free AI API repository and Blender MCP add-on lures on GitHub: remove the provider entry and rotate credentials**
@@ -137,7 +137,7 @@ Joinly's MCP server from 0.3.2 to before 0.5.4 lets an unauthenticated network c
 → [advisories/2026-12-agent-and-mcp-cve-records-december-2-3-joinly-header-rce-filestash-dbhub-gemini-mcp-tool-strands-box.md](advisories/2026-12-agent-and-mcp-cve-records-december-2-3-joinly-header-rce-filestash-dbhub-gemini-mcp-tool-strands-box.md)
 
 ### 2026-12-02 — **TeamCity On-Premises: an unauthenticated caller can take over an authorized build agent (CVE-2026-136858); fixed in 2026.3, 2026.2.3 and 2026.1.7**
-Every TeamCity On-Premises version before 2026.3, 2026.2.3 and 2026.1.7 could let an unauthenticated caller take over a build agent and receive its builds and secrets, per [JetBrains](https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/). watchTowr observed exploitation attempts on 2026-12-03. Update or install the patch plugin, then run the log check.
+Every TeamCity On-Premises version before 2026.3, 2026.2.3 and 2026.1.7 could let an unauthenticated caller take over a build agent and receive its builds and secrets, per [JetBrains](https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/). CISA added it to its exploited list on 2026-12-10. Update or install the patch plugin, then run the log check.
 → [advisories/2026-12-teamcity-build-agent-takeover-cve-2026-136858-fixed-2026-3-2026-2-3-2026-1-7.md](advisories/2026-12-teamcity-build-agent-takeover-cve-2026-136858-fixed-2026-3-2026-2-3-2026-1-7.md)
 
 ### 2026-12-02 — **Django 6.1.4, 6.0.11 and 5.2.20 fix seven CVEs: RasterField file write (CVE-2026-124827) and SQL injection in range and in lookups**
@@ -397,7 +397,7 @@ MONAI Label 0.8.5 and earlier lets an unauthenticated client write files outside
 → [advisories/2026-11-monai-label-cve-2026-133968-unauthenticated-file-write-exploited-no-fixed-release.md](advisories/2026-11-monai-label-cve-2026-133968-unauthenticated-file-write-exploited-no-fixed-release.md)
 
 ### 2026-11-18 — **NGINX HTTP/2 heap overflow allows unauthenticated code execution (CVE-2026-123007); four more critical flaws; fixed in 1.31.9 and 1.30.7**
-[NGINX](https://nginx.org/en/security_advisories.html) 1.9.5 through 1.31.8 has an HTTP/2 memory bug that an unauthenticated attacker can use to crash workers, and to run code where ASLR is bypassed. Upgrade to 1.31.9 or 1.30.7 and restart, or turn HTTP/2 off.
+[NGINX](https://nginx.org/en/security_advisories.html) 1.9.5 through 1.31.8 has an HTTP/2 memory bug that an unauthenticated attacker can use to crash workers, and to run code where ASLR is bypassed. Upgrade to 1.31.11 or 1.30.9, current on 2026-12-10, and restart.
 → [advisories/2026-11-nginx-http2-heap-overflow-cve-2026-123007-unauthenticated-code-execution-fixed-1-31-9-1-30-7.md](advisories/2026-11-nginx-http2-heap-overflow-cve-2026-123007-unauthenticated-code-execution-fixed-1-31-9-1-30-7.md)
 
 ### 2026-11-18 — **Ruby 4.0.10, 3.4.13 and 3.3.14 fix seven memory flaws in Regexp and string case conversion, one now CVE-2026-132825 (Ruby2Shell); Ruby 3.2 unfixed**

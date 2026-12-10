@@ -51,7 +51,7 @@ This is a second confirmed instance of this repo's **"Lies in the Loop"**-class 
 
 ## Update 2026-12-10: CVE-2026-149027 issued
 
-VulnCheck published [CVE-2026-149027](https://cveawg.mitre.org/api/cve/CVE-2026-149027) on 2026-12-09 for the DeepJack install-dialog flaw. The record gives the range as "Cursor through 3.9.8", scores it 8.7 (CVSS 4.0) and 8.8 (CVSS 3.1), and names no fixed version. Its references are the Adversa post and VulnCheck's own page. Scanners keyed on CVE records flag from 2026-12-09.
+VulnCheck published [CVE-2026-149027](https://cveawg.mitre.org/api/cve/CVE-2026-149027) on 2026-12-09 for the DeepJack install-dialog flaw. The record gives the range as "Cursor through 3.9.8", scores it 8.7 (CVSS 4.0) and 8.8 (CVSS 3.1), and names no fixed version. Its references are the Adversa post, a video and VulnCheck's own page. Scanners keyed on CVE records flag from 2026-12-09.
 
 The record's range ends at the build Adversa tested on 2026-07-15. No source read says whether a later Cursor build changes the dialog. The steps in this file stand.
 

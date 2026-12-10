@@ -1,6 +1,6 @@
 ---
 id: 2026-12-hashicorp-ci-bot-accounts-secrets-taken-12-repositories-release-signing-credentials-pin-versions
-title: "HashiCorp reports unauthorized access to HCP Terraform and suspends the service (HCSEC-2026-64); product releases verified as authentic; keep versions pinned"
+title: "HashiCorp reports unauthorized access to HCP Terraform and suspends the service (HCSEC-2026-64); releases verified as authentic so far; keep versions pinned"
 date_disclosed: 2026-12-07
 last_updated: 2026-12-10
 severity: high
@@ -12,7 +12,7 @@ tags: [supply-chain, ci-cd, github-actions, signing-keys, vendor-breach, vendor-
 
 ## TL;DR
 
-[HashiCorp bulletin HCSEC-2026-64](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844), updated on 2026-12-09 at 16:13 UTC, says it "identified unauthorized access within the HCP Terraform environment" and suspended HCP Terraform services. It says self-managed Vault, Terraform, Packer, Boundary, Consul and Nomad "are not impacted", and that their releases and the HashiCorp-maintained Terraform providers "have been verified". It will notify clients "if we determine any impact to a client or client data". Keep providers pinned and automated upgrades paused. HCP Terraform users should list the credentials their workspaces hold.
+[HashiCorp bulletin HCSEC-2026-64](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844), updated on 2026-12-09 at 16:13 UTC, says it "identified unauthorized access within the HCP Terraform environment" and suspended HCP Terraform services. It says self-managed Vault, Terraform, Packer, Boundary, Consul and Nomad "are not impacted", and that, on its investigation to date, their releases and the HashiCorp-maintained Terraform providers "have been verified". It will notify clients "if we determine any impact to a client or client data". Keep providers pinned and automated upgrades paused. HCP Terraform users should list the credentials their workspaces hold.
 
 ## What happened
 
@@ -105,9 +105,9 @@ The status stays `active` on the vendor's sentence that the investigation is not
 
 ## Update 2026-12-10: unauthorized access to HCP Terraform, service suspended
 
-HashiCorp edited the bulletin on 2026-12-09. Its title now ends "(Updated: December 9, 2026)", and the topic JSON showed post version 6, edited at 18:04 UTC, when read on 2026-12-10. The new entry is dated "December 9, 2026 (16:13 UTC)". HashiCorp's [status page](https://status.hashicorp.com/incidents/01M9DS6RZCX399J3JDHHHVJ65W) carries the same text.
+HashiCorp edited the bulletin on 2026-12-09. Its title now ends "(Updated: December 9, 2026)", and the topic JSON showed post version 6, edited at 18:04 UTC, when read on 2026-12-10. The new entry is dated "December 9, 2026 (16:13 UTC)". HashiCorp's [status page](https://status.hashicorp.com/incidents/01M9DS6RZCX399J3JDHHHVJ65W) carries the opening paragraphs, without the verification list.
 
-What the entry says:
+What the entry says. It introduces the four verification points with "Based on our investigation to date":
 
 - "HashiCorp has identified unauthorized access within the HCP Terraform environment (previously known as Terraform Cloud, Terraform SaaS)."
 - Steps were taken to contain the activity, "including suspending HCP Terraform services". The entry gives no date for resumption.

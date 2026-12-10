@@ -4,6 +4,41 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-10 (sweep review)
+
+**Hedge dropped in a title and alert** (HashiCorp)
+- Before: "product releases verified as authentic"
+- After: "releases verified as authentic so far", and in the alert "on its investigation to date".
+
+**"The post names no CVE" from a partial read** (orjson Update)
+- Before: "The post names no CVE for the parsing flaw."
+- After: a table of the three OpenAI CNA records the post's timeline lists, with each record's title and range.
+- Why: the ids were in the timeline, below the part printed. Grep a saved page for `CVE-` before writing that it names none.
+
+**One day in a title where the source gives two** (Fivetran title, alert, README row)
+- Before: "CI secrets taken on 2026-12-08"
+- After: "CI secrets taken on 2026-12-08 and 2026-12-09"
+
+**"Has not commented" for "we couldn't find a statement"** (Fivetran alert)
+- Before: "Fivetran has not commented."
+- After: "StepSecurity found no Fivetran statement."
+
+**Examples written as the whole condition** (Apache httpd, step 2)
+- Before: "remove `Require host` rules and set `HostnameLookups Off` ... Either removes the stated condition"
+- After: "remove `h2` and `h2c` from `Protocols`. That removes the stated condition", with the two settings named as the page's examples.
+
+**Record's wording credited to the advisory** (CircleCI MCP Server)
+- Before: 'from the advisory text on OSV: ... require no authentication when `REQUIRE_REQUEST_TOKEN` is unset'
+- After: the advisory's sentence and the CNA record's sentence, each under its own name.
+
+**Summary sentence contradicting the update below it** (nginx TL;DR)
+- Before: "the current releases are 1.31.11 and 1.30.9, which fix seven more CVEs"
+- After: "seven more CVEs were fixed after 1.31.9", with six and one in the Update.
+
+**Alert left behind by an Update** (TeamCity, nginx)
+- Before: "watchTowr observed exploitation attempts on 2026-12-03." / "Upgrade to 1.31.9 or 1.30.7"
+- After: "CISA added it to its exploited list on 2026-12-10." / "Upgrade to 1.31.11 or 1.30.9, current on 2026-12-10"
+
 ## 2026-12-10 (sweep self-review)
 
 **Prevalence claim no fetched page states** (Vite, Am I affected?)
