@@ -2,7 +2,7 @@
 id: 2026-07-cursor-deepjack-cursorjack-deeplink-mcp
 title: "DeepJack / CursorJack — crafted cursor:// deeplinks install malicious MCP servers, patch bypass of CVE-2025-54133 (unfixed)"
 date_disclosed: 2026-03-17
-last_updated: 2026-07-15
+last_updated: 2026-12-10
 severity: high
 status: active
 ecosystems: [cursor, mcp]
@@ -49,7 +49,14 @@ You are at risk if you (or anyone on your team) might click an unfamiliar `curso
 ## Why this matters for vibe coders
 This is a second confirmed instance of this repo's **"Lies in the Loop"**-class caution (an approval dialog that renders attacker-controlled text can be padded so the dangerous part sits outside the visible area) — here applied to an MCP-install prompt instead of a shell-command approval — combined with the "two parsers, one string" class (the outer URI parser and the nested-URI validator disagree about what needs re-validation). Two independent research teams found variations of the same underlying weakness five months apart, and Cursor's own two closures ("out of scope," "duplicate") mean neither is tracked as an open, actionable bug on Cursor's side — treat this as unfixed rather than resolved.
 
+## Update 2026-12-10: CVE-2026-149027 issued
+
+VulnCheck published [CVE-2026-149027](https://cveawg.mitre.org/api/cve/CVE-2026-149027) on 2026-12-09 for the DeepJack install-dialog flaw. The record gives the range as "Cursor through 3.9.8", scores it 8.7 (CVSS 4.0) and 8.8 (CVSS 3.1), and names no fixed version. Its references are the Adversa post and VulnCheck's own page. Scanners keyed on CVE records flag from 2026-12-09.
+
+The record's range ends at the build Adversa tested on 2026-07-15. No source read says whether a later Cursor build changes the dialog. The steps in this file stand.
+
 ## Sources
 - [Adversa AI — DeepJack: Cursor deeplink vulnerability, 1-click MCP server RCE](https://adversa.ai/blog/cursor-security-deepjack-deeplink-vulnerability-mcp-rce/) — primary technical writeup: nested-URI mechanism, dialog-truncation PoC, disclosure timeline, Cursor's "duplicate" closure, affected version range.
 - [Proofpoint — CursorJack: weaponizing Deeplinks to exploit Cursor IDE](https://www.proofpoint.com/us/blog/threat-insight/cursorjack-weaponizing-deeplinks-exploit-cursor-ide) — independent, earlier (2026-03-17) disclosure of the same deeplink-install attack surface; Cursor's "out of scope" closure; researcher attribution.
 - [GitHub — MCP Install Deeplink Did Not Show Arguments on User-Dialog (GHSA-r22h-5wp2-2wfv, CVE-2025-54133)](https://github.com/cursor/cursor/security/advisories/GHSA-r22h-5wp2-2wfv) — Cursor's own advisory for the earlier, partially-fixed bug that DeepJack bypasses.
+- [CVE-2026-149027](https://cveawg.mitre.org/api/cve/CVE-2026-149027), VulnCheck CNA, published 2026-12-09, read 2026-12-10.

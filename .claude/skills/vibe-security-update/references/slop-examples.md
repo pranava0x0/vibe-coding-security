@@ -4,6 +4,38 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-10 (sweep self-review)
+
+**Prevalence claim no fetched page states** (Vite, Am I affected?)
+- Before: "Cloud workspaces, containers and remote previews often need `--host` to work. Treat a dev server in one of those as exposed unless its port is private."
+- After: "A dev server started with `--host` in a cloud workspace or container is exposed unless its port is private."
+- Pattern added: `unsourced-often-2026-12-10-vite`.
+
+**Generalisation about other packages** (Vite, Am I affected?)
+- Before: "Frameworks that bundle Vite pin their own copy, so check the resolved version"
+- After: "A framework can resolve its own copy of Vite, so check the resolved version"
+- Why: no manifest was read. "Can" is what the check needs.
+
+**Count of corpus files made from memory** (Vite, Prevention)
+- Before: "This is the second Vite dev-server file-read class in this corpus."
+- After: "An earlier flaw with the same `--host` exposure is the 2026-04 Vite dev-server file read."
+
+**Hand-counted interval** (Apache httpd, Prevention)
+- Before: "fixed another critical mod_http2 flaw four weeks earlier"
+- After: "fixed another critical mod_http2 flaw", with the link to the dated file.
+
+**Tool behaviour no fetched page showed** (CircleCI MCP Server, Am I affected?)
+- Before: "A configuration that starts it with `npx` and no version gets the current release on a fresh install."
+- After: cut.
+
+**Inference written as the advisory's scope** (CircleCI MCP Server)
+- Before: 'The advisory says "The same sink is reachable by any caller of the tool ..." A prompt-injected agent is such a caller.'
+- After: the quotation alone.
+
+**General statement about packaging** (Apache httpd, If you are affected)
+- Before: "Distribution packages backport fixes under their own version numbers, so check your distribution's security tracker for these ids."
+- After: "If you run a distribution's package, check that distribution's security tracker for these ids."
+
 ## 2026-12-09 (sweep review)
 
 **Title gives one fixed build for a batch whose rows differ** (Microsoft December file, title, alert, `tools_affected`)

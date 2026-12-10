@@ -2,22 +2,38 @@
 
 > Single scannable feed. Latest on top. Each entry links to a full advisory.
 >
-> **Last refreshed:** 2026-12-09. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
+> **Last refreshed:** 2026-12-10. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
 
 ---
 
 ## 🔴 ACTIVE — react now
 
+### 2026-12-10 — **Fivetran Terraform provider: CI secrets taken on 2026-12-08, release-signing key possibly among them, per StepSecurity; stay on v1.9.58 and commit the lock file**
+[StepSecurity](https://www.stepsecurity.io/blog/fivetran-ci-secret-theft-timeline) reports that CI secrets, possibly including the release-signing key, were taken from Fivetran's Terraform provider repository on 2026-12-08. No release changed and Fivetran has not commented. Stay on v1.9.58 and commit `.terraform.lock.hcl`.
+→ [advisories/2026-12-fivetran-terraform-provider-ci-secrets-taken-signing-key-possibly-exposed-hold-versions.md](advisories/2026-12-fivetran-terraform-provider-ci-secrets-taken-signing-key-possibly-exposed-hold-versions.md)
+
+### 2026-12-09 — **Apache HTTP Server 2.4.72 fixes 14 CVEs: mod_http2 heap corruption on servers that do reverse DNS lookups (CVE-2026-137827, critical)**
+[Apache HTTP Server 2.4.72](https://httpd.apache.org/security/vulnerabilities_24.html) fixes 14 CVEs. The critical one can corrupt heap memory on servers with HTTP/2 on and reverse DNS lookups such as `Require host`. Upgrade to 2.4.72.
+→ [advisories/2026-12-apache-http-server-2-4-72-mod-http2-reverse-dns-heap-corruption-cve-2026-137827-fourteen-cves.md](advisories/2026-12-apache-http-server-2-4-72-mod-http2-reverse-dns-heap-corruption-cve-2026-137827-fourteen-cves.md)
+
+### 2026-12-09 — **CircleCI MCP Server: unauthenticated command injection in shared-token remote mode (CVE-2026-95856) and DNS rebinding (CVE-2026-95855); upgrade to 0.18.0 or later**
+[CircleCI](https://github.com/CircleCI-Public/mcp-server-circleci/security/advisories/GHSA-m9x7-h9px-p447) says its MCP server before 0.16.1 lets an unauthenticated caller run commands in CircleCI jobs in shared-token remote mode. A DNS rebinding flaw is fixed in 0.17.0. Upgrade to 0.18.0 or later and do not set `REQUIRE_REQUEST_TOKEN=false`.
+→ [advisories/2026-12-circleci-mcp-server-unauthenticated-command-injection-dns-rebinding-cve-2026-95856-cve-2026-95855.md](advisories/2026-12-circleci-mcp-server-unauthenticated-command-injection-dns-rebinding-cve-2026-95856-cve-2026-95855.md)
+
 ### 2026-12-09 — **Node.js 26.15.0, 24.24.0 and 22.24.0 fix 17 CVEs: HTTP/2 remote crash, TLS client-certificate bypass, permission model race**
 [Node.js](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases) fixed 17 CVEs, four rated high, including a remote crash of HTTP/2 servers that serve files with `respondWithFD()`. The post describes seven as incomplete fixes of earlier CVEs. Upgrade to 26.15.0, 24.24.0 or 22.24.0.
 → [advisories/2026-12-nodejs-december-9-security-release-seventeen-cves-http2-crash-tls-client-cert-bypass-permission-model.md](advisories/2026-12-nodejs-december-9-security-release-seventeen-cves-http2-crash-tls-client-cert-bypass-permission-model.md)
 
+### 2026-12-08 — **Records read on 2026-12-10: Enclave agent sandbox escapes (four scored 10.0), MetaMCP, Witsy with no fix, context-mode, @platformatic/mcp, LiteLLM MCP hub**
+[Enclave](https://github.com/agentfront/enclave/security/advisories/GHSA-7h2h-f5h3-mjg5) says scripts could escape its agent sandbox and run code in the host process before `@enclave-vm/core` 2.19.0. The older `enclave-vm` package has no fixed release. Upgrade, and treat Witsy through 3.5.2 as unfixed.
+→ [advisories/2026-12-agent-and-mcp-records-december-9-10-enclave-sandbox-escapes-metamcp-witsy-context-mode-platformatic-mcp-litellm.md](advisories/2026-12-agent-and-mcp-records-december-9-10-enclave-sandbox-escapes-metamcp-witsy-context-mode-platformatic-mcp-litellm.md)
+
 ### 2026-12-08 — **Microsoft December 2026 updates: six VS Code CVEs, five fixed in 1.149.1, Copilot CLI 1.0.60, Teams SDK token leak, ASP.NET CVE-2026-142748**
-[Microsoft's December updates](https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Dec) carry six VS Code CVEs, two of them bypasses of the agent's command confirmation and network restrictions. A Teams SDK bot that downloads attachments can disclose its access token. Update VS Code, Copilot CLI and the Teams SDK, and patch ASP.NET hosts.
+[Microsoft's December updates](https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Dec) carry six VS Code CVEs, two of them bypasses of the agent's command confirmation and network restrictions. CISA lists ASP.NET CVE-2026-142748 as exploited since 2026-12-09. Update VS Code, Copilot CLI and the Teams SDK, patch ASP.NET hosts and rotate machine keys.
 → [advisories/2026-12-microsoft-december-patch-tuesday-vs-code-six-cves-copilot-cli-teams-sdk-token-leak-aspnet-cve-2026-142748.md](advisories/2026-12-microsoft-december-patch-tuesday-vs-code-six-cves-copilot-cli-teams-sdk-token-leak-aspnet-cve-2026-142748.md)
 
-### 2026-12-08 — **orjson: two heap out-of-bounds writes in `orjson.dumps()`, one ranged through 3.13.0 (VU#691395, CVE-2026-120506), no fixed release**
-[CERT/CC](https://kb.cert.org/vuls/id/691395) reports that deeply nested arrays or NumPy float64 arrays passed to `orjson.dumps()` can write past a heap buffer. PyPI's newest release, 3.13.0, is affected and the maintainer has not responded. Cap nesting depth on untrusted input or use another serializer.
+### 2026-12-08 — **orjson: unpatched memory corruption in `dumps()` and a parsing flaw in `loads()`, code execution shown in tests (VU#691395, CVE-2026-120506); no upstream fix**
+[Trail of Bits](https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/) says unpatched orjson flaws can allow code execution when serializing untrusted data and can alter what `orjson.loads()` returns. PyPI's newest release, 3.13.0, is affected. Move to `json`, `pydantic_core` or the `meteorjson` fork, and do not downgrade.
 → [advisories/2026-12-orjson-heap-out-of-bounds-write-vu-691395-cve-2026-120506-no-fixed-release.md](advisories/2026-12-orjson-heap-out-of-bounds-write-vu-691395-cve-2026-120506-no-fixed-release.md)
 
 ### 2026-12-08 — **gVisor: four chained bugs let a container image reach host root; fixed in release-20261130.0, a bypass of one fix is under review**
@@ -48,8 +64,8 @@
 [ZDI-26-1199](https://www.zerodayinitiative.com/advisories/ZDI-26-1199/) covers code execution as root in RAGFlow by an authenticated user, with no fixed version named. Repowise 0.63.0 has no fix for a provider-key disclosure. Upgrade Nextcloud MCP Server, LLM Council, LiteLLM, PDM and unzipper.
 → [advisories/2026-12-agent-and-stack-records-december-7-8-ragflow-zdi-dify-sandbox-nextcloud-mcp-litellm-repowise-pdm-unzipper.md](advisories/2026-12-agent-and-stack-records-december-7-8-ragflow-zdi-dify-sandbox-nextcloud-mcp-litellm-repowise-pdm-unzipper.md)
 
-### 2026-12-07 — **HashiCorp CI breach (HCSEC-2026-64): no evidence the Signore1 signing key was taken or releases compromised, investigation continues; keep versions pinned**
-[HashiCorp](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844) updated its bulletin on 2026-12-08: it found no evidence that its Signore1 signing key was compromised or that a published release was. The investigation of other credentials and releases continues. Keep Terraform providers pinned with lock files and automated upgrades paused.
+### 2026-12-07 — **HashiCorp reports unauthorized access to HCP Terraform and suspends the service (HCSEC-2026-64); product releases verified as authentic; keep versions pinned**
+[HashiCorp](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844) said on 2026-12-09 that it identified unauthorized access within HCP Terraform and suspended the service. It says self-managed products are not impacted and releases were verified as authentic. Keep providers pinned, and list the credentials your HCP Terraform workspaces hold.
 → [advisories/2026-12-hashicorp-ci-bot-accounts-secrets-taken-12-repositories-release-signing-credentials-pin-versions.md](advisories/2026-12-hashicorp-ci-bot-accounts-secrets-taken-12-repositories-release-signing-credentials-pin-versions.md)
 
 ### 2026-12-06 — **Fake MIT free AI API repository and Blender MCP add-on lures on GitHub: remove the provider entry and rotate credentials**
@@ -491,6 +507,10 @@ The Advisory Database published 31 `nltk` advisories from 2026-11-13 to 2026-11-
 ### 2026-11-11 — **Node.js 22.23.5, 24.22.3, 26.13.1 fix 16 CVEs: HTTP/2 crash and memory disclosure, HTTPS heap read (CVE-2026-123864), TLS client-certificate bypasses**
 [Node.js](https://nodejs.org/en/blog/vulnerability/november-2026-security-releases) fixes 16 CVEs in 22.23.5, 24.22.3 and 26.13.1, including HTTP/2 crashes and memory disclosure (CVE-2026-123864). Upgrade and restart.
 → [advisories/2026-11-nodejs-november-11-security-release-sixteen-cves-http2-crash-memory-disclosure-https-heap-read-tls-client-cert-bypass.md](advisories/2026-11-nodejs-november-11-security-release-sixteen-cves-http2-crash-memory-disclosure-https-heap-read-tls-client-cert-bypass.md)
+
+### 2026-11-10 — **Vite dev server exposed with `--host`: unauthenticated file read and code execution (CVE-2026-140097); fixed in 8.3.7, 8.1.7, 7.3.8 and 6.4.6**
+[Vite](https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7) says a dev server started with `--host` or `server.host` lets an unauthenticated caller read files and run code. Upgrade to 8.3.7, 8.1.7, 7.3.8 or 6.4.6 or later. Vite 4 and 5 have no fixed release.
+→ [advisories/2026-11-vite-dev-server-code-execution-browser-external-virtual-module-cve-2026-140097.md](advisories/2026-11-vite-dev-server-code-execution-browser-external-virtual-module-cve-2026-140097.md)
 
 ### 2026-11-10 — **Budibase: 30 vendor advisories on 2026-11-10, seven critical, including unauthenticated automation execution and a LiteLLM key exposure; fixed 4.0.0**
 [Budibase's advisory tab](https://github.com/Budibase/budibase/security/advisories) lists 30 advisories dated 2026-11-10, seven critical, including automation execution by a lowest-role or Public caller and a stored LiteLLM key returned without login. Run the `v4.0.0` image or later and rotate that key. The npm package has no fixed release.
