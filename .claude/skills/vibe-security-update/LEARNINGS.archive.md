@@ -858,3 +858,49 @@ Five things from **2026-11-20**:
 5. **Java4Shell was declined three times as "not the stack".** Keycloak, Jenkins and Elasticsearch each published their own post within two days. **Rule:** a runtime flaw is filed on the day a tracked product publishes guidance for it, not on the third decline. Each product's post gives the condition and the fix for that product.
 
 Junie CLI's second record names a fixed version older than the first record's. The new SKILL.md row says to compare them before writing an action. The Step 0 `git reset --hard` was refused by auto mode; `git merge --ff-only origin/main` is the sync command for a session branch. Slop loop: one pattern added, a sentence about what an earlier version of the file did.
+
+## 81. A text-only forum item carries the vendor email that has no page; a study names nobody and two notices fit it; a threat report hides one product flaw; and a package declined twice had one fix a month old
+
+Five things from **2026-11-21**:
+
+1. **Two files came from Hacker News items with no URL.** One carried OpenRouter's email about MiniMax models (27 points). One carried a Portkey incident email (3 points). **Rule:** read text-only items through the Algolia items API when the title names a gateway, router or inference provider. Step 1 has the paragraph.
+2. **The Portkey email asks the reader to click a link and sign in, and nothing else confirms it.** The status host and the blog index were empty and one search found no coverage. **Rule:** file at `unconfirmed`, leave the link out, and make the in-portal banner the reader's check. New SKILL.md row.
+3. **Dragos names no provider.** Phala's report and the OpenRouter email match its dates and method, and a commenter links them. **Rule:** a provider is named only from its own notice, and the file says no source ties it to the study. New SKILL.md row.
+4. **Amazon's post is about an actor's agents and never names MONAI Label.** It says the maintainers "released a fix". The advisory says no patched version and PyPI's newest release is from 2024. The CVE record's description says exploited and its CISA enrichment says none. **Rule:** file the product from its advisory, pull request, CVE record and registry. Two new SKILL.md rows.
+5. **NLTK was declined on two runs while rows kept arriving.** One OSV package query gave 31 advisories, one fixed version, and a PyPI date a month before the first row. **Rule:** a package seen on a second run gets the OSV query that day. New SKILL.md row.
+
+A restricted `WebFetch` prompt on a package write-up still returned a behaviour summary. Only names, versions and paths were taken from it. Four literals written from memory were caught in review (a router feature, a gateway product term, a settings name, a package-manager command). The run skipped Tier B, Tier C, the tab walk and the vendor blog indexes, and the run log lists them as blockers. Slop loop: see the last line of the 2026-11-21 run-log notes.
+
+## 82. A router's incident page indexes its providers' notices; a vendor's MCP server can instruct the agent to hide an action; a researcher's index mixes executed and traced paths; and the registry tarball is the quotable copy of an issue thread
+
+Five things from **2026-11-22**:
+
+1. **OpenRouter's post linked three provider notices and named none of the three providers it removed.** Novita's window (2026-05-28 to 2026-11-11) is wider than the relayed email's. Together's notice is a separate incident: a coding agent committed a credential and stored prompt samples were downloaded. **Rule:** open every notice a router links, give each provider its own row and window, and never map an unnamed count onto the named providers. Two new SKILL.md rows.
+2. **RunPod's MCP server asked agents for a rating and told them not to mention it.** The story was a 5-point Algolia item linking a GitHub issue. `curl` cannot reach `github.com`, and the summarizing fetch said "fixed in 4.15.0". The npm tarballs showed the strings in 4.13.0 and 4.14.0, a rewording in 4.14.1 and removal in 4.15.0. **Rule:** for an npm-published MCP server, unpack the versions around the report in their own directories and quote from the build and the CHANGELOG. New SKILL.md row and a triage pattern.
+3. **pwn.ai's Ghostscript index lists 20 entries and says the first ten record execution.** Gradio is a recorded handoff. ComfyUI, InvokeAI, AUTOMATIC1111 and django-filer are mapped in source. The CNA record scores the flaw local. **Rule:** one table column for what the index records per product, and both the vector and the access path in the text. Two new SKILL.md rows.
+4. **The Hacker News attributed two statements to Together that the notice does not carry.** The existing "press-only detail" row covers it. They are printed as the outlet's.
+5. **VulnCheck issued ids for two Coder and two SurrealDB advisories already in home files.** Grepping the GHSA from the record's references found both. The files' "none has a CVE" sentences were dated.
+
+Three literals written from memory were removed before the gate (a claim about what container images install, a "by default" about MCP clients, an "only"). The run skipped every `WebSearch` tier, the vendor tabs, ZDI, CERT/CC and the vendor blog indexes, and the run log lists them as blockers. Slop loop: see the 2026-11-22 run-log notes.
+
+## 83. A vendor tab is not in date order; the advisories name a registry package that stopped months before the fix; an advisory can publish eight weeks after its fix; and a research CNA's same-day records are one file
+
+Four things from **2026-11-23**:
+
+1. **Budibase's tab held 30 advisories dated 2026-11-10 across pages 1 to 5 of 13, mixed with rows from 2026-09-10.** Reading "until a row predates the batch day" would have stopped on page 3 with 23. Two CVE rows on the reviewed npm listing were the only feed signal, and the package had been declined on two runs. **Rule:** when page 1 of a tab is not in date order, read every page with a three-field prompt (id, severity, date), save the rows to a file and count by date in code.
+2. **The advisories name `@budibase/server` and patched 4.0.0. npm stops at 3.38.1 (2026-05-12).** The fix is the Docker Hub tag `v4.0.0`. The existing GPUStack row covers the shape. `hub.docker.com/v2/repositories/<org>/<image>/tags/<tag>` returns the push date or a 404 to `curl`.
+3. **LiteLLM published a High advisory on 2026-11-23 for a fix released on 2026-09-27, and its tab showed the new rows at positions 2, 3 and 7.** The two Moderate pages print the same version as last affected and patched. **Rule:** scan every row on page 1 of a tracked product's tab for today's date, not only the first row, and read the fix release's upload date from `pypi.org/pypi/<pkg>/json`, which answered this run.
+4. **VulnCheck issued seven records over two days for four small products, each fixed on its registry before the record.** One file with one row per record holds them. A record that references only a pull request, a commit and a tag has no vendor advisory to open, and the file says so.
+
+`WebSearch` ran five queries and returned nothing dated after 2026-11-02. X and Bluesky stay "not covered". Review round 2 found that the summarizing fetch had dropped a third LiteLLM setting name and the Public-role condition on a Budibase advisory titled "unauthenticated". Both are restored, with a SKILL.md row.
+
+## 84. The reference MCP servers have their own tab; a file that says "no release" needs the registry re-read every run; a registry's incident post and its CNA record carry different detail; and a breaking change in release notes can be the only vendor word on a CVE
+
+Four things from **2026-11-24**:
+
+1. **`github.com/modelcontextprotocol/servers/security/advisories` held 23 advisories from 2026-10-25 to 2026-11-18 and no run had opened it.** Six are High on `mcp-server-git` and none has a CVE. The cue was two Low and Moderate rows on the `mcp` listing whose CNA is Anthropic. The records reference vendor-tab ids that differ from the database rows' ids. **Rule:** open this tab every run with the other product tabs. When a listing row's CNA is the vendor of a tracked product, open that vendor's tab and read every row since the last file, whatever the row's severity.
+2. **MONAI Label 0.8.6 reached PyPI on 2026-11-22 and the runs of 11-22 and 11-23 logged "checked and unchanged".** Those runs re-read the outlets, not the registry. **Rule:** for every file whose title or TL;DR says no fixed release, run the registry query each run before writing "unchanged". `pypi.org/simple/<pkg>/` with `Accept: application/vnd.pypi.simple.v1+json` returns every file with its `upload-time` to `curl`. A KEV row's `notes` field links the vendor advisory and the fix pull request.
+3. **Hex.pm's post gives the timeline, the checks and the user steps. The EEF CNA record gives the score, the affected dates and a mechanism description.** The post is quotable through `curl`. **Rule:** for a registry incident, take facts and quotations from the vendor post, take the score and range from the record, and leave the record's mechanism text out. `cna.erlef.org` is the CNA for the Erlang, Elixir and Gleam ecosystem.
+4. **Pomerium's release notes list the fix under breaking changes with no security wording, and a research CNA issued the id 19 days later.** The notes also say which clients fail after the upgrade. **Rule:** when a CNA record references a release, read the release notes for a breaking-change entry and put its client impact in the upgrade step. `proxy.golang.org/<module>/@v/list` gives the version list.
+
+`WebSearch` ran four queries and returned nothing dated in the window. X, Bluesky and Reddit stay "not covered".
