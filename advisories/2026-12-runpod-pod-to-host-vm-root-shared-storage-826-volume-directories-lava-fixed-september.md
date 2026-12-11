@@ -13,7 +13,7 @@ tags: [cross-tenant, gpu-cloud, tenant-isolation, metadata-service, shared-stora
 
 ## TL;DR
 
-[Lava reported on 2026-12-10](https://lava.security/blog/runpod-security-vulnerability) that a rented RunPod Pod could get root on its host virtual machine, and from there read or change files in 826 volume directories of other tenants. Lava says RunPod acted on the day of the report, 2026-09-19, and confirmed remediation on 2026-09-28. Lava relays that RunPod's logs showed no use of the access beyond the research. RunPod has published nothing. If a network volume held secrets before 2026-09-28, consider rotating them.
+[Lava reported on 2026-12-10](https://lava.security/blog/runpod-security-vulnerability) that a rented RunPod Pod could get root on its host virtual machine, and from there read or change files on a shared filesystem holding 826 volume directories. Lava says RunPod acted on the day of the report, 2026-09-19, and confirmed remediation on 2026-09-28. Lava relays that RunPod's log analysis found no evidence the account was used beyond Lava's research. RunPod's blog has no post about it. If a network volume held secrets before 2026-09-28, consider rotating them.
 
 ## What happened
 
@@ -44,7 +44,7 @@ RunPod's response exists only as Lava's account:
 ## Am I affected?
 
 - The post does not name the provider, the data centres or the dates the configuration existed. A RunPod user cannot tell from it whether a volume was on the affected storage.
-- The exposure Lava describes is to another RunPod customer who took the same path before 2026-09-28. Lava relays RunPod's log finding that nobody else did.
+- The exposure Lava describes is to another RunPod customer who took the same path before 2026-09-28. Lava relays that RunPod's log analysis found no evidence that anyone else did.
 - Files on a network volume are the exposed data: model weights, datasets, `.env` files, notebooks with tokens.
 
 ## If you are affected

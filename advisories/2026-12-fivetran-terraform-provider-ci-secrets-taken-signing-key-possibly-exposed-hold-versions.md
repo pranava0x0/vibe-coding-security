@@ -1,6 +1,6 @@
 ---
 id: 2026-12-fivetran-terraform-provider-ci-secrets-taken-signing-key-possibly-exposed-hold-versions
-title: "Fivetran Terraform provider: CI secrets and the release-signing key exposed on 2026-12-08 and 2026-12-09, per StepSecurity and SafeDep; stay on v1.9.58"
+title: "Fivetran Terraform provider: CI secrets taken on 2026-12-08 and 2026-12-09, release-signing key probably among them, per StepSecurity and SafeDep; stay on v1.9.58"
 date_disclosed: 2026-12-10
 last_updated: 2026-12-11
 severity: high
@@ -12,7 +12,7 @@ tags: [supply-chain, ci-cd, github-actions, signing-keys, vendor-ci, terraform-p
 
 ## TL;DR
 
-[StepSecurity](https://www.stepsecurity.io/blog/fivetran-ci-secret-theft-timeline) and [SafeDep](https://safedep.io/blog/fivetran-ci-secret-theft) each report that three accounts with write access pushed code to Fivetran's Terraform provider repository on 2026-12-08 and 2026-12-09 that took CI secrets. Both infer from the size of one data set that it holds the release-signing key. No release changed: the Terraform Registry's newest is v1.9.58 from 2026-12-02. No Fivetran statement was found on 2026-12-11. Commit `.terraform.lock.hcl` and stay on v1.9.58 until Fivetran says the key is rotated. Stay on go-fivetran v1.3.22 until it says the accounts are secured.
+[StepSecurity](https://www.stepsecurity.io/blog/fivetran-ci-secret-theft-timeline) and [SafeDep](https://safedep.io/blog/fivetran-ci-secret-theft) each report that three accounts with write access pushed code to Fivetran's Terraform provider repository on 2026-12-08 and 2026-12-09 that took CI secrets. Both infer from the size of one data set that it holds the release-signing key. No release changed: the Terraform Registry's newest is v1.9.58 from 2026-12-02. No Fivetran statement was found on 2026-12-11. Commit `.terraform.lock.hcl`, and stay on v1.9.58 and go-fivetran v1.3.22 until Fivetran says the key is rotated and the accounts are secured.
 
 ## What happened
 

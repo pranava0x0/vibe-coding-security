@@ -59,6 +59,7 @@ Followed by sections: TL;DR, What happened, Am I affected?, If you are affected,
 
 The highest-risk ongoing threat families for vibe coders:
 
+- **A compromised MCP server release (`zotero-mcp-server` 0.18.1 on PyPI, container images, 2026-12-10)** — Remove it, pin 0.18.0, rotate credentials on machines that ran it, and pin MCP servers to exact versions. See `advisories/2026-12-zotero-mcp-server-0-18-1-pypi-and-container-images-remove-and-rotate.md`.
 - **Hidden instructions for agents shipped by the forge itself (GitLab 19.2 and later, 2026-12-10)** — Every work item page carries a hidden block that tells agents to read files, one of them on gitlab.com. No setting removes it. Treat fetched GitLab pages as untrusted input. See `advisories/2026-12-gitlab-hidden-ai-context-block-work-item-pages-agent-instructions-gitlab-com-link-no-off-switch.md`.
 - **A tracing SDK that stored provider credentials (Braintrust, CVE-2026-85273, CVE-2026-85276)** — Keys passed as call arguments to instrumented LiteLLM or Claude Agent SDK calls were saved in traces. Upgrade and rotate. See `advisories/2026-12-braintrust-sdk-provider-credentials-recorded-in-trace-metadata-cve-2026-85273-cve-2026-85276.md`.
 - **A rented GPU Pod that reached other tenants' storage (RunPod, per Lava, fixed 2026-09-28)** — One firm's report. Keep secrets off shared network volumes. See `advisories/2026-12-runpod-pod-to-host-vm-root-shared-storage-826-volume-directories-lava-fixed-september.md`.

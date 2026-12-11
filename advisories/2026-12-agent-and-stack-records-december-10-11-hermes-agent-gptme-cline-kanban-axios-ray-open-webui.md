@@ -16,7 +16,7 @@ Hermes Agent 0.20.1 through 0.21.0 let any allowed chat user run shell commands 
 
 ## What happened
 
-Nine records from the advisory database listings read on 2026-12-11. Scores are from the source named in the row.
+Ten CVE records for nine products, from the advisory database listings read on 2026-12-11. Scores are from the source named in the row.
 
 | Product | Id | Score | Affected | Fixed, with registry date |
 |---|---|---|---|---|
@@ -26,7 +26,7 @@ Nine records from the advisory database listings read on 2026-12-11. Scores are 
 | Axios | [CVE-2026-149493](https://cveawg.mitre.org/api/cve/CVE-2026-149493) | VulnCheck 8.3 (CVSS 4.0), 6.5 (CVSS 3.1) | 0.17.0 to before 0.35.0, 1.0.0 to before 1.21.0 | 1.21.0, npm 2026-10-27. 0.35.0, npm 2026-11-03 |
 | Ray | [CVE-2026-126195](https://cveawg.mitre.org/api/cve/CVE-2026-126195) | GitHub CNA 8.0 | before 2.57.0 | 2.57.0, PyPI 2026-08-11 |
 | Open WebUI | [CVE-2026-140117](https://cveawg.mitre.org/api/cve/CVE-2026-140117) | GitHub CNA 4.3 | 0.1.124 to before 0.12.0 | 0.12.0, PyPI 2026-10-10 |
-| context-mode | [CVE-2026-147800](https://cveawg.mitre.org/api/cve/CVE-2026-147800), [CVE-2026-147796](https://cveawg.mitre.org/api/cve/CVE-2026-147796) | VulnCheck 7.2 and 6.8 (CVSS 4.0) | before 2.0.0 | 2.0.0, npm 2026-11-04 |
+| context-mode | [CVE-2026-147800](https://cveawg.mitre.org/api/cve/CVE-2026-147800), [CVE-2026-147796](https://cveawg.mitre.org/api/cve/CVE-2026-147796) | VulnCheck 7.2 and 6.8 (CVSS 4.0) | before 2.0.0. CVE-2026-147796 starts at 1.0.164 | 2.0.0, npm 2026-11-04 |
 | OpenA2A AIM SDK | [CVE-2026-82400](https://cveawg.mitre.org/api/cve/CVE-2026-82400) | GitHub CNA 8.1 | 1.0.0 to before 1.0.3 | 1.0.3 |
 | Postiz | [CVE-2026-150030](https://cveawg.mitre.org/api/cve/CVE-2026-150030) | vendor CNA 7.6 | 2.20.0 to before 2.26.4 | 2.26.4 |
 

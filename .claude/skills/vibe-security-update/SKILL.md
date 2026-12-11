@@ -326,6 +326,9 @@ Each row is a shape of wrong-but-plausible data that has shipped from this routi
 | Unit added to an outlet's count | a draft said a firm's attempts were "against its sensors" where the outlet says only "telemetry" (caught before commit) | copy the unit the source prints. Add none |
 | One quotation for two documents | a draft put one quoted sentence in the mouth of two advisories whose wording differs (Braintrust, caught before commit) | quote each document separately, or paraphrase without quotation marks |
 | Bad version that reached one channel only | `zotero-mcp-server` 0.18.2 was built into container images and PyPI refused the upload, per StepSecurity. OSV lists 0.18.1 alone | table each channel (registry, container registry, MCP Registry) with the versions it carried. Take registry state from the registry |
+| Inference stated as fact in a title | a Fivetran title said the signing key was "exposed" where both firms infer it from a data size (caught in review) | carry the body's hedge ("probably", "by their reading") into the title, the ALERTS heading and the README row |
+| Total written as the victims' count | a RunPod TL;DR said 826 volume directories "of other tenants". The post counts 826 on the filesystem, the researcher's own included (caught in review) | copy the noun the source attaches to the number |
+| New exploited id absent from title and TL;DR | the Microsoft file gained IIS CVE-2026-105519 in an Update and an alert while its title and TL;DR named one id (caught in review) | when an Update adds an exploited id, add it to the title, TL;DR, ALERTS heading and README row |
 ---
 
 

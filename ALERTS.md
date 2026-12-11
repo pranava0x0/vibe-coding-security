@@ -8,12 +8,16 @@
 
 ## 🔴 ACTIVE — react now
 
+### 2026-12-10 — **Malicious `zotero-mcp-server` 0.18.1 on PyPI and container images: remove, pin 0.18.0 and rotate credentials**
+[SafeDep](https://safedep.io/blog/zotero-mcp-server-pypi-compromise) and StepSecurity report that `zotero-mcp-server` 0.18.1 on PyPI and the project's container images were malicious on 2026-12-10. PyPI removed 0.18.1. Remove it, pin 0.18.0 and rotate credentials on machines that ran it.
+→ [advisories/2026-12-zotero-mcp-server-0-18-1-pypi-and-container-images-remove-and-rotate.md](advisories/2026-12-zotero-mcp-server-0-18-1-pypi-and-container-images-remove-and-rotate.md)
+
 ### 2026-12-10 — **GitLab 19.2 and later serve a hidden block of agent instructions on work item pages; wording change merged, no release yet, no off switch**
-[A researcher's post](https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/) shows GitLab 19.2 and later put hidden instructions for AI agents in every work item page, with a link to a file on gitlab.com. No setting removes the block and no release carries GitLab's reworded text. Treat GitLab pages as untrusted agent input.
+[A researcher's post](https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/) says GitLab 19.2 and later put hidden instructions for AI agents in every work item page, with a link to a file on gitlab.com. No setting removes the block and no release carries GitLab's reworded text. Treat GitLab pages as untrusted agent input.
 → [advisories/2026-12-gitlab-hidden-ai-context-block-work-item-pages-agent-instructions-gitlab-com-link-no-off-switch.md](advisories/2026-12-gitlab-hidden-ai-context-block-work-item-pages-agent-instructions-gitlab-com-link-no-off-switch.md)
 
 ### 2026-12-10 — **RunPod: a rented Pod could reach root on its host VM and other tenants' network volumes, per Lava; fixed in September 2026**
-[Lava](https://lava.security/blog/runpod-security-vulnerability) reports that a rented RunPod Pod could reach root on its host VM and other tenants' network volumes. Lava says RunPod fixed it by 2026-09-28 and found no other use. Consider rotating secrets stored on volumes before then.
+[Lava](https://lava.security/blog/runpod-security-vulnerability) reports that a rented RunPod Pod could reach root on its host VM and other tenants' network volumes. Lava says RunPod fixed it by 2026-09-28 and found no evidence of other use. Consider rotating secrets stored on volumes before then.
 → [advisories/2026-12-runpod-pod-to-host-vm-root-shared-storage-826-volume-directories-lava-fixed-september.md](advisories/2026-12-runpod-pod-to-host-vm-root-shared-storage-826-volume-directories-lava-fixed-september.md)
 
 ### 2026-12-10 — **Braintrust SDKs recorded provider credentials in trace metadata (CVE-2026-85273, CVE-2026-85276); fixed in July, CVE records published 2026-12-10; rotate keys**
@@ -24,7 +28,7 @@
 [Hermes Agent](https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-8hwc-9vw4-p6q9) 0.20.1 through 0.21.0 let any allowed chat user run commands on the gateway host. gptme, Cline Kanban, Axios, Ray and Open WebUI also have fixed flaws. Upgrade the ones you run.
 → [advisories/2026-12-agent-and-stack-records-december-10-11-hermes-agent-gptme-cline-kanban-axios-ray-open-webui.md](advisories/2026-12-agent-and-stack-records-december-10-11-hermes-agent-gptme-cline-kanban-axios-ray-open-webui.md)
 
-### 2026-12-10 — **Fivetran Terraform provider: CI secrets and the release-signing key exposed on 2026-12-08 and 2026-12-09, per StepSecurity and SafeDep; stay on v1.9.58**
+### 2026-12-10 — **Fivetran Terraform provider: CI secrets taken on 2026-12-08 and 2026-12-09, release-signing key probably among them, per StepSecurity and SafeDep; stay on v1.9.58**
 [StepSecurity](https://www.stepsecurity.io/blog/fivetran-ci-secret-theft-timeline) and [SafeDep](https://safedep.io/blog/fivetran-ci-secret-theft) report that CI secrets, and by their reading the release-signing key, were taken from Fivetran's Terraform provider repository on 2026-12-08 and 2026-12-09. No release changed. Stay on v1.9.58 and commit `.terraform.lock.hcl`.
 → [advisories/2026-12-fivetran-terraform-provider-ci-secrets-taken-signing-key-possibly-exposed-hold-versions.md](advisories/2026-12-fivetran-terraform-provider-ci-secrets-taken-signing-key-possibly-exposed-hold-versions.md)
 
@@ -44,7 +48,7 @@
 [Enclave](https://github.com/agentfront/enclave/security/advisories/GHSA-7h2h-f5h3-mjg5) says scripts could escape its agent sandbox and run code in the host process before `@enclave-vm/core` 2.19.0. The older `enclave-vm` package has no fixed release. Upgrade, and treat Witsy through 3.5.2 as unfixed.
 → [advisories/2026-12-agent-and-mcp-records-december-9-10-enclave-sandbox-escapes-metamcp-witsy-context-mode-platformatic-mcp-litellm.md](advisories/2026-12-agent-and-mcp-records-december-9-10-enclave-sandbox-escapes-metamcp-witsy-context-mode-platformatic-mcp-litellm.md)
 
-### 2026-12-08 — **Microsoft December 2026 updates: six VS Code CVEs, five fixed in 1.149.1, Copilot CLI 1.0.60, Teams SDK token leak, ASP.NET CVE-2026-142748**
+### 2026-12-08 — **Microsoft December 2026 updates: six VS Code CVEs, five fixed in 1.149.1, Copilot CLI 1.0.60, Teams SDK token leak, ASP.NET CVE-2026-142748, IIS CVE-2026-105519**
 [Microsoft's December updates](https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Dec) carry six VS Code CVEs, two of them bypasses of the agent's command confirmation and network restrictions. CISA lists ASP.NET CVE-2026-142748 and IIS CVE-2026-105519 as exploited. Update VS Code, Copilot CLI and the Teams SDK, patch IIS and ASP.NET hosts and rotate machine keys on exposed ones.
 → [advisories/2026-12-microsoft-december-patch-tuesday-vs-code-six-cves-copilot-cli-teams-sdk-token-leak-aspnet-cve-2026-142748.md](advisories/2026-12-microsoft-december-patch-tuesday-vs-code-six-cves-copilot-cli-teams-sdk-token-leak-aspnet-cve-2026-142748.md)
 
