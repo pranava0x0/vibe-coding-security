@@ -4,6 +4,48 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-11 (sweep review)
+
+**Inference written as fact in a title** (Fivetran)
+- Before: "CI secrets and the release-signing key exposed"
+- After: "CI secrets taken ..., release-signing key probably among them"
+
+**"No evidence" written as "no use"** (RunPod TL;DR, body, alert)
+- Before: "RunPod's logs showed no use of the access beyond the research"
+- After: "RunPod's log analysis found no evidence the account was used beyond Lava's research"
+
+**Total written as other tenants' count** (RunPod TL;DR)
+- Before: "826 volume directories of other tenants"
+- After: "a shared filesystem holding 826 volume directories"
+
+**Old TL;DR left above a new Update** (GitHub May incident)
+- Before: the May TL;DR with "~3,800" and no pointer.
+- After: a lead sentence with the 2026-12-10 figures and a link to the Update.
+
+**"Shows" for a claim the outlet says is not verified everywhere** (GitLab TL;DR, alert)
+- Before: "A researcher's post shows that GitLab 19.2 and later put ... in every work item page"
+- After: "A researcher's post says ..."
+
+## 2026-12-11 (sweep self-review)
+
+**Aphorism in Prevention** (GitLab)
+- Before: "Text a browser hides is still text an agent reads."
+- After: "Configure the agent's fetch tool so page content, visible or hidden, does not carry the authority of the user's prompt."
+- Pattern added: `aphorism-still-2026-12-11-gitlab`.
+
+**One quotation credited to two advisories** (Braintrust)
+- Before: 'Both advisories say the values "were transmitted to Braintrust and stored in customer traces"'
+- After: "Both advisories say the values were sent to Braintrust and stored in customer traces"
+- Why: the two texts word it differently. Quote one document at a time.
+
+**Unit the source does not print** (Microsoft Update)
+- Before: "Previdian counting 20,193 attempts from 1,037 addresses against its sensors"
+- After: "Previdian telemetry recording 20,193 exploitation attempts from 1,037 addresses"
+
+**Quotation marks on a summarizing fetch** (Axios row)
+- Before: 'The advisory says it "does not demonstrate HTTPS disclosure under normal certificate validation".'
+- After: "The advisory says the finding does not show disclosure of HTTPS traffic under normal certificate validation."
+
 ## 2026-12-10 (sweep review)
 
 **Hedge dropped in a title and alert** (HashiCorp)
