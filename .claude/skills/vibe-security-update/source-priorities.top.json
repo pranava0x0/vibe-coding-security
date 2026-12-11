@@ -5,20 +5,20 @@
   {
    "domain": "thehackernews.com",
    "weight": 20.0,
-   "hits": 144,
-   "last_hit": "2026-12-10"
+   "hits": 145,
+   "last_hit": "2026-12-11"
   },
   {
    "domain": "github.com",
    "weight": 20.0,
-   "hits": 94,
-   "last_hit": "2026-12-10"
+   "hits": 95,
+   "last_hit": "2026-12-11"
   },
   {
    "domain": "github.com/advisories",
    "weight": 20.0,
-   "hits": 94,
-   "last_hit": "2026-12-10"
+   "hits": 95,
+   "last_hit": "2026-12-11"
   },
   {
    "domain": "securityweek.com",
@@ -35,38 +35,38 @@
   {
    "domain": "registry.npmjs.org",
    "weight": 20.0,
-   "hits": 66,
-   "last_hit": "2026-12-10"
+   "hits": 67,
+   "last_hit": "2026-12-11"
   },
   {
    "domain": "cveawg.mitre.org",
    "weight": 20.0,
-   "hits": 62,
-   "last_hit": "2026-12-10"
+   "hits": 63,
+   "last_hit": "2026-12-11"
   },
   {
    "domain": "hn.algolia.com",
    "weight": 20.0,
-   "hits": 53,
-   "last_hit": "2026-12-10"
+   "hits": 54,
+   "last_hit": "2026-12-11"
   },
   {
    "domain": "vulncheck.com",
    "weight": 20.0,
-   "hits": 53,
-   "last_hit": "2026-12-10"
+   "hits": 54,
+   "last_hit": "2026-12-11"
   },
   {
    "domain": "pypi.org",
    "weight": 20.0,
-   "hits": 48,
-   "last_hit": "2026-12-10"
+   "hits": 49,
+   "last_hit": "2026-12-11"
   },
   {
    "domain": "stepsecurity.io",
    "weight": 20.0,
-   "hits": 38,
-   "last_hit": "2026-12-10"
+   "hits": 39,
+   "last_hit": "2026-12-11"
   },
   {
    "domain": "socket.dev",
@@ -83,14 +83,14 @@
   {
    "domain": "cisa.gov",
    "weight": 20.0,
-   "hits": 32,
-   "last_hit": "2026-12-10"
+   "hits": 33,
+   "last_hit": "2026-12-11"
   },
   {
    "domain": "safedep.io",
    "weight": 20.0,
-   "hits": 30,
-   "last_hit": "2026-12-07"
+   "hits": 31,
+   "last_hit": "2026-12-11"
   },
   {
    "domain": "aws.amazon.com",
@@ -115,6 +115,12 @@
    "weight": 20.0,
    "hits": 21,
    "last_hit": "2026-12-01"
+  },
+  {
+   "domain": "api.osv.dev",
+   "weight": 20.0,
+   "hits": 16,
+   "last_hit": "2026-12-11"
   },
   {
    "domain": "ibm.com",
@@ -145,12 +151,6 @@
    "weight": 20.0,
    "hits": 12,
    "last_hit": "2026-10-29"
-  },
-  {
-   "domain": "unit42.paloaltonetworks.com",
-   "weight": 20.0,
-   "hits": 10,
-   "last_hit": "2026-10-11"
   }
  ]
 }

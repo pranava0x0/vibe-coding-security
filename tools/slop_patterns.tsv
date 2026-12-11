@@ -17,3 +17,4 @@ file-version-meta	\b(the first|an earlier|a previous|the original) version of th
 paperwork-aside-2026-11-21-monai	\b(in (a|the|your) ticket|close the ticket|mark (it|this) (as )?(done|resolved))\b	Cut it. State the version fact or the action on the system.
 unsourced-prevalence-2026-12-09-mongodb	\b(commonly|typically) (use|uses|ships?)\b	Cut it, or cite the page that states how common it is.
 unsourced-often-2026-12-10-vite	\b(often|usually|generally) (need|needs|require|requires|pin|pins|bundle|bundles)\b	Cut it, or cite the page that says how often. State the condition instead.
+aphorism-still-2026-12-11-gitlab	\b(is|are) still (text|code|input|data) (an?|the|your) (agent|model|tool) (reads|runs|sees)\b	Cut the aphorism. State the control or the check.
