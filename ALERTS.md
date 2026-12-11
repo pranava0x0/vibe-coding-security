@@ -2,14 +2,30 @@
 
 > Single scannable feed. Latest on top. Each entry links to a full advisory.
 >
-> **Last refreshed:** 2026-12-10. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
+> **Last refreshed:** 2026-12-11. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
 
 ---
 
 ## 🔴 ACTIVE — react now
 
-### 2026-12-10 — **Fivetran Terraform provider: CI secrets taken on 2026-12-08 and 2026-12-09, release-signing key possibly among them, per StepSecurity; stay on v1.9.58**
-[StepSecurity](https://www.stepsecurity.io/blog/fivetran-ci-secret-theft-timeline) reports that CI secrets, possibly including the release-signing key, were taken from Fivetran's Terraform provider repository on 2026-12-08 and 2026-12-09. No release changed and StepSecurity found no Fivetran statement. Stay on v1.9.58 and commit `.terraform.lock.hcl`.
+### 2026-12-10 — **GitLab 19.2 and later serve a hidden block of agent instructions on work item pages; wording change merged, no release yet, no off switch**
+[A researcher's post](https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/) shows GitLab 19.2 and later put hidden instructions for AI agents in every work item page, with a link to a file on gitlab.com. No setting removes the block and no release carries GitLab's reworded text. Treat GitLab pages as untrusted agent input.
+→ [advisories/2026-12-gitlab-hidden-ai-context-block-work-item-pages-agent-instructions-gitlab-com-link-no-off-switch.md](advisories/2026-12-gitlab-hidden-ai-context-block-work-item-pages-agent-instructions-gitlab-com-link-no-off-switch.md)
+
+### 2026-12-10 — **RunPod: a rented Pod could reach root on its host VM and other tenants' network volumes, per Lava; fixed in September 2026**
+[Lava](https://lava.security/blog/runpod-security-vulnerability) reports that a rented RunPod Pod could reach root on its host VM and other tenants' network volumes. Lava says RunPod fixed it by 2026-09-28 and found no other use. Consider rotating secrets stored on volumes before then.
+→ [advisories/2026-12-runpod-pod-to-host-vm-root-shared-storage-826-volume-directories-lava-fixed-september.md](advisories/2026-12-runpod-pod-to-host-vm-root-shared-storage-826-volume-directories-lava-fixed-september.md)
+
+### 2026-12-10 — **Braintrust SDKs recorded provider credentials in trace metadata (CVE-2026-85273, CVE-2026-85276); fixed in July, CVE records published 2026-12-10; rotate keys**
+[Braintrust](https://github.com/braintrustdata/braintrust-sdk-python/security/advisories/GHSA-xwg7-7579-vg67) says its Python SDK before 0.28.0 and JavaScript SDK before 3.23.1 stored provider credentials passed to LiteLLM or Claude Agent SDK calls in trace metadata. Upgrading does not clean stored traces. Rotate those keys.
+→ [advisories/2026-12-braintrust-sdk-provider-credentials-recorded-in-trace-metadata-cve-2026-85273-cve-2026-85276.md](advisories/2026-12-braintrust-sdk-provider-credentials-recorded-in-trace-metadata-cve-2026-85273-cve-2026-85276.md)
+
+### 2026-12-10 — **Records read on 2026-12-11: Hermes Agent gateway command execution, gptme approval bypass, Cline Kanban DNS rebinding, Axios proxy bypass, Ray Data, Open WebUI**
+[Hermes Agent](https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-8hwc-9vw4-p6q9) 0.20.1 through 0.21.0 let any allowed chat user run commands on the gateway host. gptme, Cline Kanban, Axios, Ray and Open WebUI also have fixed flaws. Upgrade the ones you run.
+→ [advisories/2026-12-agent-and-stack-records-december-10-11-hermes-agent-gptme-cline-kanban-axios-ray-open-webui.md](advisories/2026-12-agent-and-stack-records-december-10-11-hermes-agent-gptme-cline-kanban-axios-ray-open-webui.md)
+
+### 2026-12-10 — **Fivetran Terraform provider: CI secrets and the release-signing key exposed on 2026-12-08 and 2026-12-09, per StepSecurity and SafeDep; stay on v1.9.58**
+[StepSecurity](https://www.stepsecurity.io/blog/fivetran-ci-secret-theft-timeline) and [SafeDep](https://safedep.io/blog/fivetran-ci-secret-theft) report that CI secrets, and by their reading the release-signing key, were taken from Fivetran's Terraform provider repository on 2026-12-08 and 2026-12-09. No release changed. Stay on v1.9.58 and commit `.terraform.lock.hcl`.
 → [advisories/2026-12-fivetran-terraform-provider-ci-secrets-taken-signing-key-possibly-exposed-hold-versions.md](advisories/2026-12-fivetran-terraform-provider-ci-secrets-taken-signing-key-possibly-exposed-hold-versions.md)
 
 ### 2026-12-09 — **Apache HTTP Server 2.4.72 fixes 14 CVEs: mod_http2 heap corruption on servers that do reverse DNS lookups (CVE-2026-137827, critical)**
@@ -29,7 +45,7 @@
 → [advisories/2026-12-agent-and-mcp-records-december-9-10-enclave-sandbox-escapes-metamcp-witsy-context-mode-platformatic-mcp-litellm.md](advisories/2026-12-agent-and-mcp-records-december-9-10-enclave-sandbox-escapes-metamcp-witsy-context-mode-platformatic-mcp-litellm.md)
 
 ### 2026-12-08 — **Microsoft December 2026 updates: six VS Code CVEs, five fixed in 1.149.1, Copilot CLI 1.0.60, Teams SDK token leak, ASP.NET CVE-2026-142748**
-[Microsoft's December updates](https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Dec) carry six VS Code CVEs, two of them bypasses of the agent's command confirmation and network restrictions. CISA lists ASP.NET CVE-2026-142748 as exploited since 2026-12-09. Update VS Code, Copilot CLI and the Teams SDK, patch ASP.NET hosts and rotate machine keys on exposed ones.
+[Microsoft's December updates](https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Dec) carry six VS Code CVEs, two of them bypasses of the agent's command confirmation and network restrictions. CISA lists ASP.NET CVE-2026-142748 and IIS CVE-2026-105519 as exploited. Update VS Code, Copilot CLI and the Teams SDK, patch IIS and ASP.NET hosts and rotate machine keys on exposed ones.
 → [advisories/2026-12-microsoft-december-patch-tuesday-vs-code-six-cves-copilot-cli-teams-sdk-token-leak-aspnet-cve-2026-142748.md](advisories/2026-12-microsoft-december-patch-tuesday-vs-code-six-cves-copilot-cli-teams-sdk-token-leak-aspnet-cve-2026-142748.md)
 
 ### 2026-12-08 — **orjson: unpatched memory corruption in `dumps()` and a parsing flaw in `loads()`, code execution shown in tests (VU#691395, CVE-2026-120506); no upstream fix**

@@ -1,6 +1,6 @@
 # Learnings — vibe-security-update
 
-> Durable rules distilled from ~99 sweeps. **Read this every run** (Step 0).
+> Durable rules distilled from ~100 sweeps. **Read this every run** (Step 0).
 >
 > These used to live scattered through `runs.log.md` as prose. That file had
 > grown to 769KB / ~192K tokens, which does not fit in a context window, so
@@ -345,3 +345,14 @@ Five things from **2026-12-10**:
 
 HashiCorp's bulletin gained an entry about a different system, its hosted service, two days after the CI entries: the title, TL;DR, `tools_affected`, ALERTS entry, README row and `llms.txt` bullet changed together. Trail of Bits published on orjson two days after the CERT/CC note with a second flaw class and a fork: a coordinator note with an unresponsive maintainer is followed by the reporters' own posts, so search the Algolia feed for the package name the next two runs. A late CVE for a finding filed under its research name (Cursor DeepJack, CVE-2026-149027) missed the id grep and hit the name grep: grep the record's reference URLs and research name before planning a new file. `tools/slop_scan.py` reads files changed against main and skips untracked ones, so run `git add -N advisories/` before it. A page filter that strips addresses does not strip behaviour text: for a CI-compromise timeline, grep the saved page for version lines, dates and the vendor-statement sentence and print only those. `WebSearch` was not run. X, Bluesky and Reddit stay "not covered".
 
+## 100. A vendor can ship hidden instructions to agents in its own pages; a second firm's post can predate the one filed; a closed incident can gain a final review; and a tracing SDK can be where provider keys end up
+
+Five things from **2026-12-11**:
+
+1. **GitLab 19.2 and later serve a hidden block addressed to AI agents on every work item page, with a link to a file on gitlab.com. It reached the corpus as a 710-point Algolia item and a THN headline. No CVE, advisory or listing row exists.** **Rule:** file vendor-shipped agent instructions as their own class, `active` until a release changes them. The vendor's merge request API gives the titles, merge times and milestones. A merged change with no milestone is not shipped: print what the live page served when read.
+2. **SafeDep's Fivetran post is dated 2026-12-09. The file written on 2026-12-10 cited StepSecurity alone and said one firm.** **Rule:** read the SafeDep, StepSecurity and Aikido indexes in the same step every run (`get.py --links`, grep `/blog/` slugs) before writing "single source", and grep each slug's subject in the corpus.
+3. **GitHub's final review of its May incident (2026-12-10) raised the repository count and found customer-provided information in internal repositories. The home file was last touched in May.** **Rule:** a front-page headline about an old incident is an Update to its home file. Keep `status`, print the new count beside the old one with dates, and copy the vendor's reader steps.
+4. **Braintrust's two advisories say provider credentials passed as call arguments were stored in traces from July 2025 to July 2026, and that upgrading does not clean stored traces. They were on the unfiltered reviewed npm and pip listings, five months after the fix.** **Rule:** for an observability, tracing or evaluation SDK, the action is rotation and a review of stored data, not only the upgrade. Date by the CNA record when it predates the database row.
+5. **The HashiCorp Discourse `.json` returned a non-JSON body. The HTML gave the title and a `dateModified` meta tag and no post body.** **Rule:** log "title and modified time only, body not read" and carry the re-read. Do not write "unchanged" for a body that was not read.
+
+The rule 1 item (`zotero-mcp-server`, SafeDep and StepSecurity, OSV `MAL-2026-21771`) had a second bad version on the container registry that the package registry refused: table each channel. Six `WebSearch` calls produced nothing. Four listing fetches through `WebFetch`, sent two at a time, all loaded. X, Bluesky and Reddit stay "not covered".

@@ -2,7 +2,7 @@
 id: 2026-05-teampcp-github-breach
 title: "TeamPCP breaches GitHub's internal repos via poisoned VS Code extension (May 2026)"
 date_disclosed: 2026-05-20
-last_updated: 2026-05-21
+last_updated: 2026-12-11
 severity: high
 status: contained
 ecosystems: [vscode, github, npm, pypi]
@@ -61,7 +61,31 @@ Things to check:
 → [prevention/credential-hygiene.md](../prevention/credential-hygiene.md)
 → Pin and review IDE extensions like any other dependency. Disable silent auto-update for editors that hold cloud/GitHub credentials. Prefer first-party / verified-publisher extensions, and watch for sudden ownership or maintainer changes — the same trust-transfer pattern that drove the [Amazon Q wiper](2025-07-amazon-q-wiper.md) and the [postmark-mcp backdoor](2025-09-postmark-mcp-backdoor.md).
 
+## Update 2026-12-11: GitHub's final review counts 4,300 repositories and customer information in some
+
+[GitHub's update of 2026-12-10](https://blog.github.com/security/update-on-the-may-2026-github-security-incident/) closes its review of the incident.
+
+- The count of copied internal repositories is "approximately 4,300", up from the approximately 3,800 reported in May.
+- The entry point was a GitHub CLI OAuth token on an employee's laptop that had Nx Console v18.95.0 installed. Workflows were run in 11 internal repositories to extract their secrets.
+- Some internal repositories "contained a limited amount of customer-provided information, primarily operational and administrative information", in some cases names and business contact details.
+- GitHub notified affected enterprise customers on 2026-12-10. It says an organization whose security contact was not contacted has no customer-provided information identified in the review.
+- "No data hosted within customer enterprises, organizations, or repositories was impacted."
+- One copied repository held the private key that signs GitHub Enterprise Server update packages. GitHub rotated it and published guidance for GHES administrators on 2026-05-26.
+- GitHub considers the incident contained as of 2026-05-23.
+
+What GitHub asks of readers:
+
+1. If you received a notification, follow it. Most customers need do nothing.
+2. GitHub Enterprise Server administrators: follow the 2026-05-26 guidance and rotate the GPG public keys on the instance.
+3. Confirm Nx Console v18.95.0 was never installed. If it was, follow the [Nx Console file](2026-05-nx-console-vscode-compromise.md) and rotate credentials that were on that machine.
+
+GitHub lists its own changes, among them an allowlist and auto-update controls for VS Code extensions on employee devices, and third-party Actions pinned to full commit SHAs across about 1,950 internal repositories. It adds a note for Slack administrators: deactivating or reinstalling a Slack app does not change its OAuth token, and rotating it needs a full uninstall.
+
+[The Hacker News](https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html) and SecurityWeek covered the update on 2026-12-11.
+
 ## Sources
+- [GitHub Blog — Update on the May 2026 GitHub security incident](https://blog.github.com/security/update-on-the-may-2026-github-security-incident/), Alexis Wales, 2026-12-10, read 2026-12-11
+- [The Hacker News — GitHub Confirms Enterprise Customer Data Exposure in Breach of About 4,300 Internal Repositories](https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html), 2026-12-11
 - [Help Net Security — TeamPCP breached GitHub's internal codebase via poisoned VS Code extension](https://www.helpnetsecurity.com/2026/05/20/github-breached-teampcp/)
 - [The Record — GitHub confirms being hacked by TeamPCP, says customer data unaffected](https://therecord.media/github-confirms-teampcp-hack-customers-unaffected)
 - [The Hacker News — GitHub Breached — Employee Device Hack Led to Exfiltration of 3,800+ Internal Repos](https://thehackernews.com/2026/05/github-investigating-teampcp-claimed.html)

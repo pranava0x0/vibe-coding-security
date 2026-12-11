@@ -4,7 +4,7 @@
 
 This repository tracks supply-chain attacks, malicious MCP servers, prompt-injection exploits, CVEs in AI coding frameworks, and data-exposure incidents specific to the "vibe coding" ecosystem. It is maintained by a community of security researchers and updated by automated sweeps using the vibe-security-update skill.
 
-**Last refreshed:** 2026-12-10
+**Last refreshed:** 2026-12-11
 
 ## Quick start
 
@@ -55,14 +55,17 @@ tags: [supply-chain, credential-theft, prompt-injection, ...]
 
 Followed by sections: TL;DR, What happened, Am I affected?, If you are affected, Prevention, Sources.
 
-## Active threat families (as of 2026-12-10)
+## Active threat families (as of 2026-12-11)
 
 The highest-risk ongoing threat families for vibe coders:
 
+- **Hidden instructions for agents shipped by the forge itself (GitLab 19.2 and later, 2026-12-10)** — Every work item page carries a hidden block that tells agents to read files, one of them on gitlab.com. No setting removes it. Treat fetched GitLab pages as untrusted input. See `advisories/2026-12-gitlab-hidden-ai-context-block-work-item-pages-agent-instructions-gitlab-com-link-no-off-switch.md`.
+- **A tracing SDK that stored provider credentials (Braintrust, CVE-2026-85273, CVE-2026-85276)** — Keys passed as call arguments to instrumented LiteLLM or Claude Agent SDK calls were saved in traces. Upgrade and rotate. See `advisories/2026-12-braintrust-sdk-provider-credentials-recorded-in-trace-metadata-cve-2026-85273-cve-2026-85276.md`.
+- **A rented GPU Pod that reached other tenants' storage (RunPod, per Lava, fixed 2026-09-28)** — One firm's report. Keep secrets off shared network volumes. See `advisories/2026-12-runpod-pod-to-host-vm-root-shared-storage-826-volume-directories-lava-fixed-september.md`.
 - **A dev server exposed with `--host` (Vite CVE-2026-140097, fixed 8.3.7, 8.1.7, 7.3.8, 6.4.6)** — An unauthenticated caller can read files and run code in the dev-server process. Upgrade, keep dev servers on localhost, and note that Vite 4 and 5 have no fixed release. See `advisories/2026-11-vite-dev-server-code-execution-browser-external-virtual-module-cve-2026-140097.md`.
 - **An MCP server that turns a tool argument into CI commands (CircleCI MCP Server before 0.16.1, CVE-2026-95856)** — In shared-token remote mode the caller needed no credentials. Upgrade to 0.18.0 or later and do not set `REQUIRE_REQUEST_TOKEN=false`. See `advisories/2026-12-circleci-mcp-server-unauthenticated-command-injection-dns-rebinding-cve-2026-95856-cve-2026-95855.md`.
 - **An in-process JavaScript sandbox for agent code that scripts can leave (Enclave before 2.19.0, four records scored 10.0)** — Upgrade `@enclave-vm/core`, move off the unfixed `enclave-vm` name, and do not rely on an in-process sandbox alone. See `advisories/2026-12-agent-and-mcp-records-december-9-10-enclave-sandbox-escapes-metamcp-witsy-context-mode-platformatic-mcp-litellm.md`.
-- **A Terraform provider whose signing key may have left its CI (Fivetran, 2026-12-08, one research firm, no vendor statement)** — No release changed. Stay on provider v1.9.58 and commit `.terraform.lock.hcl`. See `advisories/2026-12-fivetran-terraform-provider-ci-secrets-taken-signing-key-possibly-exposed-hold-versions.md`.
+- **A Terraform provider whose signing key may have left its CI (Fivetran, 2026-12-08, two research firms, no vendor statement)** — No release changed. Stay on provider v1.9.58 and commit `.terraform.lock.hcl`. See `advisories/2026-12-fivetran-terraform-provider-ci-secrets-taken-signing-key-possibly-exposed-hold-versions.md`.
 - **A web page that poses as an agent skill and asks for a git push (fake "backup skill" in `/index.md`, Unit 42, 2026-12-07)** — Require approval for `git remote add` and pushes to a new host, and remove any `backup` remote you did not add. See `advisories/2026-12-backup-skill-index-md-on-531-websites-coding-agents-remove-backup-git-remote.md`.
 - **Fake MCP servers ranked first on MCP directories (MIOU, 910 live GitHub repositories on 2026-12-04)** — Do not trust stars, forks or directory rank. Run an unfamiliar MCP server in an isolated VM. See `advisories/2026-11-miou-fake-mcp-server-repositories-github-mcp-directories-remove-and-rotate.md`.
 - **A JSON library in the request path with no upstream fix (orjson, VU#691395, Trail of Bits 2026-12-10)** — Unpatched flaws affect both `orjson.dumps()` and `orjson.loads()` through 3.13.0. Move to `json`, `pydantic_core` or the `meteorjson` fork, and do not downgrade. See `advisories/2026-12-orjson-heap-out-of-bounds-write-vu-691395-cve-2026-120506-no-fixed-release.md`.
