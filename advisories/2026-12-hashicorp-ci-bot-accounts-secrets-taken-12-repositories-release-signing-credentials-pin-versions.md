@@ -137,7 +137,7 @@ For HCP Terraform customers:
 2. The Hacker News relays readiness steps from Aikido. List the credentials in workspace variables and variable sets, and look for secrets in Terraform state. Note which user, team, organization and agent tokens are in use. Review cloud audit logs for actions that do not match your own runs. Aikido's post was not opened.
 3. If you were notified, rotate those credentials. See [rotating cloud credentials](../playbooks/rotating-cloud-credentials.md).
 
-The status stays `active`.
+HashiCorp says its investigation is ongoing, and the status stays `active`.
 
 ## Sources
 

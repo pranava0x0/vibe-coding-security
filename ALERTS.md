@@ -13,7 +13,7 @@
 → [advisories/2026-12-posthog-internal-systems-breach-329-ai-provider-keys-taken-from-plain-text-traces.md](advisories/2026-12-posthog-internal-systems-breach-329-ai-provider-keys-taken-from-plain-text-traces.md)
 
 ### 2026-12-11 — **Records read on 2026-12-12: FrontMCP token replay, Homarr MCP OAuth account takeover by link, Pydantic AI CodeMode file references, DBHub read-only bypass**
-[CVE-2026-72002](https://cveawg.mitre.org/api/cve/CVE-2026-72002) says a link can give an attacker an API key for a logged-in Homarr user before 2.5.0. FrontMCP before 1.5.4 accepts tokens issued for another service. Upgrade both, and Pydantic AI to 2.80.0.
+[CVE-2026-72002](https://cveawg.mitre.org/api/cve/CVE-2026-72002) says a link can give an attacker an API key for a logged-in Homarr user before 2.5.0. FrontMCP before 1.5.4, in transparent mode, accepts tokens issued for another service on the same identity provider keys. Upgrade both, and Pydantic AI to 2.80.0.
 → [advisories/2026-12-mcp-and-agent-records-december-9-12-frontmcp-homarr-pydantic-ai-dbhub.md](advisories/2026-12-mcp-and-agent-records-december-9-12-frontmcp-homarr-pydantic-ai-dbhub.md)
 
 ### 2026-12-10 — **Malicious `zotero-mcp-server` 0.18.1 on PyPI and container images: remove, pin 0.18.0 and rotate credentials**
@@ -544,7 +544,7 @@ The Advisory Database published 31 `nltk` advisories from 2026-11-13 to 2026-11-
 [Node.js](https://nodejs.org/en/blog/vulnerability/november-2026-security-releases) fixes 16 CVEs in 22.23.5, 24.22.3 and 26.13.1, including HTTP/2 crashes and memory disclosure (CVE-2026-123864). Upgrade and restart.
 → [advisories/2026-11-nodejs-november-11-security-release-sixteen-cves-http2-crash-memory-disclosure-https-heap-read-tls-client-cert-bypass.md](advisories/2026-11-nodejs-november-11-security-release-sixteen-cves-http2-crash-memory-disclosure-https-heap-read-tls-client-cert-bypass.md)
 
-### 2026-11-10 — **Vite dev server exposed with `--host`: unauthenticated code execution (CVE-2026-140097), exploited per CISA on 2026-12-11; fixed in 8.3.7, 8.1.7, 7.3.8 and 6.4.6**
+### 2026-11-10 — **Vite dev server exposed with `--host`: unauthenticated code execution (CVE-2026-140097), on CISA's exploited list since 2026-12-11; fixed in 8.3.7, 8.1.7, 7.3.8 and 6.4.6**
 [Vite](https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7) says a dev server started with `--host` or `server.host` lets an unauthenticated caller read files and run code. CISA added it to its exploited list on 2026-12-11. Upgrade to 8.3.7, 8.1.7, 7.3.8 or 6.4.6 or later, and rotate secrets on any exposed server.
 → [advisories/2026-11-vite-dev-server-code-execution-browser-external-virtual-module-cve-2026-140097.md](advisories/2026-11-vite-dev-server-code-execution-browser-external-virtual-module-cve-2026-140097.md)
 

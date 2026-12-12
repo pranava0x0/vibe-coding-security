@@ -17,7 +17,7 @@ Convex's three advisory tabs held 15 advisories on 2026-12-12, published between
 
 ## What happened
 
-The GitHub Advisory Database listed five of these rows on 2026-12-11 and 2026-12-12. The vendor tabs date them earlier and hold ten more. Counts by severity across the 15 rows: five Critical, six High, four Moderate. The five vendor pages read print "No known CVE".
+The GitHub Advisory Database listed five of these rows on 2026-12-11 and 2026-12-12. The vendor tabs date them earlier and hold ten more. Counts by severity across the 15 rows: five Critical, six High, four Moderate. The five vendor pages read show no CVE id.
 
 ### Convex Auth v1, npm `@convex-dev/auth`
 
@@ -34,9 +34,9 @@ The GitHub Advisory Database listed five of these rows on 2026-12-11 and 2026-12
 
 GHSA-hmvv-g278-4x95 says an unauthenticated attacker "can sign in as another user of the application by performing a brute-force attack". Its text gives the range as "from 0.0.25 up to 0.0.96" and as "< 0.0.97", and its patched field is 0.0.98. npm published 0.0.97 and 0.0.98 on 2026-11-09. GHSA-jrf4-9rqv-jq54 then covers 0.0.97 through 0.0.99.
 
-For both verification-code advisories the vendor says "Not every configuration is exploitable" and recommends "that all users update rather than assess their configuration". Full details are withheld for 30 days after each advisory.
+GHSA-hmvv-g278-4x95 says "Not every configuration is exploitable" and recommends "that all users update rather than assess their configuration". The GHSA-jrf4-9rqv-jq54 page carries the same recommendation. Full details are withheld for 30 days after each advisory.
 
-Three of the four Critical pages read on the vendor tab list Convex Auth v2, 2.0.0 and later, as not affected. The fourth, the phone advisory, lists 2.x, which it says "does not support phone login methods yet".
+Three of the four Critical pages read on the vendor tab list Convex Auth v2, 2.0.0 and later, as not affected. The fourth, the phone advisory, lists 2.x, which it says does not support phone login yet.
 
 GHSA-v5f6-vr9p-5pr6 says Convex cloud deployments have had a best-effort server-side fix since 2026-12-02. GHSA-jrf4-9rqv-jq54 says cloud deployments have no server-side mitigation for it. Each advisory read says the vendor is not aware of exploitation, except GHSA-v5f6-vr9p-5pr6, which makes no statement.
 
@@ -91,23 +91,23 @@ npm ls @convex-dev/auth convex convex-helpers
 ```
 
 - `@convex-dev/auth` below 0.0.100 on the 0.0 line: affected by at least one Critical advisory if you use passwords, email codes or phone codes. Three of the four Critical pages read list apps that only use OAuth or OIDC as not affected. The phone advisory lists apps with no phone sign-in provider.
-- `convex` below 1.48.0: affected if you, or an agent, ran `npx convex dev` in anonymous mode or with a local deployment while a browser was open on the same machine.
+- `convex` below 1.48.0 in anonymous mode, or below 1.41.0 with a local deployment of a signed-in user: affected if `npx convex dev` ran while a browser was open on the same machine. That includes an agent's run.
 - `convex-helpers` below 0.1.132: check the two "Needs" cells above against your code.
 - A scanner may not flag the newest Auth rows. OSV had no record for the 2026-12-03 and 2026-12-09 advisories on 2026-12-12.
 
 ## If you are affected
 
 1. Upgrade `@convex-dev/auth` to 0.0.100 or later on the 0.0 line, or to 2.x, and redeploy. The pages read say the 0.0.99 and 0.0.100 updates have no breaking changes.
-2. Look at function call volume for `auth:signIn`. The vendor says that without an unusual spike "it is unlikely that it was exploited".
-3. Upgrade `convex` to 1.48.0 or later in every project, then run `npx convex dev` once in each project that uses a local deployment.
-4. Upgrade `convex-helpers` to 0.1.132 or later. For the RLS advisory the vendor's workaround is a rule entry for every table.
+2. Look at function call volume for `auth:signIn` and at sign-in logs. The vendor says that without an unusual spike "it is unlikely that it was exploited".
+3. Upgrade `convex` to 1.48.0 or later in every project. Both anonymous-mode advisories say "Stop any running `npx convex dev` and start it again". Run `npx convex dev` once in each project that uses a local deployment.
+4. Upgrade `convex-helpers` to 0.1.132 or later. For the RLS advisory, one of the vendor's workarounds is a rule entry for every table.
 5. If a local or anonymous deployment ran on an affected version, a page you visited then could have run code as your user. Rotate the credentials that user account could read. See [rotating cloud credentials](../playbooks/rotating-cloud-credentials.md).
 
 ## Prevention
 
-- Do not leave an agent's `npx convex dev` running in anonymous mode while browsing. Use `--once` or `--until-success` where the task allows.
+- Do not leave an agent's `npx convex dev` running in anonymous mode while browsing. On 1.41.0 or later, use `--once` or `--until-success` where the task allows.
 - Have a person review any authentication code or RLS rule an agent writes. See [auditing a vibe-coded repo](../playbooks/auditing-a-vibe-coded-repo.md).
-- Open the vendor's advisory tab for an auth SDK you depend on. These rows had no CVE and most were not in the database.
+- Open the vendor's advisory tab for an auth SDK you depend on. Most of these rows were not in the GitHub Advisory Database on 2026-12-12.
 
 ## Sources
 
@@ -115,5 +115,5 @@ npm ls @convex-dev/auth convex convex-helpers
 - Vendor pages read through a summarizing fetch on 2026-12-12: GHSA-jrf4-9rqv-jq54, GHSA-2rvq-qw9x-f762, GHSA-8294-qrgq-r2pw, GHSA-v5f6-vr9p-5pr6, GHSA-x7w9-v9f4-288p. Quotations from these pages are the ones the fetch returned as quotations.
 - Full advisory text from OSV, read 2026-12-12: GHSA-hmvv-g278-4x95, GHSA-qw8j-4xj7-6f28, GHSA-p8mc-r577-q897, GHSA-wpxp-gqx6-4p5w, GHSA-g5c8-w9fp-h5vm. Database-published 2026-12-11 and 2026-12-12.
 - npm registry `time` fields and dist-tags for the three packages, read 2026-12-12.
-- Not opened: GHSA-m367-7cq4-92jj, GHSA-579h-4cfp-fh53, GHSA-9mw5-7p28-rvv4, GHSA-52c3-c7j7-vjx6. OSV had no record for them on 2026-12-12.
+- Not opened: GHSA-m367-7cq4-92jj, GHSA-579h-4cfp-fh53, GHSA-9mw5-7p28-rvv4, GHSA-52c3-c7j7-vjx6. OSV had no record for them on 2026-12-12. For GHSA-52c3-c7j7-vjx6, OSV named the alias CVE-2026-97691, which was not opened.
 - Single source: the vendor.

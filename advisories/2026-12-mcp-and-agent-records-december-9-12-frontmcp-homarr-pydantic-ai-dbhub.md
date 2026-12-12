@@ -12,7 +12,7 @@ tags: [cve, mcp, mcp-server, oauth, csrf, jwt, token-replay, ssrf, agent-framewo
 
 ## TL;DR
 
-Four CVE records published between 2026-12-08 and 2026-12-11 cover tools in this corpus. [CVE-2026-72002](https://cveawg.mitre.org/api/cve/CVE-2026-72002) says a link can give an attacker a persistent API key for a logged-in Homarr user, fixed in 2.5.0. [CVE-2026-67532](https://cveawg.mitre.org/api/cve/CVE-2026-67532) says FrontMCP before 1.5.4 accepts a token issued for another service. Pydantic AI 2.80.0 fixes a file-reference flaw in CodeMode and deferred tool results. The DBHub record names no fixed version.
+Four CVE records published between 2026-12-08 and 2026-12-11 cover tools in this corpus. [CVE-2026-72002](https://cveawg.mitre.org/api/cve/CVE-2026-72002) says a link can give an attacker a persistent API key for a logged-in Homarr user, fixed in 2.5.0. [CVE-2026-67532](https://cveawg.mitre.org/api/cve/CVE-2026-67532) says FrontMCP before 1.5.4, in transparent mode, accepts a token issued for another service that uses the same identity-provider keys. Pydantic AI 2.80.0 fixes a file-reference flaw in CodeMode and deferred tool results. The DBHub record names no fixed version.
 
 ## What happened
 
@@ -31,8 +31,6 @@ Four CVE records published between 2026-12-08 and 2026-12-11 cover tools in this
 
 **DBHub.** The record says an MCP client limited to the read-only `execute_sql` tool can run SQLite PRAGMA setters by quoting the pragma name, and can switch the database to WAL mode for all clients. It references pull request 564 and a commit. npm published 2.1.1 on 2026-12-09 and 2.2.0 on 2026-12-10. No source read says either contains the change. An earlier DBHub file is [ZDI-26-1067](2026-11-dbhub-mcp-authentication-bypass-zdi-26-1067-cve-2026-136441-no-fix-stated.md).
 
-The status is `active` because the DBHub record names no fixed version.
-
 ## Am I affected?
 
 ```bash
@@ -49,7 +47,7 @@ pip show pydantic-ai pydantic-ai-slim pydantic-ai-harness
 
 1. Upgrade FrontMCP to 1.5.4 or later.
 2. Upgrade Homarr to 2.5.0 or later, then review and revoke API keys you do not recognise. The review is this file's suggestion.
-3. Upgrade `pydantic-ai` and `pydantic-ai-slim` to 2.80.0 or later and `pydantic-ai-harness` to 0.80.0 or later. Until then the record says to leave CodeMode off for agents whose tools return third-party data.
+3. Upgrade `pydantic-ai` and `pydantic-ai-slim` to 2.80.0 or later and `pydantic-ai-harness` to 0.80.0 or later. Until then the record says to leave CodeMode off for agents "whose tools return third-party data or whose prompts include third-party content". It also says to answer deferred tool calls through a handler without a resume token.
 4. For DBHub, do not rely on read-only mode alone for a SQLite database that other clients share. Give the server a copy or a database account that cannot change settings. This step is this file's suggestion.
 
 ## Prevention

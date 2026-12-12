@@ -18,7 +18,7 @@ A Letta notice dated 2026-12-09, as quoted by [breachidents](https://breachident
 
 The notice text below is the vendor's wording as reproduced by breachidents, a third-party incident site, on 2026-12-10. Letta's blog post at `letta.com/blog/december-2026-security-incident` returned HTTP 403 to `curl` and to `WebFetch` on 2026-12-12, and the Wayback Machine was offline.
 
-The quoted notice says: "This morning (December 9th, 2026) we detected anomalous activity on our systems that store BYOK providers, and believe an unauthorized third party may have accessed encrypted LLM provider API keys on Letta Cloud."
+The quoted notice dates the detection to "This morning (December 9th, 2026)". It says Letta detected "anomalous activity on our systems that store BYOK providers", and believes "an unauthorized third party may have accessed encrypted LLM provider API keys on Letta Cloud".
 
 It also says: "Our investigation indicates the access was limited to BYOK LLM provider keys, but we would also recommend rotating any secrets used or stored by your agent out of an abundance of caution. We have notified upstream LLM providers of the breach to proactively invalidate any affected keys."
 
