@@ -4,6 +4,44 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-12 (sweep review)
+
+**"No CVE" claim left in Prevention after the TL;DR was fixed** (Convex)
+- Before: "These rows had no CVE and most were not in the database."
+- After: "Most of these rows were not in the GitHub Advisory Database on 2026-12-12."
+
+**Advice wider than the vendor's ranges** (Convex, Am I affected?)
+- Before: "`convex` below 1.48.0: affected if you ... ran `npx convex dev` in anonymous mode or with a local deployment"
+- After: "`convex` below 1.48.0 in anonymous mode, or below 1.41.0 with a local deployment of a signed-in user"
+
+**Condition dropped in a TL;DR and alert** (FrontMCP)
+- Before: "FrontMCP before 1.5.4 accepts a token issued for another service."
+- After: "FrontMCP before 1.5.4, in transparent mode, accepts a token issued for another service that uses the same identity-provider keys."
+
+**Listing date read as the exploitation date** (Vite title, alert, README row)
+- Before: "exploited per CISA on 2026-12-11"
+- After: "on CISA's exploited list since 2026-12-11"
+
+**Sentences about the file** (Vite, CircleCI, MCP batch)
+- Before: "This file's status moves to `active`." / "This file's upgrade target moves from 0.18.0 to 0.19.2."
+- After: cut / "Upgrade to 0.19.2 or later."
+- Pattern added: `file-status-meta-2026-12-12`.
+
+## 2026-12-12 (sweep self-review)
+
+**"None" about pages not all read** (Convex TL;DR)
+- Before: "Convex's three advisory tabs held 15 advisories ..., and none has a CVE."
+- After: "The five vendor pages read print \"No known CVE\"."
+- Pattern added: `unread-none-2026-12-12-convex`.
+
+**"Each" for pages that word it differently** (Convex)
+- Before: "The four Critical pages read ... each list Convex Auth v2, 2.0.0 and later, as not affected."
+- After: "Three of the four Critical pages read ... list Convex Auth v2, 2.0.0 and later, as not affected. The fourth, the phone advisory, lists 2.x".
+
+**Quotation with a changed capital** (PostHog table)
+- Before: 'The attacker "used a bug in our MCP server to send requests to our internal services".'
+- After: 'The timeline row reads "Used a bug in our MCP server to send requests to our internal services."'
+
 ## 2026-12-11 (sweep review)
 
 **Inference written as fact in a title** (Fivetran)
