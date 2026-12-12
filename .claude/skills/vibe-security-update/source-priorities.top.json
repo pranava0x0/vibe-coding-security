@@ -5,20 +5,20 @@
   {
    "domain": "thehackernews.com",
    "weight": 20.0,
-   "hits": 145,
-   "last_hit": "2026-12-11"
+   "hits": 146,
+   "last_hit": "2026-12-12"
   },
   {
    "domain": "github.com",
    "weight": 20.0,
-   "hits": 95,
-   "last_hit": "2026-12-11"
+   "hits": 96,
+   "last_hit": "2026-12-12"
   },
   {
    "domain": "github.com/advisories",
    "weight": 20.0,
-   "hits": 95,
-   "last_hit": "2026-12-11"
+   "hits": 96,
+   "last_hit": "2026-12-12"
   },
   {
    "domain": "securityweek.com",
@@ -27,28 +27,28 @@
    "last_hit": "2026-12-08"
   },
   {
+   "domain": "registry.npmjs.org",
+   "weight": 20.0,
+   "hits": 68,
+   "last_hit": "2026-12-12"
+  },
+  {
    "domain": "theregister.com",
    "weight": 20.0,
    "hits": 68,
    "last_hit": "2026-12-02"
   },
   {
-   "domain": "registry.npmjs.org",
-   "weight": 20.0,
-   "hits": 67,
-   "last_hit": "2026-12-11"
-  },
-  {
    "domain": "cveawg.mitre.org",
    "weight": 20.0,
-   "hits": 63,
-   "last_hit": "2026-12-11"
+   "hits": 64,
+   "last_hit": "2026-12-12"
   },
   {
    "domain": "hn.algolia.com",
    "weight": 20.0,
-   "hits": 54,
-   "last_hit": "2026-12-11"
+   "hits": 55,
+   "last_hit": "2026-12-12"
   },
   {
    "domain": "vulncheck.com",
@@ -59,8 +59,8 @@
   {
    "domain": "pypi.org",
    "weight": 20.0,
-   "hits": 49,
-   "last_hit": "2026-12-11"
+   "hits": 50,
+   "last_hit": "2026-12-12"
   },
   {
    "domain": "stepsecurity.io",
@@ -75,16 +75,16 @@
    "last_hit": "2026-11-26"
   },
   {
+   "domain": "cisa.gov",
+   "weight": 20.0,
+   "hits": 34,
+   "last_hit": "2026-12-12"
+  },
+  {
    "domain": "bleepingcomputer.com",
    "weight": 20.0,
    "hits": 34,
    "last_hit": "2026-10-26"
-  },
-  {
-   "domain": "cisa.gov",
-   "weight": 20.0,
-   "hits": 33,
-   "last_hit": "2026-12-11"
   },
   {
    "domain": "safedep.io",
@@ -119,8 +119,8 @@
   {
    "domain": "api.osv.dev",
    "weight": 20.0,
-   "hits": 16,
-   "last_hit": "2026-12-11"
+   "hits": 17,
+   "last_hit": "2026-12-12"
   },
   {
    "domain": "ibm.com",
