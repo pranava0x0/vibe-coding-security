@@ -4,6 +4,21 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-12 (sweep self-review)
+
+**"None" about pages not all read** (Convex TL;DR)
+- Before: "Convex's three advisory tabs held 15 advisories ..., and none has a CVE."
+- After: "The five vendor pages read print \"No known CVE\"."
+- Pattern added: `unread-none-2026-12-12-convex`.
+
+**"Each" for pages that word it differently** (Convex)
+- Before: "The four Critical pages read ... each list Convex Auth v2, 2.0.0 and later, as not affected."
+- After: "Three of the four Critical pages read ... list Convex Auth v2, 2.0.0 and later, as not affected. The fourth, the phone advisory, lists 2.x".
+
+**Quotation with a changed capital** (PostHog table)
+- Before: 'The attacker "used a bug in our MCP server to send requests to our internal services".'
+- After: 'The timeline row reads "Used a bug in our MCP server to send requests to our internal services."'
+
 ## 2026-12-11 (sweep review)
 
 **Inference written as fact in a title** (Fivetran)

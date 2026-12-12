@@ -2,11 +2,19 @@
 
 > Single scannable feed. Latest on top. Each entry links to a full advisory.
 >
-> **Last refreshed:** 2026-12-11. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
+> **Last refreshed:** 2026-12-12. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
 
 ---
 
 ## 🔴 ACTIVE — react now
+
+### 2026-12-11 — **PostHog breach, 2026-12-06 to 2026-12-08: 329 AI provider keys taken from plain-text data such as LLM traces; replace keys named in PostHog's email**
+[PostHog](https://posthog.com/blog/posthog-attack-dec-2026) says an attacker inside its systems from 2026-12-06 to 2026-12-08 took 329 AI provider keys that had reached PostHog in plain text. Follow PostHog's email, and replace provider keys saved in AI Observability settings.
+→ [advisories/2026-12-posthog-internal-systems-breach-329-ai-provider-keys-taken-from-plain-text-traces.md](advisories/2026-12-posthog-internal-systems-breach-329-ai-provider-keys-taken-from-plain-text-traces.md)
+
+### 2026-12-11 — **Records read on 2026-12-12: FrontMCP token replay, Homarr MCP OAuth account takeover by link, Pydantic AI CodeMode file references, DBHub read-only bypass**
+[CVE-2026-72002](https://cveawg.mitre.org/api/cve/CVE-2026-72002) says a link can give an attacker an API key for a logged-in Homarr user before 2.5.0. FrontMCP before 1.5.4 accepts tokens issued for another service. Upgrade both, and Pydantic AI to 2.80.0.
+→ [advisories/2026-12-mcp-and-agent-records-december-9-12-frontmcp-homarr-pydantic-ai-dbhub.md](advisories/2026-12-mcp-and-agent-records-december-9-12-frontmcp-homarr-pydantic-ai-dbhub.md)
 
 ### 2026-12-10 — **Malicious `zotero-mcp-server` 0.18.1 on PyPI and container images: remove, pin 0.18.0 and rotate credentials**
 [SafeDep](https://safedep.io/blog/zotero-mcp-server-pypi-compromise) and StepSecurity report that `zotero-mcp-server` 0.18.1 on PyPI and the project's container images were malicious on 2026-12-10. PyPI removed 0.18.1. Remove it, pin 0.18.0 and rotate credentials on machines that ran it.
@@ -32,12 +40,20 @@
 [StepSecurity](https://www.stepsecurity.io/blog/fivetran-ci-secret-theft-timeline) and [SafeDep](https://safedep.io/blog/fivetran-ci-secret-theft) report that CI secrets, and by their reading the release-signing key, were taken from Fivetran's Terraform provider repository on 2026-12-08 and 2026-12-09. No release changed. Stay on v1.9.58 and commit `.terraform.lock.hcl`.
 → [advisories/2026-12-fivetran-terraform-provider-ci-secrets-taken-signing-key-possibly-exposed-hold-versions.md](advisories/2026-12-fivetran-terraform-provider-ci-secrets-taken-signing-key-possibly-exposed-hold-versions.md)
 
+### 2026-12-09 — **Convex: 15 vendor advisories since August, five Critical in Auth v1; upgrade `@convex-dev/auth` to 0.0.100, `convex` to 1.48.0, `convex-helpers` to 0.1.132**
+[Convex](https://github.com/get-convex/convex-auth/security/advisories/GHSA-jrf4-9rqv-jq54) says Auth v1 below 0.0.100 allows account takeover by brute force of verification codes in some configurations. Other advisories let a web page run code through a local `npx convex dev`. Upgrade `@convex-dev/auth` to 0.0.100 and `convex` to 1.48.0.
+→ [advisories/2026-12-convex-fifteen-vendor-advisories-auth-v1-account-takeover-cli-local-code-execution-helpers.md](advisories/2026-12-convex-fifteen-vendor-advisories-auth-v1-account-takeover-cli-local-code-execution-helpers.md)
+
+### 2026-12-09 — **Letta Cloud: encrypted BYOK LLM provider keys may have been accessed, per a vendor notice dated 2026-12-09; replace stored keys**
+A Letta notice dated 2026-12-09, quoted by [breachidents](https://breachidents.com/incidents/letta-dec-2026-cloud-byok-llm-api-keys), says an unauthorized party may have accessed encrypted BYOK LLM provider keys on Letta Cloud. Letta's own post was not readable here. Replace every provider key stored in Letta Cloud.
+→ [advisories/2026-12-letta-cloud-byok-llm-provider-keys-may-have-been-accessed-replace-stored-keys.md](advisories/2026-12-letta-cloud-byok-llm-provider-keys-may-have-been-accessed-replace-stored-keys.md)
+
 ### 2026-12-09 — **Apache HTTP Server 2.4.72 fixes 14 CVEs: mod_http2 heap corruption on servers that do reverse DNS lookups (CVE-2026-137827, critical)**
 [Apache HTTP Server 2.4.72](https://httpd.apache.org/security/vulnerabilities_24.html) fixes 14 CVEs. The critical one can corrupt heap memory on servers with HTTP/2 on and reverse DNS lookups such as `Require host`. Upgrade to 2.4.72.
 → [advisories/2026-12-apache-http-server-2-4-72-mod-http2-reverse-dns-heap-corruption-cve-2026-137827-fourteen-cves.md](advisories/2026-12-apache-http-server-2-4-72-mod-http2-reverse-dns-heap-corruption-cve-2026-137827-fourteen-cves.md)
 
-### 2026-12-09 — **CircleCI MCP Server: unauthenticated command injection in shared-token remote mode (CVE-2026-95856) and DNS rebinding (CVE-2026-95855); upgrade to 0.18.0 or later**
-[CircleCI](https://github.com/CircleCI-Public/mcp-server-circleci/security/advisories/GHSA-m9x7-h9px-p447) says its MCP server before 0.16.1 lets an unauthenticated caller run commands in CircleCI jobs in shared-token remote mode. A DNS rebinding flaw is fixed in 0.17.0. Upgrade to 0.18.0 or later and do not set `REQUIRE_REQUEST_TOKEN=false`.
+### 2026-12-09 — **CircleCI MCP Server: five CVEs, three scored 9.0 or higher, including unauthenticated command injection (CVE-2026-95856); upgrade to 0.19.2 or later**
+[CircleCI](https://github.com/CircleCI-Public/mcp-server-circleci/security/advisories/GHSA-m9x7-h9px-p447) says its MCP server before 0.16.1 lets an unauthenticated caller run commands in CircleCI jobs in shared-token remote mode. Four more flaws are fixed through 0.19.2. Upgrade to 0.19.2 or later and do not set `REQUIRE_REQUEST_TOKEN=false`.
 → [advisories/2026-12-circleci-mcp-server-unauthenticated-command-injection-dns-rebinding-cve-2026-95856-cve-2026-95855.md](advisories/2026-12-circleci-mcp-server-unauthenticated-command-injection-dns-rebinding-cve-2026-95856-cve-2026-95855.md)
 
 ### 2026-12-09 — **Node.js 26.15.0, 24.24.0 and 22.24.0 fix 17 CVEs: HTTP/2 remote crash, TLS client-certificate bypass, permission model race**
@@ -84,8 +100,8 @@
 [ZDI-26-1199](https://www.zerodayinitiative.com/advisories/ZDI-26-1199/) covers code execution as root in RAGFlow by an authenticated user, with no fixed version named. Repowise 0.63.0 has no fix for a provider-key disclosure. Upgrade Nextcloud MCP Server, LLM Council, LiteLLM, PDM and unzipper.
 → [advisories/2026-12-agent-and-stack-records-december-7-8-ragflow-zdi-dify-sandbox-nextcloud-mcp-litellm-repowise-pdm-unzipper.md](advisories/2026-12-agent-and-stack-records-december-7-8-ragflow-zdi-dify-sandbox-nextcloud-mcp-litellm-repowise-pdm-unzipper.md)
 
-### 2026-12-07 — **HashiCorp reports unauthorized access to HCP Terraform and suspends the service (HCSEC-2026-64); releases verified as authentic so far; keep versions pinned**
-[HashiCorp](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844) said on 2026-12-09 that it identified unauthorized access within HCP Terraform and suspended the service. It says that, on its investigation to date, self-managed products are not impacted and releases were verified as authentic. Keep providers pinned, and list the credentials your HCP Terraform workspaces hold.
+### 2026-12-07 — **HashiCorp says a small subset of HCP Terraform customers were impacted and notified (HCSEC-2026-64); service still suspended; keep versions pinned**
+[HashiCorp](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844) said on 2026-12-11 that a small subset of HCP Terraform customers were impacted by the unauthorized access and were notified directly. The service stays suspended. Look for the notice, list the credentials your workspaces hold, and keep providers pinned.
 → [advisories/2026-12-hashicorp-ci-bot-accounts-secrets-taken-12-repositories-release-signing-credentials-pin-versions.md](advisories/2026-12-hashicorp-ci-bot-accounts-secrets-taken-12-repositories-release-signing-credentials-pin-versions.md)
 
 ### 2026-12-06 — **Fake MIT free AI API repository and Blender MCP add-on lures on GitHub: remove the provider entry and rotate credentials**
@@ -528,8 +544,8 @@ The Advisory Database published 31 `nltk` advisories from 2026-11-13 to 2026-11-
 [Node.js](https://nodejs.org/en/blog/vulnerability/november-2026-security-releases) fixes 16 CVEs in 22.23.5, 24.22.3 and 26.13.1, including HTTP/2 crashes and memory disclosure (CVE-2026-123864). Upgrade and restart.
 → [advisories/2026-11-nodejs-november-11-security-release-sixteen-cves-http2-crash-memory-disclosure-https-heap-read-tls-client-cert-bypass.md](advisories/2026-11-nodejs-november-11-security-release-sixteen-cves-http2-crash-memory-disclosure-https-heap-read-tls-client-cert-bypass.md)
 
-### 2026-11-10 — **Vite dev server exposed with `--host`: unauthenticated file read and code execution (CVE-2026-140097); fixed in 8.3.7, 8.1.7, 7.3.8 and 6.4.6**
-[Vite](https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7) says a dev server started with `--host` or `server.host` lets an unauthenticated caller read files and run code. Upgrade to 8.3.7, 8.1.7, 7.3.8 or 6.4.6 or later. Vite 4 and 5 have no fixed release.
+### 2026-11-10 — **Vite dev server exposed with `--host`: unauthenticated code execution (CVE-2026-140097), exploited per CISA on 2026-12-11; fixed in 8.3.7, 8.1.7, 7.3.8 and 6.4.6**
+[Vite](https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7) says a dev server started with `--host` or `server.host` lets an unauthenticated caller read files and run code. CISA added it to its exploited list on 2026-12-11. Upgrade to 8.3.7, 8.1.7, 7.3.8 or 6.4.6 or later, and rotate secrets on any exposed server.
 → [advisories/2026-11-vite-dev-server-code-execution-browser-external-virtual-module-cve-2026-140097.md](advisories/2026-11-vite-dev-server-code-execution-browser-external-virtual-module-cve-2026-140097.md)
 
 ### 2026-11-10 — **Budibase: 30 vendor advisories on 2026-11-10, seven critical, including unauthenticated automation execution and a LiteLLM key exposure; fixed 4.0.0**
@@ -2106,7 +2122,7 @@ libheif's GHSA-x8r2-mggj-j6wr (2026-09-01, vendor Critical 9.8, fixed 1.23.3 the
 → [advisories/2026-09-libheif-unci-mixed-interleave-heap-overflow-cve-2026-120208-sharp-bundle-not-compiled.md](advisories/2026-09-libheif-unci-mixed-interleave-heap-overflow-cve-2026-120208-sharp-bundle-not-compiled.md)
 
 ### 2026-08-22 — **Convex Auth before 0.0.95: sign-in rate limit bypass allows brute force of email and phone codes (CVE-2026-141544)**
-`@convex-dev/auth` before 0.0.95 could let an unauthenticated caller make unlimited guesses at an email or phone sign-in code, per [the Convex Auth advisory](https://github.com/get-convex/convex-auth/security/advisories/GHSA-c3rg-jwq9-3233). Upgrade to 0.0.95 or later.
+`@convex-dev/auth` before 0.0.95 could let an unauthenticated caller make unlimited guesses at an email or phone sign-in code, per [the Convex Auth advisory](https://github.com/get-convex/convex-auth/security/advisories/GHSA-c3rg-jwq9-3233). Later advisories cover 0.0.95 through 0.0.99, so upgrade to 0.0.100 or later.
 → [advisories/2026-08-convex-auth-otp-rate-limit-bypass-cve-2026-141544-fixed-0-0-95.md](advisories/2026-08-convex-auth-otp-rate-limit-bypass-cve-2026-141544-fixed-0-0-95.md)
 
 ### 2026-08-21 — **Mercury (mljar) notebook web apps: unauthenticated Jupyter terminal and kernel code execution, CVE-2026-111057 (10.0) and CVE-2026-111058 (9.8); fixed 3.2.4 and 3.2.6**

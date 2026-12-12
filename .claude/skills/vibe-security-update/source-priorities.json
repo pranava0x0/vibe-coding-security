@@ -1,5 +1,5 @@
 {
- "last_updated": "2026-12-11",
+ "last_updated": "2026-12-12",
  "notes": "Scope change 2026-11-16 (owner request, not a sweep): 3D, simulation and scientific-computing tools added to the rotation (LEARNINGS §75); three backfill advisories (Blender five-CVE batch, OpenUSD CVE-2026-92211, blender-mcp four CVEs); added projects.blender.org, download.blender.org, docs.blender.org; weighted cveawg.mitre.org, zerodayinitiative.com, github.com, access.redhat.com, pypi.org. Sweep 2026-10-16: direct WebSearch/WebFetch + curl in the main session, no subagents. Five new advisories (Archon CVE-2026-111322, TanStack Start CVE-2026-102989, Junie CLI CVE-2026-111091, Podman CVE-2026-94603, CERT-In CIAD-2026-0049) and three updates; weighted cveawg.mitre.org, vulncheck.com, hackmd.io, github.com, github.com/advisories, ox.security, tanstack.com, lovable.dev, netlify.com, jetbrains.com, access.redhat.com, thehackernews.com, securityweek.com, alignment.openai.com, coindesk.com, nextjs.org, gendigital.com, registry.npmjs.org, api.npmjs.org, hn.algolia.com (the re-hits on tanstack.com, lovable.dev, jetbrains.com and access.redhat.com cleared their last_decayed); added cert-in.org.in, junie.jetbrains.com, wionews.com, security.com; decayed cymulate.com and dailycve.com (first decay batch since 2026-09-13). Sweep 2026-10-15: direct WebSearch/WebFetch + curl in the main session, no subagents. Three new advisories (Next.js/React 10-14 out-of-band, IntentKit CVE-2026-76066, Claude Code Desktop SneakPeek) and six updates; weighted github.com, thehackernews.com, noma.security, vulncheck.com, cveawg.mitre.org, lasso.security, blog.gitguardian.com, hackmd.io, registry.npmjs.org; added previdian.com; 0 decayed. Sweep 2026-10-14: direct WebSearch/WebFetch + curl in the main session, no subagents. Seven new advisories (VS Code 1.141.1 ten-CVE batch, Visual Studio Copilot CVE-2026-103572, n8n 10-14 ten-advisory batch, Bisheng CERT/CC cluster, npm SlugFest, Docker Hub GhostPat, Meta GitHub breach), two updates. New: bloom.security, ghostpat.com, docker.com, docs.npmjs.com. MSRC month CVRF and the sug/v2.0 FAQ were the source for both Microsoft files; kb.cert.org for Bisheng. Sweep 2026-10-13: direct WebSearch/WebFetch + curl in the main session, no subagents. Six new advisories (GitLab 19.4.2 CVSS 10.0, Continue CLI / VulnCheck agent-sandbox batch, Claude Desktop git.exe search path, Zod/nub/standard-schema repository compromise, MALFEX npm native-addon loader, the deferred CyberXero offensive-use file) and four updates (Conductor MCP SSRF, Coder GCE audience, Barracuda pickup, VulnCheck wave pointer). No search produced a new file; the HN Algolia feed, the THN front page, the advisory-database agent/mcp/claude listings, the Claude Code tab and the SafeDep blog index did. No new sources; sixteen weighted. Decay (60-day rule) touched 0 sources.",
  "version": 1,
  "sources": {
@@ -228,6 +228,7 @@
     "kev-json-2026-10-28-brotli-111497-added",
     "kev-json-2026-10-29-no-new-in-scope-no-gitlab-97229",
     "kev-json-2026-12-05-azure-apim-139934",
+    "kev-json-2026-12-12-vite-140097",
     "litellm",
     "megalodon",
     "metabase-sqli",
@@ -240,8 +241,8 @@
     "tanstack",
     "vscode"
    ],
-   "hits": 33,
-   "last_hit": "2026-12-11",
+   "hits": 34,
+   "last_hit": "2026-12-12",
    "tier": "official",
    "weight": 20
   },
@@ -305,6 +306,7 @@
     "chainlit-cve-120492",
     "chainlit-cve-45018-45019",
     "chrome-devtools-mcp-cve-106484",
+    "circleci",
     "claude-code-cve-103435-dne",
     "claude-code-cve-103435-published",
     "claude-code-cve-103435-still-dne",
@@ -351,6 +353,7 @@
     "docker-sandboxes",
     "fast-jwt-cve-records",
     "firecracker",
+    "frontmcp",
     "gemini-cli",
     "ghostscript",
     "git-five-records-2026-11-12",
@@ -361,6 +364,7 @@
     "handlebars-cve-records",
     "hex",
     "holaos",
+    "homarr",
     "instatic-cve-121458",
     "intentkit",
     "jan",
@@ -416,6 +420,7 @@
     "podman-cve-94603",
     "postgresql",
     "prefab-ui-cve-120338",
+    "pydantic-ai",
     "pydantic-ai-cve-records",
     "pypi",
     "ragflow-cve-28797",
@@ -450,8 +455,8 @@
     "xinference",
     "zitadel-cve-records"
    ],
-   "hits": 63,
-   "last_hit": "2026-12-11",
+   "hits": 64,
+   "last_hit": "2026-12-12",
    "tier": "official",
    "weight": 20
   },
@@ -538,6 +543,7 @@
     "contextforge-ghsa",
     "continue-cli",
     "continue-tab-empty",
+    "convex",
     "copilot-cli-cve-45033",
     "coze-studio-tab-empty",
     "crewai-advisories-walk-2026-09",
@@ -780,8 +786,8 @@
     "zitadel-advisories-walk-2026-10-05",
     "zod"
    ],
-   "hits": 95,
-   "last_hit": "2026-12-11",
+   "hits": 96,
+   "last_hit": "2026-12-12",
    "tier": "independent",
    "weight": 20
   },
@@ -842,6 +848,7 @@
     "codex-cursor-listings-2026-10-29",
     "codex-cve-19591",
     "contextforge",
+    "convex",
     "copilot-september-batch",
     "crewai-cve-batch",
     "crewai-ghsa-x35j-unreviewed",
@@ -859,6 +866,7 @@
     "fast-jwt-cve-107722",
     "fast-mcp-telegram",
     "flowise-listing",
+    "frontmcp",
     "ghsa-3645-fxcv-hqr4",
     "ghsa-3g72-prefab",
     "ghsa-7p73",
@@ -876,6 +884,7 @@
     "handlebars-cve-106446-106445",
     "hashicorp-consul-mcp",
     "heym",
+    "homarr",
     "jan",
     "java",
     "javascript",
@@ -1011,8 +1020,8 @@
     "vm2-cve-92946-92956",
     "wordpress"
    ],
-   "hits": 95,
-   "last_hit": "2026-12-11",
+   "hits": 96,
+   "last_hit": "2026-12-12",
    "tier": "official",
    "weight": 20
   },
@@ -1056,6 +1065,7 @@
     "inference-providers",
     "infomaniak",
     "kernel",
+    "letta",
     "litellm-9.9",
     "lovable-crissy-field-item-50499017",
     "mcp",
@@ -1073,6 +1083,7 @@
     "phantomfix-sentry",
     "pluto-hf-item",
     "polymarket",
+    "posthog",
     "prompt-injection",
     "promptarmor-databricks-story",
     "pypi",
@@ -1090,8 +1101,8 @@
     "workos-item-50345712",
     "zod"
    ],
-   "hits": 54,
-   "last_hit": "2026-12-11",
+   "hits": 55,
+   "last_hit": "2026-12-12",
    "tier": "aggregator",
    "weight": 20
   },
@@ -1255,6 +1266,7 @@
     "planoai-0.4.37",
     "praisonai-4.7.13",
     "prefab-ui-0-21-1",
+    "pydantic-ai",
     "pydantic-ai-2.54.0",
     "pydantic-deep-0.4.0",
     "pyjwt-2.15.1",
@@ -1267,8 +1279,8 @@
     "usd-core",
     "zotero-mcp-name-collision"
    ],
-   "hits": 49,
-   "last_hit": "2026-12-11",
+   "hits": 50,
+   "last_hit": "2026-12-12",
    "tier": "official",
    "weight": 20
   },
@@ -1303,6 +1315,7 @@
     "codex-0.146.0",
     "codex-0.149.0",
     "continue-cli",
+    "convex",
     "cryptoapis-mcp",
     "dbhub",
     "express-proxy-addr-pin",
@@ -1391,8 +1404,8 @@
     "wppconnect-time-dist-tags-deprecation",
     "zod"
    ],
-   "hits": 67,
-   "last_hit": "2026-12-11",
+   "hits": 68,
+   "last_hit": "2026-12-12",
    "tier": "official",
    "weight": 20
   },
@@ -1750,6 +1763,7 @@
     "hacktron-openai",
     "hades",
     "hallusquatting",
+    "hashicorp",
     "hex",
     "hosting",
     "huggingface-openai-attribution",
@@ -1866,6 +1880,7 @@
     "unsloth-studio",
     "vercel",
     "vertex-ai-pickle-middle",
+    "vite",
     "vscode",
     "vsxploit",
     "weaselbiscuit",
@@ -1876,8 +1891,8 @@
     "whitecobra",
     "wikimedia-openai-agents"
    ],
-   "hits": 145,
-   "last_hit": "2026-12-11",
+   "hits": 146,
+   "last_hit": "2026-12-12",
    "tier": "aggregator",
    "weight": 20
   },
@@ -2137,14 +2152,15 @@
     "antd-img-crop-zero-records",
     "better-auth-query",
     "braintrust",
+    "convex",
     "local-commander-agent-mal-2026-18425",
     "mcp",
     "node-tar",
     "npm",
     "pypi"
    ],
-   "hits": 16,
-   "last_hit": "2026-12-11",
+   "hits": 17,
+   "last_hit": "2026-12-12",
    "tier": "official",
    "weight": 20
   },
@@ -3575,6 +3591,19 @@
    "tier": "vendor",
    "weight": 10
   },
+  "discuss.hashicorp.com": {
+   "ecosystems": [
+    "consul",
+    "hashicorp",
+    "mcp",
+    "terraform",
+    "terraform-mcp"
+   ],
+   "hits": 7,
+   "last_hit": "2026-12-12",
+   "tier": "vendor",
+   "weight": 10
+  },
   "miggo.io": {
    "_added": "2026-05-18",
    "ecosystems": [
@@ -3857,19 +3886,6 @@
    ],
    "hits": 5,
    "last_hit": "2026-12-09",
-   "tier": "vendor",
-   "weight": 9
-  },
-  "discuss.hashicorp.com": {
-   "ecosystems": [
-    "consul",
-    "hashicorp",
-    "mcp",
-    "terraform",
-    "terraform-mcp"
-   ],
-   "hits": 6,
-   "last_hit": "2026-12-10",
    "tier": "vendor",
    "weight": 9
   },
@@ -4790,18 +4806,6 @@
    "tier": "vendor",
    "weight": 6
   },
-  "businesswire.com": {
-   "_added": "2026-08-08",
-   "ecosystems": [
-    "ai-agent",
-    "pleasefix"
-   ],
-   "hits": 2,
-   "last_decayed": "2026-10-12",
-   "last_hit": "2026-08-12",
-   "tier": "aggregator",
-   "weight": 6
-  },
   "cloudflare.com": {
    "_added": "2026-06-30",
    "ecosystems": [
@@ -5407,6 +5411,18 @@
    "tier": "official",
    "weight": 6
   },
+  "businesswire.com": {
+   "_added": "2026-08-08",
+   "ecosystems": [
+    "ai-agent",
+    "pleasefix"
+   ],
+   "hits": 2,
+   "last_decayed": "2026-12-12",
+   "last_hit": "2026-08-12",
+   "tier": "aggregator",
+   "weight": 5
+  },
   "gigazine.net": {
    "_added": "2026-05-28",
    "ecosystems": [
@@ -5868,16 +5884,6 @@
    "tier": "research",
    "weight": 5
   },
-  "deepwoodssec.com": {
-   "_added": "2026-10-12",
-   "ecosystems": [
-    "reactime-repository-compromise"
-   ],
-   "hits": 1,
-   "last_hit": "2026-10-12",
-   "tier": "research",
-   "weight": 5
-  },
   "depi.security": {
    "_added": "2026-11-14",
    "ecosystems": [
@@ -5965,16 +5971,6 @@
    "hits": 1,
    "last_hit": "2026-11-07",
    "tier": "vendor",
-   "weight": 5
-  },
-  "ghostccamm.com": {
-   "_added": "2026-10-12",
-   "ecosystems": [
-    "strapi-cve-2023-22894-writeup"
-   ],
-   "hits": 1,
-   "last_hit": "2026-10-12",
-   "tier": "research",
    "weight": 5
   },
   "ghostpat.com": {
@@ -6408,16 +6404,6 @@
    ],
    "hits": 1,
    "last_hit": "2026-10-28",
-   "tier": "vendor",
-   "weight": 5
-  },
-  "strapi.io": {
-   "_added": "2026-10-12",
-   "ecosystems": [
-    "security-disclosure-cve-2023-22894"
-   ],
-   "hits": 1,
-   "last_hit": "2026-10-12",
    "tier": "vendor",
    "weight": 5
   },
@@ -7225,6 +7211,60 @@
    "tier": "vendor",
    "_added": "2026-12-11"
   },
+  "posthog.com": {
+   "weight": 5,
+   "hits": 1,
+   "last_hit": "2026-12-12",
+   "ecosystems": [
+    "posthog",
+    "llm-observability"
+   ],
+   "tier": "vendor",
+   "_added": "2026-12-12"
+  },
+  "breachidents.com": {
+   "weight": 5,
+   "hits": 1,
+   "last_hit": "2026-12-12",
+   "ecosystems": [
+    "letta"
+   ],
+   "tier": "aggregator",
+   "_added": "2026-12-12"
+  },
+  "deepwoodssec.com": {
+   "_added": "2026-10-12",
+   "ecosystems": [
+    "reactime-repository-compromise"
+   ],
+   "hits": 1,
+   "last_hit": "2026-10-12",
+   "tier": "research",
+   "weight": 4,
+   "last_decayed": "2026-12-12"
+  },
+  "ghostccamm.com": {
+   "_added": "2026-10-12",
+   "ecosystems": [
+    "strapi-cve-2023-22894-writeup"
+   ],
+   "hits": 1,
+   "last_hit": "2026-10-12",
+   "tier": "research",
+   "weight": 4,
+   "last_decayed": "2026-12-12"
+  },
+  "strapi.io": {
+   "_added": "2026-10-12",
+   "ecosystems": [
+    "security-disclosure-cve-2023-22894"
+   ],
+   "hits": 1,
+   "last_hit": "2026-10-12",
+   "tier": "vendor",
+   "weight": 4,
+   "last_decayed": "2026-12-12"
+  },
   "bloomberg.com": {
    "_added": "2026-08-11",
    "ecosystems": [
@@ -7891,17 +7931,6 @@
    "tier": "research",
    "weight": 4
   },
-  "asset-group.github.io": {
-   "ecosystems": [
-    "mcp",
-    "ai-agent"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-12",
-   "last_hit": "2026-08-12",
-   "tier": "research",
-   "weight": 4
-  },
   "beyondtrust.com": {
    "_added": "2026-09-08",
    "ecosystems": [
@@ -8465,17 +8494,6 @@
    "tier": "research",
    "weight": 4
   },
-  "zenity.io": {
-   "ecosystems": [
-    "ai-agent",
-    "skill-marketplace"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-12",
-   "last_hit": "2026-08-12",
-   "tier": "research",
-   "weight": 4
-  },
   "zscaler.com": {
    "ecosystems": [
     "pypi"
@@ -8510,6 +8528,28 @@
    "last_hit": "2026-12-10",
    "tier": "research",
    "weight": 4
+  },
+  "asset-group.github.io": {
+   "ecosystems": [
+    "mcp",
+    "ai-agent"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-12",
+   "last_hit": "2026-08-12",
+   "tier": "research",
+   "weight": 3
+  },
+  "zenity.io": {
+   "ecosystems": [
+    "ai-agent",
+    "skill-marketplace"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-12",
+   "last_hit": "2026-08-12",
+   "tier": "research",
+   "weight": 3
   },
   "benzinga.com": {
    "ecosystems": [
