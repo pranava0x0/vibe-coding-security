@@ -2,11 +2,15 @@
 
 > Single scannable feed. Latest on top. Each entry links to a full advisory.
 >
-> **Last refreshed:** 2026-12-12. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
+> **Last refreshed:** 2026-12-13. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
 
 ---
 
 ## 🔴 ACTIVE — react now
+
+### 2026-12-12 — **Letta through 0.16.8: default compose.yaml publishes PostgreSQL on 5432 with letta/letta superuser login (CVE-2026-150649); no fixed release**
+[CVE-2026-150649](https://cveawg.mitre.org/api/cve/CVE-2026-150649) says Letta's default `compose.yaml` publishes PostgreSQL with the login `letta`/`letta`, so a remote attacker can read every tenant's data. No fixed release exists as of 2026-12-13. Unpublish port 5432 and set your own database password.
+→ [advisories/2026-12-letta-compose-default-postgresql-superuser-port-5432-cve-2026-150649-no-fixed-release.md](advisories/2026-12-letta-compose-default-postgresql-superuser-port-5432-cve-2026-150649-no-fixed-release.md)
 
 ### 2026-12-11 — **PostHog breach, 2026-12-06 to 2026-12-08: 329 AI provider keys taken from plain-text data such as LLM traces; replace keys named in PostHog's email**
 [PostHog](https://posthog.com/blog/posthog-attack-dec-2026) says an attacker inside its systems from 2026-12-06 to 2026-12-08 took 329 AI provider keys that had reached PostHog in plain text. Follow PostHog's email, and replace provider keys saved in AI Observability settings.
@@ -39,6 +43,10 @@
 ### 2026-12-10 — **Fivetran Terraform provider: CI secrets taken on 2026-12-08 and 2026-12-09, release-signing key probably among them, per StepSecurity and SafeDep; stay on v1.9.58**
 [StepSecurity](https://www.stepsecurity.io/blog/fivetran-ci-secret-theft-timeline) and [SafeDep](https://safedep.io/blog/fivetran-ci-secret-theft) report that CI secrets, and by their reading the release-signing key, were taken from Fivetran's Terraform provider repository on 2026-12-08 and 2026-12-09. No release changed. Stay on v1.9.58 and commit `.terraform.lock.hcl`.
 → [advisories/2026-12-fivetran-terraform-provider-ci-secrets-taken-signing-key-possibly-exposed-hold-versions.md](advisories/2026-12-fivetran-terraform-provider-ci-secrets-taken-signing-key-possibly-exposed-hold-versions.md)
+
+### 2026-12-09 — **Spring Tools for VS Code, Cursor, Theia and Eclipse: live information mode opens the running app to JMX code execution (CVE-2026-123885); fixed 2.5.0 and 5.5.0**
+[Spring](https://spring.io/security/cve-2026-123885) says Spring Tools 2.4.1 and earlier for VS Code, Cursor and Theia, and 5.4.1 and earlier for Eclipse, allow JMX code execution in apps started with live information on. Upgrade to 2.5.0 or 5.5.0, or turn live information off.
+→ [advisories/2026-12-spring-tools-live-information-jmx-code-execution-cve-2026-123885-vscode-cursor-eclipse.md](advisories/2026-12-spring-tools-live-information-jmx-code-execution-cve-2026-123885-vscode-cursor-eclipse.md)
 
 ### 2026-12-09 — **Convex: 15 vendor advisories since August, five Critical in Auth v1; upgrade `@convex-dev/auth` to 0.0.100, `convex` to 1.48.0, `convex-helpers` to 0.1.132**
 [Convex](https://github.com/get-convex/convex-auth/security/advisories/GHSA-jrf4-9rqv-jq54) says Auth v1 below 0.0.100 allows account takeover by brute force of verification codes in some configurations. Other advisories let a web page run code through a local `npx convex dev`. Upgrade `@convex-dev/auth` to 0.0.100 and `convex` to 1.48.0.
@@ -2053,8 +2061,8 @@ Obot 0.21.1 through 0.28.1 lets a signed-in user renamed to "anonymous" call MCP
 A race in mod_http2 in Apache HTTP Server 2.4.55 through 2.4.70 can lead to code execution, per the [Apache security page](https://httpd.apache.org/security/vulnerabilities_24.html), which rates it critical. Upgrade to 2.4.71 or later, including in container images that bundle httpd.
 → [advisories/2026-11-apache-http-server-2-4-71-mod-http2-heap-corruption-rce-cve-2026-119618.md](advisories/2026-11-apache-http-server-2-4-71-mod-http2-heap-corruption-rce-cve-2026-119618.md)
 
-### 2026-11-03 — **MongoDB Node.js driver: forged SRV record redirects traffic (CVE-2026-126837), `timeoutMS` can return another request's reply (CVE-2026-119179); fixed 7.8.0**
-A forged DNS SRV answer redirects a `mongodb+srv://` connection in npm `mongodb` below 7.8.0, per [CVE-2026-126837](https://cveawg.mitre.org/api/cve/CVE-2026-126837). With `timeoutMS` set, one request can receive another's reply. Upgrade to 7.8.0 or later, because 6.x has no fix for the first flaw.
+### 2026-11-03 — **MongoDB Node.js driver: SRV redirect (CVE-2026-126837), `timeoutMS` reply mix-up (CVE-2026-119179), OIDC token sent to unlisted host (CVE-2026-126835); upgrade to 7.9.0**
+A forged DNS SRV answer redirects a `mongodb+srv://` connection in npm `mongodb` below 7.8.0, per [CVE-2026-126837](https://cveawg.mitre.org/api/cve/CVE-2026-126837). With `timeoutMS` set, one request can receive another's reply. Upgrade to 7.9.0, which also fixes an OIDC token flaw, because 6.x fixes only the reply mix-up.
 → [advisories/2026-11-mongodb-node-driver-srv-redirect-cve-2026-126837-timeout-reply-mixup-cve-2026-119179-fixed-7-8-0.md](advisories/2026-11-mongodb-node-driver-srv-redirect-cve-2026-126837-timeout-reply-mixup-cve-2026-119179-fixed-7-8-0.md)
 
 ### 2026-11-02 — **Playwright agents and scrapers: check the actual Chromium build and sandbox**

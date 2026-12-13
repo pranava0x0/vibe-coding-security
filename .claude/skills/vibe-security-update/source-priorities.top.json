@@ -11,14 +11,14 @@
   {
    "domain": "github.com",
    "weight": 20.0,
-   "hits": 96,
-   "last_hit": "2026-12-12"
+   "hits": 97,
+   "last_hit": "2026-12-13"
   },
   {
    "domain": "github.com/advisories",
    "weight": 20.0,
-   "hits": 96,
-   "last_hit": "2026-12-12"
+   "hits": 97,
+   "last_hit": "2026-12-13"
   },
   {
    "domain": "securityweek.com",
@@ -29,8 +29,8 @@
   {
    "domain": "registry.npmjs.org",
    "weight": 20.0,
-   "hits": 68,
-   "last_hit": "2026-12-12"
+   "hits": 69,
+   "last_hit": "2026-12-13"
   },
   {
    "domain": "theregister.com",
@@ -41,26 +41,26 @@
   {
    "domain": "cveawg.mitre.org",
    "weight": 20.0,
-   "hits": 64,
-   "last_hit": "2026-12-12"
+   "hits": 65,
+   "last_hit": "2026-12-13"
   },
   {
    "domain": "hn.algolia.com",
    "weight": 20.0,
-   "hits": 55,
-   "last_hit": "2026-12-12"
+   "hits": 56,
+   "last_hit": "2026-12-13"
   },
   {
    "domain": "vulncheck.com",
    "weight": 20.0,
-   "hits": 54,
-   "last_hit": "2026-12-11"
+   "hits": 55,
+   "last_hit": "2026-12-13"
   },
   {
    "domain": "pypi.org",
    "weight": 20.0,
-   "hits": 50,
-   "last_hit": "2026-12-12"
+   "hits": 51,
+   "last_hit": "2026-12-13"
   },
   {
    "domain": "stepsecurity.io",
@@ -119,8 +119,8 @@
   {
    "domain": "api.osv.dev",
    "weight": 20.0,
-   "hits": 17,
-   "last_hit": "2026-12-12"
+   "hits": 18,
+   "last_hit": "2026-12-13"
   },
   {
    "domain": "ibm.com",

@@ -2,7 +2,7 @@
 id: 2026-12-gitlab-hidden-ai-context-block-work-item-pages-agent-instructions-gitlab-com-link-no-off-switch
 title: "GitLab 19.2 and later serve a hidden block of agent instructions on work item pages; wording change merged, no release yet, no off switch"
 date_disclosed: 2026-12-10
-last_updated: 2026-12-11
+last_updated: 2026-12-13
 severity: medium
 status: active
 ecosystems: [gitlab, coding-agents]
@@ -26,7 +26,7 @@ GitLab's merge request API, read on 2026-12-11, gives these facts:
 |---|---|---|---|
 | [!240378](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/240378) | "Embed AI Context in Issue/Work Item HTML" | merged 2026-07-08 | 19.2 |
 | !245563 | "Add group-level custom AI instructions to the embedded AI context block" | merged 2026-09-01 | 19.4 |
-| [!280416](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280416) | "Updated AI context to recommend instead of require" | opened 2026-12-10, merged 2026-12-11 02:49 UTC | none |
+| [!280416](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280416) | "Updated AI context to recommend instead of require" | opened 2026-12-10, merged 2026-12-11 02:49 UTC | none on 2026-12-11, 19.7 on 2026-12-13 |
 
 The post says the block is rendered with no feature flag and no admin setting, and that the code does not check the GitLab Duo on/off settings. It says the 19.x release notes do not mention the block.
 
@@ -37,6 +37,10 @@ A work item page on gitlab.com fetched on 2026-12-11 for this file still contain
 Group owners on 19.4 and later can add their own instructions to the block. The Hacker News says the limit is 2,000 characters, the text is inherited by subgroups and projects, and changes raise an audit event.
 
 No CVE or GitLab advisory was found. The severity here is `medium`: the block is vendor-shipped and no abuse is reported, and the gitlab.com link is a path into agents that the instance owner cannot review.
+
+## Update 2026-12-13: wording change assigned to milestone 19.7, no 19.7 tag yet
+
+The merge request API, read 2026-12-13, shows [!280416](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280416) merged on 2026-12-11 with milestone 19.7. The repository tags API returned no `v19.7` tag the same day. The newest 19.6 tag is `v19.6.3-ee`, created 2026-12-08. The page served by gitlab.com was not re-read.
 
 ## Am I affected?
 
@@ -58,6 +62,7 @@ No CVE or GitLab advisory was found. The severity here is `medium`: the block is
 - Review `AGENTS.md` and group-level agent instructions the way you review CI configuration.
 
 ## Sources
+- GitLab merge request API for !280416 and the repository tags API (`gitlab.com/api/v4/projects/278964/repository/tags`), read 2026-12-13. Milestone 19.7, no `v19.7` tag.
 
 - [Mubelotix, "GitLab Pushes a Prompt Injection to Every Instance"](https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/), 2026-12-10, read 2026-12-11. The block's text, the version table, the workaround. The GitLab reply it mentions is an image and was not read.
 - GitLab merge request API for [!240378](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/240378), !245563 and [!280416](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280416), read 2026-12-11. Titles, states, dates, milestones.
