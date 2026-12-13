@@ -4,6 +4,41 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-13 (sweep review)
+
+**"The record does not reference PyPI" from a parse that dropped a field** (Letta)
+- Before: "That version scheme does not match the record's, and the record does not reference PyPI."
+- After: "The record names the PyPI package `letta` with a range that ends at 0.16.8. PyPI `letta` is at 0.34.12".
+- Why: the `affected` entry carries `packageURL` and `collectionURL`, which the print script did not show.
+
+**Vendor bound rewritten as "below the fix"** (Spring Tools, check and `llms.txt` bullet)
+- Before: "A Spring Boot Tools version below 2.5 is in the range."
+- After: "Spring's range is 2.4.1 and earlier."
+
+**Body left counting two after a third id was added** (MongoDB)
+- Before: "MongoDB is the CNA for both records." under a title with three ids, and a TL;DR that did not name the third.
+- After: the TL;DR names CVE-2026-126835 and its condition, and the body points to the update.
+
+**Sentences about the file** (Spring, MongoDB TL;DR)
+- Before: "This file keeps the vendor's High rating." / "added in the 2026-12-13 update"
+- After: cut.
+
+## 2026-12-13 (sweep self-review)
+
+**Generalisation no source states** (Letta, Am I affected?)
+- Before: "A cloud VM with no firewall rule for 5432 is the common case."
+- After: cut. "You are exposed when that port is reachable from a network you do not control."
+- Pattern added: `unsourced-common-case-2026-12-13-letta`.
+
+**Command no fetched page printed** (settings.local.json Update)
+- Before: "Run `vsce ls` before publishing to see the files that will ship."
+- After: "Check the packaged file list before publishing."
+- Why: the Legit post names `vsce` and `.vscodeignore` and no listing command.
+
+**Aside about a source's corporate structure** (Spring Tools, Sources)
+- Before: "Single source: the vendor, whose parent is the CNA."
+- After: "Single source: the vendor. The CNA is VMware."
+
 ## 2026-12-12 (sweep review)
 
 **"No CVE" claim left in Prevention after the TL;DR was fixed** (Convex)
