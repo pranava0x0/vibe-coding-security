@@ -4,6 +4,22 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-13 (sweep self-review)
+
+**Generalisation no source states** (Letta, Am I affected?)
+- Before: "A cloud VM with no firewall rule for 5432 is the common case."
+- After: cut. "You are exposed when that port is reachable from a network you do not control."
+- Pattern added: `unsourced-common-case-2026-12-13-letta`.
+
+**Command no fetched page printed** (settings.local.json Update)
+- Before: "Run `vsce ls` before publishing to see the files that will ship."
+- After: "Check the packaged file list before publishing."
+- Why: the Legit post names `vsce` and `.vscodeignore` and no listing command.
+
+**Aside about a source's corporate structure** (Spring Tools, Sources)
+- Before: "Single source: the vendor, whose parent is the CNA."
+- After: "Single source: the vendor. The CNA is VMware."
+
 ## 2026-12-12 (sweep review)
 
 **"No CVE" claim left in Prevention after the TL;DR was fixed** (Convex)

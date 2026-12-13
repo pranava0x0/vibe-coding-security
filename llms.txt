@@ -4,7 +4,7 @@
 
 This repository tracks supply-chain attacks, malicious MCP servers, prompt-injection exploits, CVEs in AI coding frameworks, and data-exposure incidents specific to the "vibe coding" ecosystem. It is maintained by a community of security researchers and updated by automated sweeps using the vibe-security-update skill.
 
-**Last refreshed:** 2026-12-12
+**Last refreshed:** 2026-12-13
 
 ## Quick start
 
@@ -55,10 +55,12 @@ tags: [supply-chain, credential-theft, prompt-injection, ...]
 
 Followed by sections: TL;DR, What happened, Am I affected?, If you are affected, Prevention, Sources.
 
-## Active threat families (as of 2026-12-12)
+## Active threat families (as of 2026-12-13)
 
 The highest-risk ongoing threat families for vibe coders:
 
+- **A self-hosted agent server whose compose file publishes its database with a default login (Letta through 0.16.8, CVE-2026-150649, no fixed release)** — PostgreSQL is published on 5432 with `letta`/`letta` as a superuser. Unpublish the port and set your own password. See `advisories/2026-12-letta-compose-default-postgresql-superuser-port-5432-cve-2026-150649-no-fixed-release.md`.
+- **An IDE extension that opens the app it starts (Spring Tools below 2.5.0 for VS Code, Cursor and Theia, below 5.5.0 for Eclipse, CVE-2026-123885)** — Apps started with live information on allow JMX code execution. Upgrade or turn live information off. See `advisories/2026-12-spring-tools-live-information-jmx-code-execution-cve-2026-123885-vscode-cursor-eclipse.md`.
 - **An analytics or tracing vendor is breached and the provider keys in your traces go with it (PostHog, 2026-12-06 to 2026-12-08)** — PostHog says 329 AI provider keys were taken from plain-text data such as LLM traces. Follow its email, replace keys saved in AI Observability settings, and redact secrets before a trace leaves your app. See `advisories/2026-12-posthog-internal-systems-breach-329-ai-provider-keys-taken-from-plain-text-traces.md`.
 - **A backend's auth SDK and local dev server (Convex, 15 vendor advisories to 2026-12-09)** — Convex Auth v1 below 0.0.100 has five Critical account takeovers, and `convex` below 1.48.0 lets a web page run code through a local or anonymous `npx convex dev`. Upgrade both, and `convex-helpers` to 0.1.132. See `advisories/2026-12-convex-fifteen-vendor-advisories-auth-v1-account-takeover-cli-local-code-execution-helpers.md`.
 - **A compromised MCP server release (`zotero-mcp-server` 0.18.1 on PyPI, container images, 2026-12-10)** — Remove it, pin 0.18.0, rotate credentials on machines that ran it, and pin MCP servers to exact versions. See `advisories/2026-12-zotero-mcp-server-0-18-1-pypi-and-container-images-remove-and-rotate.md`.

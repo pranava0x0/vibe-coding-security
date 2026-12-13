@@ -2,7 +2,7 @@
 id: 2026-12-gitlab-hidden-ai-context-block-work-item-pages-agent-instructions-gitlab-com-link-no-off-switch
 title: "GitLab 19.2 and later serve a hidden block of agent instructions on work item pages; wording change merged, no release yet, no off switch"
 date_disclosed: 2026-12-10
-last_updated: 2026-12-11
+last_updated: 2026-12-13
 severity: medium
 status: active
 ecosystems: [gitlab, coding-agents]
@@ -38,6 +38,10 @@ Group owners on 19.4 and later can add their own instructions to the block. The 
 
 No CVE or GitLab advisory was found. The severity here is `medium`: the block is vendor-shipped and no abuse is reported, and the gitlab.com link is a path into agents that the instance owner cannot review.
 
+## Update 2026-12-13: wording change assigned to milestone 19.7, no 19.7 tag yet
+
+The merge request API, read 2026-12-13, shows [!280416](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280416) merged on 2026-12-11 with milestone 19.7. The repository tags API returned no `v19.7` tag the same day. The newest 19.6 tag is `v19.6.3-ee`, created 2026-12-08. The page served by gitlab.com was not re-read.
+
 ## Am I affected?
 
 - You are if a coding agent fetches issue, task or other work item pages from a GitLab instance on 19.2 or later.
@@ -58,6 +62,7 @@ No CVE or GitLab advisory was found. The severity here is `medium`: the block is
 - Review `AGENTS.md` and group-level agent instructions the way you review CI configuration.
 
 ## Sources
+- GitLab merge request API for !280416 and the repository tags API (`gitlab.com/api/v4/projects/278964/repository/tags`), read 2026-12-13. Milestone 19.7, no `v19.7` tag.
 
 - [Mubelotix, "GitLab Pushes a Prompt Injection to Every Instance"](https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/), 2026-12-10, read 2026-12-11. The block's text, the version table, the workaround. The GitLab reply it mentions is an image and was not read.
 - GitLab merge request API for [!240378](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/240378), !245563 and [!280416](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280416), read 2026-12-11. Titles, states, dates, milestones.

@@ -2,7 +2,7 @@
 id: 2026-11-claude-code-settings-local-json-standing-approval-stores-approved-commands-with-secrets-1122-public-github-copies
 title: "Claude Code \"don't ask again\" writes approved commands, secrets included, to .claude/settings.local.json; 1,122 public GitHub copies hold secrets (Apiiro)"
 date_disclosed: 2026-11-06
-last_updated: 2026-11-07
+last_updated: 2026-12-13
 severity: high
 status: active
 ecosystems: [claude-code, github, git, secrets, anthropic]
@@ -24,6 +24,26 @@ When a Claude Code user answers a Bash permission prompt with "Yes, and don't as
 **What the vendor has said.** Nothing that this sweep could find. The Hacker News reports no Anthropic response, the issues it cites carry none, and the documentation pages read on 2026-11-07 describe the behaviour without a warning about secrets in approved commands. The CHANGELOG through 2.1.319 (published 2026-11-06) carries no entry about redacting or refusing to save a rule that holds a credential. The adjacent control that does exist is in the opposite direction: the docs recommend `permissions.deny` rules such as `Read(./.env)` to keep Claude away from files that hold secrets, which does nothing for a secret the user types into a command.
 
 **Why this is wider than one file.** The same file carries the `allow` list that lets Claude Code run commands without asking, so a committed copy in a public repository also tells a reader which commands run unprompted there. The shared `.claude/settings.json` is designed to be committed, and Apiiro's 298 secret-holding copies of it are the cases where someone wrote a credential into a rule by hand or moved a rule from the local file. The [agent-config-file](2026-05-trapdoor-cross-ecosystem-stealer.md) and [agent-memory](2026-10-claude-mem-setup-uploads-30-days-of-agent-prompts-to-cmem-cloud-15-2-0.md) files in this corpus describe the `.claude/`, `.cursor/` and `.gemini/` folders as places where agents write what they were told; this is the case where what they were told was a password.
+
+## Update 2026-12-13: the same file ships inside VS Code extensions (Legit Security)
+
+A [Legit Security post](https://www.legitsecurity.com/blog/your-coding-agents-are-still-shipping-your-secrets-the-state-of-the-vs-code-marketplace) dated 2026-11-18 reports a scan of 154,420 VS Code Marketplace extensions. It reached Hacker News on 2026-12-13.
+
+| Finding, per the post | Count |
+|---|---|
+| Extensions that ship `.claude/settings.local.json` | 1,374 (0.89%) |
+| Of those, extensions with real credentials in the file | 9, with 3 keys confirmed live by TruffleHog |
+| Extensions that ship a file from some AI coding tool | 4,504 |
+| Extensions that ship an MCP config | 160, of which 7 have a key written in it, none verified live |
+| Extensions that ship a real `.env` file | 1,093 |
+
+The post says the scan read only agent files and `.env` files, so the secret counts are a minimum. It says one extension's settings file holds what looks like a Marketplace publish token inside a `vsce unpublish` command, which the author did not test.
+
+The cause, per the post: `vsce` packages everything in the extension folder unless `.vscodeignore` excludes it, and it does not read `.gitignore`. No agent folder is on its default ignore list.
+
+If you publish a VS Code extension, add `.claude/`, other agent folders and MCP config files to `.vscodeignore`. Check the packaged file list before publishing. Rotate any key found in a shipped file, and the publish token if it was in one.
+
+This is one firm's scan. No Microsoft or Anthropic statement was found.
 
 ## Am I affected?
 
@@ -59,6 +79,7 @@ When a Claude Code user answers a Bash permission prompt with "Yes, and don't as
 - **Audit existing repositories once.** The checks above take a minute per repository and the file has been shipping for over a year; Apiiro's median age for an affected file is 217 days.
 
 ## Sources
+- [Legit Security: Your coding agents are still shipping your secrets](https://www.legitsecurity.com/blog/your-coding-agents-are-still-shipping-your-secrets-the-state-of-the-vs-code-marketplace), dated 2026-11-18, read 2026-12-13. The counts in the 2026-12-13 update and the `vsce` packaging behaviour.
 
 - [The Hacker News — Claude Code's "Don't Ask Again" File Exposes Passwords and Keys in 1,122 Public Copies on GitHub](https://thehackernews.com/2026/11/claude-codes-dont-ask-again-file.html) — fetched 2026-11-07: Swati Khandelwal, 2026-11-07; every count above; the 2025-08-11 report and the bot closures; "as of Monday"; the one confirmed live key; the sixteen-agent comparison claim; no Anthropic response reported; the remediation list.
 - Apiiro — Coding agents leaking secrets on GitHub ("don't ask again") at `apiiro.com/blog/coding-agents-leaking-secrets-github-dont-ask-again` — **not opened**: HTTP 403 to `WebFetch` and to `curl` on 2026-11-07; the Wayback Machine's availability API reports a snapshot at 2026-11-07 07:57:12 UTC that this session's proxy could not retrieve. Every figure attributed to Apiiro above is The Hacker News's account of the post.
