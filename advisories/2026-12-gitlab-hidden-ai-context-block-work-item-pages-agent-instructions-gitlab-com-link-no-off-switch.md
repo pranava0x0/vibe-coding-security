@@ -26,7 +26,7 @@ GitLab's merge request API, read on 2026-12-11, gives these facts:
 |---|---|---|---|
 | [!240378](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/240378) | "Embed AI Context in Issue/Work Item HTML" | merged 2026-07-08 | 19.2 |
 | !245563 | "Add group-level custom AI instructions to the embedded AI context block" | merged 2026-09-01 | 19.4 |
-| [!280416](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280416) | "Updated AI context to recommend instead of require" | opened 2026-12-10, merged 2026-12-11 02:49 UTC | none |
+| [!280416](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280416) | "Updated AI context to recommend instead of require" | opened 2026-12-10, merged 2026-12-11 02:49 UTC | none on 2026-12-11, 19.7 on 2026-12-13 |
 
 The post says the block is rendered with no feature flag and no admin setting, and that the code does not check the GitLab Duo on/off settings. It says the 19.x release notes do not mention the block.
 

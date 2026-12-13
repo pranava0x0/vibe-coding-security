@@ -2062,7 +2062,7 @@ A race in mod_http2 in Apache HTTP Server 2.4.55 through 2.4.70 can lead to code
 → [advisories/2026-11-apache-http-server-2-4-71-mod-http2-heap-corruption-rce-cve-2026-119618.md](advisories/2026-11-apache-http-server-2-4-71-mod-http2-heap-corruption-rce-cve-2026-119618.md)
 
 ### 2026-11-03 — **MongoDB Node.js driver: SRV redirect (CVE-2026-126837), `timeoutMS` reply mix-up (CVE-2026-119179), OIDC token sent to unlisted host (CVE-2026-126835); upgrade to 7.9.0**
-A forged DNS SRV answer redirects a `mongodb+srv://` connection in npm `mongodb` below 7.8.0, per [CVE-2026-126837](https://cveawg.mitre.org/api/cve/CVE-2026-126837). With `timeoutMS` set, one request can receive another's reply. Upgrade to 7.9.0 or later, which also fixes an OIDC token flaw. 6.x has no fix for the first flaw.
+A forged DNS SRV answer redirects a `mongodb+srv://` connection in npm `mongodb` below 7.8.0, per [CVE-2026-126837](https://cveawg.mitre.org/api/cve/CVE-2026-126837). With `timeoutMS` set, one request can receive another's reply. Upgrade to 7.9.0, which also fixes an OIDC token flaw, because 6.x fixes only the reply mix-up.
 → [advisories/2026-11-mongodb-node-driver-srv-redirect-cve-2026-126837-timeout-reply-mixup-cve-2026-119179-fixed-7-8-0.md](advisories/2026-11-mongodb-node-driver-srv-redirect-cve-2026-126837-timeout-reply-mixup-cve-2026-119179-fixed-7-8-0.md)
 
 ### 2026-11-02 — **Playwright agents and scrapers: check the actual Chromium build and sandbox**
