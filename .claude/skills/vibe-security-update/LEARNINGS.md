@@ -273,3 +273,15 @@ Five things from **2026-12-12**:
 5. **`archive.org/wayback/available` returned an HTML error page with inline images that filled the tool output.** **Rule:** pipe that call through `head -c 300`.
 
 The summarizing fetch quoted a PostHog timeline cell with different capitalisation than the page: check each quotation against the saved page in code. Four `WebSearch` calls returned nothing dated in the window. X, Bluesky and Reddit stay "not covered".
+
+## 102. A research CNA can split an old record into a second id; a vendor's fixed version can differ in shape from the marketplace's; a third id on a tracked driver moves the upgrade target; and a quiet Sunday still has listing rows
+
+Four things from **2026-12-13**:
+
+1. **VulnCheck published CVE-2026-150649 for Letta's published PostgreSQL port and default login. The October record CVE-2026-77936 already described that default beside the unauthenticated API, and the new record's Lasso reference is the October page, whose URL and text carry only the old id.** **Rule:** when a new record's reference page prints a different id for the same product, fetch both records, say which half each covers, give a Critical its own file and add an Update to the home file. Re-read the releases page and the registry before writing "no fixed release".
+2. **Spring's advisory for CVE-2026-123885 gives 2.5.0 as the fixed Spring Tools version for VS Code, Cursor and Theia. The VS Marketplace and Open VSX list `vmware.vscode-spring-boot` with versions such as 2.5.2026120300.** The row was on the `claude` listing because the advisory names the Claude Code extension as not affected. **Rule:** `spring.io/security/<cve>` renders to `curl`. Print the vendor's version and the marketplace's versions with dates as two facts, and say the advisory prints no extension id when it does not.
+3. **MongoDB's third driver id (CVE-2026-126835, record 2026-11-12, database row 2026-12-10) is fixed in 7.9.0. The home file's title and steps said 7.8.0.** The id grep missed and the product grep hit. **Rule:** for each listing row on a product with a home file, grep the id. On a miss, compare the fixed version with the file's upgrade target and change the title, TL;DR, step, ALERTS entry and README row together.
+4. **Sunday's feed had no vendor post. The three files came from the `agent`, `claude` and reviewed npm listings, and a 3-point Algolia item linked a study dated 2026-11-18.** **Rule:** on a quiet day read all five listings before any search, and date a study by its own page.
+
+`github.com/<org>/<repo>/blob/main/<file>` returned 404 for a file that the pinned-commit URL served: cite the commit URL the record references and say the branch copy was not read. Printing whole `source-priorities.json` entries filled the tool output.
+
