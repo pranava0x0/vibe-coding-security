@@ -557,6 +557,8 @@ Don't repeat queries already run within the last 24h (check `runs.log.md`).
 
 **On a quiet day the five listings are the run, and `spring.io/security` is an IDE-extension channel.** On 2026-12-13, a Sunday, no vendor posted. The `agent` listing carried a new Critical for Letta's compose file, the `claude` listing carried Spring Tools for VS Code and Cursor (CVE-2026-123885), and the reviewed npm listing carried a third MongoDB driver id that moved a home file's upgrade target. A 3-point Algolia item linked Legit Security's scan of agent files inside VS Code extensions, dated 2026-11-18. Read `mcp`, `agent`, `llm`, `claude` and the reviewed npm and pip listings before any search, and query the Open VSX API and the VS Marketplace query API for an extension's version list (`LEARNINGS.md` §102).
 
+**A vendor CNA record can be the only advisory for a fix released weeks earlier, and an exploited web-stack bug can be aimed at AI tool logins.** On 2026-12-15 Google's MCP Toolbox record (CVE-2026-115487) referenced only a pull request merged on 2026-10-12, the vendor tab was empty, and OSV held six older Toolbox ids with no file here. Read `proxy.golang.org/<module>/@v/list` and an OSV `Go` package query for any Go MCP server a listing row names. Lupovis's Vite post (2026-12-13) reached the corpus through the THN and SecurityWeek front pages and carried the sign-out steps for Claude Code, Codex and the Gemini CLI (`LEARNINGS.md` §103).
+
 **Report source-access gaps as "not covered," never as "nothing found."** The standing gaps are listed in `queries.md`; a future sweep reading the log needs to know whether a quiet category was quiet or merely unreachable.
 
 ### Step 2 — Triage findings
