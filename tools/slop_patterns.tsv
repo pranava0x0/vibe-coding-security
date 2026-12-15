@@ -21,3 +21,4 @@ aphorism-still-2026-12-11-gitlab	\b(is|are) still (text|code|input|data) (an?|th
 unread-none-2026-12-12-convex	\bnone (of them )?(has|have|carries|carry) a CVE\b	Scope it to the pages read, with the count.
 file-status-meta-2026-12-12	\b[Tt]his file's (status|upgrade target|title) (moves|changes|stays)\b	Cut it. State the fact or the action.
 unsourced-common-case-2026-12-13-letta	\bis the (common|usual|typical) case\b	Cut it, or cite the page that counts the cases. State the condition instead.
+expectation-as-schedule-2026-12-15-hashicorp	\bsets? the (service )?(return|restoration) for\b	Quote the vendor's own verb: "expected the service back by".
