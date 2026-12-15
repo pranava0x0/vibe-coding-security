@@ -24,6 +24,10 @@
 [CVE-2026-72002](https://cveawg.mitre.org/api/cve/CVE-2026-72002) says a link can give an attacker an API key for a logged-in Homarr user before 2.5.0. FrontMCP before 1.5.4, in transparent mode, accepts tokens issued for another service on the same identity provider keys. Upgrade both, and Pydantic AI to 2.80.0.
 → [advisories/2026-12-mcp-and-agent-records-december-9-12-frontmcp-homarr-pydantic-ai-dbhub.md](advisories/2026-12-mcp-and-agent-records-december-9-12-frontmcp-homarr-pydantic-ai-dbhub.md)
 
+### 2026-12-10 — **AI Hulud: planted Claude, Gemini and Cursor config files and `.github/setup.js` in about 385 GitHub repositories, remove and rotate from a clean device**
+[Air Security](https://www.air.security/blog-posts/ai-hulud) reports agent config files and `.github/setup.js` planted in about 385 repositories through stolen GitHub tokens. Do not open such a repository. Clean the machine, then revoke GitHub tokens and keys and rotate secrets from a clean device.
+→ [advisories/2026-12-ai-hulud-agent-config-files-in-github-repositories-remove-and-rotate.md](advisories/2026-12-ai-hulud-agent-config-files-in-github-repositories-remove-and-rotate.md)
+
 ### 2026-12-10 — **Malicious `zotero-mcp-server` 0.18.1 on PyPI and container images: remove, pin 0.18.0 and rotate credentials**
 [SafeDep](https://safedep.io/blog/zotero-mcp-server-pypi-compromise) and StepSecurity report that `zotero-mcp-server` 0.18.1 on PyPI and the project's container images were malicious on 2026-12-10. PyPI removed 0.18.1. Remove it, pin 0.18.0 and rotate credentials on machines that ran it.
 → [advisories/2026-12-zotero-mcp-server-0-18-1-pypi-and-container-images-remove-and-rotate.md](advisories/2026-12-zotero-mcp-server-0-18-1-pypi-and-container-images-remove-and-rotate.md)
