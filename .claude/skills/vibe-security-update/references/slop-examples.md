@@ -4,6 +4,26 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-15 (sweep review)
+
+**Vendor expectation written as a schedule** (HashiCorp alert and `llms.txt` bullet)
+- Before: "On 2026-12-14 it set the service return for 01:00 UTC on 2026-12-15"
+- After: "On 2026-12-14 it said it expected the service back by 01:00 UTC on 2026-12-15"
+- Pattern added: `expectation-as-schedule-2026-12-15-hashicorp`.
+
+**Noun added to a quoted count** (MCP Toolbox title and TL;DR)
+- Before: "25 tool types overrode `Tool.Authorized()`"
+- After: '"25 tools overrode `Tool.Authorized()` method to always return `true`."'
+- Why: the pull request says tools. No regex matches this shape, so compare every counted noun with the saved text.
+
+**Researcher's order of families inverted** (Vite update)
+- Before: "It says a second family, which it calls LILITH_VITE_V3"
+- After: "It says an earlier family, which it calls LILITH_VITE_V3"
+
+**Firm's finding credited to a quoted person** (Vite update)
+- Before: "cites VulnCheck's Patrick Garrity: attacks ... started less than 24 hours after"
+- After: "cites VulnCheck: attacks ... started less than 24 hours after ... It quotes VulnCheck's Patrick Garrity"
+
 ## 2026-12-13 (sweep review)
 
 **"The record does not reference PyPI" from a parse that dropped a field** (Letta)

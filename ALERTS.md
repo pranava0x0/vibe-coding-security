@@ -2,11 +2,15 @@
 
 > Single scannable feed. Latest on top. Each entry links to a full advisory.
 >
-> **Last refreshed:** 2026-12-13. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
+> **Last refreshed:** 2026-12-15. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
 
 ---
 
 ## 🔴 ACTIVE — react now
+
+### 2026-12-14 — **Google MCP Toolbox 0.26.0 through 1.14.0 did not enforce `authRequired` on 25 tools (CVE-2026-115487, 9.5); fixed in 1.15.0**
+[CVE-2026-115487](https://cveawg.mitre.org/api/cve/CVE-2026-115487) says an unauthenticated caller could run privileged Toolbox tools when client OAuth is off. The fix shipped silently in 1.15.0 on 2026-10-23. Upgrade to 1.15.0 or later and review the audit logs of the databases the tools reach.
+→ [advisories/2026-12-google-mcp-toolbox-authrequired-not-enforced-cve-2026-115487-fixed-1-15-0.md](advisories/2026-12-google-mcp-toolbox-authrequired-not-enforced-cve-2026-115487-fixed-1-15-0.md)
 
 ### 2026-12-12 — **Letta through 0.16.8: default compose.yaml publishes PostgreSQL on 5432 with letta/letta superuser login (CVE-2026-150649); no fixed release**
 [CVE-2026-150649](https://cveawg.mitre.org/api/cve/CVE-2026-150649) says Letta's default `compose.yaml` publishes PostgreSQL with the login `letta`/`letta`, so a remote attacker can read every tenant's data. No fixed release exists as of 2026-12-13. Unpublish port 5432 and set your own database password.
@@ -19,6 +23,10 @@
 ### 2026-12-11 — **Records read on 2026-12-12: FrontMCP token replay, Homarr MCP OAuth account takeover by link, Pydantic AI CodeMode file references, DBHub read-only bypass**
 [CVE-2026-72002](https://cveawg.mitre.org/api/cve/CVE-2026-72002) says a link can give an attacker an API key for a logged-in Homarr user before 2.5.0. FrontMCP before 1.5.4, in transparent mode, accepts tokens issued for another service on the same identity provider keys. Upgrade both, and Pydantic AI to 2.80.0.
 → [advisories/2026-12-mcp-and-agent-records-december-9-12-frontmcp-homarr-pydantic-ai-dbhub.md](advisories/2026-12-mcp-and-agent-records-december-9-12-frontmcp-homarr-pydantic-ai-dbhub.md)
+
+### 2026-12-10 — **AI Hulud: planted Claude, Gemini and Cursor config files and `.github/setup.js` in about 385 GitHub repositories, remove and rotate from a clean device**
+[Air Security](https://www.air.security/blog-posts/ai-hulud) reports agent config files and `.github/setup.js` planted in about 385 repositories through stolen GitHub tokens. Do not open such a repository. Clean the machine, then revoke GitHub tokens and keys and rotate secrets from a clean device.
+→ [advisories/2026-12-ai-hulud-agent-config-files-in-github-repositories-remove-and-rotate.md](advisories/2026-12-ai-hulud-agent-config-files-in-github-repositories-remove-and-rotate.md)
 
 ### 2026-12-10 — **Malicious `zotero-mcp-server` 0.18.1 on PyPI and container images: remove, pin 0.18.0 and rotate credentials**
 [SafeDep](https://safedep.io/blog/zotero-mcp-server-pypi-compromise) and StepSecurity report that `zotero-mcp-server` 0.18.1 on PyPI and the project's container images were malicious on 2026-12-10. PyPI removed 0.18.1. Remove it, pin 0.18.0 and rotate credentials on machines that ran it.
@@ -108,8 +116,8 @@ A Letta notice dated 2026-12-09, quoted by [breachidents](https://breachidents.c
 [ZDI-26-1199](https://www.zerodayinitiative.com/advisories/ZDI-26-1199/) covers code execution as root in RAGFlow by an authenticated user, with no fixed version named. Repowise 0.63.0 has no fix for a provider-key disclosure. Upgrade Nextcloud MCP Server, LLM Council, LiteLLM, PDM and unzipper.
 → [advisories/2026-12-agent-and-stack-records-december-7-8-ragflow-zdi-dify-sandbox-nextcloud-mcp-litellm-repowise-pdm-unzipper.md](advisories/2026-12-agent-and-stack-records-december-7-8-ragflow-zdi-dify-sandbox-nextcloud-mcp-litellm-repowise-pdm-unzipper.md)
 
-### 2026-12-07 — **HashiCorp says a small subset of HCP Terraform customers were impacted and notified (HCSEC-2026-64); service still suspended; keep versions pinned**
-[HashiCorp](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844) said on 2026-12-11 that a small subset of HCP Terraform customers were impacted by the unauthorized access and were notified directly. The service stays suspended. Look for the notice, list the credentials your workspaces hold, and keep providers pinned.
+### 2026-12-07 — **HashiCorp says a small subset of HCP Terraform customers were impacted (HCSEC-2026-64); service return expected 2026-12-15 UTC; keep versions pinned**
+[HashiCorp](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844) said a small subset of HCP Terraform customers were impacted and notified. On 2026-12-14 it said it expected the service back by 01:00 UTC on 2026-12-15, with each customer re-enabling its own tenant. List workspace credentials before re-enabling, and keep providers pinned.
 → [advisories/2026-12-hashicorp-ci-bot-accounts-secrets-taken-12-repositories-release-signing-credentials-pin-versions.md](advisories/2026-12-hashicorp-ci-bot-accounts-secrets-taken-12-repositories-release-signing-credentials-pin-versions.md)
 
 ### 2026-12-06 — **Fake MIT free AI API repository and Blender MCP add-on lures on GitHub: remove the provider entry and rotate credentials**
@@ -553,7 +561,7 @@ The Advisory Database published 31 `nltk` advisories from 2026-11-13 to 2026-11-
 → [advisories/2026-11-nodejs-november-11-security-release-sixteen-cves-http2-crash-memory-disclosure-https-heap-read-tls-client-cert-bypass.md](advisories/2026-11-nodejs-november-11-security-release-sixteen-cves-http2-crash-memory-disclosure-https-heap-read-tls-client-cert-bypass.md)
 
 ### 2026-11-10 — **Vite dev server exposed with `--host`: unauthenticated code execution (CVE-2026-140097), on CISA's exploited list since 2026-12-11; fixed in 8.3.7, 8.1.7, 7.3.8 and 6.4.6**
-[Vite](https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7) says a dev server started with `--host` or `server.host` lets an unauthenticated caller read files and run code. CISA added it to its exploited list on 2026-12-11. Upgrade to 8.3.7, 8.1.7, 7.3.8 or 6.4.6 or later, and rotate secrets on any exposed server.
+[Vite](https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7) says a dev server started with `--host` or `server.host` lets an unauthenticated caller read files and run code. [Lupovis](https://www.lupovis.io/blog/vite-sw-rpc-backdoor-claude-codex-antigravity) reports attempts since 2026-11-15 aimed at AI coding tool logins. Upgrade to 8.3.7, 8.1.7, 7.3.8, 6.4.6 or later, and rotate secrets and AI tool logins on exposed servers.
 → [advisories/2026-11-vite-dev-server-code-execution-browser-external-virtual-module-cve-2026-140097.md](advisories/2026-11-vite-dev-server-code-execution-browser-external-virtual-module-cve-2026-140097.md)
 
 ### 2026-11-10 — **Budibase: 30 vendor advisories on 2026-11-10, seven critical, including unauthenticated automation execution and a LiteLLM key exposure; fixed 4.0.0**
