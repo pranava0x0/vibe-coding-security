@@ -8,7 +8,7 @@
 
 ## 🔴 ACTIVE — react now
 
-### 2026-12-14 — **Google MCP Toolbox 0.26.0 through 1.14.0 did not enforce `authRequired` on 25 tool types (CVE-2026-115487, 9.5); fixed in 1.15.0**
+### 2026-12-14 — **Google MCP Toolbox 0.26.0 through 1.14.0 did not enforce `authRequired` on 25 tools (CVE-2026-115487, 9.5); fixed in 1.15.0**
 [CVE-2026-115487](https://cveawg.mitre.org/api/cve/CVE-2026-115487) says an unauthenticated caller could run privileged Toolbox tools when client OAuth is off. The fix shipped silently in 1.15.0 on 2026-10-23. Upgrade to 1.15.0 or later and review the audit logs of the databases the tools reach.
 → [advisories/2026-12-google-mcp-toolbox-authrequired-not-enforced-cve-2026-115487-fixed-1-15-0.md](advisories/2026-12-google-mcp-toolbox-authrequired-not-enforced-cve-2026-115487-fixed-1-15-0.md)
 
@@ -113,7 +113,7 @@ A Letta notice dated 2026-12-09, quoted by [breachidents](https://breachidents.c
 → [advisories/2026-12-agent-and-stack-records-december-7-8-ragflow-zdi-dify-sandbox-nextcloud-mcp-litellm-repowise-pdm-unzipper.md](advisories/2026-12-agent-and-stack-records-december-7-8-ragflow-zdi-dify-sandbox-nextcloud-mcp-litellm-repowise-pdm-unzipper.md)
 
 ### 2026-12-07 — **HashiCorp says a small subset of HCP Terraform customers were impacted (HCSEC-2026-64); service return expected 2026-12-15 UTC; keep versions pinned**
-[HashiCorp](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844) said a small subset of HCP Terraform customers were impacted and notified. On 2026-12-14 it set the service return for 01:00 UTC on 2026-12-15, with each customer re-enabling its own tenant. List workspace credentials before re-enabling, and keep providers pinned.
+[HashiCorp](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844) said a small subset of HCP Terraform customers were impacted and notified. On 2026-12-14 it said it expected the service back by 01:00 UTC on 2026-12-15, with each customer re-enabling its own tenant. List workspace credentials before re-enabling, and keep providers pinned.
 → [advisories/2026-12-hashicorp-ci-bot-accounts-secrets-taken-12-repositories-release-signing-credentials-pin-versions.md](advisories/2026-12-hashicorp-ci-bot-accounts-secrets-taken-12-repositories-release-signing-credentials-pin-versions.md)
 
 ### 2026-12-06 — **Fake MIT free AI API repository and Blender MCP add-on lures on GitHub: remove the provider entry and rotate credentials**
@@ -557,7 +557,7 @@ The Advisory Database published 31 `nltk` advisories from 2026-11-13 to 2026-11-
 → [advisories/2026-11-nodejs-november-11-security-release-sixteen-cves-http2-crash-memory-disclosure-https-heap-read-tls-client-cert-bypass.md](advisories/2026-11-nodejs-november-11-security-release-sixteen-cves-http2-crash-memory-disclosure-https-heap-read-tls-client-cert-bypass.md)
 
 ### 2026-11-10 — **Vite dev server exposed with `--host`: unauthenticated code execution (CVE-2026-140097), on CISA's exploited list since 2026-12-11; fixed in 8.3.7, 8.1.7, 7.3.8 and 6.4.6**
-[Vite](https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7) says a dev server started with `--host` or `server.host` lets an unauthenticated caller read files and run code. [Lupovis](https://www.lupovis.io/blog/vite-sw-rpc-backdoor-claude-codex-antigravity) reports attempts from 2026-12-12 aimed at Claude Code, Codex and Gemini CLI logins. Upgrade to 8.3.7, 8.1.7, 7.3.8 or 6.4.6, and rotate secrets and AI tool logins on any exposed server.
+[Vite](https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7) says a dev server started with `--host` or `server.host` lets an unauthenticated caller read files and run code. [Lupovis](https://www.lupovis.io/blog/vite-sw-rpc-backdoor-claude-codex-antigravity) reports attempts since 2026-11-15 aimed at AI coding tool logins. Upgrade to 8.3.7, 8.1.7, 7.3.8, 6.4.6 or later, and rotate secrets and AI tool logins on exposed servers.
 → [advisories/2026-11-vite-dev-server-code-execution-browser-external-virtual-module-cve-2026-140097.md](advisories/2026-11-vite-dev-server-code-execution-browser-external-virtual-module-cve-2026-140097.md)
 
 ### 2026-11-10 — **Budibase: 30 vendor advisories on 2026-11-10, seven critical, including unauthenticated automation execution and a LiteLLM key exposure; fixed 4.0.0**

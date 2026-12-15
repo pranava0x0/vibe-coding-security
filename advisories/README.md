@@ -4,7 +4,7 @@ One file per incident. Latest at the top.
 
 | Date disclosed | ID | Severity | Status |
 |---|---|---|---|
-| 2026-12-14 | [Google MCP Toolbox 0.26.0 through 1.14.0 did not enforce `authRequired` on 25 tool types (CVE-2026-115487, 9.5); fixed in 1.15.0](2026-12-google-mcp-toolbox-authrequired-not-enforced-cve-2026-115487-fixed-1-15-0.md) | critical | patched |
+| 2026-12-14 | [Google MCP Toolbox 0.26.0 through 1.14.0 did not enforce `authRequired` on 25 tools (CVE-2026-115487, 9.5); fixed in 1.15.0](2026-12-google-mcp-toolbox-authrequired-not-enforced-cve-2026-115487-fixed-1-15-0.md) | critical | patched |
 | 2026-12-12 | [Letta through 0.16.8: default compose.yaml publishes PostgreSQL on 5432 with letta/letta superuser login (CVE-2026-150649); no fixed release](2026-12-letta-compose-default-postgresql-superuser-port-5432-cve-2026-150649-no-fixed-release.md) | critical | active |
 | 2026-12-11 | [PostHog breach, 2026-12-06 to 2026-12-08: 329 AI provider keys taken from plain-text data such as LLM traces; replace keys named in PostHog's email](2026-12-posthog-internal-systems-breach-329-ai-provider-keys-taken-from-plain-text-traces.md) | high | contained |
 | 2026-12-11 | [Records read on 2026-12-12: FrontMCP token replay, Homarr MCP OAuth account takeover by link, Pydantic AI CodeMode file references, DBHub read-only bypass](2026-12-mcp-and-agent-records-december-9-12-frontmcp-homarr-pydantic-ai-dbhub.md) | high | active |

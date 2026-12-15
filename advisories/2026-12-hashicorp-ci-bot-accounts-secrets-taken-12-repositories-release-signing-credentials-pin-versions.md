@@ -12,7 +12,7 @@ tags: [supply-chain, ci-cd, github-actions, signing-keys, vendor-breach, vendor-
 
 ## TL;DR
 
-[HashiCorp bulletin HCSEC-2026-64](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844) was updated on 2026-12-11 at 18:25 UTC. Of the unauthorized access within HCP Terraform, it says: "A small subset of customers have been impacted, and we have notified those customers directly." On 2026-12-14 at 19:31 UTC HashiCorp said it expected HCP Terraform back by 8pm Eastern that day, 01:00 UTC on 2026-12-15. Each customer will re-enable operations for its own tenant. The 2026-12-09 entry says self-managed products "are not impacted" and that, on its investigation to date, releases and HashiCorp-maintained providers "have been verified". The bulletin does not say what data was accessed. HCP Terraform customers should look for HashiCorp's notice and list the credentials their workspaces hold, and everyone should keep providers pinned.
+[HashiCorp bulletin HCSEC-2026-64](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844) says in its 2026-12-11 entry: "A small subset of customers have been impacted, and we have notified those customers directly." Its 2026-12-14 entry says HashiCorp expected HCP Terraform back by 01:00 UTC on 2026-12-15, with each customer re-enabling its own tenant. The 2026-12-09 entry says self-managed products "are not impacted" and that releases and HashiCorp-maintained providers "have been verified", and no entry says what data was accessed. HCP Terraform customers should look for HashiCorp's notice and list the credentials their workspaces hold before re-enabling. Everyone should keep providers pinned.
 
 ## What happened
 
@@ -127,7 +127,7 @@ The status stays `active`. HashiCorp says an investigation is underway.
 
 The bulletin's 2026-12-14 entry, posted at 19:31 UTC, reads: "We expect return to service will be achieved by 8pm Eastern/5pm Pacific on Monday December 14, 2026." It adds that HashiCorp is "implementing a feature that will require customers to re-enable operations for their tenant, and allow customers to resume operations at their discretion and control."
 
-The [status page incident](https://status.hashicorp.com/incidents/01M9DS6RZCX399J3JDHHHVJ65W) carried the same text at 19:38 UTC and still showed the state "investigating" when read on 2026-12-15. The entry adds nothing on what was accessed or on the customers notified.
+The [status page incident](https://status.hashicorp.com/incidents/01M9DS6RZCX399J3JDHHHVJ65W) carried the same text at 19:38 UTC and still showed the state "investigating" when read at 00:24 UTC on 2026-12-15, before the expected return. No source read says the service is back. The entry adds nothing on what was accessed or on the customers notified.
 
 [Aikido's readiness post](https://www.aikido.dev/blog/hcp-terraform-unauthorized-access), dated 2026-12-09 and updated 2026-12-10, gives the steps The Hacker News relayed. Before re-enabling a tenant, as this file's caution:
 
