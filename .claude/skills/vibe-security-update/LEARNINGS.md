@@ -285,3 +285,11 @@ Four things from **2026-12-13**:
 
 `github.com/<org>/<repo>/blob/main/<file>` returned 404 for a file that the pinned-commit URL served: cite the commit URL the record references and say the branch copy was not read. Printing whole `source-priorities.json` entries filled the tool output.
 
+
+## 103. A vendor CNA can publish a record whose only reference is a fix pull request seven weeks old; the Go module proxy is the registry for a Go MCP server; and an exploited framework bug can turn into a hunt for AI coding tool logins
+
+Three things from **2026-12-15**:
+
+1. **Google published CVE-2026-115487 for MCP Toolbox on 2026-12-14 with one reference, pull request 4254, merged 2026-10-12 and shipped in v1.15.0 on 2026-10-23 with no security wording. The repository's advisory tab was empty. OSV held six earlier Toolbox advisories from May and June, none of them in this corpus.** **Rule:** for a Go MCP server, `proxy.golang.org/<module>/@v/list` and `@v/<version>.info` give the tags and their times, and `api.osv.dev/v1/query` with `"ecosystem":"Go"` returns every advisory on the module. Run both before writing the file, and table any untracked ids in it.
+2. **Lupovis's post on Vite CVE-2026-140097 (dated 2026-12-13) says attempts against its sensors went first for the Claude Code, Codex, Antigravity and Gemini CLI login files. THN and SecurityWeek carried it on 2026-12-14.** **Rule:** when exploitation of a web-stack CVE targets AI tool credentials, add the vendor sign-out and key revocation steps the researcher gives to the home file's steps and its ALERTS entry, and keep the counts as sensor attempts.
+3. **A 105-point Algolia item linked Air Security's AI Hulud post, dated 2026-12-10: poisoned agent configuration files in about 385 repositories. One `WebSearch` returned only older Shai-Hulud coverage.** **Rule:** a campaign against agent configuration files in repositories is a rule 1 file whatever the package registry shows. When search finds no second firm, file it `unconfirmed` after the review rounds.
