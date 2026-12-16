@@ -1,6 +1,6 @@
 ---
 id: 2026-12-redis-ci-two-engineer-accounts-secret-dumping-workflows-nine-repositories-pin-packages-and-images
-title: "Redis CI: two engineers' GitHub accounts pushed secret-dumping workflows to nine repositories on 2026-12-14; no changed release found, pin packages and images"
+title: "Redis CI: an attacker used two engineers' GitHub accounts to push secret-dumping workflows to nine repositories on 2026-12-14; no changed release found"
 date_disclosed: 2026-12-16
 last_updated: 2026-12-16
 severity: high
@@ -12,7 +12,7 @@ tags: [supply-chain, ci-cd, github-actions, signing-keys, account-compromise, no
 
 ## TL;DR
 
-[Aikido](https://www.aikido.dev/blog/redis-github-accounts-compromised) says an attacker used two Redis engineers' GitHub accounts on 2026-12-14 to push workflows that dump CI secrets to at least nine Redis repositories. [StepSecurity](https://www.stepsecurity.io/blog/redis-ci-account-compromise-timeline) says two of the workflows targeted an environment whose jobs sign packages.redis.io. Neither firm found a changed release, and neither can say whether the workflows ran. [The Hacker News](https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html) wrote on 2026-12-16 that Redis "has not commented publicly". Pause automatic Redis upgrades and pin packages, images and the Terraform provider to versions from before 2026-12-14.
+[Aikido](https://www.aikido.dev/blog/redis-github-accounts-compromised) says an attacker used two Redis engineers' GitHub accounts on 2026-12-14 to push workflows that dump CI secrets to at least nine Redis repositories. [StepSecurity](https://www.stepsecurity.io/blog/redis-ci-account-compromise-timeline) says two of the workflows targeted an environment whose jobs sign packages.redis.io. Neither firm found a changed release, and neither could confirm that a secret was taken. [The Hacker News](https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html) wrote on 2026-12-16 that Redis "has not commented publicly". Pause automatic Redis upgrades and pin packages, images and the Terraform provider to versions from before 2026-12-14.
 
 ## What happened
 
@@ -29,7 +29,7 @@ Three firms rebuilt the event from GitHub's public records.
 
 What the firms could not establish:
 
-- Whether the workflows ran. Aikido: "GitHub doesn't show any runs for the malicious workflows, but whoever deleted the branches could also have deleted the runs." It assesses "that the workflows likely ran".
+- Whether a secret was taken. Aikido: "GitHub doesn't show any runs for the malicious workflows, but whoever deleted the branches could also have deleted the runs." It assesses "that the workflows likely ran".
 - [SafeDep](https://safedep.io/blog/redis-ci-attack) found an Actions record for one of the 27 commits, "a run that waited for approval", and no secrets file committed back. It writes: "Only Redis can see whether any run was deleted."
 - StepSecurity found one surviving run, numbered 5, in RediSearch, and reads the gap as four deleted runs.
 
@@ -37,7 +37,7 @@ What had not changed when the firms checked:
 
 - StepSecurity, checked 2026-12-16: "Nothing on packages.redis.io has changed since 8 December." No APT `InRelease` file was newer than 2026-12-08.
 - StepSecurity: every module tag still pointed to a commit dated before the attack, and `library/redis` on Docker Hub was last updated on 2026-12-11.
-- Aikido reviewed Terraform provider v2.21.0, published at 18:56 UTC during the window. It was built from a merge made at 18:38 UTC, and Aikido found its changes routine.
+- Aikido reviewed Terraform provider v2.21.0, published at 18:56 UTC during the window. It was built from a merge made at 18:38 UTC, and Aikido found its changes routine. StepSecurity says a tag push from the second account started that release at 18:48 UTC, and that public records do not show who pushed the tag.
 
 Aikido says it identified the activity on 2026-12-16 and notified Redis the same day. The [redis.io blog index](https://redis.io/blog/) showed no security post when read on 2026-12-16.
 
@@ -48,7 +48,7 @@ Aikido says it identified the activity on 2026-12-16 and notified Redis the same
 - You use the `RedisLabs/rediscloud` Terraform provider without a version pin, or the `jsonpath_rs` crate.
 - A coding agent or CI job runs `apt upgrade`, `docker pull` or `terraform init -upgrade` for you.
 
-Nothing here shows a bad release. The exposure is the next upgrade.
+No firm found a bad release. The exposure is the next upgrade.
 
 ## If you are affected
 

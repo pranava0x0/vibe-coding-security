@@ -71,7 +71,7 @@ OSV lists the package for CVE-2026-85283 and CVE-2026-85282 as `enclave-vm`, fix
 
 ## Update 2026-12-16: three more context-mode records, same fix
 
-VulnCheck has now published four records for npm `context-mode`, each fixed in 2.0.0. The file above carried one.
+VulnCheck has four records for npm `context-mode`, each fixed in 2.0.0. Three were published on 2026-12-09 and one on 2026-12-15. The file above carried one.
 
 | CVE | Published | CVSS 4.0 (CNA) | Range | Record title |
 |---|---|---|---|---|

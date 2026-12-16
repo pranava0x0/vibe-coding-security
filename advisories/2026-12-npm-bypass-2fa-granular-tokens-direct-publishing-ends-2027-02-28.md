@@ -12,7 +12,7 @@ tags: [npm, deadline, tokens, 2fa, trusted-publishing, staged-publishing, regist
 
 ## TL;DR
 
-[GitHub's changelog entry of 2026-12-14](https://blog.github.com/changelog/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga/) says npm "is targeting February 28, 2027, to end direct publishing with granular access tokens (GATs) that bypass two-factor authentication (2FA)". On that date npm "will automatically expire all bypass-2FA GATs with direct-publishing access". A release workflow that still uses one will stop publishing. Switch to trusted publishing, or to a bypass-2FA token for staged publishing where a maintainer approves each release with 2FA.
+[GitHub's changelog entry of 2026-12-14](https://blog.github.com/changelog/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga/) says npm "is targeting February 28, 2027, to end direct publishing with granular access tokens (GATs) that bypass two-factor authentication (2FA)". When the change takes effect, npm "will automatically expire all bypass-2FA GATs with direct-publishing access". A release workflow that still uses one will stop publishing. Switch to trusted publishing, or to a bypass-2FA token for staged publishing where a maintainer approves each release with 2FA.
 
 ## What happened
 
@@ -28,16 +28,16 @@ The entry calls the date a target.
 
 ## Am I affected?
 
-- You maintain an npm package and a CI job publishes it with a token stored as a secret.
+- You maintain an npm package and a CI job publishes it with a granular access token that bypasses 2FA.
 - Your npm account's token list shows a granular access token with 2FA bypass and publish permission.
-- A coding agent or script on your machine runs `npm publish` with a token from `.npmrc` or an environment variable.
+- A coding agent or script on your machine runs `npm publish` with such a token from `.npmrc` or an environment variable.
 
 Installing packages is not affected.
 
 ## If you are affected
 
 1. List the tokens on your npm account and organization, and find each workflow that uses one.
-2. Move each release workflow to trusted publishing, or to staged publishing with a new token, before 2027-02-28.
+2. Move each release workflow to trusted publishing, or to staged publishing with a new token, before the 2027-02-28 target.
 3. Revoke the old tokens once the new path works. If one may have leaked, see [if your npm token leaked](../playbooks/if-your-npm-token-leaked.md).
 
 ## Prevention
