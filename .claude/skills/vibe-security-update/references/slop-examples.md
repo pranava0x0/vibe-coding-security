@@ -4,6 +4,29 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-16 (sweep review)
+
+**Action of one account credited to two** (Redis title and alert)
+- Before: "two engineers' GitHub accounts pushed secret-dumping workflows to nine repositories"
+- After: "an attacker used two engineers' GitHub accounts to push secret-dumping workflows to nine repositories". The body says one account pushed and the other only created branches.
+
+**Open question misstated** (Redis TL;DR)
+- Before: "neither can say whether the workflows ran"
+- After: "neither could confirm that a secret was taken". One firm says runs were created and deleted.
+
+**"Not referenced by any record" from a search window that started a day late** (mcp-atlassian)
+- Before: "One page-1 row, GHSA-v86x-v63q-987r, is not referenced by any of the 36 records."
+- After: the row's own record, CVE-2026-149066, published 2026-12-09, with its range and fix.
+- Why: the NVD query began on 2026-12-10. Query OSV by the GHSA id before writing that a row has no record.
+
+**Present tense for a fixed product, and a target date written as fixed** (PickBucket title, npm TL;DR)
+- Before: "reads other objects on Supabase Storage" / "On that date npm will automatically expire"
+- After: "could copy other objects" / "When the change takes effect, npm will automatically expire"
+
+**Old alert and TL;DR left saying "you are done"** (September mcp-atlassian file)
+- Before: the Update at the end said 0.22.0 is no longer the target while the alert and TL;DR still said "If you patched in July you are done".
+- After: a dated line at the top of the TL;DR and of the alert gives 0.24.9.
+
 ## 2026-12-16 (sweep self-review)
 
 **Corpus generalisation from memory** (npm token deadline, What happened)

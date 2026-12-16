@@ -175,7 +175,7 @@ What it says it verified:
 - Releases of Vault, Terraform, Packer, Boundary, Consul, Nomad, Vagrant, Terraform providers, container images and distribution packages "have been verified as authentic". Third-party, community and partner providers are out of scope.
 - It assessed 16 official release channels and "did not identify evidence of any tampering".
 
-The entry does not say what data of the impacted customers was accessed, and it does not say the investigation is closed. The status moves to `contained` on the restoration, the rotation and the rebuild. Before re-enabling auto-apply, pull the extended audit trail before 2026-12-28 and review it, as this file's caution. If you received HashiCorp's notice, rotate the credentials your workspaces hold. The Aikido steps in the 2026-12-15 update still apply to that review.
+The entry does not say what data of the impacted customers was accessed, and it does not say the investigation is closed. Pull the extended audit trail before 2026-12-28 and review it before you re-enable auto-apply. HashiCorp does not give this order. If you received HashiCorp's notice, rotate the credentials your workspaces hold. The Aikido steps in the 2026-12-15 update still apply to that review.
 
 ## Sources
 

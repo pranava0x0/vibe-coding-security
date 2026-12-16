@@ -1,6 +1,6 @@
 ---
 id: 2026-12-pickbucket-presigned-upload-url-copy-header-supabase-storage-minio-s3-servers
-title: "PickBucket: a presigned upload URL plus one unsigned header reads other objects on Supabase Storage, MinIO and other S3 servers; open-source MinIO has no fix"
+title: "PickBucket: a presigned upload URL plus one unsigned header could copy objects on Supabase Storage, MinIO and other S3 servers; open-source MinIO has no fix"
 date_disclosed: 2026-12-14
 last_updated: 2026-12-16
 severity: high
@@ -20,7 +20,7 @@ A presigned PUT URL is meant to allow one upload to one object. Act says the aff
 
 The attacker needs a presigned PUT URL. The reach is whatever the signing key can read. Act: "In our test, restricting the signing key to one user's folder blocked the attack on the same vulnerable server."
 
-**Supabase Storage.** The vendor advisory was published 2026-11-05, with CVSS 3.1 7.1 (`AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N`) and "No known CVE" when read on 2026-12-16. It lists package npm `@supabase/storage-api`, affected through 1.89.9, patched 1.89.10. The npm registry returned "Not found" for that name on 2026-12-16. The fix ships as the Docker image `supabase/storage-api`: [Docker Hub](https://hub.docker.com/v2/repositories/supabase/storage-api/tags?page_size=100&name=v1.89) dates tag v1.89.10 2026-11-04, and the newest tag read was v1.111.1, 2026-12-16. Act says Supabase "shipped the bug in every hosted and self-hosted Supabase project" and that Supabase fixed it after Act's September report. No source read says when hosted projects received the fix.
+**Supabase Storage.** The vendor advisory was published 2026-11-05, with CVSS 3.1 7.1 (`AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N`) and "No known CVE" when read on 2026-12-16. It lists package npm `@supabase/storage-api`, affected through 1.89.9, patched 1.89.10. The npm registry returned "Not found" for that name on 2026-12-16. The fix ships as the Docker image `supabase/storage-api`: [Docker Hub](https://hub.docker.com/v2/repositories/supabase/storage-api/tags?page_size=100&name=v1.89) dates tag v1.89.10 2026-11-04. Act says Supabase "shipped the bug in every hosted and self-hosted Supabase project" and that Supabase fixed it after Act's September report. Act does not say when hosted projects received the fix.
 
 **MinIO.** [CVE-2026-97731](https://cveawg.mitre.org/api/cve/CVE-2026-97731), published by MITRE on 2026-09-25 and scored 7.1, covers MinIO through commit 7aac2a2 and says the `minio/minio` repository was archived in April 2026. Act: "the open-source server gets no patch and the fix for its CVE lives in the forks."
 
@@ -50,9 +50,8 @@ Act also names CoreWeave, Lambda and Gcore as having been vulnerable, and lists 
 - You self-host Supabase and the `supabase/storage-api` image you run has a tag below v1.89.10.
 - You run open-source MinIO, or another server from the table at a version below the one Act lists.
 - Your app gives users SigV4 presigned PUT URLs, and the key that signs them can read objects those users should not see.
-- You use AWS S3 itself: Act says S3 rejects the request.
 
-No source read reports exploitation.
+AWS S3 itself is not affected. Act says S3 rejects the request. No source read reports exploitation.
 
 ## If you are affected
 
