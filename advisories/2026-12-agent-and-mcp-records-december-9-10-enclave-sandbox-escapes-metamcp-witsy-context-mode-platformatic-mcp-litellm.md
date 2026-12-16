@@ -2,11 +2,11 @@
 id: 2026-12-agent-and-mcp-records-december-9-10-enclave-sandbox-escapes-metamcp-witsy-context-mode-platformatic-mcp-litellm
 title: "Records read on 2026-12-10: Enclave agent sandbox escapes (four scored 10.0), MetaMCP, Witsy with no fix, context-mode, @platformatic/mcp, LiteLLM MCP hub"
 date_disclosed: 2026-12-08
-last_updated: 2026-12-10
+last_updated: 2026-12-16
 severity: critical
 status: active
 ecosystems: [npm, pypi, mcp, agent-sandbox]
-tools_affected: ["npm `@enclave-vm/core` before 2.19.0 (CVE-2026-129311, CVE-2026-129310, CVE-2026-103934)", "npm `enclave-vm`, every version (CVE-2026-85283, CVE-2026-85282)", "MetaMCP through 2.4.22 (CVE-2026-149102, CVE-2026-149103, CVE-2026-149104)", "Witsy through 3.5.2 (CVE-2026-149091)", "npm `context-mode` before 2.0.0 (CVE-2026-147799)", "npm `@platformatic/mcp` 1.1.0 to before 2.5.3 (CVE-2026-149207)", "LiteLLM 1.81.9 to before 1.89.0 (CVE-2026-147683)"]
+tools_affected: ["npm `@enclave-vm/core` before 2.19.0 (CVE-2026-129311, CVE-2026-129310, CVE-2026-103934)", "npm `enclave-vm`, every version (CVE-2026-85283, CVE-2026-85282)", "MetaMCP through 2.4.22 (CVE-2026-149102, CVE-2026-149103, CVE-2026-149104)", "Witsy through 3.5.2 (CVE-2026-149091)", "npm `context-mode` before 2.0.0 (CVE-2026-147799, CVE-2026-147796, CVE-2026-147800, CVE-2026-150232)", "npm `@platformatic/mcp` 1.1.0 to before 2.5.3 (CVE-2026-149207)", "LiteLLM 1.81.9 to before 1.89.0 (CVE-2026-147683)"]
 tags: [cve, batch, agent-sandbox, sandbox-escape, mcp, authorization-bypass, oauth, prompt-injection, deny-rules, no-fix, renamed-package]
 ---
 
@@ -69,8 +69,24 @@ OSV lists the package for CVE-2026-85283 and CVE-2026-85282 as `enclave-vm`, fix
 - Do not use an in-process JavaScript sandbox as the only boundary around model-written code. See [agent sandboxing](../prevention/agent-sandboxing.md).
 - Check that deny rules still apply when an MCP server runs outside the host it was written for. See [MCP hygiene](../prevention/mcp-hygiene.md).
 
+## Update 2026-12-16: three more context-mode records, same fix
+
+VulnCheck has now published four records for npm `context-mode`, each fixed in 2.0.0. The file above carried one.
+
+| CVE | Published | CVSS 4.0 (CNA) | Range | Record title |
+|---|---|---|---|---|
+| CVE-2026-147799 | 2026-12-09 | 7.2 | before 2.0.0 | Command Deny Policy Bypass via Unset CLAUDE_PROJECT_DIR |
+| [CVE-2026-147796](https://cveawg.mitre.org/api/cve/CVE-2026-147796) | 2026-12-09 | 6.8 | 1.0.164 before 2.0.0 | Project Containment Bypass via Project-Local permissions.allow Read Rule |
+| [CVE-2026-147800](https://cveawg.mitre.org/api/cve/CVE-2026-147800) | 2026-12-09 | 7.2 | before 2.0.0 | Persistent Prompt Injection via Session Rule and Error Replay |
+| [CVE-2026-150232](https://cveawg.mitre.org/api/cve/CVE-2026-150232) | 2026-12-15 | 7.2 | before 2.0.0 | Command Deny Policy Bypass via Shell Syntax in ctx_execute |
+
+CVE-2026-147796 says a repository that ships a project-local `.claude/settings.json` or `.claude/settings.local.json` with a wide `permissions.allow` Read rule lets `ctx_execute_file` return files outside the workspace. CVE-2026-147800 says repository content can be stored and replayed to the agent as project rules on every compaction and session resume. CVE-2026-150232 says the `ctx_execute`, `ctx_execute_file` and `ctx_batch_execute` tools match deny rules against the raw command text, so shell syntax such as quoting or wrapper commands runs a denied command.
+
+The [npm registry](https://registry.npmjs.org/context-mode) dates 2.0.0 2026-11-04. Its `latest` tag was 2.2.21, published 2026-12-16, when read that day. The upgrade step is unchanged: 2.0.0 or later.
+
 ## Sources
 
+- CVE Services records for CVE-2026-147796, CVE-2026-147800 and [CVE-2026-150232](https://cveawg.mitre.org/api/cve/CVE-2026-150232), and the npm registry `time` field for `context-mode`, read 2026-12-16.
 - CVE Services records for the twelve ids (`cveawg.mitre.org/api/cve/<id>`), read 2026-12-10. GitHub CNA for the five Enclave ids, published 2026-12-08. VulnCheck for the other seven, published 2026-12-08 to 2026-12-10.
 - [OSV copy of GHSA-7h2h-f5h3-mjg5](https://api.osv.dev/v1/vulns/GHSA-7h2h-f5h3-mjg5) and the OSV records for the other four Enclave advisories, read 2026-12-10. Package names and fixed versions.
 - npm registry `time` fields for [`@enclave-vm/core`](https://registry.npmjs.org/@enclave-vm%2fcore), [`enclave-vm`](https://registry.npmjs.org/enclave-vm), [`@platformatic/mcp`](https://registry.npmjs.org/@platformatic%2fmcp) and [`context-mode`](https://registry.npmjs.org/context-mode), read 2026-12-10.
