@@ -2,11 +2,35 @@
 
 > Single scannable feed. Latest on top. Each entry links to a full advisory.
 >
-> **Last refreshed:** 2026-12-15. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
+> **Last refreshed:** 2026-12-16. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
 
 ---
 
 ## 🔴 ACTIVE — react now
+
+### 2026-12-16 — **Redis CI: an attacker used two engineers' GitHub accounts to push secret-dumping workflows to nine repositories on 2026-12-14; no changed release found**
+[Aikido](https://www.aikido.dev/blog/redis-github-accounts-compromised) says an attacker used two Redis engineers' GitHub accounts on 2026-12-14 to push workflows that dump CI secrets to at least nine Redis repositories. No changed release was found. Pause automatic Redis upgrades and pin packages, images and the Terraform provider to versions from before 2026-12-14.
+→ [advisories/2026-12-redis-ci-two-engineer-accounts-secret-dumping-workflows-nine-repositories-pin-packages-and-images.md](advisories/2026-12-redis-ci-two-engineer-accounts-secret-dumping-workflows-nine-repositories-pin-packages-and-images.md)
+
+### 2026-12-15 — **`bex-co/bex` repository: unauthorized commits to `main` on 2026-12-15 changed CI scripts; update past the 2026-12-16 revert and rotate CI secrets**
+[StepSecurity](https://www.stepsecurity.io/blog/bex-co-bex-compromise) says unauthorized commits to `bex-co/bex` `main` on 2026-12-15 changed scripts its CI workflows run. Update a clone or fork to commit `720b1be` or later. If a fork ran the workflows in that window, rotate its secrets and delete the run logs.
+→ [advisories/2026-12-bex-co-bex-repository-main-branch-ci-scripts-remove-and-rotate.md](advisories/2026-12-bex-co-bex-repository-main-branch-ci-scripts-remove-and-rotate.md)
+
+### 2026-12-15 — **GitLab 18.7.0 and later: bundled ExifTool can run Perl code from image metadata (CVE-2026-151084); fixed in 19.6.4, 19.5.11 and 19.4.13**
+[GitLab](https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-4-released/) says its bundled ExifTool could, under certain conditions, give code execution through image metadata on versions from 18.7.0. Upgrade self-managed instances to 19.6.4, 19.5.11 or 19.4.13. Self-compiled installs also need ExifTool 13.68 or later.
+→ [advisories/2026-12-gitlab-critical-patch-exiftool-perl-code-in-image-metadata-cve-2026-151084-fixed-19-6-4.md](advisories/2026-12-gitlab-critical-patch-exiftool-perl-code-in-image-metadata-cve-2026-151084-fixed-19-6-4.md)
+
+### 2026-12-15 — **mcp-atlassian: 36 CVE records on 2026-12-15, one a 10.0 SSE authentication bypass (CVE-2026-152979); the newest fix is 0.24.9**
+[CVE-2026-152979](https://cveawg.mitre.org/api/cve/CVE-2026-152979) says `mcp-atlassian` 0.22.0 before 0.23.1 lets an unauthenticated caller run tools over SSE with the operator's Atlassian credentials when `ALLOW_GLOBAL_CRED_FALLBACK` is enabled. It is one of 36 records published on 2026-12-15. Upgrade to 0.24.9 or later.
+→ [advisories/2026-12-mcp-atlassian-36-cve-records-sse-authentication-bypass-ssrf-allowlist-bypass-fixed-0-24-9.md](advisories/2026-12-mcp-atlassian-36-cve-records-sse-authentication-bypass-ssrf-allowlist-bypass-fixed-0-24-9.md)
+
+### 2026-12-14 — **npm targets 2027-02-28 to expire bypass-2FA granular tokens that publish directly; move CI publishing to trusted publishing or staged publishing**
+[GitHub](https://blog.github.com/changelog/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga/) says npm targets 2027-02-28 to expire granular tokens that bypass 2FA and publish directly. Workflows that use one will stop publishing. Move release jobs to trusted publishing or staged publishing before then.
+→ [advisories/2026-12-npm-bypass-2fa-granular-tokens-direct-publishing-ends-2027-02-28.md](advisories/2026-12-npm-bypass-2fa-granular-tokens-direct-publishing-ends-2027-02-28.md)
+
+### 2026-12-14 — **PickBucket: a presigned upload URL plus one unsigned header could copy objects on Supabase Storage, MinIO and other S3 servers; open-source MinIO has no fix**
+[Act Security](https://act.security/resources/pickbucket-s3-vulnerability) says a holder of a presigned upload URL can copy any object the signing key can read on more than 30 S3-compatible servers. Run `supabase/storage-api` v1.89.10 or later when self-hosting. Open-source MinIO has no fix, so limit the signing key to the upload prefix.
+→ [advisories/2026-12-pickbucket-presigned-upload-url-copy-header-supabase-storage-minio-s3-servers.md](advisories/2026-12-pickbucket-presigned-upload-url-copy-header-supabase-storage-minio-s3-servers.md)
 
 ### 2026-12-14 — **Google MCP Toolbox 0.26.0 through 1.14.0 did not enforce `authRequired` on 25 tools (CVE-2026-115487, 9.5); fixed in 1.15.0**
 [CVE-2026-115487](https://cveawg.mitre.org/api/cve/CVE-2026-115487) says an unauthenticated caller could run privileged Toolbox tools when client OAuth is off. The fix shipped silently in 1.15.0 on 2026-10-23. Upgrade to 1.15.0 or later and review the audit logs of the databases the tools reach.
@@ -116,8 +140,8 @@ A Letta notice dated 2026-12-09, quoted by [breachidents](https://breachidents.c
 [ZDI-26-1199](https://www.zerodayinitiative.com/advisories/ZDI-26-1199/) covers code execution as root in RAGFlow by an authenticated user, with no fixed version named. Repowise 0.63.0 has no fix for a provider-key disclosure. Upgrade Nextcloud MCP Server, LLM Council, LiteLLM, PDM and unzipper.
 → [advisories/2026-12-agent-and-stack-records-december-7-8-ragflow-zdi-dify-sandbox-nextcloud-mcp-litellm-repowise-pdm-unzipper.md](advisories/2026-12-agent-and-stack-records-december-7-8-ragflow-zdi-dify-sandbox-nextcloud-mcp-litellm-repowise-pdm-unzipper.md)
 
-### 2026-12-07 — **HashiCorp says a small subset of HCP Terraform customers were impacted (HCSEC-2026-64); service return expected 2026-12-15 UTC; keep versions pinned**
-[HashiCorp](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844) said a small subset of HCP Terraform customers were impacted and notified. On 2026-12-14 it said it expected the service back by 01:00 UTC on 2026-12-15, with each customer re-enabling its own tenant. List workspace credentials before re-enabling, and keep providers pinned.
+### 2026-12-07 — **HashiCorp restored HCP Terraform on 2026-12-15 with auto-apply off (HCSEC-2026-64); it says signing keys show no evidence of compromise**
+[HashiCorp](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844) restored HCP Terraform on 2026-12-15 with auto-apply turned off, and says its signing keys show no evidence of compromise. It has not said what data of impacted customers was accessed. Review the extended audit trail before 2026-12-28, then re-enable auto-apply.
 → [advisories/2026-12-hashicorp-ci-bot-accounts-secrets-taken-12-repositories-release-signing-credentials-pin-versions.md](advisories/2026-12-hashicorp-ci-bot-accounts-secrets-taken-12-repositories-release-signing-credentials-pin-versions.md)
 
 ### 2026-12-06 — **Fake MIT free AI API repository and Blender MCP add-on lures on GitHub: remove the provider entry and rotate credentials**
@@ -2061,6 +2085,10 @@ With `enable-global-virtual-store` on, which is not the default, a malicious dep
 Obot 0.21.1 through 0.28.1 lets a signed-in user renamed to "anonymous" call MCP servers they were not granted, per the [vendor advisory](https://github.com/obot-platform/obot/security/advisories/GHSA-cp2w-pc8v-r54p). Three more flaws share the fix. Upgrade to 0.28.2 or later.
 → [advisories/2026-11-obot-mcp-platform-0-28-2-anonymous-rename-mcp-access-bypass-cve-2026-145654-four-cves.md](advisories/2026-11-obot-mcp-platform-0-28-2-anonymous-rename-mcp-access-bypass-cve-2026-145654-four-cves.md)
 
+### 2026-11-16 — **Coder VS Code extension 0.1.20 before 1.14.6: a repository's `.vscode/settings.json` can run commands when opened (CVE-2026-69154); fixed in 1.14.6**
+[CVE-2026-69154](https://cveawg.mitre.org/api/cve/CVE-2026-69154) says the Coder VS Code extension from 0.1.20 before 1.14.6 could run commands set in a repository's `.vscode/settings.json` when a user opened it, in untrusted workspaces too. Update the extension to 1.14.6 or later.
+→ [advisories/2026-11-coder-vscode-extension-workspace-settings-command-execution-cve-2026-69154-fixed-1-14-6.md](advisories/2026-11-coder-vscode-extension-workspace-settings-command-execution-cve-2026-69154-fixed-1-14-6.md)
+
 ### 2026-11-14 — **Native Menace: researchers say a local app can take over browser Native Messaging used by Claude in Chrome and password managers; no CVE**
 [UIC researchers](https://hades.cs.uic.edu/blog/native_menace/) say a local app can take over browser Native Messaging used by Claude in Chrome, 1Password and Bitwarden. No CVE exists and vendor responses are the researchers' account. Check that Native Messaging manifests point to the apps you expect.
 → [advisories/2026-11-native-menace-native-messaging-local-app-claude-in-chrome-password-managers-no-cve.md](advisories/2026-11-native-menace-native-messaging-local-app-claude-in-chrome-password-managers-no-cve.md)
@@ -2206,7 +2234,7 @@ ComfyUI before 0.28.0 has five CVEs. CVE-2026-68771 (VulnCheck, 9.8) lets an una
 → [advisories/2026-07-comfyui-five-cves-unauthenticated-pickle-rce-cve-2026-68771-xss-path-traversal-fixed-0-28-0.md](advisories/2026-07-comfyui-five-cves-unauthenticated-pickle-rce-cve-2026-68771-xss-path-traversal-fixed-0-28-0.md)
 
 ### 2026-07-10 → 2026-09-22 — `mcp-atlassian` (the most-used Jira/Confluence MCP server, 161K weekly PyPI downloads): **26 CVEs assigned at once on 2026-09-22** for the security audit it shipped in July — headline **CVE-2026-77244, CVSS 10.0**, an unauthenticated HTTP-transport auth bypass (any non-empty token accepted, then falls back to the operator's global credentials); **all fixed in 0.22.0**, current 0.23.1
-The July 0.22.0 release closed 37 advisories with no CVE ids; GitHub assigned CVE-2026-77243…-77274 (plus the February MCPwnfluence pair) and pushed them to the database on 09-22, which is why the server reappears in every recency-sorted sweep looking like a fresh wave. It is not — the fix has been out since July. The two Critical HTTP-transport bugs (CVE-2026-77244 10.0, CVE-2026-77254 9.1) mean any pre-0.22.0 `mcp-atlassian` HTTP/SSE listener reachable on the network is operator-level Jira/Confluence access with no credential; the confused-deputy file reads (CVE-2026-77255, -77248) let a prompt-injected agent make the privileged server read `JIRA_API_TOKEN` and host secrets. If you patched in July you are done; upgrade to 0.23.1 to also close an August SSE-transport bug, and rotate the Atlassian token if the listener was ever exposed.
+Update 2026-12-16: 36 further records cover 0.22.0 and 0.23.1. Upgrade to 0.24.9 or later. The July 0.22.0 release closed 37 advisories with no CVE ids; GitHub assigned CVE-2026-77243…-77274 (plus the February MCPwnfluence pair) and pushed them to the database on 09-22, which is why the server reappears in every recency-sorted sweep looking like a fresh wave. It is not — the fix has been out since July. The two Critical HTTP-transport bugs (CVE-2026-77244 10.0, CVE-2026-77254 9.1) mean any pre-0.22.0 `mcp-atlassian` HTTP/SSE listener reachable on the network is operator-level Jira/Confluence access with no credential; the confused-deputy file reads (CVE-2026-77255, -77248) let a prompt-injected agent make the privileged server read `JIRA_API_TOKEN` and host secrets. If you patched in July you are done; upgrade to 0.23.1 to also close an August SSE-transport bug, and rotate the Atlassian token if the listener was ever exposed.
 → [advisories/2026-09-mcp-atlassian-cve-mass-assignment.md](advisories/2026-09-mcp-atlassian-cve-mass-assignment.md)
 
 ### 2026-06-25 → 2026-09-21 — Supabase Realtime ≤ 2.111.1: a private-channel client allowed `presence.write` but **denied `presence.read` still received every other member's presence metadata** — location, online status, rosters, typing indicators (CVE-2026-62247, CVSS 6.5); fixed 2.111.2 on 2026-06-23, vendor advisory 06-25, CVE only on 09-21

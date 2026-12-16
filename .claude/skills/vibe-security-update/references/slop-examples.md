@@ -4,6 +4,49 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-16 (sweep review)
+
+**Action of one account credited to two** (Redis title and alert)
+- Before: "two engineers' GitHub accounts pushed secret-dumping workflows to nine repositories"
+- After: "an attacker used two engineers' GitHub accounts to push secret-dumping workflows to nine repositories". The body says one account pushed and the other only created branches.
+
+**Open question misstated** (Redis TL;DR)
+- Before: "neither can say whether the workflows ran"
+- After: "neither could confirm that a secret was taken". One firm says runs were created and deleted.
+
+**"Not referenced by any record" from a search window that started a day late** (mcp-atlassian)
+- Before: "One page-1 row, GHSA-v86x-v63q-987r, is not referenced by any of the 36 records."
+- After: the row's own record, CVE-2026-149066, published 2026-12-09, with its range and fix.
+- Why: the NVD query began on 2026-12-10. Query OSV by the GHSA id before writing that a row has no record.
+
+**Present tense for a fixed product, and a target date written as fixed** (PickBucket title, npm TL;DR)
+- Before: "reads other objects on Supabase Storage" / "On that date npm will automatically expire"
+- After: "could copy other objects" / "When the change takes effect, npm will automatically expire"
+
+**Old alert and TL;DR left saying "you are done"** (September mcp-atlassian file)
+- Before: the Update at the end said 0.22.0 is no longer the target while the alert and TL;DR still said "If you patched in July you are done".
+- After: a dated line at the top of the TL;DR and of the alert gives 0.24.9.
+
+## 2026-12-16 (sweep self-review)
+
+**Corpus generalisation from memory** (npm token deadline, What happened)
+- Before: "Stolen publish tokens were the entry point in several npm compromises in this corpus. This change removes the long-lived token that publishes with no second factor."
+- After: cut. The section ends at the vendor's three paths.
+- Pattern added: `corpus-count-from-memory-2026-12-16-npm`.
+
+**Command and menu path no fetched page showed** (GitLab ExifTool, Am I affected?)
+- Before: "A self-compiled GitLab whose system `exiftool -ver` prints a version from 13.20 before 13.68." and "Check the version on the instance's Help page or admin area."
+- After: "A self-compiled GitLab whose system ExifTool is a version from 13.20 before 13.68."
+- Why: neither the release post nor the CVE record prints a command or a menu path. No regex matches this shape.
+
+**Two facts and 43 words in the first TL;DR sentence** (PickBucket)
+- Before: "... reported on 2026-12-14 that more than 30 S3-compatible storage implementations let the holder of a presigned upload URL add one unsigned header and copy any object the signing key can read into their own upload slot."
+- After: "... reported on 2026-12-14 that more than 30 S3-compatible storage implementations mishandle presigned upload URLs. The holder of one can add an unsigned header and copy any object the signing key can read into their own upload slot."
+
+**Link to a vendor page that was not opened** (mcp-atlassian table)
+- Before: each vendor GHSA id in the table linked to a URL built from the CNA record's reference.
+- After: the ids are printed unlinked under "Vendor advisory id in the record", and Sources says the pages were not opened.
+
 ## 2026-12-15 (sweep review)
 
 **Vendor expectation written as a schedule** (HashiCorp alert and `llms.txt` bullet)

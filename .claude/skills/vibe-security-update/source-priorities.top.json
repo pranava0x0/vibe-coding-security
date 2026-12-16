@@ -5,20 +5,20 @@
   {
    "domain": "thehackernews.com",
    "weight": 20.0,
-   "hits": 147,
-   "last_hit": "2026-12-15"
+   "hits": 148,
+   "last_hit": "2026-12-16"
   },
   {
    "domain": "github.com",
    "weight": 20.0,
-   "hits": 98,
-   "last_hit": "2026-12-15"
+   "hits": 99,
+   "last_hit": "2026-12-16"
   },
   {
    "domain": "github.com/advisories",
    "weight": 20.0,
-   "hits": 98,
-   "last_hit": "2026-12-15"
+   "hits": 99,
+   "last_hit": "2026-12-16"
   },
   {
    "domain": "securityweek.com",
@@ -29,8 +29,8 @@
   {
    "domain": "registry.npmjs.org",
    "weight": 20.0,
-   "hits": 69,
-   "last_hit": "2026-12-13"
+   "hits": 70,
+   "last_hit": "2026-12-16"
   },
   {
    "domain": "theregister.com",
@@ -41,14 +41,14 @@
   {
    "domain": "cveawg.mitre.org",
    "weight": 20.0,
-   "hits": 66,
-   "last_hit": "2026-12-15"
+   "hits": 67,
+   "last_hit": "2026-12-16"
   },
   {
    "domain": "hn.algolia.com",
    "weight": 20.0,
-   "hits": 57,
-   "last_hit": "2026-12-15"
+   "hits": 58,
+   "last_hit": "2026-12-16"
   },
   {
    "domain": "vulncheck.com",
@@ -59,14 +59,14 @@
   {
    "domain": "pypi.org",
    "weight": 20.0,
-   "hits": 51,
-   "last_hit": "2026-12-13"
+   "hits": 52,
+   "last_hit": "2026-12-16"
   },
   {
    "domain": "stepsecurity.io",
    "weight": 20.0,
-   "hits": 39,
-   "last_hit": "2026-12-11"
+   "hits": 40,
+   "last_hit": "2026-12-16"
   },
   {
    "domain": "socket.dev",
@@ -89,8 +89,8 @@
   {
    "domain": "safedep.io",
    "weight": 20.0,
-   "hits": 31,
-   "last_hit": "2026-12-11"
+   "hits": 32,
+   "last_hit": "2026-12-16"
   },
   {
    "domain": "aws.amazon.com",
@@ -101,8 +101,8 @@
   {
    "domain": "aikido.dev",
    "weight": 20.0,
-   "hits": 28,
-   "last_hit": "2026-12-15"
+   "hits": 29,
+   "last_hit": "2026-12-16"
   },
   {
    "domain": "wiz.io",
@@ -119,8 +119,8 @@
   {
    "domain": "api.osv.dev",
    "weight": 20.0,
-   "hits": 19,
-   "last_hit": "2026-12-15"
+   "hits": 20,
+   "last_hit": "2026-12-16"
   },
   {
    "domain": "ibm.com",
@@ -135,12 +135,6 @@
    "last_hit": "2026-10-19"
   },
   {
-   "domain": "ox.security",
-   "weight": 20.0,
-   "hits": 14,
-   "last_hit": "2026-10-16"
-  },
-  {
    "domain": "zerodayinitiative.com",
    "weight": 20.0,
    "hits": 12,
@@ -151,6 +145,12 @@
    "weight": 20.0,
    "hits": 12,
    "last_hit": "2026-10-29"
+  },
+  {
+   "domain": "microsoft.com",
+   "weight": 20.0,
+   "hits": 9,
+   "last_hit": "2026-11-03"
   }
  ]
 }
