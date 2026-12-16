@@ -1,0 +1,74 @@
+---
+id: 2026-12-redis-ci-two-engineer-accounts-secret-dumping-workflows-nine-repositories-pin-packages-and-images
+title: "Redis CI: an attacker used two engineers' GitHub accounts to push secret-dumping workflows to nine repositories on 2026-12-14; no changed release found"
+date_disclosed: 2026-12-16
+last_updated: 2026-12-16
+severity: high
+status: active
+ecosystems: [redis, github-actions, apt, docker, terraform, crates]
+tools_affected: ["Redis packages from packages.redis.io", "official Redis container images, including 8.2, 8.4, 8.6 and 8.8", "RediSearch, RedisJSON and RedisTimeSeries modules", "Terraform provider `RedisLabs/rediscloud`", "Rust crate `jsonpath_rs`", "CI jobs and coding agents that upgrade Redis automatically"]
+tags: [supply-chain, ci-cd, github-actions, signing-keys, account-compromise, no-vendor-statement, pin-versions]
+---
+
+## TL;DR
+
+[Aikido](https://www.aikido.dev/blog/redis-github-accounts-compromised) says an attacker used two Redis engineers' GitHub accounts on 2026-12-14 to push workflows that dump CI secrets to at least nine Redis repositories. [StepSecurity](https://www.stepsecurity.io/blog/redis-ci-account-compromise-timeline) says two of the workflows targeted an environment whose jobs sign packages.redis.io. Neither firm found a changed release, and neither could confirm that a secret was taken. [The Hacker News](https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html) wrote on 2026-12-16 that Redis "has not commented publicly". Pause automatic Redis upgrades and pin packages, images and the Terraform provider to versions from before 2026-12-14.
+
+## What happened
+
+Three firms rebuilt the event from GitHub's public records.
+
+| Fact | Source |
+|---|---|
+| 27 commits to nine repositories between 18:45 and 19:00 UTC on 2026-12-14, one probe and 26 secret-dumping workflows | StepSecurity, SafeDep |
+| Repositories: `RediSearch/RediSearch`, `RediSearch/ftsb`, `RedisJSON/RedisJSON`, `RedisJSON/jsonpath_rs`, `RedisTimeSeries/RedisTimeSeries`, `redis/docs`, `redis/memtier_benchmark`, `redis/redis-benchmarks-specification`, `redis/vector-db-benchmark` | StepSecurity |
+| A second account created and deleted a branch three times in `RedisLabs/terraform-provider-rediscloud` and pushed no workflow | Aikido, StepSecurity |
+| Secrets the workflows could read include AWS and EC2 keys, two GitHub App private keys, the crates.io token for `jsonpath_rs`, and OpenAI and Claude Code tokens | Aikido |
+| The `Build` environment in `redis/memtier_benchmark` had no branch rule and no reviewers, and a job in it imported the key that signs the packages.redis.io APT indexes on 2026-12-08 | StepSecurity |
+| No payload sent data outside GitHub | StepSecurity |
+
+What the firms could not establish:
+
+- Whether a secret was taken. Aikido: "GitHub doesn't show any runs for the malicious workflows, but whoever deleted the branches could also have deleted the runs." It assesses "that the workflows likely ran".
+- [SafeDep](https://safedep.io/blog/redis-ci-attack) found an Actions record for one of the 27 commits, "a run that waited for approval", and no secrets file committed back. It writes: "Only Redis can see whether any run was deleted."
+- StepSecurity found one surviving run, numbered 5, in RediSearch, and reads the gap as four deleted runs.
+
+What had not changed when the firms checked:
+
+- StepSecurity, checked 2026-12-16: "Nothing on packages.redis.io has changed since 8 December." No APT `InRelease` file was newer than 2026-12-08.
+- StepSecurity: every module tag still pointed to a commit dated before the attack, and `library/redis` on Docker Hub was last updated on 2026-12-11.
+- Aikido reviewed Terraform provider v2.21.0, published at 18:56 UTC during the window. It was built from a merge made at 18:38 UTC, and Aikido found its changes routine. StepSecurity says a tag push from the second account started that release at 18:48 UTC, and that public records do not show who pushed the tag.
+
+Aikido says it identified the activity on 2026-12-16 and notified Redis the same day. The [redis.io blog index](https://redis.io/blog/) showed no security post when read on 2026-12-16.
+
+## Am I affected?
+
+- You install `redis`, `redis-server`, `redis-sentinel` or `redis-tools` from packages.redis.io, or `memtier_benchmark` from the same repository.
+- You pull official Redis images by tag. StepSecurity says the images for Redis 8.2, 8.4, 8.6 and 8.8 clone RediSearch, RedisJSON and RedisTimeSeries by git tag at build time, and that none of the three repositories protects its tags. It says `redis:8` (8.12.2) and 8.10 use a tarball pinned by SHA-256.
+- You use the `RedisLabs/rediscloud` Terraform provider without a version pin, or the `jsonpath_rs` crate.
+- A coding agent or CI job runs `apt upgrade`, `docker pull` or `terraform init -upgrade` for you.
+
+No firm found a bad release. The exposure is the next upgrade.
+
+## If you are affected
+
+1. Suspend automatic upgrades of Redis packages, container images, Helm charts and Terraform providers, and pin to versions from before 2026-12-14, per Aikido.
+2. Record deployed versions, container digests, package hashes and install dates, and flag anything installed or updated since 2026-12-14, per Aikido.
+3. Pin images by digest. Pin package versions and checksums, or install from your own mirror, per StepSecurity. It says a version pin alone does not help if an index is re-signed.
+4. Watch the packages.redis.io signing key for a change. StepSecurity prints the current fingerprint as `5431 8FA4 052D 1E61 A6B6 F7BB 5F43 49D6 BF53 AA0C`.
+5. Check each new release's commits against its tag and changelog until Redis confirms it has rotated the secrets or that they were not exposed, per Aikido.
+
+## Prevention
+
+- Put branch rules and required reviewers on every GitHub Actions environment that holds a signing or publishing secret. See [CI/CD hardening](../prevention/ci-cd-hardening.md).
+- Keep registry and signing credentials out of repository-level secrets that any branch can read.
+- Pin infrastructure dependencies by digest or checksum, and upgrade on a schedule a person reviews.
+
+## Sources
+
+- [Aikido: Compromised Redis CI/CD environment puts Redis Stack users at risk](https://www.aikido.dev/blog/redis-github-accounts-compromised), read 2026-12-16.
+- [StepSecurity: Redis CI Compromise](https://www.stepsecurity.io/blog/redis-ci-account-compromise-timeline), read 2026-12-16 for repositories, times, package state and reader steps.
+- [SafeDep: Redis CI Attack, Commit by Commit](https://safedep.io/blog/redis-ci-attack), read 2026-12-16 for counts and what it could not see.
+- [The Hacker News, 2026-12-16](https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html), for the sentence on Redis's silence.
+- [redis.io blog index](https://redis.io/blog/), read 2026-12-16. No security post found. The Redis status host was not read.
+- Related: [HashiCorp CI, 2026-12-05](2026-12-hashicorp-ci-bot-accounts-secrets-taken-12-repositories-release-signing-credentials-pin-versions.md).
