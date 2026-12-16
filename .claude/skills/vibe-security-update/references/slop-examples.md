@@ -4,6 +4,26 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-16 (sweep self-review)
+
+**Corpus generalisation from memory** (npm token deadline, What happened)
+- Before: "Stolen publish tokens were the entry point in several npm compromises in this corpus. This change removes the long-lived token that publishes with no second factor."
+- After: cut. The section ends at the vendor's three paths.
+- Pattern added: `corpus-count-from-memory-2026-12-16-npm`.
+
+**Command and menu path no fetched page showed** (GitLab ExifTool, Am I affected?)
+- Before: "A self-compiled GitLab whose system `exiftool -ver` prints a version from 13.20 before 13.68." and "Check the version on the instance's Help page or admin area."
+- After: "A self-compiled GitLab whose system ExifTool is a version from 13.20 before 13.68."
+- Why: neither the release post nor the CVE record prints a command or a menu path. No regex matches this shape.
+
+**Two facts and 43 words in the first TL;DR sentence** (PickBucket)
+- Before: "... reported on 2026-12-14 that more than 30 S3-compatible storage implementations let the holder of a presigned upload URL add one unsigned header and copy any object the signing key can read into their own upload slot."
+- After: "... reported on 2026-12-14 that more than 30 S3-compatible storage implementations mishandle presigned upload URLs. The holder of one can add an unsigned header and copy any object the signing key can read into their own upload slot."
+
+**Link to a vendor page that was not opened** (mcp-atlassian table)
+- Before: each vendor GHSA id in the table linked to a URL built from the CNA record's reference.
+- After: the ids are printed unlinked under "Vendor advisory id in the record", and Sources says the pages were not opened.
+
 ## 2026-12-15 (sweep review)
 
 **Vendor expectation written as a schedule** (HashiCorp alert and `llms.txt` bullet)

@@ -1,10 +1,10 @@
 ---
 id: 2026-12-hashicorp-ci-bot-accounts-secrets-taken-12-repositories-release-signing-credentials-pin-versions
-title: "HashiCorp says a small subset of HCP Terraform customers were impacted (HCSEC-2026-64); service return expected 2026-12-15 UTC; keep versions pinned"
+title: "HashiCorp restored HCP Terraform on 2026-12-15 with auto-apply off (HCSEC-2026-64); it says signing keys show no evidence of compromise"
 date_disclosed: 2026-12-07
-last_updated: 2026-12-15
+last_updated: 2026-12-16
 severity: high
-status: active
+status: contained
 ecosystems: [terraform, vault, packer, consul, github-actions]
 tools_affected: ["HCP Terraform (hosted service, formerly Terraform Cloud)", "Terraform providers for AWS, Google, Azure and HCP", "Vault", "Packer", "Consul", "install instructions on developer.hashicorp.com", "coding agents and CI jobs that run `terraform init -upgrade` or pull `latest` images"]
 tags: [supply-chain, ci-cd, github-actions, signing-keys, vendor-breach, vendor-bulletin, hcp-terraform, saas-breach]
@@ -12,7 +12,7 @@ tags: [supply-chain, ci-cd, github-actions, signing-keys, vendor-breach, vendor-
 
 ## TL;DR
 
-[HashiCorp bulletin HCSEC-2026-64](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844) says in its 2026-12-11 entry: "A small subset of customers have been impacted, and we have notified those customers directly." Its 2026-12-14 entry says HashiCorp expected HCP Terraform back by 01:00 UTC on 2026-12-15, with each customer re-enabling its own tenant. The 2026-12-09 entry says self-managed products "are not impacted" and that releases and HashiCorp-maintained providers "have been verified", and no entry says what data was accessed. HCP Terraform customers should look for HashiCorp's notice and list the credentials their workspaces hold before re-enabling. Everyone should keep providers pinned.
+[HashiCorp bulletin HCSEC-2026-64](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844) says in its 2026-12-15 entry: "We have fully restored service of HCP Terraform and customers can resume operations." HashiCorp turned off auto-apply on all runs and workspaces, and each customer re-enables it. The entry says the signing-key investigation "is complete and did not identify evidence that the keys were compromised or exfiltrated", and that published releases "have been verified as authentic". The 2026-12-11 entry said a small subset of customers were impacted and notified, and no entry says what data was accessed. HCP Terraform customers should review their audit trails before re-enabling auto-apply.
 
 ## What happened
 
@@ -42,7 +42,7 @@ HashiCorp's [security bulletin category](https://discuss.hashicorp.com/c/securit
 
 ## If you are affected
 
-HashiCorp's four precautions are in the 2026-12-08 update below. Aikido's steps, until HashiCorp confirms the credentials are rotated:
+As of the 2026-12-15 entry, HashiCorp says releases were verified as authentic and the signing-key review is complete. See the 2026-12-16 update below for the current steps. HashiCorp's four precautions are in the 2026-12-08 update. Aikido's steps from 2026-12-07, written before that entry:
 
 1. Pin exact versions of the affected providers, and of Vault and Consul, and commit `.terraform.lock.hcl`.
 2. Hold automatic upgrades for these projects. Aikido names Dependabot, Renovate, `terraform init -upgrade` and image tags such as `latest`.
@@ -51,7 +51,6 @@ HashiCorp's four precautions are in the 2026-12-08 update below. Aikido's steps,
 5. Check published checksums before installing, and use only packages published before 2026-12-05.
 6. Do not copy install commands or download links from the developer site without checking them against another source.
 
-As this file's suggestion, tell coding agents that manage infrastructure not to upgrade these providers or binaries until HashiCorp says the signing credentials are rotated.
 
 ## Prevention
 
@@ -153,8 +152,35 @@ For HCP Terraform customers:
 
 HashiCorp says its investigation is ongoing, and the status stays `active`.
 
+## Update 2026-12-16: service restored, auto-apply off, signing-key review complete
+
+The bulletin's entry dated "December 15, 2026 (05:33 UTC)", read as JSON on 2026-12-16 (post edited 2026-12-15 06:00 UTC), says the service is restored. The [status incident for the restoration](https://status.hashicorp.com/incidents/01M9W3KK98B4ENHPNQQ8FFCM7A) showed the state "monitoring" when read on 2026-12-16, and the original incident showed "resolved".
+
+Customer actions the entry gives:
+
+1. Auto-apply is off on all runs and workspaces. Log in to HCP Terraform and re-enable it at your discretion.
+2. Audit log retention for Standard and Premium tier customers was extended back to and including 2026-11-26. The extension expires on 2026-12-28, when the 14-day period resumes. The audit trails are available through the Audit trails API.
+
+What HashiCorp says it did:
+
+- Rotated, within the HCP Terraform environment, "all cloud access credentials; internal service-to-service credentials; source control related credentials; and internal cryptography keys".
+- "Rebuilt the hosting infrastructure and deployment infrastructure for HCP Terraform."
+- "We have removed all bots from the HashiCorp GitHub organization."
+
+What it says it verified:
+
+- Signing keys: the investigation "is complete and did not identify evidence that the keys were compromised or exfiltrated".
+- Release signing: a review of recorded activity from 2026-12-04 through 2026-12-12 "identified no unauthorized successful release-signing activity".
+- Repositories: "there was no evidence that any published release was compromised".
+- Releases of Vault, Terraform, Packer, Boundary, Consul, Nomad, Vagrant, Terraform providers, container images and distribution packages "have been verified as authentic". Third-party, community and partner providers are out of scope.
+- It assessed 16 official release channels and "did not identify evidence of any tampering".
+
+The entry does not say what data of the impacted customers was accessed, and it does not say the investigation is closed. The status moves to `contained` on the restoration, the rotation and the rebuild. Before re-enabling auto-apply, pull the extended audit trail before 2026-12-28 and review it, as this file's caution. If you received HashiCorp's notice, rotate the credentials your workspaces hold. The Aikido steps in the 2026-12-15 update still apply to that review.
+
 ## Sources
 
+- [HashiCorp HCSEC-2026-64](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844), re-read as JSON on 2026-12-16: the JSON reports post version 2, edited 2026-12-15 06:00 UTC, title "Updated: December 15, 2026".
+- [HashiCorp status API](https://status.hashicorp.com/api/v2/incidents.json), read 2026-12-16, for both HCP Terraform incidents.
 - [HashiCorp HCSEC-2026-64](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844), re-read as JSON on 2026-12-15: post edited 2026-12-14 20:09 UTC, entry "December 14, 2026 (19:31 UTC)".
 - [HashiCorp status page incident](https://status.hashicorp.com/incidents/01M9DS6RZCX399J3JDHHHVJ65W), read through its JSON API on 2026-12-15.
 - [Aikido: HCP Terraform unauthorized access](https://www.aikido.dev/blog/hcp-terraform-unauthorized-access), read 2026-12-15. Readiness steps.
