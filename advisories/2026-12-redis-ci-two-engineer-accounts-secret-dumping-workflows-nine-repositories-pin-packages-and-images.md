@@ -1,20 +1,24 @@
 ---
 id: 2026-12-redis-ci-two-engineer-accounts-secret-dumping-workflows-nine-repositories-pin-packages-and-images
-title: "Redis CI: an attacker used two engineers' GitHub accounts to push secret-dumping workflows to nine repositories on 2026-12-14; no changed release found"
+title: "Redis confirms an incident in its development systems from 2026-12-13: credentials exposed, 8.4 MB of backups from 26 customer databases taken, signing key replaced"
 date_disclosed: 2026-12-16
-last_updated: 2026-12-16
+last_updated: 2026-12-17
 severity: high
 status: active
 ecosystems: [redis, github-actions, apt, docker, terraform, crates]
 tools_affected: ["Redis packages from packages.redis.io", "official Redis container images, including 8.2, 8.4, 8.6 and 8.8", "RediSearch, RedisJSON and RedisTimeSeries modules", "Terraform provider `RedisLabs/rediscloud`", "Rust crate `jsonpath_rs`", "CI jobs and coding agents that upgrade Redis automatically"]
-tags: [supply-chain, ci-cd, github-actions, signing-keys, account-compromise, no-vendor-statement, pin-versions]
+tags: [supply-chain, ci-cd, github-actions, signing-keys, account-compromise, vendor-statement, customer-data, pin-versions]
 ---
 
 ## TL;DR
 
-[Aikido](https://www.aikido.dev/blog/redis-github-accounts-compromised) says an attacker used two Redis engineers' GitHub accounts on 2026-12-14 to push workflows that dump CI secrets to at least nine Redis repositories. [StepSecurity](https://www.stepsecurity.io/blog/redis-ci-account-compromise-timeline) says two of the workflows targeted an environment whose jobs sign packages.redis.io. Neither firm found a changed release, and neither could confirm that a secret was taken. [The Hacker News](https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html) wrote on 2026-12-16 that Redis "has not commented publicly". Pause automatic Redis upgrades and pin packages, images and the Terraform provider to versions from before 2026-12-14.
+**Update 2026-12-17:** [Redis confirmed the incident](https://redis.io/blog/security-incident-redis-development-systems-122026/) on 2026-12-16. Workflows ran in internal repositories and exposed credentials, and the attacker took 8.4 MB of backups from 26 entry-level customer databases. Redis replaced its package signing key. If you install from packages.redis.io, remove the old key and configure the new one before your next install.
 
 ## What happened
+
+This file's TL;DR on 2026-12-16, before Redis posted:
+
+> [Aikido](https://www.aikido.dev/blog/redis-github-accounts-compromised) says an attacker used two Redis engineers' GitHub accounts on 2026-12-14 to push workflows that dump CI secrets to at least nine Redis repositories. [StepSecurity](https://www.stepsecurity.io/blog/redis-ci-account-compromise-timeline) says two of the workflows targeted an environment whose jobs sign packages.redis.io. Neither firm found a changed release, and neither could confirm that a secret was taken. [The Hacker News](https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html) wrote on 2026-12-16 that Redis "has not commented publicly". Pause automatic Redis upgrades and pin packages, images and the Terraform provider to versions from before 2026-12-14.
 
 Three firms rebuilt the event from GitHub's public records.
 
@@ -64,7 +68,38 @@ No firm found a bad release. The exposure is the next upgrade.
 - Keep registry and signing credentials out of repository-level secrets that any branch can read.
 - Pin infrastructure dependencies by digest or checksum, and upgrade on a schedule a person reviews.
 
+## Update 2026-12-17: Redis confirms the incident
+
+[Redis published a post](https://redis.io/blog/security-incident-redis-development-systems-122026/) on 2026-12-16 at 16:14 UTC and updated it at 18:00 UTC. It says some reviews are still in progress.
+
+| Redis's statement | Detail |
+|---|---|
+| Entry | "On December 13, the attacker gained access to a service we use to manage software test results" and later that day "used a compromised access key to read stored credentials" |
+| GitHub | "On December 14, an attacker used compromised GitHub tokens to add malicious workflows to public and internal Redis repositories." Tokens were revoked on 2026-12-14 |
+| Internal repositories | "malicious workflows exposed credentials in job output and, in some repositories, wrote them to files" |
+| Public repositories | Actions disabled "in all nine public repositories where we found malicious workflow files" |
+| Customer data | "the attacker retrieved 8.4 MB of backup data from a small set of 26 entry level Redis databases purchased through third-party services". Redis says it contacted every owner |
+| Packages and images | "no confirmed tampering of Redis packages or container images in the distribution logs and Docker Hub activity we reviewed" |
+| Distribution storage | The attacker "read files in storage we use to distribute Redis Software". Redis found "no writes or deletions by the attacker" in the 2026-12-14 audit records |
+| Terraform provider | Version 2.21.0 was published on 2026-12-14. The malicious workflow "was not pushed to the provider repository". Verification of 2.21.0 "against its source and build records is pending" |
+| Signing key | Redis "replaced the previous Open Source Redis signing key and created separate signing keys for APT and RPM", and re-signed the APT metadata and RPM packages at packages.redis.io |
+| Client libraries | "None of the official Redis client libraries were affected." |
+| Other credentials | Three GitHub App keys for Redis JSON, Redis Time Series and Redis Bloom releases were replaced. The review "covers cloud access keys, AI service credentials, and the crates.io publishing token for jsonpath_rs" |
+
+The firms' accounts above said two engineers' GitHub accounts were used. Redis says "compromised GitHub tokens" and names no account.
+
+What changes for readers:
+
+1. If you install or update Redis from packages.redis.io, Redis says to "remove the old key and configure the replacement before your next install or update". Its post links APT and RPM instructions.
+2. Keep the pins from this file until Redis finishes its release review. Hold Terraform provider 2.21.0 until Redis says it is verified.
+3. If you bought an entry-level Redis database through a third-party service, look for a notice from Redis. Rotate any secret your application stored in that database.
+4. For questions about upgrades or pinning, Redis asks customers to contact Redis Support with their current and target versions. For help checking backups, it asks for subscription and database IDs.
+
+`status` stays `active` because the release review is not finished.
+
 ## Sources
+
+- [Redis, "Security Incident: Update on Redis development systems and software releases"](https://redis.io/blog/security-incident-redis-development-systems-122026/), posted 2026-12-16 16:14 UTC, updated 18:00 UTC, read 2026-12-17. The SecurityWeek article on it returned 403 and was not read.
 
 - [Aikido: Compromised Redis CI/CD environment puts Redis Stack users at risk](https://www.aikido.dev/blog/redis-github-accounts-compromised), read 2026-12-16.
 - [StepSecurity: Redis CI Compromise](https://www.stepsecurity.io/blog/redis-ci-account-compromise-timeline), read 2026-12-16 for repositories, times, package state and reader steps.
