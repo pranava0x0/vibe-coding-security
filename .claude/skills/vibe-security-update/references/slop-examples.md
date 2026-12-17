@@ -4,6 +4,29 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-17 (sweep review)
+
+**"Only" from one record read** (PHP)
+- Before: "CVE-2026-151113 is the one the record describes as reachable without an account"
+- After: "Of the five critical records, only CVE-2026-151113 names an unauthenticated remote attacker."
+- Why: four lower-scored records in the same release use the same phrase. Search every saved record for the phrase before writing "the one".
+
+**Vendor hedge dropped from an index line** (Redis alert and `llms.txt` bullet)
+- Before: "It found no tampered package or image."
+- After: "It reports no confirmed tampering of packages or images in the records reviewed so far."
+
+**Hedge cut out of a quotation** (Julia)
+- Before: 'The post calls the attacker "an AI-assisted malicious threat actor"'
+- After: 'taken "by what appears to be an AI-assisted malicious threat actor"'
+
+**Old TL;DR left under a dated update line** (Redis)
+- Before: an update paragraph above the 2026-12-16 paragraph, eleven sentences, the second still saying Redis "has not commented publicly".
+- After: the update is the TL;DR. The old paragraph is quoted under "What happened" with its date.
+
+**Fix date taken from the record's publication date** (Next.js)
+- Before: "The fix shipped on 2025-03-21 in 15.2.3, 14.2.25, 13.5.9 and 12.3.5."
+- After: "The fixed releases are 15.2.3, 14.2.25, 13.5.9 and 12.3.5, and the advisory is dated 2025-03-21."
+
 ## 2026-12-16 (sweep review)
 
 **Action of one account credited to two** (Redis title and alert)
