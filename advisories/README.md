@@ -4,7 +4,11 @@ One file per incident. Latest at the top.
 
 | Date disclosed | ID | Severity | Status |
 |---|---|---|---|
-| 2026-12-16 | [Redis CI: an attacker used two engineers' GitHub accounts to push secret-dumping workflows to nine repositories on 2026-12-14; no changed release found](2026-12-redis-ci-two-engineer-accounts-secret-dumping-workflows-nine-repositories-pin-packages-and-images.md) | high | active |
+| 2026-12-17 | [PHP 8.6.1, 8.5.14, 8.4.29, 8.3.38 and 8.2.37 fix 15 CVEs, five scored critical: mod_php memory corruption, shell and MySQL escaping bypasses](2026-12-php-december-17-security-release-15-cves-mod-php-memory-corruption-shell-and-mysql-escaping-fixed-8-5-14.md) | high | patched |
+| 2026-12-16 | [Redis confirms breach of development systems on 2026-12-14: credentials exposed, 8.4 MB of backups from 26 customer databases taken, package signing key replaced](2026-12-redis-ci-two-engineer-accounts-secret-dumping-workflows-nine-repositories-pin-packages-and-images.md) | high | active |
+| 2026-12-16 | [Julia ecosystem CI: an attacker took AWS keys, two PyPI tokens and a deploy key; old Julia binaries may fail signature checks after revocations](2026-12-julia-ecosystem-ci-secrets-taken-signing-key-revoked-enzyme-pypi-tokens.md) | medium | contained |
+| 2026-12-15 | [AWS bulletins, 2026-12-15 and 2026-12-16: Kiro Crew sandbox escape (CVE-2026-149931), Kiro CLI `tar` approval gap, nine Loom for AWS flaws, AWS CLI and Amplify CLI](2026-12-aws-bulletins-december-15-16-kiro-crew-sandbox-escape-kiro-cli-tar-approval-loom-aws-cli-amplify.md) | critical | patched |
+| 2026-12-15 | [Skill rotsquatting: Bloom finds 2,692 unclaimed package, repository and domain names that public agent skills tell agents to install](2026-12-skill-rotsquatting-bloom-agent-skills-install-unclaimed-package-names.md) | medium | unconfirmed |
 | 2026-12-15 | [`bex-co/bex` repository: unauthorized commits to `main` on 2026-12-15 changed CI scripts; update past the 2026-12-16 revert and rotate CI secrets](2026-12-bex-co-bex-repository-main-branch-ci-scripts-remove-and-rotate.md) | high | active |
 | 2026-12-15 | [GitLab 18.7.0 and later: bundled ExifTool can run Perl code from image metadata (CVE-2026-151084); fixed in 19.6.4, 19.5.11 and 19.4.13](2026-12-gitlab-critical-patch-exiftool-perl-code-in-image-metadata-cve-2026-151084-fixed-19-6-4.md) | critical | patched |
 | 2026-12-15 | [mcp-atlassian: 36 CVE records on 2026-12-15, one a 10.0 SSE authentication bypass (CVE-2026-152979); the newest fix is 0.24.9](2026-12-mcp-atlassian-36-cve-records-sse-authentication-bypass-ssrf-allowlist-bypass-fixed-0-24-9.md) | critical | patched |
@@ -636,6 +640,7 @@ One file per incident. Latest at the top.
 | 2025-07 | [Cursor CurXecute / MCPoison](2025-07-cursor-curxecute-mcpoison.md) | high | patched |
 | 2025-07 | [Supabase MCP lethal trifecta](2025-07-supabase-mcp-lethal-trifecta.md) | high | mitigated |
 | 2025-06-25 | [VSXPloit — Open VSX nightly build pipeline token theft; 8M+ developers at risk (patched June 2025)](2025-06-vsxploit-openvsx-build-token-theft.md) | high | patched |
+| 2025-03-21 | [Next.js middleware authorization bypass (CVE-2025-29927) added to CISA KEV on 2026-12-16; fixed since March 2025 in 15.2.3, 14.2.25, 13.5.9 and 12.3.5](2025-03-nextjs-middleware-authorization-bypass-cve-2025-29927-kev-2026-12-16.md) | critical | active |
 | ongoing | [Slopsquatting](ongoing-slopsquatting.md) | medium | ongoing |
 | ongoing | [Vibe platform data exposure](ongoing-vibe-platform-exposure.md) | high | ongoing |
 

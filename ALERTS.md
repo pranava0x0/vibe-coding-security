@@ -2,15 +2,35 @@
 
 > Single scannable feed. Latest on top. Each entry links to a full advisory.
 >
-> **Last refreshed:** 2026-12-16. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
+> **Last refreshed:** 2026-12-17. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
 
 ---
 
 ## 🔴 ACTIVE — react now
 
-### 2026-12-16 — **Redis CI: an attacker used two engineers' GitHub accounts to push secret-dumping workflows to nine repositories on 2026-12-14; no changed release found**
-[Aikido](https://www.aikido.dev/blog/redis-github-accounts-compromised) says an attacker used two Redis engineers' GitHub accounts on 2026-12-14 to push workflows that dump CI secrets to at least nine Redis repositories. No changed release was found. Pause automatic Redis upgrades and pin packages, images and the Terraform provider to versions from before 2026-12-14.
+### 2026-12-17 — **PHP 8.6.1, 8.5.14, 8.4.29, 8.3.38 and 8.2.37 fix 15 CVEs, five scored critical: mod_php memory corruption, shell and MySQL escaping bypasses**
+[PHP](https://www.php.net/archive/2026.php) released 8.6.1, 8.5.14, 8.4.29, 8.3.38 and 8.2.37 on 2026-12-17, fixing 15 CVEs. Five are scored critical and need mod_php, a legacy character set or the JIT. Upgrade to the fixed release on your line.
+→ [advisories/2026-12-php-december-17-security-release-15-cves-mod-php-memory-corruption-shell-and-mysql-escaping-fixed-8-5-14.md](advisories/2026-12-php-december-17-security-release-15-cves-mod-php-memory-corruption-shell-and-mysql-escaping-fixed-8-5-14.md)
+
+### 2026-12-16 — **Redis confirms breach of development systems on 2026-12-14: credentials exposed, 8.4 MB of backups from 26 customer databases taken, package signing key replaced**
+[Redis](https://redis.io/blog/security-incident-redis-development-systems-122026/) confirmed on 2026-12-16 that an attacker ran workflows in its repositories, exposed credentials and took backups of 26 customer databases. It found no tampered package or image. Replace the packages.redis.io signing key before your next install, and keep your pins.
 → [advisories/2026-12-redis-ci-two-engineer-accounts-secret-dumping-workflows-nine-repositories-pin-packages-and-images.md](advisories/2026-12-redis-ci-two-engineer-accounts-secret-dumping-workflows-nine-repositories-pin-packages-and-images.md)
+
+### 2026-12-16 — **Next.js middleware authorization bypass (CVE-2025-29927) added to CISA KEV on 2026-12-16; fixed since March 2025 in 15.2.3, 14.2.25, 13.5.9 and 12.3.5**
+CISA added [CVE-2025-29927](https://cveawg.mitre.org/api/cve/CVE-2025-29927) to KEV on 2026-12-16. A request can skip Next.js middleware and its authorization checks on `next` below 12.3.5, 13.5.9, 14.2.25 or 15.2.3. Upgrade, or block the `x-middleware-subrequest` header at the proxy.
+→ [advisories/2025-03-nextjs-middleware-authorization-bypass-cve-2025-29927-kev-2026-12-16.md](advisories/2025-03-nextjs-middleware-authorization-bypass-cve-2025-29927-kev-2026-12-16.md)
+
+### 2026-12-16 — **Julia ecosystem CI: an attacker took AWS keys, two PyPI tokens and a deploy key; old Julia binaries may fail signature checks after revocations**
+The [Julia security team](https://discourse.julialang.org/t/security-advisory-no-user-action-required-wide-scale-compromise-of-ci-secrets/143871) says an attacker took CI secrets of ecosystem projects, including two PyPI tokens it says were not used. All are revoked. Older Julia binaries may fail signature checks, so update to the latest supported point release.
+→ [advisories/2026-12-julia-ecosystem-ci-secrets-taken-signing-key-revoked-enzyme-pypi-tokens.md](advisories/2026-12-julia-ecosystem-ci-secrets-taken-signing-key-revoked-enzyme-pypi-tokens.md)
+
+### 2026-12-15 — **AWS bulletins, 2026-12-15 and 2026-12-16: Kiro Crew sandbox escape (CVE-2026-149931), Kiro CLI `tar` approval gap, nine Loom for AWS flaws, AWS CLI and Amplify CLI**
+[AWS](https://aws.amazon.com/security/security-bulletins/2026-223-aws/) says content an agent processes could run commands outside the sandbox in Kiro Crew before 0.8.0. Five more bulletins cover Kiro CLI, Loom for AWS, AWS CLI on Windows and Amplify CLI. Upgrade each, then rotate Kiro Crew credentials.
+→ [advisories/2026-12-aws-bulletins-december-15-16-kiro-crew-sandbox-escape-kiro-cli-tar-approval-loom-aws-cli-amplify.md](advisories/2026-12-aws-bulletins-december-15-16-kiro-crew-sandbox-escape-kiro-cli-tar-approval-loom-aws-cli-amplify.md)
+
+### 2026-12-15 — **Skill rotsquatting: Bloom finds 2,692 unclaimed package, repository and domain names that public agent skills tell agents to install**
+[Bloom Security](https://bloom.security/blog/skill-rotsquatting) found 2,692 unclaimed package, repository and domain names that public agent skills tell agents to install. Whoever registers a name controls what those agents fetch. Check every install line in the skills your agents load.
+→ [advisories/2026-12-skill-rotsquatting-bloom-agent-skills-install-unclaimed-package-names.md](advisories/2026-12-skill-rotsquatting-bloom-agent-skills-install-unclaimed-package-names.md)
 
 ### 2026-12-15 — **`bex-co/bex` repository: unauthorized commits to `main` on 2026-12-15 changed CI scripts; update past the 2026-12-16 revert and rotate CI secrets**
 [StepSecurity](https://www.stepsecurity.io/blog/bex-co-bex-compromise) says unauthorized commits to `bex-co/bex` `main` on 2026-12-15 changed scripts its CI workflows run. Update a clone or fork to commit `720b1be` or later. If a fork ran the workflows in that window, rotate its secrets and delete the run logs.
