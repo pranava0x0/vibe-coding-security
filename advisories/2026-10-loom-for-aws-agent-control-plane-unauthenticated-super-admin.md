@@ -2,7 +2,7 @@
 id: 2026-10-loom-for-aws-agent-control-plane-unauthenticated-super-admin
 title: "Loom for AWS (awslabs/loom, the AWS Labs enterprise agent platform on Strands + Bedrock AgentCore): with no identity provider configured, every request to the control-plane API — no Authorization header needed — was treated as super-admin (CVE-2026-103956, CVSS 10.0): register tool servers, read stored integration credentials, rewrite the IAM policies on managed agent roles; plus two SSRFs that hand an authenticated user another user's OAuth2 access token (CVE-2026-103957) or the container role's credentials (CVE-2026-103958). Fixed 1.6.1 (2026-08-04) and 1.7.0; AWS bulletin 2026-124, published 2026-10-02"
 date_disclosed: 2026-10-02
-last_updated: 2026-10-04
+last_updated: 2026-12-17
 severity: critical
 status: patched
 ecosystems: [aws, ai-agents, python, fastapi, mcp]
@@ -56,6 +56,10 @@ grep -rn "LOOM_ALLOW_UNAUTHENTICATED_LOCAL_DEV" /path/to/loom/.env* 2>/dev/null 
 - An agent control plane must **fail closed when the IdP is absent or unreachable**; "no IdP configured" is a deployment-time state that should refuse requests, not a mode that grants admin. Verify this for any platform you adopt before the first `cdk deploy`.
 - Any URL a user supplies for an integration — discovery document, tool-server endpoint, webhook — is an SSRF primitive; resolve, pin and block internal ranges, and never send client secrets to a discovery-derived endpoint without issuer pinning. See the [MCP SDK issuer-validation advisory](2026-09-mcp-python-sdk-oauth-issuer-validation-credential-redirect.md) for the client-side version of the same bug.
 - Give the control plane's own role **no IAM-write permission** it does not need at runtime; provisioning agent roles can be a separate, audited path. [prevention/credential-hygiene.md](../prevention/credential-hygiene.md), [prevention/mcp-hygiene.md](../prevention/mcp-hygiene.md).
+
+## Update 2026-12-17: nine more CVEs, upgrade target 1.10.3 or later
+
+[AWS bulletin 2026-218-AWS](https://aws.amazon.com/security/security-bulletins/2026-218-aws/), published 2026-12-15, lists CVE-2026-150476 to CVE-2026-150484 in Loom for AWS. It says "Version 1.10.3 or later resolves all nine issues" and recommends 1.10.6 or later for the Google ADK approval flaw. Several ids need steps after the upgrade. See the [December AWS bulletins file](2026-12-aws-bulletins-december-15-16-kiro-crew-sandbox-escape-kiro-cli-tar-approval-loom-aws-cli-amplify.md).
 
 ## Sources
 

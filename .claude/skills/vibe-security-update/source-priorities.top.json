@@ -5,17 +5,17 @@
   {
    "domain": "thehackernews.com",
    "weight": 20.0,
-   "hits": 148,
-   "last_hit": "2026-12-16"
-  },
-  {
-   "domain": "github.com",
-   "weight": 20.0,
-   "hits": 99,
-   "last_hit": "2026-12-16"
+   "hits": 149,
+   "last_hit": "2026-12-17"
   },
   {
    "domain": "github.com/advisories",
+   "weight": 20.0,
+   "hits": 100,
+   "last_hit": "2026-12-17"
+  },
+  {
+   "domain": "github.com",
    "weight": 20.0,
    "hits": 99,
    "last_hit": "2026-12-16"
@@ -29,8 +29,14 @@
   {
    "domain": "registry.npmjs.org",
    "weight": 20.0,
-   "hits": 70,
-   "last_hit": "2026-12-16"
+   "hits": 71,
+   "last_hit": "2026-12-17"
+  },
+  {
+   "domain": "cveawg.mitre.org",
+   "weight": 20.0,
+   "hits": 68,
+   "last_hit": "2026-12-17"
   },
   {
    "domain": "theregister.com",
@@ -39,16 +45,10 @@
    "last_hit": "2026-12-02"
   },
   {
-   "domain": "cveawg.mitre.org",
-   "weight": 20.0,
-   "hits": 67,
-   "last_hit": "2026-12-16"
-  },
-  {
    "domain": "hn.algolia.com",
    "weight": 20.0,
-   "hits": 58,
-   "last_hit": "2026-12-16"
+   "hits": 59,
+   "last_hit": "2026-12-17"
   },
   {
    "domain": "vulncheck.com",
@@ -59,8 +59,8 @@
   {
    "domain": "pypi.org",
    "weight": 20.0,
-   "hits": 52,
-   "last_hit": "2026-12-16"
+   "hits": 53,
+   "last_hit": "2026-12-17"
   },
   {
    "domain": "stepsecurity.io",
@@ -77,8 +77,8 @@
   {
    "domain": "cisa.gov",
    "weight": 20.0,
-   "hits": 34,
-   "last_hit": "2026-12-12"
+   "hits": 35,
+   "last_hit": "2026-12-17"
   },
   {
    "domain": "bleepingcomputer.com",
@@ -95,8 +95,8 @@
   {
    "domain": "aws.amazon.com",
    "weight": 20.0,
-   "hits": 30,
-   "last_hit": "2026-12-04"
+   "hits": 31,
+   "last_hit": "2026-12-17"
   },
   {
    "domain": "aikido.dev",
@@ -111,16 +111,16 @@
    "last_hit": "2026-11-19"
   },
   {
+   "domain": "api.osv.dev",
+   "weight": 20.0,
+   "hits": 21,
+   "last_hit": "2026-12-17"
+  },
+  {
    "domain": "api.npmjs.org",
    "weight": 20.0,
    "hits": 21,
    "last_hit": "2026-12-01"
-  },
-  {
-   "domain": "api.osv.dev",
-   "weight": 20.0,
-   "hits": 20,
-   "last_hit": "2026-12-16"
   },
   {
    "domain": "ibm.com",
