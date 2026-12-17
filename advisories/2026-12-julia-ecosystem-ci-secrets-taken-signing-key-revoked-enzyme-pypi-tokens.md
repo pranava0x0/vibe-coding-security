@@ -26,14 +26,15 @@ Secrets the post lists as obtained and now revoked:
 | 2 PyPI publishing tokens, for `enzyme-ad` and `enzyme-jax` | "Logs show that these tokens were not used" |
 | 1 SSH deploy key, for `SciML/SciMLBenchmarksOutput` | used to create branches with GitHub Actions scripts. One Codecov upload token was taken |
 | 1 Cloudflare R2 access key | "Our logs cannot establish whether access was attempted". The team compared R2 objects with the S3 upstream "and found no difference" |
+| 1 JuliaHub token, among secrets the post does not itemise | "Access was attempted with the leaked JuliaHub token, however the token had already expired." |
 | Package server HLL key | hashes IP addresses. "We are still assessing what to do about this key." |
 
 Two open points in the post:
 
 - One S3 key could read raw package server logs, which hold request IP addresses from the past 30 days. The team has "no evidence that these logs were accessed" and says its logging cannot settle it.
-- One S3 key could write to the `docs.sciml.ai` site. The team has "no evidence that this access was used".
+- One S3 key "provided access to the docs.sciml.ai website". The team has "no evidence that this access was used".
 
-The post calls the attacker "an AI-assisted malicious threat actor" whose apparent goal was "to perform AI inference using AWS bedrock".
+The post says the secrets were taken "by what appears to be an AI-assisted malicious threat actor" whose apparent goal was "to perform AI inference using AWS bedrock".
 
 A follow-up by the same author on 2026-12-17 says this "was not a problem with Julia base CI" and that the secrets belonged to CI for ecosystem packages that had copied the old design.
 

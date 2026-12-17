@@ -33,7 +33,7 @@ AWS published six bulletins on 2026-12-15 and 2026-12-16 that cover 14 CVEs in t
 
 **Amplify CLI.** The Gen1 to Gen2 migration generator "did not keep the per-user scoping of Gen1 private and protected storage paths". In a migrated application any signed-in user might act on other users' private and protected files.
 
-**Loom for AWS.** Nine flaws in authorization between resource groups. Five of them:
+**Loom for AWS.** Nine flaws, most in authorization between resource groups. Five of them:
 
 - CVE-2026-150478: a signed-in user could read other groups' agent conversations, logs and traces.
 - CVE-2026-150479: an administrator could make Loom send the LiteLLM proxy administrative key to a host they choose.
@@ -53,10 +53,10 @@ Registry dates: npm lists `@aws-amplify/cli` 14.6.0 on 2026-11-10, and PyPI list
 
 ## If you are affected
 
-1. **Kiro Crew:** upgrade to 0.8.0 or later. The bulletin then says to stop the gateway (`kirocrew stop`), delete `token_signing.key` from the data directory (default `~/.kiro/crew/`), start it again and sign in with `kirocrew token`. It says `kirocrew logout` alone is not enough. Rotate every credential the gateway account can reach: stored secrets, messaging tokens, model provider keys, cloud credentials, source control tokens, SSH keys and MCP server credentials. Check the host for unexpected processes, files and scheduled jobs.
+1. **Kiro Crew:** upgrade to 0.8.0 or later. The bulletin then says to stop the gateway (`kirocrew stop`), delete `token_signing.key` from the data directory (default `~/.kiro/crew/`), start it again and sign in with `kirocrew token`. It says `kirocrew logout` alone is not enough. Rotate every credential the gateway account can reach: stored secrets, messaging tokens, model provider keys, cloud credentials, source control tokens, SSH keys and MCP server credentials. Check the host for unexpected processes, files, scheduled jobs and outbound network connections from the gateway account.
 2. **Kiro CLI:** upgrade to 2.18.1 or later. Until then, remove broad `tar` patterns from `allowedCommands`.
 3. **AWS CLI on Windows:** upgrade to 2.39.2 or 1.46.3. The bulletin for CVE-2026-149930 lists no workaround. For CVE-2026-151629, run `aws update` only from a trusted directory.
-4. **Amplify:** upgrade to 14.6.0 or later. If you already migrated, the bulletin says to replace `allow.authenticated` with `allow.entity('identity')` on `private/{entity_id}/*`, to limit `allow.authenticated` to read on `protected/{entity_id}/*`, and to redeploy.
+4. **Amplify:** upgrade to 14.6.0 or later. If you already migrated, the bulletin says to edit `amplify/storage/resource.ts` and redeploy. On `private/{entity_id}/*`, replace `allow.authenticated` with `allow.entity('identity')`, keeping the same actions. On `protected/{entity_id}/*`, use `allow.entity('identity')` for the owner's actions and limit `allow.authenticated` to read.
 5. **Loom for AWS:** upgrade. The bulletin says 1.10.3 resolves all nine and recommends 1.10.6 or later for the Google ADK approval flaw. Then follow its per-CVE steps. Rotate the LiteLLM proxy administrative key and redeploy agents that use approval policies. Check each agent's execution role and resource group. Rotate secrets that appeared in conversations or traces while more than one group shared the deployment.
 
 For a host where an agent may have run commands you did not approve, see [if your local AI agent was exploited](../playbooks/if-your-local-ai-agent-was-exploited.md) and [rotating cloud credentials](../playbooks/rotating-cloud-credentials.md).

@@ -48,7 +48,7 @@ The 2,692 registerable names by type, per the post:
 
 One case concerns Anthropic's name. The post says "549 skills reference packages under `@anthropic/`", that none of those packages exist, and that the scope "belongs to an npm account with no apparent connection to Anthropic. Anthropic publishes under `@anthropic-ai`."
 
-Bloom also reports figures from its own product's monitoring: "the average AI agent installs about 70 packages a month", about 350 on developer endpoints, and "6% of the package install attempts we see are for packages that do not exist on the registry the agent is using". Some of those requests were for internal package names sent to a public registry.
+Bloom also reports figures from its own product's monitoring. It says "the average AI agent installs about 70 packages a month", and about 350 on developer endpoints. It adds that "6% of the package install attempts we see are for packages that do not exist on the registry the agent is using". Some of those requests were for internal package names sent to a public registry.
 
 What Bloom did with the names:
 
@@ -65,7 +65,7 @@ The post says "Over 870 Resources defensively claimed" and "8 Marketplaces conta
 ## Am I affected?
 
 - Your agents load skills from a marketplace, an aggregator or a public repository.
-- A skill you load contains `pip install`, `npm install`, `npx`, `uvx`, `docker run`, a `git clone` or a fetch of a raw file, and you have not checked that the name exists and who owns it.
+- A skill you load contains `pip install`, `npm install`, `npx`, `uvx`, `docker run`, a `git clone` or a fetch of a raw file. You have not checked that each name exists and who owns it.
 - A skill you wrote names an internal package, registry or domain and has been published outside your organisation.
 - A skill references a package under `@anthropic/`. Anthropic's npm scope is `@anthropic-ai`.
 

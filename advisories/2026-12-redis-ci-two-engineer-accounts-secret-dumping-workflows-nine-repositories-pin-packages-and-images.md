@@ -1,6 +1,6 @@
 ---
 id: 2026-12-redis-ci-two-engineer-accounts-secret-dumping-workflows-nine-repositories-pin-packages-and-images
-title: "Redis confirms breach of development systems on 2026-12-14: credentials exposed, 8.4 MB of backups from 26 customer databases taken, package signing key replaced"
+title: "Redis confirms an incident in its development systems from 2026-12-13: credentials exposed, 8.4 MB of backups from 26 customer databases taken, signing key replaced"
 date_disclosed: 2026-12-16
 last_updated: 2026-12-17
 severity: high
@@ -12,11 +12,13 @@ tags: [supply-chain, ci-cd, github-actions, signing-keys, account-compromise, ve
 
 ## TL;DR
 
-**Update 2026-12-17:** [Redis confirmed the incident](https://redis.io/blog/security-incident-redis-development-systems-122026/) on 2026-12-16. Workflows ran in internal repositories and exposed credentials, and the attacker took 8.4 MB of backups from 26 entry-level customer databases. Redis replaced its package signing key. If you install from packages.redis.io, remove the old key and configure the new one before your next install. The paragraph below is the 2026-12-16 text.
-
-[Aikido](https://www.aikido.dev/blog/redis-github-accounts-compromised) says an attacker used two Redis engineers' GitHub accounts on 2026-12-14 to push workflows that dump CI secrets to at least nine Redis repositories. [StepSecurity](https://www.stepsecurity.io/blog/redis-ci-account-compromise-timeline) says two of the workflows targeted an environment whose jobs sign packages.redis.io. Neither firm found a changed release, and neither could confirm that a secret was taken. [The Hacker News](https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html) wrote on 2026-12-16 that Redis "has not commented publicly". Pause automatic Redis upgrades and pin packages, images and the Terraform provider to versions from before 2026-12-14.
+**Update 2026-12-17:** [Redis confirmed the incident](https://redis.io/blog/security-incident-redis-development-systems-122026/) on 2026-12-16. Workflows ran in internal repositories and exposed credentials, and the attacker took 8.4 MB of backups from 26 entry-level customer databases. Redis replaced its package signing key. If you install from packages.redis.io, remove the old key and configure the new one before your next install.
 
 ## What happened
+
+This file's TL;DR on 2026-12-16, before Redis posted:
+
+> [Aikido](https://www.aikido.dev/blog/redis-github-accounts-compromised) says an attacker used two Redis engineers' GitHub accounts on 2026-12-14 to push workflows that dump CI secrets to at least nine Redis repositories. [StepSecurity](https://www.stepsecurity.io/blog/redis-ci-account-compromise-timeline) says two of the workflows targeted an environment whose jobs sign packages.redis.io. Neither firm found a changed release, and neither could confirm that a secret was taken. [The Hacker News](https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html) wrote on 2026-12-16 that Redis "has not commented publicly". Pause automatic Redis upgrades and pin packages, images and the Terraform provider to versions from before 2026-12-14.
 
 Three firms rebuilt the event from GitHub's public records.
 
@@ -91,7 +93,7 @@ What changes for readers:
 1. If you install or update Redis from packages.redis.io, Redis says to "remove the old key and configure the replacement before your next install or update". Its post links APT and RPM instructions.
 2. Keep the pins from this file until Redis finishes its release review. Hold Terraform provider 2.21.0 until Redis says it is verified.
 3. If you bought an entry-level Redis database through a third-party service, look for a notice from Redis. Rotate any secret your application stored in that database.
-4. Redis asks customers with questions about upgrades or backups to contact Redis Support with subscription and database IDs.
+4. For questions about upgrades or pinning, Redis asks customers to contact Redis Support with their current and target versions. For help checking backups, it asks for subscription and database IDs.
 
 `status` stays `active` because the release review is not finished.
 

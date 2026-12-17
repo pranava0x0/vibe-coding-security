@@ -12,12 +12,12 @@
 [PHP](https://www.php.net/archive/2026.php) released 8.6.1, 8.5.14, 8.4.29, 8.3.38 and 8.2.37 on 2026-12-17, fixing 15 CVEs. Five are scored critical and need mod_php, a legacy character set or the JIT. Upgrade to the fixed release on your line.
 → [advisories/2026-12-php-december-17-security-release-15-cves-mod-php-memory-corruption-shell-and-mysql-escaping-fixed-8-5-14.md](advisories/2026-12-php-december-17-security-release-15-cves-mod-php-memory-corruption-shell-and-mysql-escaping-fixed-8-5-14.md)
 
-### 2026-12-16 — **Redis confirms breach of development systems on 2026-12-14: credentials exposed, 8.4 MB of backups from 26 customer databases taken, package signing key replaced**
-[Redis](https://redis.io/blog/security-incident-redis-development-systems-122026/) confirmed on 2026-12-16 that an attacker ran workflows in its repositories, exposed credentials and took backups of 26 customer databases. It found no tampered package or image. Replace the packages.redis.io signing key before your next install, and keep your pins.
+### 2026-12-16 — **Redis confirms an incident in its development systems from 2026-12-13: credentials exposed, 8.4 MB of backups from 26 customer databases taken, signing key replaced**
+[Redis](https://redis.io/blog/security-incident-redis-development-systems-122026/) confirmed on 2026-12-16 that an attacker ran workflows in its repositories, exposed credentials and took backups of 26 customer databases. It reports no confirmed tampering of packages or images in the records reviewed so far. Replace the packages.redis.io signing key before your next install, and keep your pins.
 → [advisories/2026-12-redis-ci-two-engineer-accounts-secret-dumping-workflows-nine-repositories-pin-packages-and-images.md](advisories/2026-12-redis-ci-two-engineer-accounts-secret-dumping-workflows-nine-repositories-pin-packages-and-images.md)
 
 ### 2026-12-16 — **Next.js middleware authorization bypass (CVE-2025-29927) added to CISA KEV on 2026-12-16; fixed since March 2025 in 15.2.3, 14.2.25, 13.5.9 and 12.3.5**
-CISA added [CVE-2025-29927](https://cveawg.mitre.org/api/cve/CVE-2025-29927) to KEV on 2026-12-16. A request can skip Next.js middleware and its authorization checks on `next` below 12.3.5, 13.5.9, 14.2.25 or 15.2.3. Upgrade, or block the `x-middleware-subrequest` header at the proxy.
+CISA added [CVE-2025-29927](https://cveawg.mitre.org/api/cve/CVE-2025-29927) to KEV on 2026-12-16. A request can skip Next.js middleware and its authorization checks on `next` from 11.1.4 below 12.3.5, 13.5.9, 14.2.25 or 15.2.3. Upgrade, or block the `x-middleware-subrequest` header at the proxy.
 → [advisories/2025-03-nextjs-middleware-authorization-bypass-cve-2025-29927-kev-2026-12-16.md](advisories/2025-03-nextjs-middleware-authorization-bypass-cve-2025-29927-kev-2026-12-16.md)
 
 ### 2026-12-16 — **Julia ecosystem CI: an attacker took AWS keys, two PyPI tokens and a deploy key; old Julia binaries may fail signature checks after revocations**

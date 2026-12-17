@@ -39,7 +39,7 @@ All 15 CNA records, published 2026-12-17, give the same range: before 8.2.37, 8.
 
 The count by CNA severity is five critical, three high and seven medium.
 
-CVE-2026-151113 is the one the record describes as reachable without an account: "an unauthenticated remote attacker can trigger this with a chunked multipart request with malformed framing sent to any PHP script, which can crash the worker and may allow arbitrary code execution".
+Of the five critical records, only CVE-2026-151113 names an unauthenticated remote attacker. It says the attacker "can trigger this with a chunked multipart request with malformed framing sent to any PHP script, which can crash the worker and may allow arbitrary code execution".
 
 CVE-2026-128988 covers `escapeshellcmd()`, `escapeshellarg()` and the fifth argument of `mail()`. CVE-2026-151070 covers `mysqli_real_escape_string()`, `PDO::quote()` and PDO_MySQL emulated prepared statements, which the record calls the default.
 

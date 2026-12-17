@@ -23,3 +23,4 @@ file-status-meta-2026-12-12	\b[Tt]his file's (status|upgrade target|title) (move
 unsourced-common-case-2026-12-13-letta	\bis the (common|usual|typical) case\b	Cut it, or cite the page that counts the cases. State the condition instead.
 expectation-as-schedule-2026-12-15-hashicorp	\bsets? the (service )?(return|restoration) for\b	Quote the vendor's own verb: "expected the service back by".
 corpus-count-from-memory-2026-12-16-npm	\b(several|many|most|a number of) [a-z ,-]{0,40}(compromises|incidents|advisories|files) in this corpus\b	Cut it, or count the files in code and link them.
+stale-tldr-below-update-2026-12-17-redis	\b[Tt]he paragraph below is the \d{4}-\d\d-\d\d text\b	Make the update the TL;DR and move the old paragraph under What happened with its date.
