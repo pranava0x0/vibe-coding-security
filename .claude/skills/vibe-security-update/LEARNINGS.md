@@ -307,3 +307,13 @@ Five things from **2026-12-16**:
 
 HashiCorp's Discourse JSON reported post version 2 where earlier reads reported 8: print the number as read and compare `updated_at` instead. A `WebFetch` of a vendor advisory returned no Impact or Patches text: say so in Sources and take hosted-service claims only from a page that states them. `WebSearch` was not run. X, Bluesky and Reddit stay "not covered".
 
+## 105. A vendor post can replace "no vendor statement" within a day; a bulletin can be four months younger than its fix; and a KEV row can name a flaw with no home file
+
+Four things from **2026-12-17**:
+
+1. **Redis posted its own incident account hours after the file said the vendor was silent. It added customer data (backups of 26 databases), a replaced signing key and a different entry point ("compromised GitHub tokens", where the firms said two engineers' accounts).** **Rule:** for every file tagged `no-vendor-statement`, open the vendor's blog index first on the next run. Print the vendor's wording beside the firms' and say they differ. Change title, tags, TL;DR lead, ALERTS entry, README row and `llms.txt` bullet together.
+2. **AWS bulletin 2026-221-AWS (2026-12-16) and its CVE record describe a Kiro CLI fix that the vendor changelog dates 2026-08-14.** One `agent` listing row led to the bulletin index, which held five more bulletins from two days. **Rule:** open the changelog a bulletin or record references and print the patch date beside the bulletin date. When a listing row cites one AWS bulletin, read the index for the neighbours and file them together.
+3. **KEV added Next.js CVE-2025-29927 on 2026-12-16. The id appeared in two files and had no home file.** **Rule:** for a KEV row on the core web stack, grep the id, and when no file has it in its title or frontmatter, write one dated by the vendor advisory, with the KEV date in the title and the ALERTS heading. Take ranges from the record's `affected` list: this record's description says "1.11.4" where the list says 11.1.4.
+4. **The PHP changelog lists 15 ids for the 2026-12-17 release, and one is CVE-2024-8928, published the same day.** **Rule:** an id's year is the reservation year. Take the disclosure date from `datePublished`.
+
+The Hacker News wrote "Fortune 500" in its headline on Bloom's skill study, and the post names no company: attribute it to the outlet. SecurityWeek returned 403 to `curl` and to `WebFetch` on two articles. X, Bluesky and Reddit stay "not covered".

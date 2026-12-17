@@ -4,7 +4,7 @@
 
 This repository tracks supply-chain attacks, malicious MCP servers, prompt-injection exploits, CVEs in AI coding frameworks, and data-exposure incidents specific to the "vibe coding" ecosystem. It is maintained by a community of security researchers and updated by automated sweeps using the vibe-security-update skill.
 
-**Last refreshed:** 2026-12-16
+**Last refreshed:** 2026-12-17
 
 ## Quick start
 
@@ -55,11 +55,13 @@ tags: [supply-chain, credential-theft, prompt-injection, ...]
 
 Followed by sections: TL;DR, What happened, Am I affected?, If you are affected, Prevention, Sources.
 
-## Active threat families (as of 2026-12-16)
+## Active threat families (as of 2026-12-17)
 
 The highest-risk ongoing threat families for vibe coders:
 
-- **A vendor's engineer accounts push secret-dumping workflows to its repositories (Redis, 2026-12-14, three firms, no vendor statement)** — No changed release was found. Pause automatic Redis upgrades and pin packages, images and the Terraform provider to versions from before 2026-12-14. See `advisories/2026-12-redis-ci-two-engineer-accounts-secret-dumping-workflows-nine-repositories-pin-packages-and-images.md`.
+- **Agent skills that point at names nobody owns (skill rotsquatting, Bloom Security, 2026-12-15, one firm)** — 2,692 package, repository and domain names in public skills are open to registration. Check who owns every name a skill tells an agent to install. See `advisories/2026-12-skill-rotsquatting-bloom-agent-skills-install-unclaimed-package-names.md`.
+- **An old framework flaw enters KEV (Next.js middleware bypass CVE-2025-29927, KEV 2026-12-16)** — Applications still on `next` from 11.1.4 below 12.3.5, 13.5.9, 14.2.25 or 15.2.3 that check authorization only in middleware are being attacked. Upgrade or block the `x-middleware-subrequest` header. See `advisories/2025-03-nextjs-middleware-authorization-bypass-cve-2025-29927-kev-2026-12-16.md`.
+- **A vendor confirms a development-system breach after researchers reported it (Redis, 2026-12-14, vendor post 2026-12-16)** — Credentials were exposed and backups of 26 customer databases were taken. Redis reports no confirmed tampering in the records reviewed so far and replaced its package signing key. Configure the new packages.redis.io key and keep pins until the release review ends. See `advisories/2026-12-redis-ci-two-engineer-accounts-secret-dumping-workflows-nine-repositories-pin-packages-and-images.md`.
 - **A presigned upload URL that also reads (PickBucket, Supabase Storage, MinIO and other S3-compatible servers, 2026-12-14)** — Run `supabase/storage-api` v1.89.10 or later when self-hosting, and scope the key that signs upload URLs to the upload prefix. Open-source MinIO has no fix. See `advisories/2026-12-pickbucket-presigned-upload-url-copy-header-supabase-storage-minio-s3-servers.md`.
 - **A second CVE wave on a popular MCP server moves the upgrade target (`mcp-atlassian`, 36 records on 2026-12-15)** — 0.22.0, the fix for the September wave, is inside the new ranges. Upgrade to 0.24.9 or later. See `advisories/2026-12-mcp-atlassian-36-cve-records-sse-authentication-bypass-ssrf-allowlist-bypass-fixed-0-24-9.md`.
 - **A registry deadline for publish tokens (npm targets 2027-02-28 for bypass-2FA granular tokens)** — Move CI publishing to trusted publishing or staged publishing. See `advisories/2026-12-npm-bypass-2fa-granular-tokens-direct-publishing-ends-2027-02-28.md`.
