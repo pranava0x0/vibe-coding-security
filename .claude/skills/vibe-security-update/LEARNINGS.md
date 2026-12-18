@@ -317,3 +317,14 @@ Four things from **2026-12-17**:
 4. **The PHP changelog lists 15 ids for the 2026-12-17 release, and one is CVE-2024-8928, published the same day.** **Rule:** an id's year is the reservation year. Take the disclosure date from `datePublished`.
 
 The Hacker News wrote "Fortune 500" in its headline on Bloom's skill study, and the post names no company: attribute it to the outlet. SecurityWeek returned 403 to `curl` and to `WebFetch` on two articles. X, Bluesky and Reddit stay "not covered".
+
+## 106. A vendor tab's first page can hold ten rows of a 27-row batch; a fix version can be inside the next batch's range two days later; a runtime can announce a critical after the release; and an identity server's CVE can name only the downstream builds
+
+Four things from **2026-12-18**:
+
+1. **LiteLLM's tab showed ten rows on page 1, five dated 2026-12-18 and five dated 2026-12-16. Pages 2 and 3 held 17 more rows dated 2026-12-16.** The Hacker News counted the five of the day. **Rule:** when the last row of page 1 is inside the window, read on until a page holds an older row. Save id, severity and date per row and count in code before the title is written.
+2. **LiteLLM 1.114.0 was the patched version in the 2026-12-16 pages read, and the 2026-12-18 advisories list 1.114.0 as affected.** Four pages say the fix sat in private-registry images for a two-week embargo. **Rule:** when a vendor publishes two batches in one week, compare the first batch's patched versions with the second batch's ranges and say which earlier target is no longer enough. Print the PyPI upload time of every version named.
+3. **Node.js shipped 26.15.1 as a regular release and announced the critical `JSON.parse` flaw afterwards. The release index's `security` field is `false` for it, and the CVE record omits the 27 alpha line the post lists.** **Rule:** read `nodejs.org/en/blog/vulnerability/` every run, not only the release index. Table each line with the source that states it.
+4. **Keycloak CVE-2026-127227 is a Red Hat record whose `affected` list names Red Hat builds only. The upstream fix is a line in the 26.8.3 release post, and CERT-EU says the full upstream range is not established.** **Rule:** for a Red Hat CNA record on an upstream project, open the project's release post, the Red Hat security data JSON and the Maven or registry version list. Write "no source names an upstream fix on line X" for the older lines.
+
+PgBouncer's changelog (`pgbouncer.org/changelog.html`) is the only advisory for its ten CVE records, and a 293-point Algolia item was the lead. HashiCorp's bulletin gained a closing entry two days after the file was last touched: re-read the bulletin JSON each run while a file is `contained` and the vendor's review is open. SecurityWeek returned 403 to `curl` on two articles. X, Bluesky and Reddit stay "not covered".

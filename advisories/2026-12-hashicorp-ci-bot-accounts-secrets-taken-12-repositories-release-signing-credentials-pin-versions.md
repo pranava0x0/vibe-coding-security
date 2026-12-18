@@ -1,8 +1,8 @@
 ---
 id: 2026-12-hashicorp-ci-bot-accounts-secrets-taken-12-repositories-release-signing-credentials-pin-versions
-title: "HashiCorp restored HCP Terraform on 2026-12-15 with auto-apply off (HCSEC-2026-64); it says signing keys show no evidence of compromise"
+title: "HashiCorp ends its HCP Terraform data review on 2026-12-17 (HCSEC-2026-64): no evidence of customer data access through a platform compromise; service restored 2026-12-15"
 date_disclosed: 2026-12-07
-last_updated: 2026-12-16
+last_updated: 2026-12-18
 severity: high
 status: contained
 ecosystems: [terraform, vault, packer, consul, github-actions]
@@ -12,9 +12,13 @@ tags: [supply-chain, ci-cd, github-actions, signing-keys, vendor-breach, vendor-
 
 ## TL;DR
 
-[HashiCorp bulletin HCSEC-2026-64](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844) says in its 2026-12-15 entry: "We have fully restored service of HCP Terraform and customers can resume operations." HashiCorp turned off auto-apply on all runs and workspaces, and each customer re-enables it. The entry says the signing-key investigation "is complete and did not identify evidence that the keys were compromised or exfiltrated", and that published releases "have been verified as authentic". The 2026-12-11 entry said a small subset of customers were impacted and notified, and no entry says what data was accessed. HCP Terraform customers should review their audit trails before re-enabling auto-apply.
+[HashiCorp bulletin HCSEC-2026-64](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844) says in its 2026-12-17 entry: "Our investigation into HCP Terraform customer data access is now complete." It found "no evidence that customer data within the HCP Terraform platform was accessed through a compromise of the platform or its cryptographic systems". It says customer API tokens in a small subset of organizations "were used within the scope of their existing permissions", and that it notified those customers. Service was restored on 2026-12-15 with auto-apply off. If HashiCorp notified you, revoke the tokens and review your audit trail, which now reaches back to 2026-11-26.
 
 ## What happened
+
+The summary of this incident on 2026-12-16 read:
+
+> [HashiCorp bulletin HCSEC-2026-64](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844) says in its 2026-12-15 entry: "We have fully restored service of HCP Terraform and customers can resume operations." HashiCorp turned off auto-apply on all runs and workspaces, and each customer re-enables it. The entry says the signing-key investigation "is complete and did not identify evidence that the keys were compromised or exfiltrated", and that published releases "have been verified as authentic". The 2026-12-11 entry said a small subset of customers were impacted and notified, and no entry says what data was accessed. HCP Terraform customers should review their audit trails before re-enabling auto-apply.
 
 Both firms date the activity to 2026-12-05. SafeDep puts it between 13:59 and 19:54 UTC and says none of the pushed code was merged.
 
@@ -152,6 +156,27 @@ For HCP Terraform customers:
 
 HashiCorp says its investigation is ongoing, and the status stays `active`.
 
+## Update 2026-12-18: customer data review complete
+
+The bulletin's entry dated "December 17, 2026 (20:22 UTC)", read as JSON on 2026-12-18 (post edited 2026-12-17 20:40 UTC), closes the review of HCP Terraform customer data.
+
+| Question | The 2026-12-17 entry |
+|---|---|
+| Was customer data accessed? | "We have found no evidence that customer data within the HCP Terraform platform was accessed through a compromise of the platform or its cryptographic systems." |
+| How many attack paths? | "two attack paths occurring during overlapping time periods": the CI activity detected on 2026-12-05, and "potential malicious use of customer API tokens within a small subset of HCP Terraform customer organizations" |
+| What happened with those tokens? | HashiCorp concluded they "were used within the scope of their existing permissions on the HCP Terraform platform". It notified those customers "so they could perform their own investigations". |
+| Could the platform have leaked tokens? | The entry says HCP Terraform "does not store customer API tokens" and keeps one-way HMAC-SHA512 hashes. |
+| Why was the service suspended? | HashiCorp "initially could not rule out a connection" between the CI activity and the token use. |
+| Audit logs | Retention for Standard and Premium Tier customers now includes "records dating back to November 26, 2026". |
+
+The entry does not say how the customer API tokens were obtained, and it does not say the two paths are linked.
+
+Steps for HCP Terraform customers:
+
+1. If HashiCorp notified you, revoke the API tokens it named and review what they did. The entry says the use stayed inside each token's own permissions, so the review is of your own workspaces, runs, state and variables.
+2. As this file's suggestion, rotate HCP Terraform user, team and organization tokens that are stored in CI systems or on developer machines, whether or not you were notified.
+3. The 2026-12-15 steps for re-enabling auto-apply still apply.
+
 ## Update 2026-12-16: service restored, auto-apply off, signing-key review complete
 
 The bulletin's entry dated "December 15, 2026 (05:33 UTC)", read as JSON on 2026-12-16 (post edited 2026-12-15 06:00 UTC), says the service is restored. The [status incident for the restoration](https://status.hashicorp.com/incidents/01M9W3KK98B4ENHPNQQ8FFCM7A) showed the state "monitoring" when read on 2026-12-16, and the original incident showed "resolved".
@@ -179,6 +204,7 @@ The entry does not say what data of the impacted customers was accessed, and it 
 
 ## Sources
 
+- [HashiCorp HCSEC-2026-64](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844), re-read as JSON on 2026-12-18: post edited 2026-12-17 20:40 UTC, entry dated "December 17, 2026 (20:22 UTC)".
 - [HashiCorp HCSEC-2026-64](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844), re-read as JSON on 2026-12-16: the JSON reports post version 2, edited 2026-12-15 06:00 UTC, title "Updated: December 15, 2026".
 - [HashiCorp status API](https://status.hashicorp.com/api/v2/incidents.json), read 2026-12-16, for both HCP Terraform incidents.
 - [HashiCorp HCSEC-2026-64](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844), re-read as JSON on 2026-12-15: post edited 2026-12-14 20:09 UTC, entry "December 14, 2026 (19:31 UTC)".
