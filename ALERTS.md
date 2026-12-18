@@ -2,11 +2,23 @@
 
 > Single scannable feed. Latest on top. Each entry links to a full advisory.
 >
-> **Last refreshed:** 2026-12-17. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
+> **Last refreshed:** 2026-12-18. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
 
 ---
 
 ## 🔴 ACTIVE — react now
+
+### 2026-12-18 — **LiteLLM proxy: 27 advisories on 2026-12-16 and 2026-12-18, two critical; any virtual key could read the master key; fixed in 1.114.1**
+[BerriAI](https://github.com/BerriAI/litellm/security/advisories) published five LiteLLM proxy advisories on 2026-12-18, two Critical, after 22 on 2026-12-16. With any virtual key, a caller could read provider keys and the master key. Upgrade to 1.108.33, 1.112.9, 1.113.7 or 1.114.1, because 1.114.0 is still affected.
+→ [advisories/2026-12-litellm-proxy-27-advisories-december-16-18-virtual-key-reads-master-key-fixed-1-114-1.md](advisories/2026-12-litellm-proxy-27-advisories-december-16-18-virtual-key-reads-master-key-fixed-1-114-1.md)
+
+### 2026-12-17 — **Node.js 26 before 26.15.1: malformed JSON sent to JSON.parse corrupts memory and can run code (CVE-2026-143945)**
+[Node.js 26.15.1](https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability) fixes a memory corruption in `JSON.parse()` that affects every earlier 26.x release and not Node.js 24 or 22. A remote attacker who can send JSON can crash the process and, as demonstrated to the project, run code. Upgrade to 26.15.1 and restart every process.
+→ [advisories/2026-12-nodejs-26-json-parse-memory-corruption-cve-2026-143945-fixed-26-15-1.md](advisories/2026-12-nodejs-26-json-parse-memory-corruption-cve-2026-143945-fixed-26-15-1.md)
+
+### 2026-12-17 — **AWS bulletins of 2026-12-17: SageMaker Python SDK unverified default bucket ownership (CVE-2026-149929), Strands Shell URL scope bypasses, CDK Lambda bundling command injection**
+AWS published three bulletins on 2026-12-17. The [SageMaker Python SDK](https://aws.amazon.com/security/security-bulletins/2026-228-aws/) used a predictable default S3 bucket without checking its owner, and Strands Shell and two CDK Lambda modules have their own fixes. Upgrade `sagemaker` to 3.22.1 and Strands Shell to 0.7.2, and confirm you own your default SageMaker buckets.
+→ [advisories/2026-12-aws-bulletins-december-17-sagemaker-sdk-default-bucket-strands-shell-url-scope-cdk-lambda-bundling.md](advisories/2026-12-aws-bulletins-december-17-sagemaker-sdk-default-bucket-strands-shell-url-scope-cdk-lambda-bundling.md)
 
 ### 2026-12-17 — **PHP 8.6.1, 8.5.14, 8.4.29, 8.3.38 and 8.2.37 fix 15 CVEs, five scored critical: mod_php memory corruption, shell and MySQL escaping bypasses**
 [PHP](https://www.php.net/archive/2026.php) released 8.6.1, 8.5.14, 8.4.29, 8.3.38 and 8.2.37 on 2026-12-17, fixing 15 CVEs. Five are scored critical and need mod_php, a legacy character set or the JIT. Upgrade to the fixed release on your line.
@@ -23,6 +35,14 @@ CISA added [CVE-2025-29927](https://cveawg.mitre.org/api/cve/CVE-2025-29927) to 
 ### 2026-12-16 — **Julia ecosystem CI: an attacker took AWS keys, two PyPI tokens and a deploy key; old Julia binaries may fail signature checks after revocations**
 The [Julia security team](https://discourse.julialang.org/t/security-advisory-no-user-action-required-wide-scale-compromise-of-ci-secrets/143871) says an attacker took CI secrets of ecosystem projects, including two PyPI tokens it says were not used. All are revoked. Older Julia binaries may fail signature checks, so update to the latest supported point release.
 → [advisories/2026-12-julia-ecosystem-ci-secrets-taken-signing-key-revoked-enzyme-pypi-tokens.md](advisories/2026-12-julia-ecosystem-ci-secrets-taken-signing-key-revoked-enzyme-pypi-tokens.md)
+
+### 2026-12-15 — **PgBouncer 1.26.2 fixes ten CVEs: login with the password `md5`, empty-password SCRAM login, and SQL run as another user in transaction pooling**
+[PgBouncer 1.26.2](https://www.pgbouncer.org/changelog.html#pgbouncer-126x) fixes ten CVEs, including SQL run as another user in transaction pooling. With `auth_query`, an attacker who knew a role with an expired or missing password could log in with the password `md5`. Upgrade to 1.26.2.
+→ [advisories/2026-12-pgbouncer-1-26-2-ten-cves-md5-password-login-auth-query-cross-user-sql-transaction-pooling.md](advisories/2026-12-pgbouncer-1-26-2-ten-cves-md5-password-login-auth-query-cross-user-sql-transaction-pooling.md)
+
+### 2026-12-15 — **Keycloak 26.8.3 fixes account takeover through identity brokering (CVE-2026-127227, 9.6) and 22 more Keycloak CVEs**
+[Keycloak 26.8.3](https://www.keycloak.org/2026/12/keycloak-2683-released) fixes CVE-2026-127227, scored 9.6 by Red Hat. In realms with an external identity provider, an attacker with a brokered account can log in as any local user, including administrators. Upgrade to 26.8.3 or the fixed Red Hat build.
+→ [advisories/2026-12-keycloak-26-8-3-identity-brokering-account-takeover-cve-2026-127227-webauthn-cve-2026-114461.md](advisories/2026-12-keycloak-26-8-3-identity-brokering-account-takeover-cve-2026-127227-webauthn-cve-2026-114461.md)
 
 ### 2026-12-15 — **AWS bulletins, 2026-12-15 and 2026-12-16: Kiro Crew sandbox escape (CVE-2026-149931), Kiro CLI `tar` approval gap, nine Loom for AWS flaws, AWS CLI and Amplify CLI**
 [AWS](https://aws.amazon.com/security/security-bulletins/2026-223-aws/) says content an agent processes could run commands outside the sandbox in Kiro Crew before 0.8.0. Five more bulletins cover Kiro CLI, Loom for AWS, AWS CLI on Windows and Amplify CLI. Upgrade each, then rotate Kiro Crew credentials.
@@ -160,8 +180,8 @@ A Letta notice dated 2026-12-09, quoted by [breachidents](https://breachidents.c
 [ZDI-26-1199](https://www.zerodayinitiative.com/advisories/ZDI-26-1199/) covers code execution as root in RAGFlow by an authenticated user, with no fixed version named. Repowise 0.63.0 has no fix for a provider-key disclosure. Upgrade Nextcloud MCP Server, LLM Council, LiteLLM, PDM and unzipper.
 → [advisories/2026-12-agent-and-stack-records-december-7-8-ragflow-zdi-dify-sandbox-nextcloud-mcp-litellm-repowise-pdm-unzipper.md](advisories/2026-12-agent-and-stack-records-december-7-8-ragflow-zdi-dify-sandbox-nextcloud-mcp-litellm-repowise-pdm-unzipper.md)
 
-### 2026-12-07 — **HashiCorp restored HCP Terraform on 2026-12-15 with auto-apply off (HCSEC-2026-64); it says signing keys show no evidence of compromise**
-[HashiCorp](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844) restored HCP Terraform on 2026-12-15 with auto-apply turned off, and says its signing keys show no evidence of compromise. It has not said what data of impacted customers was accessed. Review the extended audit trail before 2026-12-28, then re-enable auto-apply.
+### 2026-12-07 — **HashiCorp ends its HCP Terraform data review on 2026-12-17 (HCSEC-2026-64): no evidence of customer data access through a platform compromise; service restored 2026-12-15**
+[HashiCorp](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844) said on 2026-12-17 that it found no evidence of customer data access through a compromise of HCP Terraform. API tokens of a small subset of customers were used within their own permissions. If notified, revoke those tokens and review the audit trail.
 → [advisories/2026-12-hashicorp-ci-bot-accounts-secrets-taken-12-repositories-release-signing-credentials-pin-versions.md](advisories/2026-12-hashicorp-ci-bot-accounts-secrets-taken-12-repositories-release-signing-credentials-pin-versions.md)
 
 ### 2026-12-06 — **Fake MIT free AI API repository and Blender MCP add-on lures on GitHub: remove the provider entry and rotate credentials**
@@ -340,8 +360,8 @@ Four Airflow providers rendered Jinja twice in TaskFlow decorators, so run conf 
 Airbyte platform images tagged 2.5.0 and nine connector images on Docker Hub were tampered with for hours on 2026-11-25, per [Airbyte's advisory](https://airbyte.com/blog/advisory-for-open-source). Upgrade to 2.6.0 and the listed connector versions. Rotate credentials for every connection that ran on one.
 → [advisories/2026-11-airbyte-docker-hub-tampered-images-replace-and-rotate.md](advisories/2026-11-airbyte-docker-hub-tampered-images-replace-and-rotate.md)
 
-### 2026-11-25 — **1Password: attacker used an employee GitHub account to push code to backend services and copy account records; vaults not affected**
-[1Password says](https://1password.com/blog/update-on-nov-2026-security-incident) an attacker used an employee's GitHub account to push code to backend services and copy names, sign-in emails and invitation tokens for a subset of customers. It says vaults were not accessed. Expect 1Password-themed phishing.
+### 2026-11-25 — **1Password: a GitHub token stolen through a fake job interview let an attacker deploy backend code and copy account records; vaults not affected**
+[1Password](https://1password.com/blog/security-incident-root-cause-remediation-nov-2026) said on 2026-12-17 that a fake job interview led to a stolen GitHub token, malicious backend code and copied account records for a subset of U.S. users. It found no evidence of vault access. Expect 1Password-themed phishing.
 → [advisories/2026-11-1password-backend-breach-github-account-malicious-code-account-records-ci-secrets.md](advisories/2026-11-1password-backend-breach-github-account-malicious-code-account-records-ci-secrets.md)
 
 ### 2026-11-25 — **Kiro Web: tool-call markup in content an agent read could run as a command with five models (CVE-2026-136267); fixed service-side 2026-10-30**
