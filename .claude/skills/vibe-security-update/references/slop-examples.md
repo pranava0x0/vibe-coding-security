@@ -4,6 +4,34 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-18 (sweep review)
+
+**Counts made by eye in a TL;DR** (PgBouncer)
+- Before: "Four let a client log in or run SQL as a user it should not be." / "scores six of the ten 8.4 or higher"
+- After: "Five let a client" / "scores seven of the ten 8.4 or higher"
+- Why: the table has five such rows and seven scores at 8.4 or above. Filter the saved rows in code.
+
+**Workarounds in the CVE records left out** (PgBouncer, step 2)
+- Before: only this file's suggestions.
+- After: the four `workarounds` entries from the records, quoted, then the suggestions.
+- Why: the print script showed title, range and score only. Print the `workarounds` field of every record.
+
+**"One stopgap each" where one page has none** (LiteLLM)
+- Before: "the advisories give one stopgap each"
+- After: "four of the five advisories give a stopgap"
+
+**Upgrade line that three of four versions contradict** (LiteLLM alert)
+- Before: "Upgrade past 1.114.0 to 1.108.33, 1.112.9, 1.113.7 or 1.114.1."
+- After: "Upgrade to 1.108.33, 1.112.9, 1.113.7 or 1.114.1, because 1.114.0 is still affected."
+
+**Hedge dropped and list narrowed** (1Password TL;DR and Update)
+- Before: "the attacker reached a corporate Linux device" / a data list with six of the post's ten items
+- After: "1Password's investigation indicates the attacker then reached" / the full list
+
+**Title noun stronger than the bulletin's** (AWS)
+- Before: "default bucket takeover"
+- After: "unverified default bucket ownership"
+
 ## 2026-12-18 (sweep self-review)
 
 **Product names no fetched page showed** (Node.js, Am I affected?)

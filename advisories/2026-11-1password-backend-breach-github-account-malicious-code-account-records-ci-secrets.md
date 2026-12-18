@@ -12,7 +12,7 @@ tags: [incident, vendor-incident, saas-breach, github-account-compromise, ci-cd,
 
 ## TL;DR
 
-[1Password's root-cause post](https://1password.com/blog/security-incident-root-cause-remediation-nov-2026) of 2026-12-17 says the November incident began on 2026-11-14 with a fake job interview. A developer ran a "live coding challenge" on a personal computer, and the attacker reached a corporate Linux device and stole a GitHub token. On 2026-11-19 the attacker pushed code that the release process deployed to one production backend service, and downloaded account records for a subset of users in the U.S. environment. 1Password "found no evidence that vault data was accessed or downloaded". It asks for no account changes. Expect phishing that mentions 1Password.
+[1Password's root-cause post](https://1password.com/blog/security-incident-root-cause-remediation-nov-2026) of 2026-12-17 says the November incident began on 2026-11-14 with a fake job interview. A developer ran a "live coding challenge" on a personal computer, and 1Password's investigation indicates the attacker then reached a corporate Linux device and stole a GitHub token. On 2026-11-19 the attacker pushed code that the release process deployed to one production backend service, and downloaded account records for a subset of users in the U.S. environment. 1Password "found no evidence that vault data was accessed or downloaded", and its earlier post asks for no account changes. Expect phishing that mentions 1Password.
 
 ## What happened
 
@@ -69,7 +69,7 @@ The post gives no count of affected customers. It does not say how long the mali
 | Date | Event, per the root-cause post |
 |---|---|
 | 2026-11-14 | "Someone claiming to be a recruiter contacted a developer." The developer ran a coding challenge that held the attacker's code on a personal computer. |
-| 2026-11-14 to 2026-11-17 | The attacker used an SSH connection from that computer to the developer's 1Password Linux device and stole a GitHub CLI OAuth token. |
+| 2026-11-14 to 2026-11-17 | "Investigation indicates" the attacker used an SSH connection from that computer to the developer's 1Password Linux device and stole a GitHub CLI OAuth token. |
 | 2026-11-17 | The attacker downloaded 1Password's repositories with the token. |
 | 2026-11-19 | The attacker pushed code and tagged it as a release, "which triggered the release automation". The service downloaded "a subset of rows from two database tables". Responders rolled it back 24 minutes after it went live. |
 | 2026-11-26 | "The last evidence of an unauthorized access attempt". |
@@ -80,7 +80,7 @@ The post names three gaps:
 - The attacker "was able to tag code for deployment without that code first going through the pull-request review and approval process".
 - "Workflows running on the threat actor's branch of code were able to access repository-level secrets, despite that branch being unreviewed."
 
-The technical analysis says the two tables are the main `users` table and a `file_references` table, both from the U.S. environment (1Password.com). The root-cause post lists the data as account and user identifiers, SRP verifiers and parameters, public keys, the non-secret start of a Secret Key, and metadata on which file belongs to which item. It says the verifier "does not give anyone a way to sign in or read a vault". The Canadian and European environments were not affected.
+The technical analysis says the two tables are the main `users` table and a `file_references` table, both from the U.S. environment (1Password.com). The root-cause post lists names, email addresses and language setting, user status, type, permissions and preferences, and tokens used in some invitation and recovery emails. It also lists account and user identifiers, SRP verifiers and parameters, public keys, the non-secret start of a Secret Key, and metadata on which file belongs to which item. Private repositories are on the list too. It says the verifier "does not give anyone a way to sign in or read a vault". The Canadian and European environments were not affected.
 
 The technical analysis says sign-in attempts and web fetches by the attacker carried user agents "associated with OpenCode, an AI coding agent", and that the speed and commit messages "support the plausibility of AI assistance".
 
