@@ -4,6 +4,30 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-18 (sweep self-review)
+
+**Product names no fetched page showed** (Node.js, Am I affected?)
+- Before: "A Next.js, Express, Fastify or other server on Node.js 26 that accepts JSON request bodies parses attacker-supplied JSON. That sentence is this file's reading of the post"
+- After: 'A server on Node.js 26 that accepts JSON request bodies is in scope. The post says an application "that relies on a framework's JSON body parser, is still affected".'
+- Pattern added: `framework-list-or-other-2026-12-18-node`.
+
+**Two clauses joined by a semicolon to fit the alert's sentence limit** (LiteLLM and Node.js alerts)
+- Before: "Upgrade to 1.108.33, 1.112.9, 1.113.7 or 1.114.1; 1.114.0 is still affected."
+- After: "Upgrade past 1.114.0 to 1.108.33, 1.112.9, 1.113.7 or 1.114.1."
+- Pattern added: `semicolon-still-affected-2026-12-18-litellm`.
+
+**Earlier flaw described from memory** (PgBouncer)
+- Before: "CVE-2025-2291 is the earlier flaw in which `auth_query` ignored password expiry."
+- After: 'The changelog entry for 1.24.1 says that before the CVE-2025-2291 fix PgBouncer "did not take into account" the `VALID UNTIL` attribute.'
+
+**Reporter claim written as the advisory's credit** (LiteLLM)
+- Before: "Vero Security reported GHSA-6g5v-v6mm-qqfv"
+- After: "Vero Security says it reported GHSA-6g5v-v6mm-qqfv ... The advisory credits the reporter as jakored1."
+
+**Examples the source does not give** (Keycloak, Am I affected?)
+- Before: "an external identity provider configured, such as a social login or a corporate IdP"
+- After: "an external identity provider configured"
+
 ## 2026-12-17 (sweep review)
 
 **"Only" from one record read** (PHP)
