@@ -12,7 +12,7 @@ tags: [supply-chain, ci-cd, github-actions, signing-keys, vendor-breach, vendor-
 
 ## TL;DR
 
-[HashiCorp bulletin HCSEC-2026-64](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844) says in its 2026-12-17 entry: "Our investigation into HCP Terraform customer data access is now complete." It found "no evidence that customer data within the HCP Terraform platform was accessed through a compromise of the platform or its cryptographic systems". It says customer API tokens in a small subset of organizations "were used within the scope of their existing permissions", and that it notified those customers. Service was restored on 2026-12-15 with auto-apply off. If HashiCorp notified you, revoke the tokens and review your audit trail, which now reaches back to 2026-11-26.
+[HashiCorp bulletin HCSEC-2026-64](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844) says in its 2026-12-17 entry: "Our investigation into HCP Terraform customer data access is now complete." It found "no evidence that customer data within the HCP Terraform platform was accessed through a compromise of the platform or its cryptographic systems". It says customer API tokens in a small subset of organizations "were used within the scope of their existing permissions", and that it notified those customers. Service was restored on 2026-12-15 with auto-apply off. If HashiCorp notified you, revoke the affected tokens and review your audit trail. For Standard and Premium Tier customers it reaches back to 2026-11-26 until 2026-12-28.
 
 ## What happened
 
@@ -173,7 +173,7 @@ The entry does not say how the customer API tokens were obtained, and it does no
 
 Steps for HCP Terraform customers:
 
-1. If HashiCorp notified you, revoke the API tokens it named and review what they did. The entry says the use stayed inside each token's own permissions, so the review is of your own workspaces, runs, state and variables.
+1. If HashiCorp notified you, revoke the affected API tokens and review what they did. The entry says the use stayed inside each token's own permissions, so the review is of your own workspaces, runs, state and variables.
 2. As this file's suggestion, rotate HCP Terraform user, team and organization tokens that are stored in CI systems or on developer machines, whether or not you were notified.
 3. The 2026-12-15 steps for re-enabling auto-apply still apply.
 

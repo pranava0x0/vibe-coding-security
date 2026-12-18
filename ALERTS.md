@@ -9,14 +9,14 @@
 ## 🔴 ACTIVE — react now
 
 ### 2026-12-18 — **LiteLLM proxy: 27 advisories on 2026-12-16 and 2026-12-18, two critical; any virtual key could read the master key; fixed in 1.114.1**
-[BerriAI](https://github.com/BerriAI/litellm/security/advisories) published five LiteLLM proxy advisories on 2026-12-18, two Critical, after 22 on 2026-12-16. With any virtual key, a caller could read provider keys and the master key. Upgrade past 1.114.0 to 1.108.33, 1.112.9, 1.113.7 or 1.114.1.
+[BerriAI](https://github.com/BerriAI/litellm/security/advisories) published five LiteLLM proxy advisories on 2026-12-18, two Critical, after 22 on 2026-12-16. With any virtual key, a caller could read provider keys and the master key. Upgrade to 1.108.33, 1.112.9, 1.113.7 or 1.114.1, because 1.114.0 is still affected.
 → [advisories/2026-12-litellm-proxy-27-advisories-december-16-18-virtual-key-reads-master-key-fixed-1-114-1.md](advisories/2026-12-litellm-proxy-27-advisories-december-16-18-virtual-key-reads-master-key-fixed-1-114-1.md)
 
 ### 2026-12-17 — **Node.js 26 before 26.15.1: malformed JSON sent to JSON.parse corrupts memory and can run code (CVE-2026-143945)**
 [Node.js 26.15.1](https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability) fixes a memory corruption in `JSON.parse()` that affects every earlier 26.x release and not Node.js 24 or 22. A remote attacker who can send JSON can crash the process and, as demonstrated to the project, run code. Upgrade to 26.15.1 and restart every process.
 → [advisories/2026-12-nodejs-26-json-parse-memory-corruption-cve-2026-143945-fixed-26-15-1.md](advisories/2026-12-nodejs-26-json-parse-memory-corruption-cve-2026-143945-fixed-26-15-1.md)
 
-### 2026-12-17 — **AWS bulletins of 2026-12-17: SageMaker Python SDK default bucket takeover (CVE-2026-149929), Strands Shell URL scope bypasses, CDK Lambda bundling command injection**
+### 2026-12-17 — **AWS bulletins of 2026-12-17: SageMaker Python SDK unverified default bucket ownership (CVE-2026-149929), Strands Shell URL scope bypasses, CDK Lambda bundling command injection**
 AWS published three bulletins on 2026-12-17. The [SageMaker Python SDK](https://aws.amazon.com/security/security-bulletins/2026-228-aws/) used a predictable default S3 bucket without checking its owner, and Strands Shell and two CDK Lambda modules have their own fixes. Upgrade `sagemaker` to 3.22.1 and Strands Shell to 0.7.2, and confirm you own your default SageMaker buckets.
 → [advisories/2026-12-aws-bulletins-december-17-sagemaker-sdk-default-bucket-strands-shell-url-scope-cdk-lambda-bundling.md](advisories/2026-12-aws-bulletins-december-17-sagemaker-sdk-default-bucket-strands-shell-url-scope-cdk-lambda-bundling.md)
 
@@ -40,7 +40,7 @@ The [Julia security team](https://discourse.julialang.org/t/security-advisory-no
 [PgBouncer 1.26.2](https://www.pgbouncer.org/changelog.html#pgbouncer-126x) fixes ten CVEs, including SQL run as another user in transaction pooling. With `auth_query`, an attacker who knew a role with an expired or missing password could log in with the password `md5`. Upgrade to 1.26.2.
 → [advisories/2026-12-pgbouncer-1-26-2-ten-cves-md5-password-login-auth-query-cross-user-sql-transaction-pooling.md](advisories/2026-12-pgbouncer-1-26-2-ten-cves-md5-password-login-auth-query-cross-user-sql-transaction-pooling.md)
 
-### 2026-12-15 — **Keycloak 26.8.3 fixes account takeover through identity brokering (CVE-2026-127227, 9.6) and 22 more CVEs**
+### 2026-12-15 — **Keycloak 26.8.3 fixes account takeover through identity brokering (CVE-2026-127227, 9.6) and 22 more Keycloak CVEs**
 [Keycloak 26.8.3](https://www.keycloak.org/2026/12/keycloak-2683-released) fixes CVE-2026-127227, scored 9.6 by Red Hat. In realms with an external identity provider, an attacker with a brokered account can log in as any local user, including administrators. Upgrade to 26.8.3 or the fixed Red Hat build.
 → [advisories/2026-12-keycloak-26-8-3-identity-brokering-account-takeover-cve-2026-127227-webauthn-cve-2026-114461.md](advisories/2026-12-keycloak-26-8-3-identity-brokering-account-takeover-cve-2026-127227-webauthn-cve-2026-114461.md)
 

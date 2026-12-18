@@ -13,7 +13,7 @@ tags: [cve, pgbouncer, postgresql, connection-pooler, authentication-bypass, pri
 
 ## TL;DR
 
-[PgBouncer 1.26.2](https://www.pgbouncer.org/changelog.html#pgbouncer-126x), released 2026-12-15, fixes ten CVEs. Four let a client log in or run SQL as a user it should not be. With `auth_query`, an unauthenticated attacker who knew the name of a role with an expired or missing password could log in with the password `md5` (CVE-2026-145678). The PostgreSQL CNA scores six of the ten 8.4 or higher. Upgrade to 1.26.2.
+[PgBouncer 1.26.2](https://www.pgbouncer.org/changelog.html#pgbouncer-126x), released 2026-12-15, fixes ten CVEs. Five let a client log in or run SQL as a user it should not be. With `auth_query`, an unauthenticated attacker who knew the name of a role with an expired or missing password could log in with the password `md5` (CVE-2026-145678). The PostgreSQL CNA scores seven of the ten 8.4 or higher. Upgrade to 1.26.2.
 
 ## What happened
 
@@ -41,14 +41,15 @@ The changelog says CVE-2026-145678 affects `plain`, `md5` and `scram-sha-256` au
 - CVE-2026-145683: `pool_mode` is `transaction` or `statement` for any pool, and more than one database user connects through the pooler.
 - CVE-2026-145680: `auth_type = scram-sha-256` and `auth_file` holds a user with no password.
 - CVE-2026-145679: `auth_type = hba` with `ldap` rules.
-- A managed database provider runs its own pooler build. No provider page was read for this file.
+- A managed database provider runs its own pooler build. No provider page was read.
 
 ## If you are affected
 
 1. Upgrade to PgBouncer 1.26.2 and restart it.
-2. Until then, as this file's suggestions from the changelog's conditions: give every role that `auth_query` can return a valid password or remove its login right, and remove password-less entries from `auth_file`.
-3. Keep the pooler's port reachable only from your application hosts.
-4. If a role with an expired password could have been reached from an untrusted network, review PostgreSQL logs for sessions by that role and rotate what the role could read. See [rotating cloud credentials](../playbooks/rotating-cloud-credentials.md).
+2. Until then, four CVE records list a workaround. CVE-2026-145683: "Use session pooling mode". CVE-2026-145682: "Use md5, scram-sha-256, or pam authentication for users looked up via auth_query". CVE-2026-145681: "Set max_prepared_statements = 0". CVE-2026-145687: "Set log_connections = 0".
+3. The records for the three login flaws list no workaround. As this file's suggestions from the changelog's conditions: give every role that `auth_query` can return a valid password or remove its login right, and remove password-less entries from `auth_file`.
+4. Keep the pooler's port reachable only from your application hosts.
+5. If a role with an expired password could have been reached from an untrusted network, review PostgreSQL logs for sessions by that role and rotate what the role could read. See [rotating cloud credentials](../playbooks/rotating-cloud-credentials.md).
 
 ## Prevention
 

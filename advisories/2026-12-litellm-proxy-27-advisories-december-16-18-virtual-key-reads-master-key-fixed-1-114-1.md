@@ -17,7 +17,7 @@ tags: [llm-gateway, litellm, credential-exposure, privilege-escalation, ssrf, mc
 
 ## What happened
 
-The vendor tab was read on 2026-12-18 across three pages. Counted in code, it holds 27 rows for the two days.
+The vendor tab was read on 2026-12-18 across three pages. It holds 27 rows for the two days.
 
 | Published | Critical | High | Moderate | Low | Rows |
 |---|---|---|---|---|---|
@@ -58,7 +58,7 @@ PyPI upload times, read 2026-12-18:
 
 ### The 22 advisories of 2026-12-16
 
-Five of the seven High pages were opened. All five give the same ranges, with patched versions 1.108.32, 1.112.8, 1.113.6 and 1.114.0.
+Five of the seven High pages were opened. All five give one set of ranges: below 1.108.32, 1.109.0 to below 1.112.8, 1.113.0rc1 to below 1.113.6, and 1.114.0.dev1 to below 1.114.0. The patched versions are 1.108.32, 1.112.8, 1.113.6 and 1.114.0.
 
 | Advisory | Vendor score | Title | Needs |
 |---|---|---|---|
@@ -68,7 +68,7 @@ Five of the seven High pages were opened. All five give the same ranges, with pa
 | [GHSA-4gmp-6c2c-jx7g](https://github.com/BerriAI/litellm/security/advisories/GHSA-4gmp-6c2c-jx7g) | High 8.1 | Stdio MCP servers set to true_passthrough accept tool calls without authentication | A stdio MCP server with `auth_type: true_passthrough`. No key. |
 | [GHSA-jf5m-38r6-hv7v](https://github.com/BerriAI/litellm/security/advisories/GHSA-jf5m-38r6-hv7v) | High 8.1 | Responses API requests that name a toolset can call tools on MCP servers the key was not granted | A virtual key granted at least one MCP toolset |
 
-The other two High rows are GHSA-qrcj-4j5h-p4h3 (approved team-submitted guardrails could read proxy secrets) and GHSA-4433-x472-8jp4 (key creation for other users in Python's optimized mode). Those two pages and the 15 Moderate and Low pages were not opened. Their fixed versions are not stated here.
+The other two High rows are GHSA-qrcj-4j5h-p4h3 (approved team-submitted guardrails could read proxy secrets) and GHSA-4433-x472-8jp4 (key creation for other users in Python's optimized mode). Those two pages and the 15 Moderate and Low pages were not opened. No fixed version was read for them.
 
 ZDI published [ZDI-26-1275](https://www.zerodayinitiative.com/advisories/ZDI-26-1275/) on 2026-12-17, a Pwn2Own finding in LiteLLM scored 2.7 that needs high privileges. It prints no CVE and says LiteLLM has issued an update.
 
@@ -79,12 +79,12 @@ ZDI published [ZDI-26-1275](https://www.zerodayinitiative.com/advisories/ZDI-26-
 - A proxy on 1.108.21 or 1.111.1 is past GHSA-pr9m-xfj5-j534 only.
 - The spend-log advisories need a database. The MCP advisory needs an OAuth MCP server that uses discovery.
 - Vero gives three places to look for past use. In reverse proxy, load balancer or WAF logs, look for a form `Content-Type` to LiteLLM that is not exactly lowercase. In the spend logs, look for an `api_base` you do not recognise. In the Enterprise audit log, look for logging callbacks or always-on guardrails you did not add.
-- If the proxy has a database, review the list of `proxy_admin` users and their keys for entries you did not create. This check is this file's, not the vendor's.
+- If the proxy has a database, review the list of `proxy_admin` users and their keys for entries you did not create. No advisory read asks for this check.
 
 ## If you are affected
 
 1. Upgrade to 1.108.33, 1.112.9, 1.113.7 or 1.114.1 on your line. All four were on PyPI on 2026-12-18.
-2. If you cannot upgrade yet, the advisories give one stopgap each. At a reverse proxy or load balancer, reject requests whose `Content-Type` media type is not written in lowercase. Set `disable_spend_logs` and `disable_error_logs` to true under `general_settings`, at the cost of that logging, and avoid the `custom_code` guardrail. Set the authorization, token and registration URLs explicitly on each OAuth MCP server, and remove OAuth MCP servers you do not run or trust.
+2. If you cannot upgrade yet, four of the five advisories give a stopgap. At a reverse proxy or load balancer, reject requests whose `Content-Type` media type is not written in lowercase. Set `disable_spend_logs` and `disable_error_logs` to true under `general_settings`, at the cost of that logging, and avoid the `custom_code` guardrail. Set the authorization, token and registration URLs explicitly on each OAuth MCP server, and remove OAuth MCP servers you do not run or trust.
 3. For the 2026-12-16 rows: set `auth: true` as an unquoted boolean on config-file pass-through endpoints, move stdio MCP servers off `true_passthrough`, and block `/langfuse` at the ingress if you do not use it.
 4. Vero says that on any sign of compromise you should rotate the LiteLLM master key, all provider API keys and any other sensitive keys in the proxy's environment. See [rotating cloud credentials](../playbooks/rotating-cloud-credentials.md).
 5. After the upgrade, do not set `general_settings.parse_request_body_like_route` to `false`. The advisory says that restores the old behaviour.
