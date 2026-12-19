@@ -2,15 +2,35 @@
 
 > Single scannable feed. Latest on top. Each entry links to a full advisory.
 >
-> **Last refreshed:** 2026-12-18. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
+> **Last refreshed:** 2026-12-19. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
 
 ---
 
 ## 🔴 ACTIVE — react now
 
+### 2026-12-18 — **ScyllaDB Cloud control plane breach: stored cluster credentials read and network settings changed on some clusters; rotate every database password**
+[ScyllaDB](https://status.cloud.scylladb.com/incidents/8fs1nfq141x0) says an unauthorized party reached its Cloud control plane on 2026-12-16 and 2026-12-17, read stored cluster credentials including database passwords, and changed network settings on some clusters. Change every CQL password and remove users, permissions and allowed addresses you do not recognise.
+→ [advisories/2026-12-scylladb-cloud-control-plane-breach-cluster-credentials-read-network-settings-changed-rotate-database-passwords.md](advisories/2026-12-scylladb-cloud-control-plane-breach-cluster-credentials-read-network-settings-changed-rotate-database-passwords.md)
+
+### 2026-12-18 — **alwaysdata intrusion of 2026-12-15: attacker scanned customer files and extracted secrets; rotate every credential stored on the host**
+[alwaysdata](https://help.alwaysdata.com/en/blog/2026-12-18-security-bulletin-december-15-intrusion/) says an attacker had access to all hosted data for about 30 hours from 2026-12-15 and extracted passwords, API keys and tokens found in server files. Rotate every secret stored there, starting with keys in application files and SSH keys.
+→ [advisories/2026-12-alwaysdata-intrusion-attacker-extracted-secrets-from-customer-files-rotate-everything-hosted.md](advisories/2026-12-alwaysdata-intrusion-attacker-extracted-secrets-from-customer-files-rotate-everything-hosted.md)
+
+### 2026-12-18 — **JetBrains IDEs 2026.3.2: 14 CVEs, five Safe Mode code-execution bypasses, plus MCP debugger tools and Claude Code hook migration**
+JetBrains published 14 CVE records on 2026-12-18. Nine give code execution, five of them in Safe Mode, and [CVE-2026-152692](https://cveawg.mitre.org/api/cve/CVE-2026-152692) runs code from an untrusted project through MCP server debugger tools. Update every JetBrains IDE to 2026.3.2.
+→ [advisories/2026-12-jetbrains-ides-2026-3-2-fourteen-cves-safe-mode-bypasses-mcp-debugger-tools-claude-code-hook-migration.md](advisories/2026-12-jetbrains-ides-2026-3-2-fourteen-cves-safe-mode-bypasses-mcp-debugger-tools-claude-code-hook-migration.md)
+
 ### 2026-12-18 — **LiteLLM proxy: 27 advisories on 2026-12-16 and 2026-12-18, two critical; any virtual key could read the master key; fixed in 1.114.1**
 [BerriAI](https://github.com/BerriAI/litellm/security/advisories) published five LiteLLM proxy advisories on 2026-12-18, two Critical, after 22 on 2026-12-16. With any virtual key, a caller could read provider keys and the master key. Upgrade to 1.108.33, 1.112.9, 1.113.7 or 1.114.1, because 1.114.0 is still affected.
 → [advisories/2026-12-litellm-proxy-27-advisories-december-16-18-virtual-key-reads-master-key-fixed-1-114-1.md](advisories/2026-12-litellm-proxy-27-advisories-december-16-18-virtual-key-reads-master-key-fixed-1-114-1.md)
+
+### 2026-12-17 — **AWS bulletins of 2026-12-17 and 2026-12-18: Loom cross-group access (five CVEs), Lambda Deploy GitHub Action credential disclosure, DJL model loading**
+[AWS](https://aws.amazon.com/security/security-bulletins/2026-230-aws/) says an authenticated Loom user could reach other resource groups, tool server keys and super administrator permissions. Upgrade Loom to 1.10.6 and follow the bulletin's rotation steps. Upgrade `aws-actions/aws-lambda-deploy` to 1.2.0 and `ai.djl:api` to 0.37.0.
+→ [advisories/2026-12-aws-bulletins-december-17-18-loom-cross-group-access-lambda-deploy-action-credential-disclosure-djl-model-loading.md](advisories/2026-12-aws-bulletins-december-17-18-loom-cross-group-access-lambda-deploy-action-credential-disclosure-djl-model-loading.md)
+
+### 2026-12-17 — **Prowler 5.8.0 through 5.55.0: any tenant member can read Lighthouse AI provider keys (CVE-2026-155368); no fixed release**
+[CVE-2026-155368](https://cveawg.mitre.org/api/cve/CVE-2026-155368) says any authenticated tenant member of Prowler 5.8.0 through 5.55.0 can read the decrypted LLM and Bedrock keys stored in Lighthouse AI. 5.55.0 is the newest release. Rotate those keys and limit who has an account.
+→ [advisories/2026-12-prowler-lighthouse-ai-any-tenant-member-reads-llm-and-bedrock-keys-cve-2026-155368-no-fixed-release.md](advisories/2026-12-prowler-lighthouse-ai-any-tenant-member-reads-llm-and-bedrock-keys-cve-2026-155368-no-fixed-release.md)
 
 ### 2026-12-17 — **Node.js 26 before 26.15.1: malformed JSON sent to JSON.parse corrupts memory and can run code (CVE-2026-143945)**
 [Node.js 26.15.1](https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability) fixes a memory corruption in `JSON.parse()` that affects every earlier 26.x release and not Node.js 24 or 22. A remote attacker who can send JSON can crash the process and, as demonstrated to the project, run code. Upgrade to 26.15.1 and restart every process.
@@ -24,8 +44,8 @@ AWS published three bulletins on 2026-12-17. The [SageMaker Python SDK](https://
 [PHP](https://www.php.net/archive/2026.php) released 8.6.1, 8.5.14, 8.4.29, 8.3.38 and 8.2.37 on 2026-12-17, fixing 15 CVEs. Five are scored critical and need mod_php, a legacy character set or the JIT. Upgrade to the fixed release on your line.
 → [advisories/2026-12-php-december-17-security-release-15-cves-mod-php-memory-corruption-shell-and-mysql-escaping-fixed-8-5-14.md](advisories/2026-12-php-december-17-security-release-15-cves-mod-php-memory-corruption-shell-and-mysql-escaping-fixed-8-5-14.md)
 
-### 2026-12-16 — **Redis confirms an incident in its development systems from 2026-12-13: credentials exposed, 8.4 MB of backups from 26 customer databases taken, signing key replaced**
-[Redis](https://redis.io/blog/security-incident-redis-development-systems-122026/) confirmed on 2026-12-16 that an attacker ran workflows in its repositories, exposed credentials and took backups of 26 customer databases. It reports no confirmed tampering of packages or images in the records reviewed so far. Replace the packages.redis.io signing key before your next install, and keep your pins.
+### 2026-12-16 — **Redis incident of 2026-12-13: release review finds no software modified; backups of 26 customer databases taken, package signing key replaced**
+[Redis](https://redis.io/blog/security-incident-redis-development-systems-122026/) said on 2026-12-17 that its release review is complete and the attacker did not modify or publish any Redis software. Backups of 26 customer databases were taken. Replace the packages.redis.io signing key before your next install.
 → [advisories/2026-12-redis-ci-two-engineer-accounts-secret-dumping-workflows-nine-repositories-pin-packages-and-images.md](advisories/2026-12-redis-ci-two-engineer-accounts-secret-dumping-workflows-nine-repositories-pin-packages-and-images.md)
 
 ### 2026-12-16 — **Next.js middleware authorization bypass (CVE-2025-29927) added to CISA KEV on 2026-12-16; fixed since March 2025 in 15.2.3, 14.2.25, 13.5.9 and 12.3.5**
