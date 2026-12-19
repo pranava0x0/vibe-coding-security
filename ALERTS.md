@@ -32,6 +32,10 @@ JetBrains published 14 CVE records on 2026-12-18. Nine give code execution, five
 [CVE-2026-155368](https://cveawg.mitre.org/api/cve/CVE-2026-155368) says any authenticated tenant member of Prowler 5.8.0 through 5.55.0 can read the decrypted LLM and Bedrock keys stored in Lighthouse AI. 5.55.0 is the newest release. Rotate those keys and limit who has an account.
 → [advisories/2026-12-prowler-lighthouse-ai-any-tenant-member-reads-llm-and-bedrock-keys-cve-2026-155368-no-fixed-release.md](advisories/2026-12-prowler-lighthouse-ai-any-tenant-member-reads-llm-and-bedrock-keys-cve-2026-155368-no-fixed-release.md)
 
+### 2026-12-17 — **UserWay accessibility widget script served modified on 2026-12-17, per Report URI: review card payments taken that day**
+[Report URI](https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/) reports that UserWay's `widget.js` was served modified on 2026-12-17 from about 03:46 to 14:34 UTC. One firm's report, with no vendor statement. If the widget loads on your payment pages, review card payments taken that day.
+→ [advisories/2026-12-userway-widget-js-modified-2026-12-17-review-card-payments-and-csp.md](advisories/2026-12-userway-widget-js-modified-2026-12-17-review-card-payments-and-csp.md)
+
 ### 2026-12-17 — **Node.js 26 before 26.15.1: malformed JSON sent to JSON.parse corrupts memory and can run code (CVE-2026-143945)**
 [Node.js 26.15.1](https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability) fixes a memory corruption in `JSON.parse()` that affects every earlier 26.x release and not Node.js 24 or 22. A remote attacker who can send JSON can crash the process and, as demonstrated to the project, run code. Upgrade to 26.15.1 and restart every process.
 → [advisories/2026-12-nodejs-26-json-parse-memory-corruption-cve-2026-143945-fixed-26-15-1.md](advisories/2026-12-nodejs-26-json-parse-memory-corruption-cve-2026-143945-fixed-26-15-1.md)
@@ -135,6 +139,10 @@ The [Julia security team](https://discourse.julialang.org/t/security-advisory-no
 ### 2026-12-10 — **Fivetran Terraform provider: CI secrets taken on 2026-12-08 and 2026-12-09, release-signing key probably among them, per StepSecurity and SafeDep; stay on v1.9.58**
 [StepSecurity](https://www.stepsecurity.io/blog/fivetran-ci-secret-theft-timeline) and [SafeDep](https://safedep.io/blog/fivetran-ci-secret-theft) report that CI secrets, and by their reading the release-signing key, were taken from Fivetran's Terraform provider repository on 2026-12-08 and 2026-12-09. No release changed. Stay on v1.9.58 and commit `.terraform.lock.hcl`.
 → [advisories/2026-12-fivetran-terraform-provider-ci-secrets-taken-signing-key-possibly-exposed-hold-versions.md](advisories/2026-12-fivetran-terraform-provider-ci-secrets-taken-signing-key-possibly-exposed-hold-versions.md)
+
+### 2026-12-09 — **Compromised `pyxcp` 0.31.1 and 0.31.2 on PyPI: pin 0.31.0 and rotate credentials on hosts that imported them**
+[Endor Labs](https://www.endorlabs.com/learn/pyxcp-0-31-1-a-hijacked-maintainer-account-turned-a-signed-pypi-release-into-an-import-time-dropper) reports that `pyxcp` 0.31.1 was a compromised release published on 2026-12-09, and Corgea adds 0.31.2. PyPI no longer lists either. Pin 0.31.0, and rotate every credential on a Linux host that imported them.
+→ [advisories/2026-12-pypi-pyxcp-0-31-1-0-31-2-compromised-releases-remove-and-rotate.md](advisories/2026-12-pypi-pyxcp-0-31-1-0-31-2-compromised-releases-remove-and-rotate.md)
 
 ### 2026-12-09 — **Spring Tools for VS Code, Cursor, Theia and Eclipse: live information mode opens the running app to JMX code execution (CVE-2026-123885); fixed 2.5.0 and 5.5.0**
 [Spring](https://spring.io/security/cve-2026-123885) says Spring Tools 2.4.1 and earlier for VS Code, Cursor and Theia, and 5.4.1 and earlier for Eclipse, allow JMX code execution in apps started with live information on. Upgrade to 2.5.0 or 5.5.0, or turn live information off.
