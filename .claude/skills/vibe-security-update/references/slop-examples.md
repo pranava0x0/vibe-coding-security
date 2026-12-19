@@ -4,6 +4,22 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-19 (sweep self-review)
+
+**Examples the source does not give** (alwaysdata, Am I affected?)
+- Before: "held secrets: a `.env` file, a framework settings file, a database URL, a payment or email provider key, an LLM provider key, or a deploy key"
+- After: "held secrets in plain text: configuration files, environment variables, third-party service keys or database credentials"
+- Why: the second list is the bulletin's. No regex matches this shape.
+
+**Title scopes a count wider than the records** (JetBrains)
+- Before: "14 CVEs, nine give code execution from an untrusted project"
+- After: "14 CVEs, five Safe Mode code-execution bypasses, plus MCP debugger tools and Claude Code hook migration"
+- Why: one of the nine is a settings import. Filter the records in code for the phrase the count names.
+
+**Command and product name no fetched page showed** (JetBrains)
+- Before: "idea --version; pycharm --version" / "through the Toolbox App or the IDE's own updater"
+- After: "Check the version in each IDE's About dialog." / "Update each JetBrains IDE to 2026.3.2."
+
 ## 2026-12-18 (sweep review)
 
 **Counts made by eye in a TL;DR** (PgBouncer)
