@@ -26,3 +26,4 @@ corpus-count-from-memory-2026-12-16-npm	\b(several|many|most|a number of) [a-z ,
 stale-tldr-below-update-2026-12-17-redis	\b[Tt]he paragraph below is the \d{4}-\d\d-\d\d text\b	Make the update the TL;DR and move the old paragraph under What happened with its date.
 framework-list-or-other-2026-12-18-node	\b(Next\.js|Express|Fastify|Django|Flask|Rails)(, [A-Z][\w.]+)* or other (server|framework|app)s?\b	Name only the products a fetched page names, or state the condition.
 semicolon-still-affected-2026-12-18-litellm	; [0-9][0-9.]+ is still (affected|vulnerable)\b	Split it into two sentences, or fold the version into the upgrade step.
+every-flaw-needs-2026-12-19-aws	\b[Ee]very \w+ flaw needs\b	Count the rows that share the condition in code and name the ones that differ.

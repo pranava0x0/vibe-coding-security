@@ -2,7 +2,6 @@
 id: 2026-12-aws-bulletins-december-17-18-loom-cross-group-access-lambda-deploy-action-credential-disclosure-djl-model-loading
 title: "AWS bulletins of 2026-12-17 and 2026-12-18: Loom cross-group access (five CVEs), Lambda Deploy GitHub Action credential disclosure, DJL model loading"
 date_disclosed: 2026-12-17
-date_fixed: 2026-12-17
 last_updated: 2026-12-19
 severity: high
 status: patched
@@ -13,7 +12,7 @@ tags: [cve, aws, vendor-bulletin, agent-platform, authorization, tool-server-key
 
 ## TL;DR
 
-AWS published three bulletins that touch agent platforms, deploy workflows and model loading. [Bulletin 2026-230-AWS](https://aws.amazon.com/security/security-bulletins/2026-230-aws/) lists five flaws in Loom for AWS that let an authenticated user reach other resource groups, tool server keys and super administrator permissions. AWS says "upgrading alone does not complete remediation" for Loom 1.10.6. [Bulletin 2026-234-AWS](https://aws.amazon.com/security/security-bulletins/2026-234-aws/) says the Lambda Deploy GitHub Action before 1.2.0 could disclose the deployment role's credentials or the checkout token. Upgrade all three and follow the Loom steps below.
+[AWS bulletin 2026-230-AWS](https://aws.amazon.com/security/security-bulletins/2026-230-aws/) lists five flaws in Loom for AWS, an agent platform. Four let an authenticated user reach other resource groups, tool server keys or super administrator permissions. AWS says "upgrading alone does not complete remediation" for Loom 1.10.6. [Bulletin 2026-234-AWS](https://aws.amazon.com/security/security-bulletins/2026-234-aws/) says the Lambda Deploy GitHub Action before 1.2.0 could disclose the deployment role's credentials or the checkout token. Upgrade all three and follow the Loom steps below.
 
 ## What happened
 
@@ -31,7 +30,7 @@ All nine records are from the Amazon CNA. The Loom records are dated 2026-12-17 
 | [CVE-2026-155221](https://cveawg.mitre.org/api/cve/CVE-2026-155221) | [2026-233-AWS](https://aws.amazon.com/security/security-bulletins/2026-233-aws/) | DJL before 0.37.0 | 9.8, 9.3 | 0.37.0 |
 | [CVE-2026-155222](https://cveawg.mitre.org/api/cve/CVE-2026-155222) | 2026-233-AWS | DJL before 0.37.0 | 5.8, 6.9 | 0.37.0 |
 
-This file rates the batch `high`. Every Loom flaw needs an authenticated user. The 9.8 on CVE-2026-155221 applies to an application that loads a model package an attacker controls.
+This file rates the batch `high`. Four of the five Loom flaws need an authenticated Loom user. CVE-2026-152996 needs a third party who controls a registered discovery document. The 9.8 on CVE-2026-155221 applies to an application that loads a model package an attacker controls.
 
 Loom for AWS. The bulletin describes Loom as a platform customers deploy in their own AWS accounts "to build, run and govern AI agents, tool servers and their credentials across resource groups". Its five entries say:
 
@@ -72,12 +71,12 @@ Loom. Upgrade to 1.10.6 or later, then follow the bulletin:
 2. Run `python -m scripts.tag_agent_secrets --apply` from the backend directory.
 3. Redeploy the agent IAM role stacks. AWS says deploying the role stacks before step 2 "prevents agents from reading their own model provider API keys".
 4. Redeploy Strands agents and agents that use approval policies.
-5. Rotate identity provider, authorizer and tool server client secrets, per-user tool server keys, tool server administrator API keys and agent model provider API keys. Revoke linked users' refresh tokens.
-6. If you ran a version before 1.8.5 with more than one resource group, review other groups' agents, tool servers, remote agents, authorizers, security roles and credential providers "for changes they did not make, especially endpoint and discovery URLs".
+5. Rotate identity provider, authorizer, remote agent and tool server client secrets, per-user tool server keys, tool server administrator API keys and agent model provider API keys. Revoke linked users' refresh tokens.
+6. This step applies if you ran a version before 1.8.5 with more than one resource group. Review other groups' agents, tool servers, remote agents, authorizers, security roles and credential providers "for changes they did not make, especially endpoint and discovery URLs".
 
 AWS gives no workaround for CVE-2026-152992 or CVE-2026-152994.
 
-Lambda Deploy GitHub Action. Upgrade to 1.2.0. The release notes say a deployment now fails if the artifact directory holds a symbolic link that points outside it. If you cannot upgrade, AWS says to deploy a build output directory that does not contain a Git checkout, or set `persist-credentials` to `false` on the checkout step.
+Lambda Deploy GitHub Action. Upgrade to 1.2.0. The release notes say a deployment now fails if the artifact directory holds a symbolic link that points outside it. If you cannot upgrade, AWS gives one workaround per flaw. For CVE-2026-155687, check before deploying that the artifact directory holds no symbolic links that point outside it. For CVE-2026-155688, deploy a build output directory that does not contain a Git checkout, or set `persist-credentials` to `false` on the checkout step.
 
 DJL. Upgrade `ai.djl:api` to 0.37.0. AWS adds that applications "should not pass untrusted URLs to the model-loading API, because file URLs passed to it are still accepted". On EC2, the bulletin says to require IMDSv2. If you run djl-serving, do not expose its management API to untrusted networks.
 

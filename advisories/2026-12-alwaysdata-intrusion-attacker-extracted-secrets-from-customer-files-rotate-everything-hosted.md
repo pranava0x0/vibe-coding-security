@@ -35,7 +35,7 @@ alwaysdata says it "fixed the vulnerability that made the intrusion possible". T
 | Customer databases | Yes | No |
 | Hosted emails | Yes | No |
 | Account data (identity, contact details and billing) | Yes | No |
-| Credentials and secrets (passwords, SSH keys and API tokens) | Yes | "Yes—targeted extraction" |
+| Credentials and secrets (passwords, SSH keys and API tokens) | Yes | Yes, targeted extraction |
 
 Account profile data and IBANs were accessible. alwaysdata says it does not store card numbers.
 
