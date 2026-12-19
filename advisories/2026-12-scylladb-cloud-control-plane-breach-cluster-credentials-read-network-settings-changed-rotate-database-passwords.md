@@ -58,11 +58,12 @@ The same update adds: "For AWS, you may delete any inbound rules but NOT securit
 
 After the portal returns:
 
-- Expect an email from ScyllaDB with a link to set a new portal password. The 2026-12-19 update says "ScyllaDB will never ask for your password by email or in any other way". Reach the portal by your own bookmark if in doubt.
+- Expect an email from ScyllaDB with a link to set a new portal password. The 2026-12-19 update says "ScyllaDB will never ask for your password by email or in any other way".
 - Create new personal API access tokens and update the automation that used the old ones.
 
 These steps go beyond the status page:
 
+- Reach the portal by your own bookmark, not through a link in an email.
 - Update every application, secret store and CI variable that holds a CQL password you changed.
 - Treat data in an affected cluster as possibly read until ScyllaDB tells you otherwise.
 - See [rotating cloud credentials](../playbooks/rotating-cloud-credentials.md).

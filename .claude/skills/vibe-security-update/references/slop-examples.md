@@ -4,6 +4,21 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-19 (sweep review)
+
+**"Every" where one of five differs** (AWS, Loom)
+- Before: "Every Loom flaw needs an authenticated user."
+- After: "Four of the five Loom flaws need an authenticated Loom user. CVE-2026-152996 needs a third party who controls a registered discovery document."
+- Pattern added: `every-flaw-needs-2026-12-19-aws`.
+
+**One workaround given for two flaws** (AWS, Lambda Deploy action)
+- Before: "If you cannot upgrade, AWS says to deploy a build output directory that does not contain a Git checkout"
+- After: one workaround per CVE id, as the bulletin lists them.
+
+**Own advice inside the vendor's block** (ScyllaDB)
+- Before: "Reach the portal by your own bookmark if in doubt." under the vendor's steps
+- After: moved under "These steps go beyond the status page".
+
 ## 2026-12-19 (sweep self-review)
 
 **Examples the source does not give** (alwaysdata, Am I affected?)
