@@ -4,6 +4,25 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-20 (sweep review)
+
+**Count credited to both firms** (fork pull requests, TL;DR and alert)
+- Before: "SafeDep and StepSecurity report that one GitHub account opened 20 pull requests against 11 public repositories"
+- After: "StepSecurity counts 20 pull requests against 11 public repositories, and SafeDep says the code ran in 9 projects."
+- Why: only one post prints 20 and 11. Check each number against each post named in the sentence.
+
+**Hedge dropped in a title** (PromptLayer)
+- Before: "treat provider API keys stored in PromptLayer as exposed"
+- After: "as potentially exposed"
+
+**"Used against" for an attempt neither firm saw run** (fork pull requests)
+- Before: "Agent files in a pull request were used against an AI reviewer."
+- After: "Agent files in a pull request were aimed at an AI reviewer."
+
+**Vendor's three steps printed as four** (PromptLayer)
+- Before: a fourth numbered step made from the last sentence of the notice's step 1.
+- After: the notice's three steps, each with all its sentences.
+
 ## 2026-12-19 (sweep review)
 
 **"Every" where one of five differs** (AWS, Loom)
