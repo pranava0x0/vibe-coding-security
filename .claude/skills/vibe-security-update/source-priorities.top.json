@@ -47,8 +47,8 @@
   {
    "domain": "hn.algolia.com",
    "weight": 20.0,
-   "hits": 61,
-   "last_hit": "2026-12-19"
+   "hits": 62,
+   "last_hit": "2026-12-20"
   },
   {
    "domain": "pypi.org",
@@ -65,8 +65,8 @@
   {
    "domain": "stepsecurity.io",
    "weight": 20.0,
-   "hits": 40,
-   "last_hit": "2026-12-16"
+   "hits": 41,
+   "last_hit": "2026-12-20"
   },
   {
    "domain": "socket.dev",
@@ -87,16 +87,16 @@
    "last_hit": "2026-10-26"
   },
   {
+   "domain": "safedep.io",
+   "weight": 20.0,
+   "hits": 33,
+   "last_hit": "2026-12-20"
+  },
+  {
    "domain": "aws.amazon.com",
    "weight": 20.0,
    "hits": 33,
    "last_hit": "2026-12-19"
-  },
-  {
-   "domain": "safedep.io",
-   "weight": 20.0,
-   "hits": 32,
-   "last_hit": "2026-12-16"
   },
   {
    "domain": "aikido.dev",
@@ -105,16 +105,16 @@
    "last_hit": "2026-12-16"
   },
   {
+   "domain": "api.osv.dev",
+   "weight": 20.0,
+   "hits": 22,
+   "last_hit": "2026-12-20"
+  },
+  {
    "domain": "wiz.io",
    "weight": 20.0,
    "hits": 22,
    "last_hit": "2026-11-19"
-  },
-  {
-   "domain": "api.osv.dev",
-   "weight": 20.0,
-   "hits": 21,
-   "last_hit": "2026-12-17"
   },
   {
    "domain": "api.npmjs.org",
@@ -127,12 +127,6 @@
    "weight": 20.0,
    "hits": 14,
    "last_hit": "2026-12-03"
-  },
-  {
-   "domain": "csoonline.com",
-   "weight": 20.0,
-   "hits": 14,
-   "last_hit": "2026-10-19"
   },
   {
    "domain": "zerodayinitiative.com",
@@ -151,6 +145,12 @@
    "weight": 20.0,
    "hits": 9,
    "last_hit": "2026-11-03"
+  },
+  {
+   "domain": "nvd.nist.gov",
+   "weight": 19.0,
+   "hits": 62,
+   "last_hit": "2026-10-06"
   }
  ]
 }
