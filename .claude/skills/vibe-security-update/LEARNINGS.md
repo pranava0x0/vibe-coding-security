@@ -291,3 +291,13 @@ Four things from **2026-12-19**:
 4. **JetBrains published 14 one-sentence records on 2026-12-18 whose only reference is a page that returns no rows to a fetch.** Two name MCP tools and one names Claude Code hook migration. **Rule:** when a listing row is a JetBrains record, run the NVD keyword search for the vendor over the window, fetch each record, count by product and by phrase in code, and date the fixed builds from `data.services.jetbrains.com/products/releases`. Write no version-check command that no fetched page showed.
 
 Six `WebSearch` calls produced one lead set (PyPI packages) and no X or Bluesky post. Apiiro's Claude Code post returned its navigation only, for the third run. `scylladb.com/blog` returned 429. X, Bluesky and Reddit stay "not covered".
+
+## 108. Two firms can disagree on whether the same workflow ran; a status page can show components down while the only incident text is a customer's relay; and a Sunday's listings can hold no new row
+
+Three things from **2026-12-20**:
+
+1. **SafeDep and StepSecurity covered one account's 20 pull requests a day apart. SafeDep says two workflows "failed to start" and lists upload sizes for the preview builds. StepSecurity says it cannot tell whether those two ran and marks the preview uploads "inferred".** **Rule:** for a CI event covered by two firms, build one table with a column per firm and print each firm's own word for each repository. Do not merge them into one verdict. A campaign that needs no installable artifact and gives maintainers a rotation and a setting to change is an incident file, written before the checkpoint. Keep payload file names, keys and relay topics out of it.
+2. **PromptLayer's notice reached the corpus as a 1-point text-only item. Its status JSON (`status.promptlayer.com/index.json`, a Better Stack page) marked three components down for two days with no status report.** **Rule:** for a relayed notice, read the vendor's status JSON and print the components and days as read. Write "No source ties the downtime to the notice". Check every quotation against the item's JSON with an exact match: this one had a curly apostrophe and a capital the draft changed.
+3. **No listing had a row dated after 2026-12-18, and the tabs were unchanged.** **Rule:** on a weekend, read the listings and tabs first and stop there when they are unchanged. Spend the run on the Algolia feed at every point count, the supply-chain firms' indexes and the status JSON of each `active` incident file.
+
+SecurityWeek returned 403 to `curl` and `WebFetch` on the same two articles for a third run. BleepingComputer, Axios and Patreon returned 403. The Register's front page links did not match the parser. X, Bluesky and Reddit stay "not covered".
