@@ -2,11 +2,23 @@
 
 > Single scannable feed. Latest on top. Each entry links to a full advisory.
 >
-> **Last refreshed:** 2026-12-19. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
+> **Last refreshed:** 2026-12-20. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
 
 ---
 
 ## 🔴 ACTIVE — react now
+
+### 2026-12-20 — **PromptLayer incident notice relayed on Hacker News: treat provider API keys stored in PromptLayer as potentially exposed and rotate them**
+A customer relayed on [Hacker News](https://news.ycombinator.com/item?id=50975620) a PromptLayer email that says third-party API keys stored in PromptLayer may be exposed. No PromptLayer page carried the notice on 2026-12-20. Rotate every provider key you stored there, at the provider, and review usage and billing.
+→ [advisories/2026-12-promptlayer-incident-notice-stored-provider-api-keys-rotate.md](advisories/2026-12-promptlayer-incident-notice-stored-provider-api-keys-rotate.md)
+
+### 2026-12-19 — **One GitHub account's fork pull requests ran code in Gemini CLI's CI and in Vercel and Netlify preview builds of Supabase, MUI and five more**
+[StepSecurity](https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack) counts 20 pull requests from one account against 11 repositories on 2026-12-18 and 2026-12-19. SafeDep says Gemini CLI's CI published its API key, encrypted, in a public artifact. Rotate what fork builds can read and require approval for fork preview builds.
+→ [advisories/2026-12-fork-pull-requests-ran-code-in-gemini-cli-ci-and-vercel-netlify-preview-builds-supabase-mui-trpc.md](advisories/2026-12-fork-pull-requests-ran-code-in-gemini-cli-ci-and-vercel-netlify-preview-builds-supabase-mui-trpc.md)
+
+### 2026-12-18 — **Malicious `raster-svg`, `raster-decode` and `raster-run` npm packages: remove them and rotate browser-saved passwords on Windows**
+[SafeDep](https://safedep.io/blog/raster-svg-npm-svg-dropper) reported three malicious npm packages published on 2026-12-18, and npm still served them on 2026-12-20. Remove them. If their installer ran on Windows, rebuild the machine and rotate browser-saved passwords and sessions.
+→ [advisories/2026-12-npm-raster-svg-raster-decode-raster-run-remove-and-rotate.md](advisories/2026-12-npm-raster-svg-raster-decode-raster-run-remove-and-rotate.md)
 
 ### 2026-12-18 — **ScyllaDB Cloud control plane breach: stored cluster credentials read and network settings changed on some clusters; rotate every database password**
 [ScyllaDB](https://status.cloud.scylladb.com/incidents/8fs1nfq141x0) says an unauthorized party reached its Cloud control plane on 2026-12-16 and 2026-12-17, read stored cluster credentials including database passwords, and changed network settings on some clusters. Change every CQL password and remove users, permissions and allowed addresses you do not recognise.
@@ -47,6 +59,10 @@ AWS published three bulletins on 2026-12-17. The [SageMaker Python SDK](https://
 ### 2026-12-17 — **PHP 8.6.1, 8.5.14, 8.4.29, 8.3.38 and 8.2.37 fix 15 CVEs, five scored critical: mod_php memory corruption, shell and MySQL escaping bypasses**
 [PHP](https://www.php.net/archive/2026.php) released 8.6.1, 8.5.14, 8.4.29, 8.3.38 and 8.2.37 on 2026-12-17, fixing 15 CVEs. Five are scored critical and need mod_php, a legacy character set or the JIT. Upgrade to the fixed release on your line.
 → [advisories/2026-12-php-december-17-security-release-15-cves-mod-php-memory-corruption-shell-and-mysql-escaping-fixed-8-5-14.md](advisories/2026-12-php-december-17-security-release-15-cves-mod-php-memory-corruption-shell-and-mysql-escaping-fixed-8-5-14.md)
+
+### 2026-12-16 — **Malicious `asyn-scan` and `port-thread` PyPI packages: remove them and rotate cloud, SSH, git and registry credentials on Linux**
+[Corgea](https://corgea.com/research/asyn-scan-port-thread-pypi-remote-pickle-telegram-backdoor-december-2026) reported two malicious PyPI packages uploaded on 2026-12-15 and 2026-12-16, and PyPI no longer serves them. Remove them. If either ran on Linux, rebuild the host and rotate cloud, SSH, git and registry credentials.
+→ [advisories/2026-12-pypi-asyn-scan-port-thread-remove-and-rotate.md](advisories/2026-12-pypi-asyn-scan-port-thread-remove-and-rotate.md)
 
 ### 2026-12-16 — **Redis incident of 2026-12-13: release review finds no software modified; backups of 26 customer databases taken, package signing key replaced**
 [Redis](https://redis.io/blog/security-incident-redis-development-systems-122026/) said on 2026-12-17 that its release review is complete and the attacker did not modify or publish any Redis software. Backups of 26 customer databases were taken. Replace the packages.redis.io signing key before your next install.
