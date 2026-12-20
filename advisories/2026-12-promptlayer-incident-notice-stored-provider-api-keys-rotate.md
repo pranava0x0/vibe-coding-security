@@ -1,6 +1,6 @@
 ---
 id: 2026-12-promptlayer-incident-notice-stored-provider-api-keys-rotate
-title: "PromptLayer incident notice relayed on Hacker News: treat provider API keys stored in PromptLayer as exposed and rotate them"
+title: "PromptLayer incident notice relayed on Hacker News: treat provider API keys stored in PromptLayer as potentially exposed and rotate them"
 date_disclosed: 2026-12-20
 last_updated: 2026-12-20
 severity: high
@@ -18,7 +18,7 @@ A PromptLayer customer posted on [Hacker News](https://news.ycombinator.com/item
 
 Every fact here is from Hacker News item 50975620, read through the Algolia items API on 2026-12-20.
 
-The poster, `jhogervorst`, says OpenAI emailed them on 2026-12-19 about suspicious activity on one API key. They say the key was one they had used with PromptLayer. They say PromptLayer's email arrived a couple of hours later.
+The poster, `jhogervorst`, says OpenAI emailed them the day before the post about suspicious activity on one API key. They say the key was one they had used with PromptLayer. They say PromptLayer's email arrived a couple of hours later.
 
 The notice as the poster relays it:
 
@@ -35,8 +35,8 @@ What PromptLayer's own pages showed on 2026-12-20:
 | Page | Read | What it showed |
 |---|---|---|
 | `status.promptlayer.com` | 15:08 UTC | "Some services are down". The JSON copy marks Get Prompts, Log Prompts and Run Agents as down on 2026-12-19 and 2026-12-20, with no status report text. |
-| `promptlayer.com` | about 15:30 UTC | No incident notice |
-| `blog.promptlayer.com` | about 15:30 UTC | No incident post |
+| `promptlayer.com` | same day | No incident notice |
+| `blog.promptlayer.com` | same day | No incident post |
 
 ## Am I affected?
 
@@ -47,10 +47,9 @@ What PromptLayer's own pages showed on 2026-12-20:
 
 The steps in the relayed notice:
 
-1. Rotate the keys directly with each provider now. Create replacements, update the applications that need them, and revoke the old keys.
+1. Rotate the keys directly with each provider now. Create replacements, update the applications that need them, and revoke the old keys. If you see signs of unauthorized use, revoke the affected keys immediately. Wait for PromptLayer's guidance before adding replacement keys to PromptLayer.
 2. Review provider usage and billing for unfamiliar requests, spikes in usage or unexpected charges.
 3. Contact each provider's support through its official channel. Never put an API key in an email or a support ticket.
-4. Wait for PromptLayer's guidance before adding replacement keys to PromptLayer.
 
 These steps go beyond the notice:
 

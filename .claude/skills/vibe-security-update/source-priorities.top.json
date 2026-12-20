@@ -105,16 +105,16 @@
    "last_hit": "2026-12-16"
   },
   {
+   "domain": "api.osv.dev",
+   "weight": 20.0,
+   "hits": 22,
+   "last_hit": "2026-12-20"
+  },
+  {
    "domain": "wiz.io",
    "weight": 20.0,
    "hits": 22,
    "last_hit": "2026-11-19"
-  },
-  {
-   "domain": "api.osv.dev",
-   "weight": 20.0,
-   "hits": 21,
-   "last_hit": "2026-12-17"
   },
   {
    "domain": "api.npmjs.org",

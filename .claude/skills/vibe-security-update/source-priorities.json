@@ -2140,8 +2140,8 @@
     "pypi",
     "vscode"
    ],
-   "hits": 21,
-   "last_hit": "2026-12-17",
+   "hits": 22,
+   "last_hit": "2026-12-20",
    "tier": "official",
    "weight": 20
   },
@@ -7277,6 +7277,18 @@
    ],
    "tier": "vendor"
   },
+  "corgea.com": {
+   "_added": "2026-10-18",
+   "ecosystems": [
+    "npm",
+    "dependency-confusion-native-addon-cluster-2026-10"
+   ],
+   "hits": 2,
+   "last_hit": "2026-12-20",
+   "tier": "research",
+   "weight": 5,
+   "last_decayed": "2026-12-18"
+  },
   "dealroom.co": {
    "ecosystems": [
     "opencode"
@@ -7307,18 +7319,6 @@
    "tier": "research",
    "weight": 4,
    "last_decayed": "2026-12-20"
-  },
-  "corgea.com": {
-   "_added": "2026-10-18",
-   "ecosystems": [
-    "npm",
-    "dependency-confusion-native-addon-cluster-2026-10"
-   ],
-   "hits": 1,
-   "last_hit": "2026-10-18",
-   "tier": "research",
-   "weight": 4,
-   "last_decayed": "2026-12-18"
   },
   "blog.lmcache.ai": {
    "ecosystems": [

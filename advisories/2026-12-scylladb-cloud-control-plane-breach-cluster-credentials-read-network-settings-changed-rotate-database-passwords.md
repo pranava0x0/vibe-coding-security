@@ -42,8 +42,8 @@ The JSON copy held 11 updates when read on 2026-12-20. The four new ones, in UTC
 |---|---|
 | 2026-12-19 15:55 | ScyllaDB is "rotating credentials and cloud resources across our infrastructure continuously" and will publish an FAQ. |
 | 2026-12-19 22:08 | "If we have not contacted you directly about the security incident, we have found no evidence that your environment or data were compromised." |
-| 2026-12-20 00:12 | The portal and API are restored. The first login must go through the "Forgot Password" link on the login page to set a new password. |
-| 2026-12-20 00:32 | Cluster creation is available again to existing customers. |
+| 2026-12-20 00:12 | The portal and API are restored. The first login must go through the "Forgot Password" link on the login page to set a new password. Cluster creation may fail for some configurations, and the Zendesk ticketing integration is still disabled. |
+| 2026-12-20 00:32 | Cluster creation is available again to existing customers. Existing users can reach Zendesk through a direct link on the status page. |
 
 The incident status is still "investigating". The page still gives no count of affected customers and no cause. The FAQ had not been linked from the status page when read.
 
@@ -71,7 +71,7 @@ The same update adds: "For AWS, you may delete any inbound rules but NOT securit
 
 Now that the portal is back (2026-12-20 00:12 UTC update):
 
-- On your first login, use the "Forgot Password" link on the login page to set a new password. The 2026-12-19 10:56 update says "ScyllaDB will never ask for your password by email or in any other way".
+- On your first login, use the "Forgot Password" link on the login page to set a new password. The 2026-12-19 10:56 update had said an email with a link would arrive. This file follows the later update. The 10:56 update also says "ScyllaDB will never ask for your password by email or in any other way".
 - Create new personal API access tokens and update the automation that used the old ones.
 
 These steps go beyond the status page:
