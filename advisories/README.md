@@ -4,6 +4,8 @@ One file per incident. Latest at the top.
 
 | Date disclosed | ID | Severity | Status |
 |---|---|---|---|
+| 2026-12-20 | [PromptLayer incident notice relayed on Hacker News: treat provider API keys stored in PromptLayer as exposed and rotate them](2026-12-promptlayer-incident-notice-stored-provider-api-keys-rotate.md) | high | unconfirmed |
+| 2026-12-19 | [One GitHub account's fork pull requests ran code in Gemini CLI's CI and in Vercel and Netlify preview builds of Supabase, MUI and five more](2026-12-fork-pull-requests-ran-code-in-gemini-cli-ci-and-vercel-netlify-preview-builds-supabase-mui-trpc.md) | high | active |
 | 2026-12-18 | [ScyllaDB Cloud control plane breach: stored cluster credentials read and network settings changed on some clusters; rotate every database password](2026-12-scylladb-cloud-control-plane-breach-cluster-credentials-read-network-settings-changed-rotate-database-passwords.md) | critical | active |
 | 2026-12-18 | [alwaysdata intrusion of 2026-12-15: attacker scanned customer files and extracted secrets; rotate every credential stored on the host](2026-12-alwaysdata-intrusion-attacker-extracted-secrets-from-customer-files-rotate-everything-hosted.md) | critical | contained |
 | 2026-12-18 | [JetBrains IDEs 2026.3.2: 14 CVEs, five Safe Mode code-execution bypasses, plus MCP debugger tools and Claude Code hook migration](2026-12-jetbrains-ides-2026-3-2-fourteen-cves-safe-mode-bypasses-mcp-debugger-tools-claude-code-hook-migration.md) | high | patched |

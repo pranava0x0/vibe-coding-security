@@ -2,7 +2,7 @@
 id: 2026-12-scylladb-cloud-control-plane-breach-cluster-credentials-read-network-settings-changed-rotate-database-passwords
 title: "ScyllaDB Cloud control plane breach: stored cluster credentials read and network settings changed on some clusters; rotate every database password"
 date_disclosed: 2026-12-18
-last_updated: 2026-12-19
+last_updated: 2026-12-20
 severity: critical
 status: active
 ecosystems: [scylladb, managed-database, aws, gcp]
@@ -12,7 +12,7 @@ tags: [vendor-breach, managed-database, control-plane, stored-credentials, datab
 
 ## TL;DR
 
-[ScyllaDB's status page](https://status.cloud.scylladb.com/incidents/8fs1nfq141x0) says an unauthorized party reached the ScyllaDB Cloud control plane on 2026-12-16 and 2026-12-17. The party read the credentials ScyllaDB stores to operate customer clusters, "including database passwords". On some clusters it changed network settings to allow connections from its own servers. ScyllaDB asks every Cloud customer to change the password of every CQL user and to remove users, permissions and allowed addresses they do not recognise. The incident was still marked "investigating" when read on 2026-12-19.
+[ScyllaDB's status page](https://status.cloud.scylladb.com/incidents/8fs1nfq141x0) says an unauthorized party reached the ScyllaDB Cloud control plane on 2026-12-16 and 2026-12-17. The party read the credentials ScyllaDB stores to operate customer clusters, "including database passwords". On some clusters it changed network settings to allow connections from its own servers. ScyllaDB asks every Cloud customer to change the password of every CQL user and to remove users, permissions and allowed addresses they do not recognise. The portal and API returned on 2026-12-20 with every portal password reset. The incident was still marked "investigating" when read on 2026-12-20.
 
 ## What happened
 
@@ -33,6 +33,19 @@ The 14:15 update says of the customers it is contacting: "For some of them we ca
 ScyllaDB says it notified the Israeli National Cyber Directorate and the FBI. It says how the attacker first obtained access is still under investigation.
 
 The status page does not give a count of affected customers or clusters. It does not say whether any customer data was read.
+
+## Update 2026-12-20
+
+The JSON copy held 11 updates when read on 2026-12-20. The four new ones, in UTC:
+
+| Update | What it says |
+|---|---|
+| 2026-12-19 15:55 | ScyllaDB is "rotating credentials and cloud resources across our infrastructure continuously" and will publish an FAQ. |
+| 2026-12-19 22:08 | "If we have not contacted you directly about the security incident, we have found no evidence that your environment or data were compromised." |
+| 2026-12-20 00:12 | The portal and API are restored. The first login must go through the "Forgot Password" link on the login page to set a new password. |
+| 2026-12-20 00:32 | Cluster creation is available again to existing customers. |
+
+The incident status is still "investigating". The page still gives no count of affected customers and no cause. The FAQ had not been linked from the status page when read.
 
 ## Am I affected?
 
@@ -56,9 +69,9 @@ ScyllaDB's steps from the 2026-12-18 17:18 update, in its order:
 
 The same update adds: "For AWS, you may delete any inbound rules but NOT security groups."
 
-After the portal returns:
+Now that the portal is back (2026-12-20 00:12 UTC update):
 
-- Expect an email from ScyllaDB with a link to set a new portal password. The 2026-12-19 update says "ScyllaDB will never ask for your password by email or in any other way".
+- On your first login, use the "Forgot Password" link on the login page to set a new password. The 2026-12-19 10:56 update says "ScyllaDB will never ask for your password by email or in any other way".
 - Create new personal API access tokens and update the automation that used the old ones.
 
 These steps go beyond the status page:
@@ -76,7 +89,7 @@ These steps go beyond the status page:
 
 ## Sources
 
-- [ScyllaDB Cloud status, "Security Incident"](https://status.cloud.scylladb.com/incidents/8fs1nfq141x0), opened 2026-12-18 10:51 UTC, read as JSON on 2026-12-19. Single source: the vendor. Every fact above except the steps marked as going beyond the page.
+- [ScyllaDB Cloud status, "Security Incident"](https://status.cloud.scylladb.com/incidents/8fs1nfq141x0), opened 2026-12-18 10:51 UTC, read as JSON on 2026-12-19 and 2026-12-20. Single source: the vendor. Every fact above except the steps marked as going beyond the page.
 - [HOL, "ScyllaDB Cloud control plane breach"](https://hol.org/blog/scylladb-cloud-control-plane-breach), 2026-12-18, read through a summarizing fetch on 2026-12-19. Coverage of the status page.
 - [Hacker News item 50953936](https://news.ycombinator.com/item?id=50953936), 2 points when read on 2026-12-19. Where the sweep found the incident.
 - Not opened: `scylladb.com/blog` returned HTTP 429 on 2026-12-19.

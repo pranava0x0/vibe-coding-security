@@ -2,11 +2,19 @@
 
 > Single scannable feed. Latest on top. Each entry links to a full advisory.
 >
-> **Last refreshed:** 2026-12-19. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
+> **Last refreshed:** 2026-12-20. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
 
 ---
 
 ## 🔴 ACTIVE — react now
+
+### 2026-12-20 — **PromptLayer incident notice relayed on Hacker News: treat provider API keys stored in PromptLayer as exposed and rotate them**
+A customer relayed on [Hacker News](https://news.ycombinator.com/item?id=50975620) a PromptLayer email that says third-party API keys stored in PromptLayer may be exposed. No PromptLayer page carried the notice on 2026-12-20. Rotate every provider key you stored there, at the provider, and review usage and billing.
+→ [advisories/2026-12-promptlayer-incident-notice-stored-provider-api-keys-rotate.md](advisories/2026-12-promptlayer-incident-notice-stored-provider-api-keys-rotate.md)
+
+### 2026-12-19 — **One GitHub account's fork pull requests ran code in Gemini CLI's CI and in Vercel and Netlify preview builds of Supabase, MUI and five more**
+[SafeDep](https://safedep.io/blog/fork-pull-request-secret-theft-gemini-cli-supabase) and StepSecurity report 20 pull requests against 11 repositories on 2026-12-18 and 2026-12-19. SafeDep says Gemini CLI's CI published its API key, encrypted, in a public artifact. Rotate what fork builds can read and require approval for fork preview builds.
+→ [advisories/2026-12-fork-pull-requests-ran-code-in-gemini-cli-ci-and-vercel-netlify-preview-builds-supabase-mui-trpc.md](advisories/2026-12-fork-pull-requests-ran-code-in-gemini-cli-ci-and-vercel-netlify-preview-builds-supabase-mui-trpc.md)
 
 ### 2026-12-18 — **ScyllaDB Cloud control plane breach: stored cluster credentials read and network settings changed on some clusters; rotate every database password**
 [ScyllaDB](https://status.cloud.scylladb.com/incidents/8fs1nfq141x0) says an unauthorized party reached its Cloud control plane on 2026-12-16 and 2026-12-17, read stored cluster credentials including database passwords, and changed network settings on some clusters. Change every CQL password and remove users, permissions and allowed addresses you do not recognise.
