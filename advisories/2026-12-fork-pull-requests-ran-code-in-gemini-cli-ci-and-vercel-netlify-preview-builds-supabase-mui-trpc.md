@@ -1,18 +1,20 @@
 ---
 id: 2026-12-fork-pull-requests-ran-code-in-gemini-cli-ci-and-vercel-netlify-preview-builds-supabase-mui-trpc
-title: "One GitHub account's fork pull requests ran code in Gemini CLI's CI and in Vercel and Netlify preview builds of Supabase, MUI and five more"
+title: "Fork pull requests from two GitHub accounts ran code in Gemini CLI's CI and in Vercel and Netlify preview builds of Supabase, tRPC and more"
 date_disclosed: 2026-12-19
-last_updated: 2026-12-20
+last_updated: 2026-12-21
 severity: high
 status: active
 ecosystems: [github-actions, vercel, netlify, npm]
-tools_affected: ["GitHub Actions workflows on workflow_run or pull_request_target that check out pull request code", "Vercel preview builds of fork pull requests", "Netlify deploy previews of fork pull requests", "anthropics/claude-code-action on pull_request_target", "google-gemini/gemini-cli CI", "supabase/supabase", "mui/material-ui", "trpc/trpc", "chakra-ui/chakra-ui", "excalidraw/excalidraw", "nodejs/nodejs.org", "strapi/documentation", "Genesis-Embodied-AI/genesis-world"]
+tools_affected: ["GitHub Actions workflows on workflow_run or pull_request_target that check out pull request code", "Vercel preview builds of fork pull requests", "Netlify deploy previews of fork pull requests", "anthropics/claude-code-action on pull_request_target", "google-gemini/gemini-cli CI", "supabase/supabase", "mui/material-ui", "trpc/trpc", "chakra-ui/chakra-ui", "excalidraw/excalidraw", "nodejs/nodejs.org", "strapi/documentation", "Genesis-Embodied-AI/genesis-world", "mermaid-js/mermaid", "stackblitz/docs", "DayuanJiang/next-ai-draw-io", "cybersemics/em"]
 tags: [ci-cd, github-actions, workflow-run, pull-request-target, fork-pull-request, preview-builds, ci-secrets, agent-config-files, no-vendor-statement]
 ---
 
 ## TL;DR
 
-[SafeDep](https://safedep.io/blog/fork-pull-request-secret-theft-gemini-cli-supabase) and [StepSecurity](https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack) report on one GitHub account's pull requests of 2026-12-18 and 2026-12-19. StepSecurity counts 20 pull requests against 11 public repositories, and SafeDep says the code ran in 9 projects. SafeDep says Gemini CLI's CI published its Gemini API key, encrypted, in a public artifact. SafeDep says Vercel or Netlify preview builds ran the code in Supabase, MUI and five more projects, which StepSecurity infers from build failures. If your CI or preview builds run fork code, rotate what they can read and require approval for fork builds.
+A second account repeated the method on 2026-12-20. [SafeDep](https://safedep.io/blog/fork-pull-request-attack-returns-trpc-chakra-ui-genesis) counts 14 pull requests against 11 projects in three hours and says no secret leak is confirmed. See [Update 2026-12-21](#update-2026-12-21-a-second-account-on-2026-12-20-and-nodejsorgs-report).
+
+The first wave, as written on 2026-12-20: [SafeDep](https://safedep.io/blog/fork-pull-request-secret-theft-gemini-cli-supabase) and [StepSecurity](https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack) report on one GitHub account's pull requests of 2026-12-18 and 2026-12-19. StepSecurity counts 20 pull requests against 11 public repositories, and SafeDep says the code ran in 9 projects. SafeDep says Gemini CLI's CI published its Gemini API key, encrypted, in a public artifact. SafeDep says Vercel or Netlify preview builds ran the code in Supabase, MUI and five more projects, which StepSecurity infers from build failures. If your CI or preview builds run fork code, rotate what they can read and require approval for fork builds.
 
 ## What happened
 
@@ -57,6 +59,7 @@ You maintain a repository and one of these is true:
 - A workflow on `workflow_run` or `pull_request_target` checks out the pull request's commit and runs its scripts in a job that holds secrets.
 - Vercel or Netlify builds a preview for fork pull requests without approval, and those builds receive environment variables.
 - A pull request review job runs a coding agent on the pull request's checkout with an API key in its environment.
+- Your repository received a pull request from `nespresso2020` on 2026-12-20. SafeDep says the account closed each one within four minutes. Check failed preview deployments and workflow runs on that day.
 - Your repository received a pull request from `massimotest2028` on 2026-12-18 or 2026-12-19. StepSecurity says GitHub removed the pull requests. Check workflow runs and failed preview deployments on those two days.
 
 ```bash
@@ -90,13 +93,58 @@ From the two posts:
 - Give preview builds only the variables they need, and no cloud credentials or OIDC trust.
 - Treat `CLAUDE.md` and `.claude/settings.json` in a pull request as code that can run.
 - Check whether preview builds can write to a remote build cache that production builds read.
-- Alert on requests from build machines to `ntfy.sh` and similar public relays.
+- Alert on requests from build machines to `ntfy.sh`, `webhook.site` and similar public relays.
 
 See [CI/CD hardening](../prevention/ci-cd-hardening.md).
+
+## Update 2026-12-21: a second account on 2026-12-20, and nodejs.org's report
+
+[SafeDep's follow-up](https://safedep.io/blog/fork-pull-request-attack-returns-trpc-chakra-ui-genesis), dated 2026-12-20, says a new account, `nespresso2020`, opened 14 pull requests against 11 projects in three hours on 2026-12-20. It says: "No secret is confirmed stolen this time." It also says "SafeDep cannot confirm that one person controls both accounts."
+
+SafeDep's table for the second wave:
+
+| Project | Where the code ran | SafeDep's result |
+|---|---|---|
+| `Genesis-Embodied-AI/genesis-world` | GitHub Actions | Ran twice |
+| `trpc/trpc` | Vercel preview | Build ran |
+| `chakra-ui/chakra-ui` | Vercel preview | Build ran |
+| `DayuanJiang/next-ai-draw-io` | Vercel preview | Build ran |
+| `mermaid-js/mermaid` | Netlify preview | Build ran |
+| `stackblitz/docs` | Netlify preview | Build ran |
+| `cybersemics/em` | GitHub Actions | Script crashed |
+| `hazelcast/hazelcast` | GitHub Actions | Did not run |
+| `sveltejs/svelte.dev` | Vercel preview | Blocked |
+| `wpengine/faustjs.org` | WP Engine preview | Blocked |
+| `unknownsideofme/server-health-restoration-agent` | GitHub Actions | Did not run |
+
+What changed, per SafeDep: the uploads go to `webhook.site` instead of `ntfy.sh`, and the script runs from `postinstall`, so it starts when the build installs dependencies. The planted file in the tRPC pull request is `_env_check.cjs`. The script exits with code 1, "so a failed build is what a successful run looks like".
+
+Three results matter for settings:
+
+- **Genesis.** SafeDep says the `Nyx Plugin` workflow from the first wave "was still in place a day later" and ran the script for two pull requests, with a private repository checked out beside it. It calls this "the most serious result of the day, but it is not a confirmed leak."
+- **`cybersemics/em`.** SafeDep says three `pull_request_target` workflows ran the pull request's script with `VERCEL_TOKEN` or BrowserStack keys set, and a quoting error stopped it before it sent anything.
+- **Settings that held.** SafeDep says Vercel started no build for `svelte.dev`, "where the team has fork protection on", and Netlify built the Mermaid preview without the variables the site marks as sensitive.
+
+SafeDep's steps for the second wave:
+
+1. tRPC, Chakra UI and next-ai-draw-io: look for `_env_check.cjs` in the build log of each failed deployment, rotate what the Preview environment can read, and turn on Git Fork Protection.
+2. Mermaid and StackBlitz docs: rotate any secret that is not marked as sensitive in Netlify.
+3. Genesis: stop the workflow from installing fork code, and treat the private plugin repository's file list and configuration files as disclosed.
+4. `cybersemics/em`: build fork code under `pull_request` without secrets, or put the secrets in a GitHub environment that needs a reviewer.
+
+**nodejs.org.** The Node.js web team published [an incident report](https://github.com/nodejs/web-team/blob/main/incidents/2026-12-19.md) for the first wave. It says the Vercel preview build ran the pull request's script at 17:20 UTC on 2026-12-19 and uploaded a file. It says the preview environment is set up to run untrusted code and holds only values that are public by design, so no secrets were stolen. It lists no rotated credentials. [The Hacker News](https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html) quotes team member Matt Cowley: "No secrets were exposed as a result of this attempted attack". The report was read through a summarizing fetch, so it is paraphrased here.
+
+**Gemini CLI.** [Issue 30958](https://github.com/google-gemini/gemini-cli/issues/30958), opened on 2026-12-19, asks the maintainers to treat `GEMINI_API_KEY` as compromised. When read on 2026-12-21 it was open, labelled `status/need-triage`, and its only comment was from the project's triage bot. The Hacker News says the workflow file behind the chained test job was last changed on 2026-05-12.
+
+No statement from Google, Supabase, Vercel, Netlify or GitHub was found on 2026-12-21.
 
 ## Sources
 
 - [SafeDep, "Fork Pull Requests Stole Gemini CLI's API Key and Ran Code in Supabase, MUI and Six More"](https://safedep.io/blog/fork-pull-request-secret-theft-gemini-cli-supabase), 2026-12-19, read 2026-12-20. Its blog index marks the post as updated on 2026-12-20.
 - [StepSecurity, "Twenty Pull Requests, Eleven Projects"](https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack), 2026-12-20, read 2026-12-20.
 - [Hacker News item 50968338](https://news.ycombinator.com/item?id=50968338), 5 points when read on 2026-12-20. Where the sweep found the SafeDep post.
-- No statement from Google, Supabase, Vercel, Netlify or GitHub was found or opened. The nodejs.org confirmation is SafeDep's account of it.
+- [SafeDep, "Fork Pull Request Attack Returns With a New Account: Genesis, tRPC and Chakra UI Hit Again"](https://safedep.io/blog/fork-pull-request-attack-returns-trpc-chakra-ui-genesis), 2026-12-20, read 2026-12-21.
+- [Node.js web team, "2026-12-19 Incident Report: Attempted nodejs.org intrusion"](https://github.com/nodejs/web-team/blob/main/incidents/2026-12-19.md), read 2026-12-21 through a summarizing fetch.
+- [google-gemini/gemini-cli issue 30958](https://github.com/google-gemini/gemini-cli/issues/30958), read 2026-12-21 through a summarizing fetch.
+- [The Hacker News, "Attackers Run Malicious Code in Gemini CLI and Other Builds via Unmerged Pull Requests"](https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html), 2026-12-21. It also cites an OX Security post and a second StepSecurity report, which were not read.
+- No statement from Google, Supabase, Vercel, Netlify or GitHub was found or opened.
