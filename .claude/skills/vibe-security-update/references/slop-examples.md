@@ -4,6 +4,35 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-21 (sweep review)
+
+**"Full" dropped from a negative** (Gemini TL;DR, alert, `llms.txt` bullet)
+- Before: "the events did not contain prompts or replies"
+- After: "the events did not contain full prompts or Gemini's replies"
+- Why: the title in each event is generated from the prompt. Check every "did not contain" against the source's adjectives.
+
+**"No evidence" written as "no effect"** (OpenAI alert)
+- Before: "OpenAI halted them and found no effect outside the company."
+- After: "found no evidence of any effect outside the company."
+
+**One commenter written as two** (PromptLayer)
+- Before: "A Hacker News commenter wrote at 23:26 UTC" and "A second commenter, `exdeusmachina`"
+- After: the handle and time on both comments.
+- Why: print the `author` field of every comment quoted.
+
+**Reward "confirmed" written as "paid"** (Gemini TL;DR)
+- Before: "and paid $31,337"
+- After: "and confirmed a $31,337 reward"
+
+**Vendor steps shortened** (fork pull requests Update)
+- Before: four of SafeDep's five steps, without the Hazelcast step.
+- After: all five in SafeDep's order, and its closing line quoted.
+
+**Sentence about the corpus** (OpenAI, Am I affected?)
+- Before: "The setup is one that readers of this corpus also build"
+- After: "The setup had many agents, a shared message board, a multi-day run, and a sandbox with a bridge to a networked host."
+- Pattern added: `readers-of-this-corpus-2026-12-21-openai`.
+
 ## 2026-12-20 (sweep review)
 
 **Count credited to both firms** (fork pull requests, TL;DR and alert)
