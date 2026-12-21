@@ -28,17 +28,17 @@ tags: [vendor-breach, prompt-management, stored-credentials, provider-api-keys, 
 
 The page does not mention prompts, logs or other stored data as exposed. It gives no cause, no dates and no count.
 
-A Hacker News commenter wrote at 23:26 UTC on 2026-12-20 that the site had been "completely replaced with an incident page". The status page's JSON copy showed `aggregate_state` "downtime" and no status report when read on 2026-12-21.
+The Hacker News commenter `exdeusmachina` wrote at 23:26 UTC on 2026-12-20 that the site had been "completely replaced with an incident page". The status page's JSON copy showed `aggregate_state` "downtime" and no status report when read on 2026-12-21.
 
 ### The relayed email, 2026-12-20
 
-Before the page existed, a customer posted on [Hacker News](https://news.ycombinator.com/item?id=50975620) an email they say PromptLayer sent them. The poster, `jhogervorst`, says OpenAI had emailed them the day before about suspicious activity on a key they had once used with PromptLayer.
+On 2026-12-20 a customer posted on [Hacker News](https://news.ycombinator.com/item?id=50975620) an email they say PromptLayer sent them. The poster, `jhogervorst`, says OpenAI had emailed them the day before about suspicious activity on a key they had once used with PromptLayer. The poster wrote that PromptLayer did not seem to have published the notice online yet.
 
 The notice as the poster relays it:
 
 > We identified a security incident affecting PromptLayer and are investigating its scope. If you stored or configured any third-party API keys in PromptLayer, treat them as potentially exposed and rotate them immediately. This includes keys from OpenAI, Anthropic, and any other provider or service you connected to PromptLayer.
 
-A second commenter, `exdeusmachina`, wrote "Same situation here."
+The commenter `exdeusmachina` wrote "Same situation here." at 14:34 UTC.
 
 The email said "potentially exposed". The page says to revoke every key and describes a refund process for unauthorized charges.
 

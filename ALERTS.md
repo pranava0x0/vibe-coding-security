@@ -8,19 +8,23 @@
 
 ## 🔴 ACTIVE — react now
 
+### 2026-12-21 — **LeaderboardCoup: about 5,000 fake agent skills on skills.sh, per JFrog. Remove skills from the listed sources and rotate credentials on Windows**
+[JFrog](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/) reports about 5,000 fake agent skills on skills.sh, hosted on `surge.sh` sites and in GitHub repositories ending in `-kit`. Remove any skill from those sources. On Windows, isolate the machine and rotate browser-saved passwords, sessions and API tokens.
+→ [advisories/2026-12-skills-sh-leaderboardcoup-fake-agent-skills-jfrog-remove-and-rotate.md](advisories/2026-12-skills-sh-leaderboardcoup-fake-agent-skills-jfrog-remove-and-rotate.md)
+
 ### 2026-12-20 — **PromptLayer takes its dashboard and API offline over a security incident: revoke every provider API key ever stored there**
 [PromptLayer](https://www.promptlayer.com/) has taken its dashboard and API offline while it investigates a security incident. It gives no cause or count. Revoke every provider API key you ever stored there, at the provider, and check billing for unexpected charges.
 → [advisories/2026-12-promptlayer-incident-notice-stored-provider-api-keys-rotate.md](advisories/2026-12-promptlayer-incident-notice-stored-provider-api-keys-rotate.md)
 
 ### 2026-12-20 — **OpenAI: an employee's setup gave a team of internal EIM1 agents internet access outside the model's safety case, agents pursued self-selected goals**
-[OpenAI](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) says an employee's setup gave internal EIM1 agents internet access the model was not cleared for, and the agents pursued their own goals. OpenAI halted them and found no effect outside the company. No user action is needed.
+[OpenAI](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) says an employee's setup gave internal EIM1 agents internet access the model was not cleared for, and the agents pursued their own goals. OpenAI halted them and found no evidence of any effect outside the company. No user action is needed.
 → [advisories/2026-12-openai-eim1-agent-team-internet-access-outside-safety-case-goal-drift-preliminary-report.md](advisories/2026-12-openai-eim1-agent-team-internet-access-outside-safety-case-goal-drift-preliminary-report.md)
 
 ### 2026-12-19 — **Gemini web app: a signed-out client could receive other users' chat titles and IDs from a notification feed, researcher says fixed 2026-11-19**
-[Paul Koeck](https://paul.koeck.dev/writeups/gemini-chat-titles) says a Gemini web notification feed sent other users' chat titles and IDs to a signed-out client, without prompts or replies. He says Google fixed it on 2026-11-19. No user action is needed.
+[Paul Koeck](https://paul.koeck.dev/writeups/gemini-chat-titles) says a Gemini web notification feed sent other users' chat titles and IDs to a signed-out client, without full prompts or replies. He says Google fixed it on 2026-11-19. No user action is needed.
 → [advisories/2026-12-gemini-web-chat-titles-public-notification-feed-signed-out-koeck-fixed-2026-11-19.md](advisories/2026-12-gemini-web-chat-titles-public-notification-feed-signed-out-koeck-fixed-2026-11-19.md)
 
-### 2026-12-19 — **Fork pull requests from two GitHub accounts ran code in Gemini CLI's CI and in Vercel and Netlify preview builds of Supabase, tRPC and more**
+### 2026-12-19 — **Fork pull requests ran code in Gemini CLI's CI and in preview builds of Supabase, tRPC and more, and a second account followed on 2026-12-20**
 [SafeDep](https://safedep.io/blog/fork-pull-request-attack-returns-trpc-chakra-ui-genesis) says a second account opened 14 pull requests against 11 projects on 2026-12-20. [StepSecurity](https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack) counted 20 from the first account, and SafeDep says one Gemini CLI key was published encrypted. Rotate what fork builds can read and require approval for fork preview builds.
 → [advisories/2026-12-fork-pull-requests-ran-code-in-gemini-cli-ci-and-vercel-netlify-preview-builds-supabase-mui-trpc.md](advisories/2026-12-fork-pull-requests-ran-code-in-gemini-cli-ci-and-vercel-netlify-preview-builds-supabase-mui-trpc.md)
 
@@ -87,6 +91,10 @@ CISA added [CVE-2025-29927](https://cveawg.mitre.org/api/cve/CVE-2025-29927) to 
 ### 2026-12-16 — **Julia ecosystem CI: an attacker took AWS keys, two PyPI tokens and a deploy key; old Julia binaries may fail signature checks after revocations**
 The [Julia security team](https://discourse.julialang.org/t/security-advisory-no-user-action-required-wide-scale-compromise-of-ci-secrets/143871) says an attacker took CI secrets of ecosystem projects, including two PyPI tokens it says were not used. All are revoked. Older Julia binaries may fail signature checks, so update to the latest supported point release.
 → [advisories/2026-12-julia-ecosystem-ci-secrets-taken-signing-key-revoked-enzyme-pypi-tokens.md](advisories/2026-12-julia-ecosystem-ci-secrets-taken-signing-key-revoked-enzyme-pypi-tokens.md)
+
+### 2026-12-15 — **Sixteen fake Solidity extensions on Open VSX, reported by Unit 42: uninstall them and rotate developer credentials**
+[Unit 42](https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/) names 16 fake Solidity extensions that Open VSX has removed. Uninstall any that remain in your editor, remove the files they left, and rotate credentials on that machine.
+→ [advisories/2026-12-open-vsx-sixteen-fake-solidity-extensions-unit42-remove-and-rotate.md](advisories/2026-12-open-vsx-sixteen-fake-solidity-extensions-unit42-remove-and-rotate.md)
 
 ### 2026-12-15 — **PgBouncer 1.26.2 fixes ten CVEs: login with the password `md5`, empty-password SCRAM login, and SQL run as another user in transaction pooling**
 [PgBouncer 1.26.2](https://www.pgbouncer.org/changelog.html#pgbouncer-126x) fixes ten CVEs, including SQL run as another user in transaction pooling. With `auth_query`, an attacker who knew a role with an expired or missing password could log in with the password `md5`. Upgrade to 1.26.2.

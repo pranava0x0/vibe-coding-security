@@ -35,7 +35,7 @@ What the attacker did, per the post:
 - Created new Mem0 API keys. Mem0 says the new keys "were never used".
 - Changed settings for customers who use their own model provider keys. For one organization the change stopped some new memories from being saved.
 
-What Mem0 says was not reached:
+What Mem0 says it found no evidence of, or rules out:
 
 - "For most affected accounts, we found no evidence that the attacker read memory data through the API."
 - "We found no evidence that the attacker read existing API key values."

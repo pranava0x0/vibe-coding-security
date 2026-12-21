@@ -1,6 +1,6 @@
 ---
 id: 2026-12-fork-pull-requests-ran-code-in-gemini-cli-ci-and-vercel-netlify-preview-builds-supabase-mui-trpc
-title: "Fork pull requests from two GitHub accounts ran code in Gemini CLI's CI and in Vercel and Netlify preview builds of Supabase, tRPC and more"
+title: "Fork pull requests ran code in Gemini CLI's CI and in preview builds of Supabase, tRPC and more, and a second account followed on 2026-12-20"
 date_disclosed: 2026-12-19
 last_updated: 2026-12-21
 severity: high
@@ -40,7 +40,7 @@ The two firms disagree on the last two rows. SafeDep says both workflows failed 
 
 The uploads were encrypted with the attacker's keys. SafeDep says "nobody else can tell what the uploads contain".
 
-Three points for the readers of this corpus:
+Three points for maintainers:
 
 - **A two-workflow split did not protect the secret.** SafeDep says Gemini CLI's first workflow ran on `pull_request` without secrets and saved the fork's commit in an artifact. A second workflow on `workflow_run` then checked out that commit and ran its scripts with `GEMINI_API_KEY` set.
 - **A preview build needs no workflow.** StepSecurity says "Opening a fork pull request is enough". Vercel and Netlify build the fork's code and run the build and install commands it sets. SafeDep says Supabase's approval workflow started after Vercel had already built the pull request.
@@ -127,14 +127,17 @@ Three results matter for settings:
 
 SafeDep's steps for the second wave:
 
-1. tRPC, Chakra UI and next-ai-draw-io: look for `_env_check.cjs` in the build log of each failed deployment, rotate what the Preview environment can read, and turn on Git Fork Protection.
-2. Mermaid and StackBlitz docs: rotate any secret that is not marked as sensitive in Netlify.
-3. Genesis: stop the workflow from installing fork code, and treat the private plugin repository's file list and configuration files as disclosed.
+1. Genesis: stop the workflow from installing fork code, and treat the private plugin repository's file list and configuration files as disclosed.
+2. tRPC, Chakra UI and next-ai-draw-io: look for `_env_check.cjs` in the build log of each failed deployment, rotate what the Preview environment can read, and turn on Git Fork Protection.
+3. Mermaid and StackBlitz docs: rotate any secret that is not marked as sensitive in Netlify.
 4. `cybersemics/em`: build fork code under `pull_request` without secrets, or put the secrets in a GitHub environment that needs a reviewer.
+5. Hazelcast: SafeDep says the workflow mirrored the attacker's commit into the private monorepo as pull request 8302. Close it and check whether CI ran on it.
 
-**nodejs.org.** The Node.js web team published [an incident report](https://github.com/nodejs/web-team/blob/main/incidents/2026-12-19.md) for the first wave. It says the Vercel preview build ran the pull request's script at 17:20 UTC on 2026-12-19 and uploaded a file. It says the preview environment is set up to run untrusted code and holds only values that are public by design, so no secrets were stolen. It lists no rotated credentials. [The Hacker News](https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html) quotes team member Matt Cowley: "No secrets were exposed as a result of this attempted attack". The report was read through a summarizing fetch, so it is paraphrased here.
+SafeDep adds: "Add webhook.site to the hosts that you alert on."
 
-**Gemini CLI.** [Issue 30958](https://github.com/google-gemini/gemini-cli/issues/30958), opened on 2026-12-19, asks the maintainers to treat `GEMINI_API_KEY` as compromised. When read on 2026-12-21 it was open, labelled `status/need-triage`, and its only comment was from the project's triage bot. The Hacker News says the workflow file behind the chained test job was last changed on 2026-05-12.
+**nodejs.org.** The Node.js web team published [an incident report](https://github.com/nodejs/web-team/blob/main/incidents/2026-12-19.md) for the first wave. It says the Vercel preview build ran the pull request's script at 17:20 UTC on 2026-12-19 and uploaded a file. It says the preview environment is set up to run untrusted code and holds only values that are public by design, so no secrets were stolen. It lists no rotated credentials. [The Hacker News](https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html) quotes team member Matt Cowley: "No secrets were exposed as a result of this attempted attack".
+
+**Gemini CLI.** [Issue 30958](https://github.com/google-gemini/gemini-cli/issues/30958), opened on 2026-12-19, asks the maintainers to treat `GEMINI_API_KEY` as compromised. When read on 2026-12-21 it was open, labelled `status/need-triage`, and its only comment was from the project's triage bot. The Hacker News says the workflow file behind the chained test job was last changed on May 12.
 
 No statement from Google, Supabase, Vercel, Netlify or GitHub was found on 2026-12-21.
 
