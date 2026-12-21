@@ -2,7 +2,7 @@
 id: 2026-12-coder-december-1-three-advisories-first-user-setup-race-extra-owner-fixed-2-39-5
 title: "Coder: three advisories on 2026-12-01; a first-user setup race lets an unauthenticated caller create a second owner (8.1); fixed 2.39.5"
 date_disclosed: 2026-12-01
-last_updated: 2026-12-04
+last_updated: 2026-12-21
 severity: high
 status: patched
 ecosystems: [coder, go, cloud-dev-environment]
@@ -77,8 +77,13 @@ Coder's workaround: when suspending a user, also stop their running workspaces, 
 
 The three Low rows were not opened. Their titles are "Markdown in user-supplied values lets users add links to notifications" (GHSA-f7wq-hp5c-37ff), "Rate limits bypassed by repeated slashes in the request path" (GHSA-2pqm-6qq9-h4qp) and "Open redirect in GitHub device flow sign-in via the `redirect` parameter" (GHSA-xrxh-8542-73g6).
 
+## Update 2026-12-21: CVE-2026-156158 for the suspended-user advisory
+
+VulnCheck published [CVE-2026-156158](https://cveawg.mitre.org/api/cve/CVE-2026-156158) on 2026-12-19 for GHSA-r3vq-3m7g-cww5. The record's ranges are before 2.34.9, 2.35.x before 2.35.7, and 2.36.x before 2.36.4. VulnCheck scores it 5.3 (CVSS 4.0) and 5.4 (CVSS 3.1). An install on 2.39.5 or later is past these ranges.
+
 ## Sources
 
+- [CVE-2026-156158](https://cveawg.mitre.org/api/cve/CVE-2026-156158), VulnCheck, published 2026-12-19, read 2026-12-21.
 - [Coder advisory tab](https://github.com/coder/coder/security/advisories): page 1, read 2026-12-01.
 - [GHSA-x9fv-q3m2-9q9h](https://github.com/coder/coder/security/advisories/GHSA-x9fv-q3m2-9q9h), [GHSA-9632-c46p-9xhm](https://github.com/coder/coder/security/advisories/GHSA-9632-c46p-9xhm) and [GHSA-9c6q-59rp-6fcm](https://github.com/coder/coder/security/advisories/GHSA-9c6q-59rp-6fcm): ranges, preconditions, workarounds. Each was read through a summarizing fetch, so this file paraphrases them.
 - [Go module proxy, v2.39.5](https://proxy.golang.org/github.com/coder/coder/v2/@v/v2.39.5.info): release times for the five patched versions.

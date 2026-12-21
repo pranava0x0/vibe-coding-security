@@ -2,7 +2,7 @@
 id: 2026-12-agent-and-stack-records-december-7-8-ragflow-zdi-dify-sandbox-nextcloud-mcp-litellm-repowise-pdm-unzipper
 title: "Agent and stack records read on 2026-12-08: RAGFlow and Dify ZDI pages, Nextcloud MCP, LiteLLM, Repowise, LLM Council, PDM, unzipper, Microsoft Copilot"
 date_disclosed: 2026-12-07
-last_updated: 2026-12-08
+last_updated: 2026-12-21
 severity: critical
 status: active
 ecosystems: [pypi, npm, docker, mcp, microsoft]
@@ -25,7 +25,7 @@ Eleven records and advisories on ten products were read on 2026-12-08. [ZDI-26-1
 | Nextcloud MCP Server | CVE-2026-62970, GHSA-x88r-fhx7-52h6 | GitHub CNA, 2026-12-07 | 8.6 | An unauthenticated caller who knows a user's name can rewrite that user's stored app-password scopes or read them. The record says the management API must be reachable | Fixed in 0.126.4, on PyPI since 2026-06-28. PyPI's newest is 0.251.0 |
 | LLM Council | CVE-2026-77304, GHSA-fpxw-qr53-pxfp | GitHub CNA, 2026-12-07 | 5.3 | `verify()` sent committed credential files such as `.env`, `.npmrc` and `.yarnrc` to the configured model providers. Files that were never committed are not reachable | Affected from 0.22.0. Fixed in 0.39.0, on PyPI since 2026-07-10. PyPI's newest is 0.56.1 |
 | Repowise | CVE-2026-146595 | VulnCheck, 2026-12-07 | 7.1 under CVSS 4.0, 6.5 under CVSS 3.1 | A holder of a repository-scoped token can set the provider base URL and receive the operator's OpenAI or Anthropic key | The record covers 0.57.0 through 0.63.0 and names no fix. PyPI's newest is 0.63.0, uploaded 2026-12-02 |
-| LiteLLM proxy | [GHSA-mr5r-2ffj-28wp](https://github.com/BerriAI/litellm/security/advisories/GHSA-mr5r-2ffj-28wp), no CVE | Vendor, 2026-12-05 | 8.8 | A holder of any valid API key can make the proxy send requests to hosts of their choosing through the `/v1beta/agents` routes and read the responses | Patched in 1.108.25 and 1.112.2, both on PyPI since 2026-12-04, and 1.113.0rc2 |
+| LiteLLM proxy | [GHSA-mr5r-2ffj-28wp](https://github.com/BerriAI/litellm/security/advisories/GHSA-mr5r-2ffj-28wp), CVE-2026-156181 since 2026-12-19 | Vendor, 2026-12-05 | 8.8 | A holder of any valid API key can make the proxy send requests to hosts of their choosing through the `/v1beta/agents` routes and read the responses | Patched in 1.108.25 and 1.112.2, both on PyPI since 2026-12-04, and 1.113.0rc2 |
 | Microsoft Copilot | CVE-2026-118743 | MSRC, released 2026-12-08. The CVE record is dated 2026-12-03 | 9.6 | Server-side request forgery that lets an authorized attacker elevate privileges over a network | MSRC says the flaw "has already been fully mitigated by Microsoft" and that users have no action to take |
 | PDM | CVE-2026-141547, GHSA-fv38-chg5-6pg2 | GitHub CNA, 2026-12-02 | 7.0 | A checkout's `pdm.toml` can set `cache_dir`, and PDM then runs Python code from the checkout at startup. The record says the prepared directory must match the checkout path and Python version, and `PDM_CACHE_DIR` must be unset | Affected from 2.27.0. Fixed in 2.29.8, on PyPI since 2026-11-30 |
 | unzipper | CVE-2026-59972, GHSA-2756-j7rr-9464 | GitHub CNA, 2026-12-07 | 8.1 | A crafted ZIP entry can be written into a sibling directory whose name starts with the extraction directory's name | Fixed in 0.12.4, on npm since 2026-06-21. npm's `latest` is 0.12.5 |
@@ -63,12 +63,19 @@ See [rotating cloud credentials](../playbooks/rotating-cloud-credentials.md).
 - Run package managers and archive extraction on untrusted checkouts inside a sandbox. See [agent sandboxing](../prevention/agent-sandboxing.md).
 - See [MCP hygiene](../prevention/mcp-hygiene.md).
 
+## Update 2026-12-21: CVE-2026-156181 for the LiteLLM `/v1beta/agents` advisory
+
+VulnCheck published [CVE-2026-156181](https://cveawg.mitre.org/api/cve/CVE-2026-156181) on 2026-12-19 for GHSA-mr5r-2ffj-28wp. The record's ranges are 1.87.0 before 1.108.25, 1.109.0 before 1.112.2, and 1.113.0.dev1 before 1.113.0rc2. VulnCheck scores it 8.7 (CVSS 4.0) and 8.8 (CVSS 3.1). Scanners keyed on CVE ids flag it from that date.
+
+The fixed versions are the ones in the table. An install on 1.114.1, the target in the [2026-12-18 LiteLLM file](2026-12-litellm-proxy-27-advisories-december-16-18-virtual-key-reads-master-key-fixed-1-114-1.md), is past this range.
+
 ## Sources
 
 - ZDI: [ZDI-26-1195](https://www.zerodayinitiative.com/advisories/ZDI-26-1195/), [ZDI-26-1198](https://www.zerodayinitiative.com/advisories/ZDI-26-1198/), [ZDI-26-1199](https://www.zerodayinitiative.com/advisories/ZDI-26-1199/), [ZDI-26-1200](https://www.zerodayinitiative.com/advisories/ZDI-26-1200/), 2026-12-07.
 - CVE records from `cveawg.mitre.org`, read 2026-12-08: [CVE-2026-28797](https://cveawg.mitre.org/api/cve/CVE-2026-28797), [CVE-2026-45312](https://cveawg.mitre.org/api/cve/CVE-2026-45312), [CVE-2026-123135](https://cveawg.mitre.org/api/cve/CVE-2026-123135), [CVE-2026-100961](https://cveawg.mitre.org/api/cve/CVE-2026-100961), [CVE-2026-62970](https://cveawg.mitre.org/api/cve/CVE-2026-62970), [CVE-2026-77304](https://cveawg.mitre.org/api/cve/CVE-2026-77304), [CVE-2026-146595](https://cveawg.mitre.org/api/cve/CVE-2026-146595), [CVE-2026-118743](https://cveawg.mitre.org/api/cve/CVE-2026-118743), [CVE-2026-141547](https://cveawg.mitre.org/api/cve/CVE-2026-141547), [CVE-2026-59972](https://cveawg.mitre.org/api/cve/CVE-2026-59972).
 - [RAGFlow GHSA-vvwj-fvwh-4whx](https://github.com/infiniflow/ragflow/security/advisories/GHSA-vvwj-fvwh-4whx), published 2026-04-01, read 2026-12-08.
 - [LiteLLM GHSA-mr5r-2ffj-28wp](https://github.com/BerriAI/litellm/security/advisories/GHSA-mr5r-2ffj-28wp), 2026-12-05.
+- [CVE-2026-156181](https://cveawg.mitre.org/api/cve/CVE-2026-156181), VulnCheck, published 2026-12-19, read 2026-12-21.
 - [NVIDIA security bulletin 5932](https://github.com/NVIDIA/product-security/blob/main/2026/5932/5932.md), updated 2026-12-01, read as raw Markdown.
 - [MSRC CVE-2026-118743](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118743), read through the MSRC API on 2026-12-08.
 - OSV records for GHSA-x88r-fhx7-52h6, GHSA-fpxw-qr53-pxfp, GHSA-fv38-chg5-6pg2 and GHSA-2756-j7rr-9464, read 2026-12-08.

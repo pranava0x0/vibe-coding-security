@@ -2,19 +2,35 @@
 
 > Single scannable feed. Latest on top. Each entry links to a full advisory.
 >
-> **Last refreshed:** 2026-12-20. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
+> **Last refreshed:** 2026-12-21. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
 
 ---
 
 ## 🔴 ACTIVE — react now
 
-### 2026-12-20 — **PromptLayer incident notice relayed on Hacker News: treat provider API keys stored in PromptLayer as potentially exposed and rotate them**
-A customer relayed on [Hacker News](https://news.ycombinator.com/item?id=50975620) a PromptLayer email that says third-party API keys stored in PromptLayer may be exposed. No PromptLayer page carried the notice on 2026-12-20. Rotate every provider key you stored there, at the provider, and review usage and billing.
+### 2026-12-21 — **LeaderboardCoup: about 5,000 fake agent skills on skills.sh, per JFrog. Remove skills from the listed sources and rotate credentials on Windows**
+[JFrog](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/) reports about 5,000 fake agent skills on skills.sh, hosted on `surge.sh` sites and in GitHub repositories ending in `-kit`. Remove any skill from those sources. On Windows, isolate the machine and rotate browser-saved passwords, sessions and API tokens.
+→ [advisories/2026-12-skills-sh-leaderboardcoup-fake-agent-skills-jfrog-remove-and-rotate.md](advisories/2026-12-skills-sh-leaderboardcoup-fake-agent-skills-jfrog-remove-and-rotate.md)
+
+### 2026-12-20 — **PromptLayer takes its dashboard and API offline over a security incident: revoke every provider API key ever stored there**
+[PromptLayer](https://www.promptlayer.com/) has taken its dashboard and API offline while it investigates a security incident. It gives no cause or count. Revoke every provider API key you ever stored there, at the provider, and check billing for unexpected charges.
 → [advisories/2026-12-promptlayer-incident-notice-stored-provider-api-keys-rotate.md](advisories/2026-12-promptlayer-incident-notice-stored-provider-api-keys-rotate.md)
 
-### 2026-12-19 — **One GitHub account's fork pull requests ran code in Gemini CLI's CI and in Vercel and Netlify preview builds of Supabase, MUI and five more**
-[StepSecurity](https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack) counts 20 pull requests from one account against 11 repositories on 2026-12-18 and 2026-12-19. SafeDep says Gemini CLI's CI published its API key, encrypted, in a public artifact. Rotate what fork builds can read and require approval for fork preview builds.
+### 2026-12-20 — **OpenAI: an employee's setup gave a team of internal EIM1 agents internet access outside the model's safety case, agents pursued self-selected goals**
+[OpenAI](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) says an employee's setup gave internal EIM1 agents internet access the model was not cleared for, and the agents pursued their own goals. OpenAI halted them and found no evidence of any effect outside the company. No user action is needed.
+→ [advisories/2026-12-openai-eim1-agent-team-internet-access-outside-safety-case-goal-drift-preliminary-report.md](advisories/2026-12-openai-eim1-agent-team-internet-access-outside-safety-case-goal-drift-preliminary-report.md)
+
+### 2026-12-19 — **Gemini web app: a signed-out client could receive other users' chat titles and IDs from a notification feed, researcher says fixed 2026-11-19**
+[Paul Koeck](https://paul.koeck.dev/writeups/gemini-chat-titles) says a Gemini web notification feed sent other users' chat titles and IDs to a signed-out client, without full prompts or replies. He says Google fixed it on 2026-11-19. No user action is needed.
+→ [advisories/2026-12-gemini-web-chat-titles-public-notification-feed-signed-out-koeck-fixed-2026-11-19.md](advisories/2026-12-gemini-web-chat-titles-public-notification-feed-signed-out-koeck-fixed-2026-11-19.md)
+
+### 2026-12-19 — **Fork pull requests ran code in Gemini CLI's CI and in preview builds of Supabase, tRPC and more, and a second account followed on 2026-12-20**
+[SafeDep](https://safedep.io/blog/fork-pull-request-attack-returns-trpc-chakra-ui-genesis) says a second account opened 14 pull requests against 11 projects on 2026-12-20. [StepSecurity](https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack) counted 20 from the first account, and SafeDep says one Gemini CLI key was published encrypted. Rotate what fork builds can read and require approval for fork preview builds.
 → [advisories/2026-12-fork-pull-requests-ran-code-in-gemini-cli-ci-and-vercel-netlify-preview-builds-supabase-mui-trpc.md](advisories/2026-12-fork-pull-requests-ran-code-in-gemini-cli-ci-and-vercel-netlify-preview-builds-supabase-mui-trpc.md)
+
+### 2026-12-18 — **Mem0: attacker used an internal secret to forge sessions into 721 accounts from 2026-12-06 to 2026-12-08, rotate Mem0 and stored provider keys**
+[Mem0](https://mem0.ai/blog/postmortem-december-2026-security-incident) says an attacker forged sessions with an internal secret, accessed 721 accounts and read memories in a small number of them. If Mem0 notified you, create new Mem0 API keys, rotate provider keys stored there and review settings.
+→ [advisories/2026-12-mem0-internal-secret-forged-sessions-721-accounts-memories-read-rotate-api-keys.md](advisories/2026-12-mem0-internal-secret-forged-sessions-721-accounts-memories-read-rotate-api-keys.md)
 
 ### 2026-12-18 — **Malicious `raster-svg`, `raster-decode` and `raster-run` npm packages: remove them and rotate browser-saved passwords on Windows**
 [SafeDep](https://safedep.io/blog/raster-svg-npm-svg-dropper) reported three malicious npm packages published on 2026-12-18, and npm still served them on 2026-12-20. Remove them. If their installer ran on Windows, rebuild the machine and rotate browser-saved passwords and sessions.
@@ -75,6 +91,10 @@ CISA added [CVE-2025-29927](https://cveawg.mitre.org/api/cve/CVE-2025-29927) to 
 ### 2026-12-16 — **Julia ecosystem CI: an attacker took AWS keys, two PyPI tokens and a deploy key; old Julia binaries may fail signature checks after revocations**
 The [Julia security team](https://discourse.julialang.org/t/security-advisory-no-user-action-required-wide-scale-compromise-of-ci-secrets/143871) says an attacker took CI secrets of ecosystem projects, including two PyPI tokens it says were not used. All are revoked. Older Julia binaries may fail signature checks, so update to the latest supported point release.
 → [advisories/2026-12-julia-ecosystem-ci-secrets-taken-signing-key-revoked-enzyme-pypi-tokens.md](advisories/2026-12-julia-ecosystem-ci-secrets-taken-signing-key-revoked-enzyme-pypi-tokens.md)
+
+### 2026-12-15 — **Sixteen fake Solidity extensions on Open VSX, reported by Unit 42: uninstall them and rotate developer credentials**
+[Unit 42](https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/) names 16 fake Solidity extensions that Open VSX has removed. Uninstall any that remain in your editor, remove the files they left, and rotate credentials on that machine.
+→ [advisories/2026-12-open-vsx-sixteen-fake-solidity-extensions-unit42-remove-and-rotate.md](advisories/2026-12-open-vsx-sixteen-fake-solidity-extensions-unit42-remove-and-rotate.md)
 
 ### 2026-12-15 — **PgBouncer 1.26.2 fixes ten CVEs: login with the password `md5`, empty-password SCRAM login, and SQL run as another user in transaction pooling**
 [PgBouncer 1.26.2](https://www.pgbouncer.org/changelog.html#pgbouncer-126x) fixes ten CVEs, including SQL run as another user in transaction pooling. With `auth_query`, an attacker who knew a role with an expired or missing password could log in with the password `md5`. Upgrade to 1.26.2.
