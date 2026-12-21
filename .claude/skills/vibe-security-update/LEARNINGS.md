@@ -301,3 +301,16 @@ Three things from **2026-12-20**:
 3. **No listing had a row dated after 2026-12-18, and the tabs were unchanged.** **Rule:** on a weekend, read the listings and tabs first and stop there when they are unchanged. Spend the run on the Algolia feed at every point count, the supply-chain firms' indexes and the status JSON of each `active` incident file.
 
 SecurityWeek returned 403 to `curl` and `WebFetch` on the same two articles for a third run. BleepingComputer, Axios and Patreon returned 403. The Register's front page links did not match the parser. X, Bluesky and Reddit stay "not covered".
+
+## 109. A relayed notice can become the vendor's home page a day later; a memory service's breach post can sit at 2 points for three days; and a front-page lead can be the second wave of a file already open
+
+Three things from **2026-12-21**:
+
+1. **PromptLayer replaced `promptlayer.com` with an incident page within a day of the relayed email. The email said "potentially exposed". The page says to revoke every key ever stored and describes refunds for unauthorized charges.** **Rule:** for every `unconfirmed` file built on a relayed notice, fetch the vendor's home page and status JSON first on the next run. When the vendor's page exists, rewrite the title, TL;DR, steps, status, ALERTS entry, README row and `llms.txt` bullet from it, and keep the relayed text in a dated section.
+2. **Mem0's postmortem was a 2-point Algolia item whose byline reads "Dec 18, 2026" and "Updated on Dec 17, 2026". No outlet covered it.** **Rule:** read Algolia items about agent-memory, vector-store and prompt-store vendors at every point count. Print both byline dates as read and date the file by the published one.
+3. **The THN lead was a second wave of the fork pull request campaign, and it linked the affected project's own incident report in a GitHub repository (`nodejs/web-team`).** **Rule:** when an outlet covers an `active` file, extract every link in the article body in code and open the ones on a project's or firm's own host. A project's incident report read through a summarizing fetch is paraphrased, not quoted.
+
+A scripted insert that replaced `## Sources` with an Update section dropped the heading in two files. It was caught by printing each file's headings. Print the `## ` headings of every edited file before the gate.
+
+SecurityWeek returned 403 to `curl` again. X, Bluesky and Reddit stay "not covered".
+

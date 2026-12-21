@@ -5,14 +5,14 @@
   {
    "domain": "thehackernews.com",
    "weight": 20.0,
-   "hits": 150,
-   "last_hit": "2026-12-18"
+   "hits": 151,
+   "last_hit": "2026-12-21"
   },
   {
    "domain": "github.com",
    "weight": 20.0,
-   "hits": 101,
-   "last_hit": "2026-12-19"
+   "hits": 102,
+   "last_hit": "2026-12-21"
   },
   {
    "domain": "github.com/advisories",
@@ -27,16 +27,16 @@
    "last_hit": "2026-12-15"
   },
   {
+   "domain": "cveawg.mitre.org",
+   "weight": 20.0,
+   "hits": 71,
+   "last_hit": "2026-12-21"
+  },
+  {
    "domain": "registry.npmjs.org",
    "weight": 20.0,
    "hits": 71,
    "last_hit": "2026-12-17"
-  },
-  {
-   "domain": "cveawg.mitre.org",
-   "weight": 20.0,
-   "hits": 70,
-   "last_hit": "2026-12-19"
   },
   {
    "domain": "theregister.com",
@@ -47,14 +47,14 @@
   {
    "domain": "hn.algolia.com",
    "weight": 20.0,
-   "hits": 62,
-   "last_hit": "2026-12-20"
+   "hits": 63,
+   "last_hit": "2026-12-21"
   },
   {
    "domain": "pypi.org",
    "weight": 20.0,
-   "hits": 55,
-   "last_hit": "2026-12-19"
+   "hits": 56,
+   "last_hit": "2026-12-21"
   },
   {
    "domain": "vulncheck.com",
@@ -81,16 +81,16 @@
    "last_hit": "2026-12-17"
   },
   {
+   "domain": "safedep.io",
+   "weight": 20.0,
+   "hits": 34,
+   "last_hit": "2026-12-21"
+  },
+  {
    "domain": "bleepingcomputer.com",
    "weight": 20.0,
    "hits": 34,
    "last_hit": "2026-10-26"
-  },
-  {
-   "domain": "safedep.io",
-   "weight": 20.0,
-   "hits": 33,
-   "last_hit": "2026-12-20"
   },
   {
    "domain": "aws.amazon.com",
@@ -141,16 +141,16 @@
    "last_hit": "2026-10-29"
   },
   {
+   "domain": "unit42.paloaltonetworks.com",
+   "weight": 20.0,
+   "hits": 11,
+   "last_hit": "2026-12-21"
+  },
+  {
    "domain": "microsoft.com",
    "weight": 20.0,
    "hits": 9,
    "last_hit": "2026-11-03"
-  },
-  {
-   "domain": "nvd.nist.gov",
-   "weight": 19.0,
-   "hits": 62,
-   "last_hit": "2026-10-06"
   }
  ]
 }

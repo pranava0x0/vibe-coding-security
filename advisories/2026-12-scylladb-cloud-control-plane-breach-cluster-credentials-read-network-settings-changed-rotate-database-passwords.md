@@ -2,7 +2,7 @@
 id: 2026-12-scylladb-cloud-control-plane-breach-cluster-credentials-read-network-settings-changed-rotate-database-passwords
 title: "ScyllaDB Cloud control plane breach: stored cluster credentials read and network settings changed on some clusters; rotate every database password"
 date_disclosed: 2026-12-18
-last_updated: 2026-12-20
+last_updated: 2026-12-21
 severity: critical
 status: active
 ecosystems: [scylladb, managed-database, aws, gcp]
@@ -46,6 +46,12 @@ The JSON copy held 11 updates when read on 2026-12-20. The four new ones, in UTC
 | 2026-12-20 00:32 | Cluster creation is available again to existing customers. Existing users can reach Zendesk through a direct link on the status page. |
 
 The incident status is still "investigating". The page still gives no count of affected customers and no cause. The FAQ had not been linked from the status page when read.
+
+## Update 2026-12-21
+
+The JSON copy held 12 updates when read on 2026-12-21. The new one, dated 2026-12-20 16:34 UTC, says: "We have replaced all host keys across ScyllaDB Cloud. As an additional precaution, we are now replacing customer nodes across the platform." It adds that new account creation "remains unavailable until further notice".
+
+The incident status is still "investigating". The update does not say whether customers need to act on the node replacement.
 
 ## Am I affected?
 
