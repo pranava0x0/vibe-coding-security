@@ -12,7 +12,7 @@ tags: [data-exposure, access-control, chat-titles, ai-chat, service-side-fix, si
 
 ## TL;DR
 
-Researcher [Paul Koeck](https://paul.koeck.dev/writeups/gemini-chat-titles) wrote on 2026-12-19 that a notification feed behind `gemini.google.com` sent chat titles and chat IDs across accounts to a client that was signed out. Each event also carried a stable pseudonymous user identifier, so titles from one user could be grouped. He says the events did not contain prompts or replies. He says Google marked the issue fixed on 2026-11-19 and paid $31,337. Google has published no statement that this sweep found, and users have no action to take.
+Researcher [Paul Koeck](https://paul.koeck.dev/writeups/gemini-chat-titles) wrote on 2026-12-19 that a notification feed behind `gemini.google.com` sent chat titles and chat IDs across accounts to a client that was signed out. Each event also carried a stable pseudonymous user identifier, so titles from one user could be grouped. He says the events did not contain full prompts or Gemini's replies. He says Google marked the issue fixed on 2026-11-19 and confirmed a $31,337 reward. Google has published no statement that this sweep found, and users have no action to take.
 
 ## What happened
 
@@ -43,12 +43,12 @@ Koeck says "I used a script to count incoming events. I didn't read through anyo
 
 Koeck says of the fix: "I don't know what Google changed internally."
 
-The acceptance, the fix date and the reward are Koeck's account. No Google statement and no CVE were found.
+The write-up's header reads "Google critical" beside the reward. The acceptance, the fix date and the reward are Koeck's account. No Google statement and no CVE were found.
 
 ## Am I affected?
 
 - You used the Gemini web app before 2026-11-19 and a task produced a title update on that feed. The post says anyone whose chat did so "could show up in the same subscription".
-- A chat title can carry what the prompt was about. The post's examples are a salary question and a notice-period question.
+- A chat title can carry what the prompt was about. The post's sample titles, which Koeck says he made up, are a salary question and a notice-period question.
 
 No source says anyone other than the researcher read the feed.
 

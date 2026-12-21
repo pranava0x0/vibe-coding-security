@@ -2147,6 +2147,24 @@
    "tier": "official",
    "weight": 20
   },
+  "unit42.paloaltonetworks.com": {
+   "ecosystems": [
+    "agentcore-harness-identity",
+    "agentic-threat-actor",
+    "ai-agents",
+    "ai-assisted-enterprise-intrusion-2026-09-02",
+    "google-cloud",
+    "npm",
+    "threat-intel",
+    "vertex-ai-pickle-middle",
+    "web3-etherhiding-chaindrop-c2",
+    "web3-nullreceiver-bianira-fluid-type"
+   ],
+   "hits": 11,
+   "last_hit": "2026-12-21",
+   "tier": "research",
+   "weight": 20
+  },
   "csoonline.com": {
    "_added": "2026-05-18",
    "ecosystems": [
@@ -2200,25 +2218,6 @@
    "tier": "research",
    "weight": 19,
    "last_decayed": "2026-12-16"
-  },
-  "unit42.paloaltonetworks.com": {
-   "ecosystems": [
-    "agentcore-harness-identity",
-    "agentic-threat-actor",
-    "ai-agents",
-    "ai-assisted-enterprise-intrusion-2026-09-02",
-    "google-cloud",
-    "npm",
-    "threat-intel",
-    "vertex-ai-pickle-middle",
-    "web3-etherhiding-chaindrop-c2",
-    "web3-nullreceiver-bianira-fluid-type"
-   ],
-   "hits": 10,
-   "last_hit": "2026-10-11",
-   "tier": "research",
-   "weight": 19,
-   "last_decayed": "2026-12-11"
   },
   "helpnetsecurity.com": {
    "_added": "2026-05-20",
@@ -2591,6 +2590,29 @@
    "tier": "research",
    "weight": 19
   },
+  "research.jfrog.com": {
+   "_added": "2026-05-20",
+   "ecosystems": [
+    "bifrost-cve-86242",
+    "bifrost-cve-90898",
+    "brotli2shell-index",
+    "ironworm",
+    "kimi-code-cve-17534",
+    "langflow",
+    "lmcache-cve-105192",
+    "miasma",
+    "npm",
+    "pypi",
+    "redhat",
+    "rust-ebpf-worm",
+    "shai-hulud",
+    "vtcode-find-bypass"
+   ],
+   "hits": 10,
+   "last_hit": "2026-12-21",
+   "tier": "research",
+   "weight": 18
+  },
   "checkmarx.com": {
    "ecosystems": [
     "LITL",
@@ -2634,29 +2656,6 @@
    "last_decayed": "2026-11-25",
    "last_hit": "2026-09-24",
    "tier": "vendor",
-   "weight": 17
-  },
-  "research.jfrog.com": {
-   "_added": "2026-05-20",
-   "ecosystems": [
-    "bifrost-cve-86242",
-    "bifrost-cve-90898",
-    "brotli2shell-index",
-    "ironworm",
-    "kimi-code-cve-17534",
-    "langflow",
-    "lmcache-cve-105192",
-    "miasma",
-    "npm",
-    "pypi",
-    "redhat",
-    "rust-ebpf-worm",
-    "shai-hulud",
-    "vtcode-find-bypass"
-   ],
-   "hits": 9,
-   "last_hit": "2026-10-27",
-   "tier": "research",
    "weight": 17
   },
   "snyk.io": {
@@ -4303,6 +4302,18 @@
    "tier": "official",
    "weight": 8
   },
+  "open-vsx.org": {
+   "_added": "2026-10-30",
+   "ecosystems": [
+    "claude-code-version-api",
+    "spring-boot-tools-versions",
+    "vscode"
+   ],
+   "hits": 4,
+   "last_hit": "2026-12-21",
+   "tier": "official",
+   "weight": 8
+  },
   "coindesk.com": {
    "_added": "2026-08-03",
    "ecosystems": [
@@ -4713,18 +4724,6 @@
    ],
    "hits": 3,
    "last_hit": "2026-12-13",
-   "tier": "official",
-   "weight": 7
-  },
-  "open-vsx.org": {
-   "_added": "2026-10-30",
-   "ecosystems": [
-    "claude-code-version-api",
-    "spring-boot-tools-versions",
-    "vscode"
-   ],
-   "hits": 3,
-   "last_hit": "2026-12-16",
    "tier": "official",
    "weight": 7
   },
