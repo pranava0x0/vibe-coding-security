@@ -2,7 +2,7 @@
 id: 2026-11-microsoft-november-patch-tuesday-vs-code-1-145-3-nineteen-cves-mcp-install-workspace-trust-aspire-mcp-gateway
 title: "VS Code 1.145.3 fixes 19 CVEs (MCP server links, Workspace Trust bypasses); Aspire 13.6.5 and MCP Gateway also patched (2026-11-10)"
 date_disclosed: 2026-11-10
-last_updated: 2026-11-11
+last_updated: 2026-12-23
 severity: critical
 status: patched
 ecosystems: [vscode, mcp, aspire, dotnet, npm, azure, copilot, jetbrains]
@@ -78,6 +78,10 @@ All facts below are from Microsoft's November security update document and its p
 - **Do not install an MCP server from a link.** Add servers by hand from a source you chose, and read the command and arguments it will run. [MCP hygiene](../prevention/mcp-hygiene.md) has the checklist.
 - **Workspace Trust is one control, not a sandbox.** Five of these CVEs bypass it. Open unfamiliar repositories in a container or VM with no credentials. See [agent sandboxing](../prevention/agent-sandboxing.md).
 - **Keep developer dashboards off public interfaces.** Bind them to loopback and reach them through a tunnel.
+
+## Update 2026-12-23: forks still without the CVE-2026-70094 fix, per Pluto
+
+Pluto Security reported on 2026-12-21 that Antigravity IDE 2.8.0, Positron 2026.11.1-4 and Anysphere's build 3.34.14 were still vulnerable to CVE-2026-70094 when it tested them. VS Code 1.145.3 and later are not affected. See [the fork file](2026-12-vs-code-forks-lack-restricted-mode-fix-cve-2026-70094-antigravity-positron-grok-build-pluto.md).
 
 ## Sources
 

@@ -2,7 +2,7 @@
 id: 2026-12-redis-ci-two-engineer-accounts-secret-dumping-workflows-nine-repositories-pin-packages-and-images
 title: "Redis incident of 2026-12-13: release review finds no software modified; backups of 26 customer databases taken, package signing key replaced"
 date_disclosed: 2026-12-16
-last_updated: 2026-12-19
+last_updated: 2026-12-23
 severity: high
 status: contained
 ecosystems: [redis, github-actions, apt, docker, terraform, crates]
@@ -115,8 +115,22 @@ The pinning advice in the sections above was written before this entry. Redis no
 
 `status` is `contained` from 2026-12-19. The post still describes the 26 customer database backups as taken.
 
+## Update 2026-12-22: exposed credentials were used, access restricted
+
+[Redis's post](https://redis.io/blog/security-incident-redis-development-systems-122026/) gained an entry dated 2026-12-22 20:33 UTC, read on 2026-12-23. It says:
+
+- "We continue to see attempts to use credentials exposed in the incident". Since the last update Redis "identified and restricted access obtained using some of those credentials". It is verifying that the affected credentials and sessions can no longer be used.
+- "No additional affected customers have been identified at this time."
+- Redis has not found evidence that published Redis Software was modified, or confirmed any exposure of customer database contents beyond the backups already disclosed.
+- On 2026-12-21 Redis "detected and blocked automated password-guessing attempts against Redis Cloud sign-in". Its investigation so far found no evidence that any customer account was accessed as a result. The entry does not link the attempts to the incident.
+
+The entry does not say which systems the credentials reached or when.
+
+New step from Redis: enable multi-factor authentication or SSO on your Redis Cloud account, and make sure its password is not used anywhere else. The package-signing instructions are unchanged, and `status` stays `contained`.
+
 ## Sources
 
+- [The Hacker News, "Redis Confirms Stolen Credentials Were Used to Gain Unauthorized Access After Breach"](https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html), 2026-12-23. Coverage of the 2026-12-22 entry.
 - [Redis, "Security Incident: Update on Redis development systems and software releases"](https://redis.io/blog/security-incident-redis-development-systems-122026/), posted 2026-12-16 16:14 UTC, updated 18:00 UTC, read 2026-12-17. The SecurityWeek article on it returned 403 and was not read.
 
 - [Aikido: Compromised Redis CI/CD environment puts Redis Stack users at risk](https://www.aikido.dev/blog/redis-github-accounts-compromised), read 2026-12-16.
