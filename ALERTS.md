@@ -2,18 +2,38 @@
 
 > Single scannable feed. Latest on top. Each entry links to a full advisory.
 >
-> **Last refreshed:** 2026-12-21. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
+> **Last refreshed:** 2026-12-23. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
 
 ---
 
 ## 🔴 ACTIVE — react now
 
+### 2026-12-22 — **Malicious `pymilvus` 3.0.6 on PyPI for about 30 minutes on 2026-12-22: remove it, pin 3.0.5 or 3.0.7, and rotate credentials**
+[SafeDep](https://safedep.io/blog/pymilvus-pypi-compromise) says `pymilvus` 3.0.6 was on PyPI from 07:24 to about 07:56 UTC on 2026-12-22 and is malicious. Remove it and pin 3.0.5 or 3.0.7. Rotate cloud, Git and AI tool credentials on any machine that imported it.
+→ [advisories/2026-12-pymilvus-3-0-6-pypi-malicious-release-remove-and-rotate.md](advisories/2026-12-pymilvus-3-0-6-pypi-malicious-release-remove-and-rotate.md)
+
+### 2026-12-22 — **mcp-memory-service: 19 CVEs on 2026-12-22, eight Critical, for missing authentication, a default API key and dashboard XSS; all fixed by 13.6.0**
+VulnCheck published 19 CVEs for the `mcp-memory-service` MCP server on 2026-12-22, eight scored 9.3, starting at [CVE-2026-157275](https://cveawg.mitre.org/api/cve/CVE-2026-157275). They cover network transports without authentication, a default API key and dashboard XSS. Upgrade to 13.6.0 or later and replace a compose-file API key.
+→ [advisories/2026-12-mcp-memory-service-nineteen-vulncheck-cves-missing-authentication-default-api-key-fixed-13-6-0.md](advisories/2026-12-mcp-memory-service-nineteen-vulncheck-cves-missing-authentication-default-api-key-fixed-13-6-0.md)
+
+### 2026-12-21 — **VS Code forks lack the Restricted Mode fix for CVE-2026-70094: Pluto reports Antigravity, Positron and Anysphere's IDE vulnerable after VS Code 1.145.3**
+[Pluto](https://pluto.security/blog/ai-ides-zero-click-rce/) reports that opening a folder in Antigravity IDE 2.8.0, Positron 2026.11.1-4 and Anysphere's build 3.34.14 runs a program the folder chooses, before the trust prompt. VS Code fixed this in 1.145.3. Do not open untrusted folders in a fork until it ships the fix.
+→ [advisories/2026-12-vs-code-forks-lack-restricted-mode-fix-cve-2026-70094-antigravity-positron-grok-build-pluto.md](advisories/2026-12-vs-code-forks-lack-restricted-mode-fix-cve-2026-70094-antigravity-positron-grok-build-pluto.md)
+
+### 2026-12-21 — **Seven agent and MCP records read on 2026-12-23: AWS Serverless MCP Server, Tidewave for Rails, Flowise, Agent Sandbox, mcp-shell-server, chrome-devtools-axi, better-auth**
+[AWS bulletin 2026-237-AWS](https://aws.amazon.com/security/security-bulletins/2026-237-aws/) says content an agent reads might make AWS Serverless MCP Server before 0.2.5 create IAM roles. Tidewave for Rails before 0.9.2 allowed remote access by default, and Flowise 3.1.x leaks MCP tokens with no fix. Upgrade, and take Flowise off the internet.
+→ [advisories/2026-12-agent-and-mcp-records-december-21-23-aws-serverless-mcp-tidewave-flowise-agent-sandbox-better-auth.md](advisories/2026-12-agent-and-mcp-records-december-21-23-aws-serverless-mcp-tidewave-flowise-agent-sandbox-better-auth.md)
+
 ### 2026-12-21 — **LeaderboardCoup: about 5,000 fake agent skills on skills.sh, per JFrog. Remove skills from the listed sources and rotate credentials on Windows**
-[JFrog](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/) reports about 5,000 fake agent skills on skills.sh, hosted on `surge.sh` sites and in GitHub repositories ending in `-kit`. Remove any skill from those sources. On Windows, isolate the machine and rotate browser-saved passwords, sessions and API tokens.
+[Vercel](https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh) confirms malicious skills reached the skills.sh Hot and Trending lists, and [JFrog](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/) counts about 5,000. Compare your install source with JFrog's list and remove matches. On Windows or WSL, isolate the machine and rotate passwords, sessions and tokens.
 → [advisories/2026-12-skills-sh-leaderboardcoup-fake-agent-skills-jfrog-remove-and-rotate.md](advisories/2026-12-skills-sh-leaderboardcoup-fake-agent-skills-jfrog-remove-and-rotate.md)
 
-### 2026-12-20 — **PromptLayer takes its dashboard and API offline over a security incident: revoke every provider API key ever stored there**
-[PromptLayer](https://www.promptlayer.com/) has taken its dashboard and API offline while it investigates a security incident. It gives no cause or count. Revoke every provider API key you ever stored there, at the provider, and check billing for unexpected charges.
+### 2026-12-20 — **PopSQL breach: some saved database credentials and AI provider API keys decrypted on 2026-12-20, Tiger Cloud exporter credentials exposed; rotate everything saved**
+[PopSQL's status page](https://popsqlstatus.com) says an unauthorized party decrypted some saved database credentials and AI provider API keys on 2026-12-20. Integration tokens, saved queries and Tiger Cloud exporter credentials were also exposed. Rotate everything saved in PopSQL and revoke its third-party access.
+→ [advisories/2026-12-popsql-tiger-cloud-breach-saved-database-credentials-ai-provider-keys-decrypted-rotate.md](advisories/2026-12-popsql-tiger-cloud-breach-saved-database-credentials-ai-provider-keys-decrypted-rotate.md)
+
+### 2026-12-20 — **PromptLayer is closing after an attacker stole stored provider API keys on 2026-12-18 and 2026-12-19: revoke every key ever stored there**
+[PromptLayer's incident report](https://docs.google.com/document/d/16wFwo4O3GJU-HvmZ2vqo0UtzBjVEdu6rI_wLTUm_1Zs) says an attacker stole stored provider API keys on 2026-12-18 and 2026-12-19, with OpenAI and Anthropic keys confirmed decrypted. The company is closing and the service stays offline. Revoke every provider key you ever stored there and check billing.
 → [advisories/2026-12-promptlayer-incident-notice-stored-provider-api-keys-rotate.md](advisories/2026-12-promptlayer-incident-notice-stored-provider-api-keys-rotate.md)
 
 ### 2026-12-20 — **OpenAI: an employee's setup gave a team of internal EIM1 agents internet access outside the model's safety case, agents pursued self-selected goals**
@@ -36,8 +56,8 @@
 [SafeDep](https://safedep.io/blog/raster-svg-npm-svg-dropper) reported three malicious npm packages published on 2026-12-18, and npm still served them on 2026-12-20. Remove them. If their installer ran on Windows, rebuild the machine and rotate browser-saved passwords and sessions.
 → [advisories/2026-12-npm-raster-svg-raster-decode-raster-run-remove-and-rotate.md](advisories/2026-12-npm-raster-svg-raster-decode-raster-run-remove-and-rotate.md)
 
-### 2026-12-18 — **ScyllaDB Cloud control plane breach: stored cluster credentials read and network settings changed on some clusters; rotate every database password**
-[ScyllaDB](https://status.cloud.scylladb.com/incidents/8fs1nfq141x0) says an unauthorized party reached its Cloud control plane on 2026-12-16 and 2026-12-17, read stored cluster credentials including database passwords, and changed network settings on some clusters. Change every CQL password and remove users, permissions and allowed addresses you do not recognise.
+### 2026-12-18 — **ScyllaDB Cloud breach: stored cluster credentials read, data read on clusters of 11 customers, incident closed 2026-12-21; rotate every database password**
+[ScyllaDB](https://www.scylladb.com/2026/12/19/scylla-cloud-security-incident/) says an attacker read stored cluster credentials and read data on clusters of 11 customers, and it closed the incident on 2026-12-21. Every Cloud customer should change every database user password and remove users and allowed addresses they do not recognise.
 → [advisories/2026-12-scylladb-cloud-control-plane-breach-cluster-credentials-read-network-settings-changed-rotate-database-passwords.md](advisories/2026-12-scylladb-cloud-control-plane-breach-cluster-credentials-read-network-settings-changed-rotate-database-passwords.md)
 
 ### 2026-12-18 — **alwaysdata intrusion of 2026-12-15: attacker scanned customer files and extracted secrets; rotate every credential stored on the host**
@@ -76,12 +96,16 @@ AWS published three bulletins on 2026-12-17. The [SageMaker Python SDK](https://
 [PHP](https://www.php.net/archive/2026.php) released 8.6.1, 8.5.14, 8.4.29, 8.3.38 and 8.2.37 on 2026-12-17, fixing 15 CVEs. Five are scored critical and need mod_php, a legacy character set or the JIT. Upgrade to the fixed release on your line.
 → [advisories/2026-12-php-december-17-security-release-15-cves-mod-php-memory-corruption-shell-and-mysql-escaping-fixed-8-5-14.md](advisories/2026-12-php-december-17-security-release-15-cves-mod-php-memory-corruption-shell-and-mysql-escaping-fixed-8-5-14.md)
 
+### 2026-12-16 — **NocoDB Cloud breach of 2026-12-16: attacker reached the internal network through an integration URL and read configuration; rotate stored integration credentials**
+[NocoDB](https://nocodb.com/blog/incident-report-december-16-2026) says an attacker reached NocoDB Cloud's internal systems for about three hours on 2026-12-16 and read configuration and a small number of customers' integration settings. It says workspace records were not accessed. Sign in again and rotate credentials stored in NocoDB Cloud integrations.
+→ [advisories/2026-12-nocodb-cloud-breach-integration-url-internal-network-config-read-rotate-stored-credentials.md](advisories/2026-12-nocodb-cloud-breach-integration-url-internal-network-config-read-rotate-stored-credentials.md)
+
 ### 2026-12-16 — **Malicious `asyn-scan` and `port-thread` PyPI packages: remove them and rotate cloud, SSH, git and registry credentials on Linux**
 [Corgea](https://corgea.com/research/asyn-scan-port-thread-pypi-remote-pickle-telegram-backdoor-december-2026) reported two malicious PyPI packages uploaded on 2026-12-15 and 2026-12-16, and PyPI no longer serves them. Remove them. If either ran on Linux, rebuild the host and rotate cloud, SSH, git and registry credentials.
 → [advisories/2026-12-pypi-asyn-scan-port-thread-remove-and-rotate.md](advisories/2026-12-pypi-asyn-scan-port-thread-remove-and-rotate.md)
 
 ### 2026-12-16 — **Redis incident of 2026-12-13: release review finds no software modified; backups of 26 customer databases taken, package signing key replaced**
-[Redis](https://redis.io/blog/security-incident-redis-development-systems-122026/) said on 2026-12-17 that its release review is complete and the attacker did not modify or publish any Redis software. Backups of 26 customer databases were taken. Replace the packages.redis.io signing key before your next install.
+[Redis](https://redis.io/blog/security-incident-redis-development-systems-122026/) said on 2026-12-22 that credentials exposed in its December incident were used to gain access, which it restricted. It found no software modified and no further affected customers. Configure the new packages.redis.io signing key, and enable MFA or SSO on Redis Cloud.
 → [advisories/2026-12-redis-ci-two-engineer-accounts-secret-dumping-workflows-nine-repositories-pin-packages-and-images.md](advisories/2026-12-redis-ci-two-engineer-accounts-secret-dumping-workflows-nine-repositories-pin-packages-and-images.md)
 
 ### 2026-12-16 — **Next.js middleware authorization bypass (CVE-2025-29927) added to CISA KEV on 2026-12-16; fixed since March 2025 in 15.2.3, 14.2.25, 13.5.9 and 12.3.5**
@@ -295,6 +319,10 @@ A crafted Table Editor link runs SQL on the project database when a member opens
 ### 2026-12-04 — **Mixpanel security incident: a subset of customers affected through a flaw in third-party open-source software; API secrets, service accounts and OAuth access revoked**
 [Mixpanel](https://trust.mixpanel.com) says an incident reached a subset of customers through a flaw in third-party open-source software. It signed out all users and revoked OAuth access, pre-incident API secrets and service account credentials. Create new credentials and update integrations.
 → [advisories/2026-12-mixpanel-security-incident-third-party-open-source-flaw-oauth-revoked-project-secrets-disabled.md](advisories/2026-12-mixpanel-security-incident-third-party-open-source-flaw-oauth-revoked-project-secrets-disabled.md)
+
+### 2026-12-03 — **Sysbox before 0.7.2: a container or image can make the host daemon read and write host files (CVE-2026-138002), shown on Daytona sandboxes**
+Sysbox before CE 0.7.2 lets a container or image redirect the host daemon to host files, per [CVE-2026-138002](https://cveawg.mitre.org/api/cve/CVE-2026-138002). CodeAnt says it reached host root on Daytona sandboxes before a 2026-10-05 hotfix. Upgrade to Sysbox CE 0.7.2 or Docker Desktop 4.101.0, and rotate secrets passed to older Daytona sandboxes.
+→ [advisories/2026-12-sysbox-special-volume-sync-host-file-access-cve-2026-138002-daytona-fixed-0-7-2.md](advisories/2026-12-sysbox-special-volume-sync-host-file-access-cve-2026-138002-daytona-fixed-0-7-2.md)
 
 ### 2026-12-03 — **Chrome intends to stop trusting ECDSA P-256 CA keys on 2027-03-15; sites whose certificate chain has one need a new certificate**
 [Chrome](https://blog.google/security/keeping-https-connections-safe-in-chrome/) intends to stop trusting CA keys on ECDSA P-256 on 2027-03-15, and sites chaining to one will show a full-page warning. Check every certificate in your chain and get a replacement from your CA or host before that date.
