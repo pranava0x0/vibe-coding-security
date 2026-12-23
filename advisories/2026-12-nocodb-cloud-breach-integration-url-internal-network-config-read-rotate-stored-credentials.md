@@ -6,13 +6,13 @@ last_updated: 2026-12-23
 severity: high
 status: contained
 ecosystems: [nocodb, saas, no-code, managed-database]
-tools_affected: ["NocoDB Cloud workspaces", "external database and integration credentials stored in NocoDB Cloud", "self-hosted NocoDB Enterprise licenses (license details only)"]
+tools_affected: ["NocoDB Cloud workspaces", "external database and integration credentials stored in NocoDB Cloud", "some self-hosted NocoDB installations (license details only)"]
 tags: [vendor-breach, saas-breach, ssrf, stored-credentials, ci-cd, source-code, credential-rotation, vendor-statement]
 ---
 
 ## TL;DR
 
-[NocoDB's final report](https://nocodb.com/blog/incident-report-december-16-2026), dated 2026-12-18, says an attacker had access to NocoDB Cloud's internal systems for 3 hours and 8 minutes on 2026-12-16. The attacker read production configuration, copied private source code, and exposed configuration and account data of "a small number of customers". NocoDB says records in active customer workspaces were not accessed and usable API tokens and passwords were not taken. Sign in again, and rotate the external database and third-party credentials you stored in NocoDB Cloud.
+[NocoDB's final report](https://nocodb.com/blog/incident-report-december-16-2026), dated 2026-12-18, says an attacker had access to NocoDB Cloud's internal systems for 3 hours and 8 minutes on 2026-12-16. The attacker read production configuration and obtained credentials that let them copy private source code. Configuration and account data of "a small number of customers" was exposed. NocoDB says records in active customer workspaces were not accessed and usable API tokens and passwords were not taken. Sign in again, and rotate the external database and third-party credentials you stored in NocoDB Cloud.
 
 ## What happened
 

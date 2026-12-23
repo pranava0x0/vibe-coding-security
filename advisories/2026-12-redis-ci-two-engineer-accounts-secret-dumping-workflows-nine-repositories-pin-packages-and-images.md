@@ -121,8 +121,8 @@ The pinning advice in the sections above was written before this entry. Redis no
 
 - "We continue to see attempts to use credentials exposed in the incident". Since the last update Redis "identified and restricted access obtained using some of those credentials". It is verifying that the affected credentials and sessions can no longer be used.
 - "No additional affected customers have been identified at this time."
-- Redis has not found evidence that published software was modified, or confirmed any exposure of customer database contents beyond the backups already disclosed.
-- On 2026-12-21 Redis "detected and blocked automated password-guessing attempts against Redis Cloud sign-in". It found no evidence that any customer account was accessed as a result. The entry does not link the attempts to the incident.
+- Redis has not found evidence that published Redis Software was modified, or confirmed any exposure of customer database contents beyond the backups already disclosed.
+- On 2026-12-21 Redis "detected and blocked automated password-guessing attempts against Redis Cloud sign-in". Its investigation so far found no evidence that any customer account was accessed as a result. The entry does not link the attempts to the incident.
 
 The entry does not say which systems the credentials reached or when.
 

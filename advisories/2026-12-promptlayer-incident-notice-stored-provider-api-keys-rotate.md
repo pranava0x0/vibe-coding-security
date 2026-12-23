@@ -1,6 +1,6 @@
 ---
 id: 2026-12-promptlayer-incident-notice-stored-provider-api-keys-rotate
-title: "PromptLayer is closing after attackers stole stored provider API keys on 2026-12-18 and 2026-12-19: revoke every key ever stored there"
+title: "PromptLayer is closing after an attacker stole stored provider API keys on 2026-12-18 and 2026-12-19: revoke every key ever stored there"
 date_disclosed: 2026-12-20
 last_updated: 2026-12-23
 severity: critical
@@ -12,7 +12,7 @@ tags: [vendor-breach, prompt-management, stored-credentials, provider-api-keys, 
 
 ## TL;DR
 
-[PromptLayer's incident report](https://docs.google.com/document/d/16wFwo4O3GJU-HvmZ2vqo0UtzBjVEdu6rI_wLTUm_1Zs), dated 2026-12-22, says an attacker stole customer API keys for third-party model providers on 2026-12-18 and 2026-12-19. It confirms decryption of OpenAI and Anthropic keys and treats every stored provider credential as compromised. Account records were also read, including names, email addresses and password hashes. [PromptLayer's home page](https://promptlayer.com/) says the company is closing and the dashboard and API stay offline. Revoke every provider key you ever stored there, check billing, and request a data export if you need one.
+[PromptLayer's incident report](https://docs.google.com/document/d/16wFwo4O3GJU-HvmZ2vqo0UtzBjVEdu6rI_wLTUm_1Zs), dated 2026-12-22, says an attacker stole customer API keys for third-party model providers on 2026-12-18 and 2026-12-19. It confirms decryption of OpenAI and Anthropic keys and treats every stored provider credential as compromised. Account records were also read, including names, email addresses and, where applicable, password hashes. [PromptLayer's home page](https://promptlayer.com/) says the company is closing and the dashboard and API stay offline. Revoke every provider key you ever stored there, check billing, and request a data export if you need one.
 
 ## What happened
 

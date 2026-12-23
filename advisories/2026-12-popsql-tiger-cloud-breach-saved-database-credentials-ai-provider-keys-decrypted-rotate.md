@@ -1,6 +1,6 @@
 ---
 id: 2026-12-popsql-tiger-cloud-breach-saved-database-credentials-ai-provider-keys-decrypted-rotate
-title: "PopSQL breach: saved database credentials and AI provider API keys decrypted on 2026-12-20, Tiger Cloud exporter credentials exposed; rotate everything saved"
+title: "PopSQL breach: some saved database credentials and AI provider API keys decrypted on 2026-12-20, Tiger Cloud exporter credentials exposed; rotate everything saved"
 date_disclosed: 2026-12-20
 last_updated: 2026-12-23
 severity: critical
@@ -20,7 +20,7 @@ Every fact here is from the status page update stamped "December 21, 2026, 22:18
 
 | When (UTC) | What the page says |
 |---|---|
-| 2026-12-19 | An unauthorized party created accounts using email addresses on one of the company's corporate domains and used one to sign in to PopSQL. It escalated privileges and reached PopSQL's production environment |
+| 2026-12-19 | An unauthorized party created accounts using email addresses on one of the company's corporate domains and used one to sign in to PopSQL. The page says it "then escalated its privileges" and reached production, and gives that step no separate date |
 | 2026-12-20, about 00:45 to 08:00 | It decrypted "certain database credentials and AI provider API keys that customers had saved in PopSQL" |
 | 2026-12-20, about 05:10 | The company began investigating |
 | 2026-12-20, about 08:40 | Access removed, PopSQL queries to Tiger Cloud disabled, PopSQL taken offline |

@@ -17,7 +17,7 @@ VulnCheck published 19 CVE records for the `mcp-memory-service` MCP server on 20
 
 ## What happened
 
-The records were read from CVE Services on 2026-12-23. All 19 name vendor `doobidoo` and package `pkg:pypi/mcp-memory-service`, and all were published on 2026-12-22. Scores are VulnCheck's CVSS 4.0 base scores. By VulnCheck's rating, 8 are Critical, 6 High and 5 Medium.
+The records were read from CVE Services on 2026-12-23. All 19 name vendor `doobidoo` and package `pkg:pypi/mcp-memory-service`, and all were published on 2026-12-22. CVE-2026-157283 also names `mcp-memory-service-lite` before 13.6.0. Scores are VulnCheck's CVSS 4.0 base scores. By VulnCheck's rating, 8 are Critical, 6 High and 5 Medium.
 
 | CVE | Score | Affected | Flaw, per the record title |
 |---|---|---|---|
@@ -48,11 +48,11 @@ Conditions the Critical records state:
 - CVE-2026-157276 and CVE-2026-157279 apply when the SSE or streamable HTTP transport is bound to a non-loopback address through `MCP_SSE_HOST` or `MCP_HTTP_HOST`.
 - CVE-2026-157275 and CVE-2026-157277 use the OAuth `client_credentials` grant after registering a client. The record for CVE-2026-157277 says registration is open when `MCP_DCR_REGISTRATION_KEY` is unset.
 - CVE-2026-157278 applies to deployments from `tools/docker/docker-compose.http.yml`, which set `MCP_API_KEY` to a documented placeholder, with the HTTP API on port 8000.
-- CVE-2026-157280, CVE-2026-157281 and CVE-2026-157283 need write access to the memory store. The script runs when a user opens the dashboard.
+- CVE-2026-157280, CVE-2026-157281 and CVE-2026-157283 need write access to the memory store. The script runs when a user opens the affected dashboard view.
 
 Each record references a vendor advisory on `github.com/doobidoo/mcp-memory-service`, a fix commit and a release tag. The vendor advisory pages were not opened, so their dates and severity labels are not in this file. The descriptions above are VulnCheck's.
 
-No source read reports exploitation.
+No source read reports exploitation. The CISA enrichment on seven of the 19 records marks exploitation as "poc".
 
 ## Am I affected?
 

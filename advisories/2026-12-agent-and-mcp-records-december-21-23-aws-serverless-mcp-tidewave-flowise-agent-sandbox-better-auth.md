@@ -1,6 +1,6 @@
 ---
 id: 2026-12-agent-and-mcp-records-december-21-23-aws-serverless-mcp-tidewave-flowise-agent-sandbox-better-auth
-title: "Agent and MCP records of 2026-12-21 to 2026-12-23: AWS Serverless MCP Server, Tidewave for Rails, Flowise, Agent Sandbox, mcp-shell-server, chrome-devtools-axi, better-auth"
+title: "Seven agent and MCP records read on 2026-12-23: AWS Serverless MCP Server, Tidewave for Rails, Flowise, Agent Sandbox, mcp-shell-server, chrome-devtools-axi, better-auth"
 date_disclosed: 2026-12-21
 last_updated: 2026-12-23
 severity: high
@@ -12,7 +12,7 @@ tags: [cve, cve-batch, mcp-server, prompt-injection, insecure-default, dns-rebin
 
 ## TL;DR
 
-Seven records reached the advisory listings between 2026-12-21 and 2026-12-23. [AWS bulletin 2026-237-AWS](https://aws.amazon.com/security/security-bulletins/2026-237-aws/) says content an agent processes can make AWS Serverless MCP Server before 0.2.5 create IAM roles in your account. Tidewave for Rails before 0.9.2 allowed remote access by default, per [VulnCheck's record](https://cveawg.mitre.org/api/cve/CVE-2026-158256). Flowise 3.1.0 through 3.1.4 returns MCP tokens from public chatflows, and the project is archived with no fix. Upgrade the five packages with a fix, and take Flowise and the Agent Sandbox router off untrusted networks.
+Four of these records were published on 2026-12-21 and 2026-12-22, and three older ones (2026-12-01 and 2026-12-11) were on the listings read on 2026-12-23. [AWS bulletin 2026-237-AWS](https://aws.amazon.com/security/security-bulletins/2026-237-aws/) says an actor who controls content the agent processes might create IAM roles in your account through AWS Serverless MCP Server before 0.2.5. Tidewave for Rails before 0.9.2 allowed remote access by default, per [VulnCheck's record](https://cveawg.mitre.org/api/cve/CVE-2026-158256). Flowise 3.1.0 through 3.1.4 returns MCP tokens from public chatflows, and the record lists no fix. Upgrade the five packages with a fix, and take Flowise and the Agent Sandbox router off untrusted networks.
 
 ## The records
 
@@ -32,7 +32,7 @@ All records were read from CVE Services on 2026-12-23. Registry dates are from P
 
 **Tidewave for Rails.** [The record](https://cveawg.mitre.org/api/cve/CVE-2026-158256) says `allow_remote_access` defaulted to true. An unauthenticated attacker on the network who can reach a Rails development server bound to a non-loopback interface can call Tidewave's MCP tools, including `project_eval`, and run Ruby code. VulnCheck's vector is adjacent-network.
 
-**Flowise.** [The record](https://cveawg.mitre.org/api/cve/CVE-2026-158234) says an unauthenticated request for a public chatflow returns MCP bearer tokens, CustomMCP configurations and authentication headers in `flowData`. Its references are a researcher's gist and source lines, with no fix commit. The range ends at 3.1.4, the last release of the archived project. See [the Flowise file](2026-11-flowise-cve-2026-130796-mcp-server-token-disclosure-no-fix-project-archived-supergateway-nocodb-hyperframes.md).
+**Flowise.** [The record](https://cveawg.mitre.org/api/cve/CVE-2026-158234) says an unauthenticated request for a public chatflow returns MCP bearer tokens, CustomMCP configurations and authentication headers in `flowData`. Its references are a researcher's gist and source lines, with no fix commit. The range ends at 3.1.4. The project's archive status and last release are in [the Flowise file](2026-11-flowise-cve-2026-130796-mcp-server-token-disclosure-no-fix-project-archived-supergateway-nocodb-hyperframes.md).
 
 **Agent Sandbox.** [Red Hat's record](https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-158192.json) rates it Important. The description says a source review found possible unauthenticated cross-namespace access through the router. "In the reviewed allow-all configuration, a caller able to reach the router can name another tenant's sandbox and proxy requests into it, including sandbox process-execution requests." Red Hat's statement says the audit "did not execute the code against a cluster". It adds: "Network reachability and the deployed authorization mode must be verified." The record's title describes RBAC role aggregation and its description describes the router. The record lists one Red Hat package as "Affected" and no fixed release. No upstream `kubernetes-sigs/agent-sandbox` advisory was opened.
 
@@ -57,7 +57,7 @@ The vendor advisory pages on GitHub were not opened for any row. No source read 
 
 1. Upgrade: `awslabs.aws-serverless-mcp-server` 0.2.5, `tidewave` 0.9.2, `mcp-shell-server` 1.1.2 or later, `chrome-devtools-axi` 0.1.27 or later, `better-auth` 1.7.16 or later.
 2. AWS Serverless MCP Server: review CloudFormation stacks deployed with the web application deployment tool for unexpected resources, "particularly IAM roles". This is the bulletin's step. Its workaround is to start the server without `--allow-write`.
-3. Flowise: no fix will ship. Make chatflows private or take the instance off the internet, and rotate every MCP token and header stored in a public chatflow.
+3. Flowise: the record lists no fix, and the Flowise file records the project as archived. Make chatflows private or take the instance off the internet, and rotate every MCP token and header stored in a public chatflow.
 4. Agent Sandbox: check the router's authorization mode and restrict who can reach it, as Red Hat's statement says to verify.
 5. Tidewave: bind the development server to loopback.
 

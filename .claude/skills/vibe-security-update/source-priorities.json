@@ -1416,8 +1416,8 @@
     "wppconnect-2-4-1",
     "fork-pull-requests-second-wave"
    ],
-   "hits": 34,
-   "last_hit": "2026-12-21",
+   "hits": 35,
+   "last_hit": "2026-12-23",
    "tier": "research",
    "weight": 20
   },
@@ -2142,8 +2142,8 @@
     "pypi",
     "vscode"
    ],
-   "hits": 22,
-   "last_hit": "2026-12-20",
+   "hits": 23,
+   "last_hit": "2026-12-23",
    "tier": "official",
    "weight": 20
   },
@@ -3187,11 +3187,10 @@
     "sandbox-hacker-challenge-post",
     "vercel"
    ],
-   "hits": 4,
-   "last_hit": "2026-10-22",
+   "hits": 5,
+   "last_hit": "2026-12-23",
    "tier": "vendor",
-   "weight": 12,
-   "last_decayed": "2026-12-23"
+   "weight": 13
   },
   "netlify.com": {
    "_added": "2026-05-18",

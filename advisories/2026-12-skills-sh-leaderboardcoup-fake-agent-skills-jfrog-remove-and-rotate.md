@@ -3,12 +3,12 @@ id: 2026-12-skills-sh-leaderboardcoup-fake-agent-skills-jfrog-remove-and-rotate
 title: "LeaderboardCoup: about 5,000 fake agent skills on skills.sh, per JFrog. Remove skills from the listed sources and rotate credentials on Windows"
 kind: malicious-artifact
 date_disclosed: 2026-12-21
-last_updated: 2026-12-21
+last_updated: 2026-12-23
 severity: high
-status: unconfirmed
+status: active
 ecosystems: [agent-skills, skills-sh, github, windows]
 tools_affected: ["coding agents that install skills from skills.sh", "skill folders under .agents, .claude or .cursor", "Windows developer machines, and Linux or WSL with a Windows system drive mounted"]
-tags: [supply-chain, malicious-skill, agent-skills, skills-sh, windows, credential-rotation, single-source]
+tags: [supply-chain, malicious-skill, agent-skills, skills-sh, windows, credential-rotation, operator-bulletin]
 ---
 
 ## TL;DR
@@ -69,8 +69,25 @@ See [if your local AI agent was exploited](../playbooks/if-your-local-ai-agent-w
 - Do not let an agent install skills without approval.
 - See the [package vetting checklist](../prevention/package-vetting-checklist.md) and [agent sandboxing](../prevention/agent-sandboxing.md).
 
+## Update 2026-12-23: Vercel bulletin confirms the listings
+
+[Vercel's security bulletin](https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh), read on 2026-12-23, says malicious third-party skills "appeared on the Hot and Trending lists on skills.sh under the same names as popular, legitimate skills". The page read shows no publication date. `status` moves from `unconfirmed` to `active` on the operator's confirmation.
+
+What the bulletin adds:
+
+- Check the source URL in your install command or shell history, and compare the full hostname or the GitHub owner and repository with JFrog's list. "A skill name such as `vercel-react-best-practices` or a repository suffix alone does not identify a malicious copy."
+- "Installation alone does not confirm that your agent ran the script."
+- On Windows, or Linux with a mounted Windows drive, including WSL, treat the machine as potentially compromised and follow the steps above.
+- On macOS, or Linux without a mounted Windows drive, remove the skill.
+- Vercel removed `surge.sh` sources from the skills.sh leaderboards and search results and blocked them from future indexing. It says it is investigating additional skills hosted on GitHub. "Removing a listing does not remove a skill from your machine."
+- "Malicious skills that received one or more security audits were often not flagged as malicious."
+- skills.sh now shows a banner on skills that have not been scanned.
+
+The GitHub-hosted sources in the table were still under investigation when the bulletin was read.
+
 ## Sources
 
+- [Vercel, "Security bulletin: Malicious agent skills listed on skills.sh"](https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh), undated on the page read, read 2026-12-23.
 - [JFrog Security Research, LeaderboardCoup](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/), 2026-12-21, read the same day through a summarizing fetch. Single source: one firm.
 - [The Hacker News, "Nearly 5,000 Fake AI Agent Skills Flood skills.sh Rankings to Spread a Windows Infostealer"](https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html), 2026-12-21. Coverage of JFrog's report.
 - An earlier campaign on the same directory is in [the TrojanPony file](2026-11-trojanpony-fake-coding-agent-skill-forks-github-skills-sh-remove-and-rotate.md). No source read links the two.
