@@ -75,6 +75,12 @@
    "last_hit": "2026-11-26"
   },
   {
+   "domain": "safedep.io",
+   "weight": 20.0,
+   "hits": 35,
+   "last_hit": "2026-12-23"
+  },
+  {
    "domain": "cisa.gov",
    "weight": 20.0,
    "hits": 35,
@@ -85,12 +91,6 @@
    "weight": 20.0,
    "hits": 34,
    "last_hit": "2026-12-23"
-  },
-  {
-   "domain": "safedep.io",
-   "weight": 20.0,
-   "hits": 34,
-   "last_hit": "2026-12-21"
   },
   {
    "domain": "bleepingcomputer.com",
@@ -107,8 +107,8 @@
   {
    "domain": "api.osv.dev",
    "weight": 20.0,
-   "hits": 22,
-   "last_hit": "2026-12-20"
+   "hits": 23,
+   "last_hit": "2026-12-23"
   },
   {
    "domain": "wiz.io",
