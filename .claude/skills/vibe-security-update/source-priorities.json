@@ -1,5 +1,5 @@
 {
- "last_updated": "2026-12-21",
+ "last_updated": "2026-12-23",
  "notes": "Scope change 2026-11-16 (owner request, not a sweep): 3D, simulation and scientific-computing tools added to the rotation (LEARNINGS §75); three backfill advisories (Blender five-CVE batch, OpenUSD CVE-2026-92211, blender-mcp four CVEs); added projects.blender.org, download.blender.org, docs.blender.org; weighted cveawg.mitre.org, zerodayinitiative.com, github.com, access.redhat.com, pypi.org. Sweep 2026-10-16: direct WebSearch/WebFetch + curl in the main session, no subagents. Five new advisories (Archon CVE-2026-111322, TanStack Start CVE-2026-102989, Junie CLI CVE-2026-111091, Podman CVE-2026-94603, CERT-In CIAD-2026-0049) and three updates; weighted cveawg.mitre.org, vulncheck.com, hackmd.io, github.com, github.com/advisories, ox.security, tanstack.com, lovable.dev, netlify.com, jetbrains.com, access.redhat.com, thehackernews.com, securityweek.com, alignment.openai.com, coindesk.com, nextjs.org, gendigital.com, registry.npmjs.org, api.npmjs.org, hn.algolia.com (the re-hits on tanstack.com, lovable.dev, jetbrains.com and access.redhat.com cleared their last_decayed); added cert-in.org.in, junie.jetbrains.com, wionews.com, security.com; decayed cymulate.com and dailycve.com (first decay batch since 2026-09-13). Sweep 2026-10-15: direct WebSearch/WebFetch + curl in the main session, no subagents. Three new advisories (Next.js/React 10-14 out-of-band, IntentKit CVE-2026-76066, Claude Code Desktop SneakPeek) and six updates; weighted github.com, thehackernews.com, noma.security, vulncheck.com, cveawg.mitre.org, lasso.security, blog.gitguardian.com, hackmd.io, registry.npmjs.org; added previdian.com; 0 decayed. Sweep 2026-10-14: direct WebSearch/WebFetch + curl in the main session, no subagents. Seven new advisories (VS Code 1.141.1 ten-CVE batch, Visual Studio Copilot CVE-2026-103572, n8n 10-14 ten-advisory batch, Bisheng CERT/CC cluster, npm SlugFest, Docker Hub GhostPat, Meta GitHub breach), two updates. New: bloom.security, ghostpat.com, docker.com, docs.npmjs.com. MSRC month CVRF and the sug/v2.0 FAQ were the source for both Microsoft files; kb.cert.org for Bisheng. Sweep 2026-10-13: direct WebSearch/WebFetch + curl in the main session, no subagents. Six new advisories (GitLab 19.4.2 CVSS 10.0, Continue CLI / VulnCheck agent-sandbox batch, Claude Desktop git.exe search path, Zod/nub/standard-schema repository compromise, MALFEX npm native-addon loader, the deferred CyberXero offensive-use file) and four updates (Conductor MCP SSRF, Coder GCE audience, Barracuda pickup, VulnCheck wave pointer). No search produced a new file; the HN Algolia feed, the THN front page, the advisory-database agent/mcp/claude listings, the Claude Code tab and the SafeDep blog index did. No new sources; sixteen weighted. Decay (60-day rule) touched 0 sources.",
  "version": 1,
  "sources": {
@@ -144,8 +144,8 @@
     "security-agent-mcp-cve-97662",
     "strands"
    ],
-   "hits": 33,
-   "last_hit": "2026-12-19",
+   "hits": 34,
+   "last_hit": "2026-12-23",
    "tier": "vendor",
    "weight": 20
   },
@@ -436,8 +436,8 @@
     "xinference",
     "zitadel-cve-records"
    ],
-   "hits": 71,
-   "last_hit": "2026-12-21",
+   "hits": 72,
+   "last_hit": "2026-12-23",
    "tier": "official",
    "weight": 20
   },
@@ -1008,8 +1008,8 @@
     "vscode",
     "wordpress"
    ],
-   "hits": 101,
-   "last_hit": "2026-12-19",
+   "hits": 102,
+   "last_hit": "2026-12-23",
    "tier": "official",
    "weight": 20
   },
@@ -1094,8 +1094,8 @@
     "workos-item-50345712",
     "zod"
    ],
-   "hits": 63,
-   "last_hit": "2026-12-21",
+   "hits": 64,
+   "last_hit": "2026-12-23",
    "tier": "aggregator",
    "weight": 20
   },
@@ -1250,8 +1250,8 @@
     "usd-core",
     "zotero-mcp-name-collision"
    ],
-   "hits": 56,
-   "last_hit": "2026-12-21",
+   "hits": 57,
+   "last_hit": "2026-12-23",
    "tier": "official",
    "weight": 20
   },
@@ -1376,8 +1376,8 @@
     "wppconnect-time-dist-tags-deprecation",
     "zod"
    ],
-   "hits": 71,
-   "last_hit": "2026-12-17",
+   "hits": 72,
+   "last_hit": "2026-12-23",
    "tier": "official",
    "weight": 20
   },
@@ -1712,6 +1712,7 @@
     "front-page-2026-11-02",
     "front-page-2026-11-07",
     "front-page-2026-11-12",
+    "front-page-2026-12-21",
     "front-page-fetched-2026-10-10",
     "gemini-cli-trustissues",
     "gemini-irregular-eval-breach",
@@ -1867,11 +1868,10 @@
     "weekly-recap-2026-10-26",
     "weekly-recap-2026-11-16",
     "whitecobra",
-    "wikimedia-openai-agents",
-    "front-page-2026-12-21"
+    "wikimedia-openai-agents"
    ],
-   "hits": 151,
-   "last_hit": "2026-12-21",
+   "hits": 152,
+   "last_hit": "2026-12-23",
    "tier": "aggregator",
    "weight": 20
   },
@@ -2613,6 +2613,27 @@
    "tier": "research",
    "weight": 18
   },
+  "access.redhat.com": {
+   "_added": "2026-05-20",
+   "ecosystems": [
+    "ai-gateway-payload-processing-cve-117574",
+    "blender-cve-119722",
+    "cve-official",
+    "keycloak",
+    "miasma",
+    "npm",
+    "podman-cve-94603-score-8.6",
+    "quay-cve-123710-110697",
+    "redhat",
+    "rhsb",
+    "securitydata-api",
+    "supabase"
+   ],
+   "hits": 9,
+   "last_hit": "2026-12-23",
+   "tier": "official",
+   "weight": 18
+  },
   "checkmarx.com": {
    "ecosystems": [
     "LITL",
@@ -2658,40 +2679,6 @@
    "tier": "vendor",
    "weight": 17
   },
-  "snyk.io": {
-   "ecosystems": [
-    "npm",
-    "mcp",
-    "pypi",
-    "cline",
-    "langchain",
-    "elementary-data",
-    "clawhub",
-    "toxicskills",
-    "ai-agents",
-    "shai-hulud-3",
-    "miasma",
-    "redhat",
-    "trivy",
-    "github-actions-pinning",
-    "phantom-gyp",
-    "node-gyp",
-    "gluestack",
-    "react-native-aria",
-    "vapi-ai",
-    "ironworm-family",
-    "langgraph-sqli",
-    "cve-25-67644",
-    "langgraph-rce-chain",
-    "streamlit-ssrf",
-    "mastra-145"
-   ],
-   "hits": 24,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-06-19",
-   "tier": "research",
-   "weight": 17
-  },
   "sysdig.com": {
    "ecosystems": [
     "cloud",
@@ -2734,27 +2721,6 @@
    "tier": "research",
    "weight": 17
   },
-  "access.redhat.com": {
-   "_added": "2026-05-20",
-   "ecosystems": [
-    "ai-gateway-payload-processing-cve-117574",
-    "blender-cve-119722",
-    "cve-official",
-    "keycloak",
-    "miasma",
-    "npm",
-    "podman-cve-94603-score-8.6",
-    "quay-cve-123710-110697",
-    "redhat",
-    "rhsb",
-    "securitydata-api",
-    "supabase"
-   ],
-   "hits": 8,
-   "last_hit": "2026-12-18",
-   "tier": "official",
-   "weight": 17
-  },
   "services.nvd.nist.gov": {
    "ecosystems": [
     "cve-2023-22894-strapi",
@@ -2785,6 +2751,40 @@
    "last_hit": "2026-12-19",
    "tier": "official",
    "weight": 17
+  },
+  "snyk.io": {
+   "ecosystems": [
+    "npm",
+    "mcp",
+    "pypi",
+    "cline",
+    "langchain",
+    "elementary-data",
+    "clawhub",
+    "toxicskills",
+    "ai-agents",
+    "shai-hulud-3",
+    "miasma",
+    "redhat",
+    "trivy",
+    "github-actions-pinning",
+    "phantom-gyp",
+    "node-gyp",
+    "gluestack",
+    "react-native-aria",
+    "vapi-ai",
+    "ironworm-family",
+    "langgraph-sqli",
+    "cve-25-67644",
+    "langgraph-rce-chain",
+    "streamlit-ssrf",
+    "mastra-145"
+   ],
+   "hits": 24,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-06-19",
+   "tier": "research",
+   "weight": 16
   },
   "infosecurity-magazine.com": {
    "ecosystems": [
@@ -2953,25 +2953,6 @@
    "tier": "aggregator",
    "weight": 14
   },
-  "blog.gitguardian.com": {
-   "_added": "2026-05-21",
-   "ecosystems": [
-    "credential-hygiene",
-    "docker",
-    "ghostaction-1900-accounts",
-    "ghostaction-772-repos",
-    "ghostaction-772-repos-advisory",
-    "n8n",
-    "npm",
-    "paas",
-    "pypi",
-    "supply-chain"
-   ],
-   "hits": 7,
-   "last_hit": "2026-10-22",
-   "tier": "research",
-   "weight": 14
-  },
   "darkreading.com": {
    "ecosystems": [
     "mcp",
@@ -3014,27 +2995,6 @@
    "hits": 10,
    "last_hit": "2026-11-05",
    "tier": "vendor",
-   "weight": 14
-  },
-  "tenable.com": {
-   "ecosystems": [
-    "ai-agents",
-    "badhost",
-    "chromium",
-    "cursor",
-    "cve-2026-30741",
-    "cve-42208",
-    "cve-official",
-    "gcp",
-    "litellm",
-    "starlette",
-    "threat-intel",
-    "windsurf"
-   ],
-   "hits": 7,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-08-21",
-   "tier": "research",
    "weight": 14
   },
   "socradar.io": {
@@ -3092,6 +3052,47 @@
    "tier": "vendor",
    "weight": 14
   },
+  "blog.gitguardian.com": {
+   "_added": "2026-05-21",
+   "ecosystems": [
+    "credential-hygiene",
+    "docker",
+    "ghostaction-1900-accounts",
+    "ghostaction-772-repos",
+    "ghostaction-772-repos-advisory",
+    "n8n",
+    "npm",
+    "paas",
+    "pypi",
+    "supply-chain"
+   ],
+   "hits": 7,
+   "last_hit": "2026-10-22",
+   "tier": "research",
+   "weight": 13,
+   "last_decayed": "2026-12-23"
+  },
+  "tenable.com": {
+   "ecosystems": [
+    "ai-agents",
+    "badhost",
+    "chromium",
+    "cursor",
+    "cve-2026-30741",
+    "cve-42208",
+    "cve-official",
+    "gcp",
+    "litellm",
+    "starlette",
+    "threat-intel",
+    "windsurf"
+   ],
+   "hits": 7,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-08-21",
+   "tier": "research",
+   "weight": 13
+  },
   "anthropic.com": {
    "ecosystems": [
     "ai-agents",
@@ -3127,20 +3128,6 @@
    "hits": 9,
    "last_hit": "2026-11-14",
    "tier": "official",
-   "weight": 13
-  },
-  "vercel.com": {
-   "_added": "2026-05-18",
-   "ecosystems": [
-    "nextjs",
-    "nodejs",
-    "react",
-    "sandbox-hacker-challenge-post",
-    "vercel"
-   ],
-   "hits": 4,
-   "last_hit": "2026-10-22",
-   "tier": "vendor",
    "weight": 13
   },
   "arxiv.org": {
@@ -3190,6 +3177,21 @@
    "last_hit": "2026-12-18",
    "tier": "vendor",
    "weight": 13
+  },
+  "vercel.com": {
+   "_added": "2026-05-18",
+   "ecosystems": [
+    "nextjs",
+    "nodejs",
+    "react",
+    "sandbox-hacker-challenge-post",
+    "vercel"
+   ],
+   "hits": 4,
+   "last_hit": "2026-10-22",
+   "tier": "vendor",
+   "weight": 12,
+   "last_decayed": "2026-12-23"
   },
   "netlify.com": {
    "_added": "2026-05-18",
@@ -3396,17 +3398,6 @@
    "tier": "aggregator",
    "weight": 11
   },
-  "simonwillison.net": {
-   "ecosystems": [
-    "mcp",
-    "llm"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-16",
-   "tier": "independent",
-   "weight": 11
-  },
   "rapid7.com": {
    "_added": "2026-05-21",
    "ecosystems": [
@@ -3453,6 +3444,17 @@
    "last_hit": "2026-12-09",
    "tier": "official",
    "weight": 11
+  },
+  "simonwillison.net": {
+   "ecosystems": [
+    "mcp",
+    "llm"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-16",
+   "tier": "independent",
+   "weight": 10
   },
   "tenetsecurity.ai": {
    "_added": "2026-06-14",
@@ -3789,23 +3791,6 @@
    "tier": "aggregator",
    "weight": 9
   },
-  "badhost.org": {
-   "_added": "2026-05-28",
-   "ecosystems": [
-    "starlette",
-    "badhost",
-    "fastapi",
-    "vllm",
-    "litellm",
-    "mcp",
-    "ai-agents"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-28",
-   "tier": "research",
-   "weight": 9
-  },
   "blog.checkpoint.com": {
    "ecosystems": [
     "checkpoint-agent-framework-cluster",
@@ -3847,21 +3832,6 @@
    "tier": "vendor",
    "weight": 9
   },
-  "ostif.org": {
-   "_added": "2026-05-28",
-   "ecosystems": [
-    "starlette",
-    "badhost",
-    "vllm",
-    "open-source-audit",
-    "alpha-omega"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-28",
-   "tier": "official",
-   "weight": 9
-  },
   "research.checkpoint.com": {
    "ecosystems": [
     "chatgpt-lockdown-mode",
@@ -3873,20 +3843,6 @@
    ],
    "hits": 4,
    "last_hit": "2026-11-06",
-   "tier": "research",
-   "weight": 9
-  },
-  "x41-dsec.de": {
-   "_added": "2026-05-28",
-   "ecosystems": [
-    "starlette",
-    "badhost",
-    "vllm",
-    "framework-audit"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-28",
    "tier": "research",
    "weight": 9
   },
@@ -3919,6 +3875,66 @@
    "last_hit": "2026-12-13",
    "tier": "research",
    "weight": 9
+  },
+  "pluto.security": {
+   "_added": "2026-05-22",
+   "ecosystems": [
+    "ai-ide",
+    "atlassian",
+    "hugging-face-load-mine",
+    "mcp",
+    "vscode"
+   ],
+   "hits": 4,
+   "last_hit": "2026-12-23",
+   "tier": "research",
+   "weight": 9
+  },
+  "badhost.org": {
+   "_added": "2026-05-28",
+   "ecosystems": [
+    "starlette",
+    "badhost",
+    "fastapi",
+    "vllm",
+    "litellm",
+    "mcp",
+    "ai-agents"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-28",
+   "tier": "research",
+   "weight": 8
+  },
+  "ostif.org": {
+   "_added": "2026-05-28",
+   "ecosystems": [
+    "starlette",
+    "badhost",
+    "vllm",
+    "open-source-audit",
+    "alpha-omega"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-28",
+   "tier": "official",
+   "weight": 8
+  },
+  "x41-dsec.de": {
+   "_added": "2026-05-28",
+   "ecosystems": [
+    "starlette",
+    "badhost",
+    "vllm",
+    "framework-audit"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-28",
+   "tier": "research",
+   "weight": 8
   },
   "hackmd.io": {
    "_added": "2026-10-11",
@@ -4076,20 +4092,6 @@
    "tier": "aggregator",
    "weight": 8
   },
-  "bishopfox.com": {
-   "_added": "2026-05-30",
-   "ecosystems": [
-    "litellm",
-    "cve-42208",
-    "sql-injection",
-    "ai-proxy"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-30",
-   "tier": "research",
-   "weight": 8
-  },
   "cloud.google.com": {
    "_added": "2026-09-10",
    "ecosystems": [
@@ -4103,140 +4105,6 @@
    ],
    "hits": 4,
    "last_hit": "2026-11-02",
-   "tier": "vendor",
-   "weight": 8
-  },
-  "composio.dev": {
-   "_added": "2026-05-27",
-   "ecosystems": [
-    "composio",
-    "ai-agents",
-    "mcp",
-    "oauth"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-27",
-   "tier": "vendor",
-   "weight": 8
-  },
-  "datadoghq.com": {
-   "_added": "2026-05-18",
-   "ecosystems": [
-    "npm"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-18",
-   "tier": "research",
-   "weight": 8
-  },
-  "layerxsecurity.com": {
-   "_added": "2026-05-19",
-   "ecosystems": [
-    "claude-code",
-    "browser-extension",
-    "claudebleed",
-    "dxt",
-    "mcp"
-   ],
-   "hits": 2,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-21",
-   "tier": "research",
-   "weight": 8
-  },
-  "lilting.ch": {
-   "_added": "2026-05-30",
-   "ecosystems": [
-    "opencode",
-    "cve-22812",
-    "cve-22813",
-    "ai-agents",
-    "researcher-writeup"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-30",
-   "tier": "research",
-   "weight": 8
-  },
-  "oddguan.com": {
-   "_added": "2026-05-21",
-   "ecosystems": [
-    "claude-code",
-    "sandbox",
-    "comment-and-control"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-21",
-   "tier": "independent",
-   "weight": 8
-  },
-  "paloaltonetworks.com": {
-   "ecosystems": [
-    "npm",
-    "bitwarden",
-    "cloud"
-   ],
-   "hits": 2,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-23",
-   "tier": "vendor",
-   "weight": 8
-  },
-  "phoenix.security": {
-   "ecosystems": [
-    "npm",
-    "claude-code",
-    "github",
-    "vscode",
-    "shai-hulud-3"
-   ],
-   "hits": 4,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-26",
-   "tier": "research",
-   "weight": 8
-  },
-  "pluto.security": {
-   "_added": "2026-05-22",
-   "ecosystems": [
-    "atlassian",
-    "hugging-face-load-mine",
-    "mcp"
-   ],
-   "hits": 3,
-   "last_hit": "2026-10-30",
-   "tier": "research",
-   "weight": 8
-  },
-  "rustsec.org": {
-   "_added": "2026-05-27",
-   "ecosystems": [
-    "crates",
-    "rust",
-    "cve-official"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-27",
-   "tier": "official",
-   "weight": 8
-  },
-  "vercel.com/kb": {
-   "_added": "2026-06-04",
-   "ecosystems": [
-    "nextjs",
-    "react",
-    "react2shell",
-    "cve-25-55182",
-    "security-bulletin"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-06-04",
    "tier": "vendor",
    "weight": 8
   },
@@ -4313,6 +4181,153 @@
    "last_hit": "2026-12-21",
    "tier": "official",
    "weight": 8
+  },
+  "status.cloud.scylladb.com": {
+   "weight": 8,
+   "hits": 4,
+   "last_hit": "2026-12-23",
+   "ecosystems": [
+    "managed-database",
+    "scylladb",
+    "status-json"
+   ],
+   "tier": "vendor"
+  },
+  "bishopfox.com": {
+   "_added": "2026-05-30",
+   "ecosystems": [
+    "litellm",
+    "cve-42208",
+    "sql-injection",
+    "ai-proxy"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-30",
+   "tier": "research",
+   "weight": 7
+  },
+  "composio.dev": {
+   "_added": "2026-05-27",
+   "ecosystems": [
+    "composio",
+    "ai-agents",
+    "mcp",
+    "oauth"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-27",
+   "tier": "vendor",
+   "weight": 7
+  },
+  "datadoghq.com": {
+   "_added": "2026-05-18",
+   "ecosystems": [
+    "npm"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-18",
+   "tier": "research",
+   "weight": 7
+  },
+  "layerxsecurity.com": {
+   "_added": "2026-05-19",
+   "ecosystems": [
+    "claude-code",
+    "browser-extension",
+    "claudebleed",
+    "dxt",
+    "mcp"
+   ],
+   "hits": 2,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-21",
+   "tier": "research",
+   "weight": 7
+  },
+  "lilting.ch": {
+   "_added": "2026-05-30",
+   "ecosystems": [
+    "opencode",
+    "cve-22812",
+    "cve-22813",
+    "ai-agents",
+    "researcher-writeup"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-30",
+   "tier": "research",
+   "weight": 7
+  },
+  "oddguan.com": {
+   "_added": "2026-05-21",
+   "ecosystems": [
+    "claude-code",
+    "sandbox",
+    "comment-and-control"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-21",
+   "tier": "independent",
+   "weight": 7
+  },
+  "paloaltonetworks.com": {
+   "ecosystems": [
+    "npm",
+    "bitwarden",
+    "cloud"
+   ],
+   "hits": 2,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-23",
+   "tier": "vendor",
+   "weight": 7
+  },
+  "phoenix.security": {
+   "ecosystems": [
+    "npm",
+    "claude-code",
+    "github",
+    "vscode",
+    "shai-hulud-3"
+   ],
+   "hits": 4,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-26",
+   "tier": "research",
+   "weight": 7
+  },
+  "rustsec.org": {
+   "_added": "2026-05-27",
+   "ecosystems": [
+    "crates",
+    "rust",
+    "cve-official"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-27",
+   "tier": "official",
+   "weight": 7
+  },
+  "vercel.com/kb": {
+   "_added": "2026-06-04",
+   "ecosystems": [
+    "nextjs",
+    "react",
+    "react2shell",
+    "cve-25-55182",
+    "security-bulletin"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-06-04",
+   "tier": "vendor",
+   "weight": 7
   },
   "coindesk.com": {
    "_added": "2026-08-03",
@@ -4405,17 +4420,6 @@
    "tier": "aggregator",
    "weight": 7
   },
-  "0day.click": {
-   "_added": "2026-05-19",
-   "ecosystems": [
-    "claude-code"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-19",
-   "tier": "independent",
-   "weight": 7
-  },
   "blog.cloudflare.com": {
    "_added": "2026-09-24",
    "ecosystems": [
@@ -4426,58 +4430,6 @@
    ],
    "hits": 3,
    "last_hit": "2026-10-27",
-   "tier": "vendor",
-   "weight": 7
-  },
-  "bsky.app": {
-   "_added": "2026-06-05",
-   "ecosystems": [
-    "social",
-    "supply-chain",
-    "ai-coding"
-   ],
-   "hits": 0,
-   "last_decayed": "2026-10-22",
-   "last_hit": null,
-   "tier": "independent",
-   "weight": 7
-  },
-  "cyata.ai": {
-   "_added": "2026-05-19",
-   "ecosystems": [
-    "langchain",
-    "ai-agents"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-19",
-   "tier": "research",
-   "weight": 7
-  },
-  "cybernews.com": {
-   "_added": "2026-05-20",
-   "ecosystems": [
-    "npm",
-    "github",
-    "shai-hulud-copycat",
-    "shai-hulud-3"
-   ],
-   "hits": 3,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-26",
-   "tier": "aggregator",
-   "weight": 7
-  },
-  "developers.cloudflare.com": {
-   "_added": "2026-05-18",
-   "ecosystems": [
-    "nextjs",
-    "react",
-    "waf"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-18",
    "tier": "vendor",
    "weight": 7
   },
@@ -4493,156 +4445,6 @@
    "hits": 3,
    "last_hit": "2026-11-05",
    "tier": "research",
-   "weight": 7
-  },
-  "github.com/RedHatInsights": {
-   "_added": "2026-06-02",
-   "ecosystems": [
-    "npm",
-    "miasma",
-    "redhat",
-    "vendor-tracking-issue"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-06-02",
-   "tier": "vendor",
-   "weight": 7
-  },
-  "gmoflatt.co": {
-   "_added": "2026-06-04",
-   "ecosystems": [
-    "claude-code",
-    "github-actions",
-    "researcher-blog",
-    "cve-official"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-06-04",
-   "tier": "independent",
-   "weight": 7
-  },
-  "hivepro.com": {
-   "_added": "2026-05-29",
-   "ecosystems": [
-    "openclaw",
-    "cve-25253",
-    "threat-advisory",
-    "litellm",
-    "cve-42208"
-   ],
-   "hits": 2,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-30",
-   "tier": "research",
-   "weight": 7
-  },
-  "kaspersky.com": {
-   "_added": "2026-05-18",
-   "ecosystems": [
-    "openclaw"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-18",
-   "tier": "vendor",
-   "weight": 7
-  },
-  "mend.io": {
-   "ecosystems": [
-    "npm",
-    "pypi",
-    "miasma",
-    "redhat"
-   ],
-   "hits": 2,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-06-02",
-   "tier": "research",
-   "weight": 7
-  },
-  "mitiga.io": {
-   "_added": "2026-06-15",
-   "ecosystems": [
-    "claude-code",
-    "mcp",
-    "oauth",
-    "npm",
-    "postinstall",
-    "config-poisoning"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-06-15",
-   "tier": "research",
-   "weight": 7
-  },
-  "obsidiansecurity.com": {
-   "_added": "2026-06-18",
-   "ecosystems": [
-    "litellm",
-    "ai-proxy",
-    "privilege-escalation",
-    "cve-49468",
-    "host-header-bypass"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-06-18",
-   "tier": "research",
-   "weight": 7
-  },
-  "reddit.com": {
-   "_added": "2026-06-05",
-   "ecosystems": [
-    "social",
-    "supply-chain",
-    "ai-coding",
-    "netsec"
-   ],
-   "hits": 0,
-   "last_decayed": "2026-10-22",
-   "last_hit": null,
-   "tier": "independent",
-   "weight": 7
-  },
-  "security.snyk.io": {
-   "_added": "2026-06-04",
-   "ecosystems": [
-    "npm",
-    "gluestack",
-    "react-native-aria",
-    "vulndb",
-    "supply-chain"
-   ],
-   "hits": 2,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-06-04",
-   "tier": "research",
-   "weight": 7
-  },
-  "sophos.com": {
-   "ecosystems": [
-    "npm"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-16",
-   "tier": "vendor",
-   "weight": 7
-  },
-  "starlette.dev": {
-   "_added": "2026-05-28",
-   "ecosystems": [
-    "starlette",
-    "fastapi",
-    "asgi"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-28",
-   "tier": "vendor",
    "weight": 7
   },
   "status.bitrise.io": {
@@ -4736,16 +4538,227 @@
    ],
    "tier": "vendor"
   },
-  "status.cloud.scylladb.com": {
+  "redis.io": {
    "weight": 7,
    "hits": 3,
-   "last_hit": "2026-12-21",
+   "last_hit": "2026-12-23",
    "ecosystems": [
-    "managed-database",
-    "scylladb",
-    "status-json"
+    "redis"
    ],
    "tier": "vendor"
+  },
+  "0day.click": {
+   "_added": "2026-05-19",
+   "ecosystems": [
+    "claude-code"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-19",
+   "tier": "independent",
+   "weight": 6
+  },
+  "bsky.app": {
+   "_added": "2026-06-05",
+   "ecosystems": [
+    "social",
+    "supply-chain",
+    "ai-coding"
+   ],
+   "hits": 0,
+   "last_decayed": "2026-12-23",
+   "last_hit": null,
+   "tier": "independent",
+   "weight": 6
+  },
+  "cyata.ai": {
+   "_added": "2026-05-19",
+   "ecosystems": [
+    "langchain",
+    "ai-agents"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-19",
+   "tier": "research",
+   "weight": 6
+  },
+  "cybernews.com": {
+   "_added": "2026-05-20",
+   "ecosystems": [
+    "npm",
+    "github",
+    "shai-hulud-copycat",
+    "shai-hulud-3"
+   ],
+   "hits": 3,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-26",
+   "tier": "aggregator",
+   "weight": 6
+  },
+  "developers.cloudflare.com": {
+   "_added": "2026-05-18",
+   "ecosystems": [
+    "nextjs",
+    "react",
+    "waf"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-18",
+   "tier": "vendor",
+   "weight": 6
+  },
+  "github.com/RedHatInsights": {
+   "_added": "2026-06-02",
+   "ecosystems": [
+    "npm",
+    "miasma",
+    "redhat",
+    "vendor-tracking-issue"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-06-02",
+   "tier": "vendor",
+   "weight": 6
+  },
+  "gmoflatt.co": {
+   "_added": "2026-06-04",
+   "ecosystems": [
+    "claude-code",
+    "github-actions",
+    "researcher-blog",
+    "cve-official"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-06-04",
+   "tier": "independent",
+   "weight": 6
+  },
+  "hivepro.com": {
+   "_added": "2026-05-29",
+   "ecosystems": [
+    "openclaw",
+    "cve-25253",
+    "threat-advisory",
+    "litellm",
+    "cve-42208"
+   ],
+   "hits": 2,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-30",
+   "tier": "research",
+   "weight": 6
+  },
+  "kaspersky.com": {
+   "_added": "2026-05-18",
+   "ecosystems": [
+    "openclaw"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-18",
+   "tier": "vendor",
+   "weight": 6
+  },
+  "mend.io": {
+   "ecosystems": [
+    "npm",
+    "pypi",
+    "miasma",
+    "redhat"
+   ],
+   "hits": 2,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-06-02",
+   "tier": "research",
+   "weight": 6
+  },
+  "mitiga.io": {
+   "_added": "2026-06-15",
+   "ecosystems": [
+    "claude-code",
+    "mcp",
+    "oauth",
+    "npm",
+    "postinstall",
+    "config-poisoning"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-06-15",
+   "tier": "research",
+   "weight": 6
+  },
+  "obsidiansecurity.com": {
+   "_added": "2026-06-18",
+   "ecosystems": [
+    "litellm",
+    "ai-proxy",
+    "privilege-escalation",
+    "cve-49468",
+    "host-header-bypass"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-06-18",
+   "tier": "research",
+   "weight": 6
+  },
+  "reddit.com": {
+   "_added": "2026-06-05",
+   "ecosystems": [
+    "social",
+    "supply-chain",
+    "ai-coding",
+    "netsec"
+   ],
+   "hits": 0,
+   "last_decayed": "2026-12-23",
+   "last_hit": null,
+   "tier": "independent",
+   "weight": 6
+  },
+  "security.snyk.io": {
+   "_added": "2026-06-04",
+   "ecosystems": [
+    "npm",
+    "gluestack",
+    "react-native-aria",
+    "vulndb",
+    "supply-chain"
+   ],
+   "hits": 2,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-06-04",
+   "tier": "research",
+   "weight": 6
+  },
+  "sophos.com": {
+   "ecosystems": [
+    "npm"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-16",
+   "tier": "vendor",
+   "weight": 6
+  },
+  "starlette.dev": {
+   "_added": "2026-05-28",
+   "ecosystems": [
+    "starlette",
+    "fastapi",
+    "asgi"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-28",
+   "tier": "vendor",
+   "weight": 6
   },
   "jetbrains.com": {
    "_added": "2026-06-18",
@@ -4912,20 +4925,6 @@
    "tier": "vendor",
    "weight": 6
   },
-  "cloudflare.com": {
-   "_added": "2026-06-30",
-   "ecosystems": [
-    "waf",
-    "nextjs",
-    "react",
-    "supply-chain"
-   ],
-   "hits": 0,
-   "last_decayed": "2026-10-22",
-   "last_hit": null,
-   "tier": "vendor",
-   "weight": 6
-  },
   "crates.io": {
    "_added": "2026-11-01",
    "ecosystems": [
@@ -4947,31 +4946,6 @@
    "tier": "aggregator",
    "weight": 6
   },
-  "cybersecuritydive.com": {
-   "_added": "2026-05-31",
-   "ecosystems": [
-    "megalodon",
-    "glassworm-takedown",
-    "cisa",
-    "github"
-   ],
-   "hits": 2,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-31",
-   "tier": "aggregator",
-   "weight": 6
-  },
-  "generalanalysis.com": {
-   "ecosystems": [
-    "mcp",
-    "supabase"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-16",
-   "tier": "research",
-   "weight": 6
-  },
   "gitbook.com": {
    "ecosystems": [
     "documentation",
@@ -4981,19 +4955,6 @@
    ],
    "hits": 2,
    "last_hit": "2026-11-05",
-   "tier": "vendor",
-   "weight": 6
-  },
-  "github.com/anomalyco": {
-   "_added": "2026-05-30",
-   "ecosystems": [
-    "opencode",
-    "ai-agents",
-    "vendor-security"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-30",
    "tier": "vendor",
    "weight": 6
   },
@@ -5029,51 +4990,6 @@
    "tier": "vendor",
    "weight": 6
   },
-  "nx.dev": {
-   "ecosystems": [
-    "npm"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-16",
-   "tier": "vendor",
-   "weight": 6
-  },
-  "pointguardai.com": {
-   "ecosystems": [
-    "mcp",
-    "clawhub",
-    "openclaw",
-    "opencode",
-    "cve-22813"
-   ],
-   "hits": 3,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-30",
-   "tier": "research",
-   "weight": 6
-  },
-  "policylayer.com": {
-   "ecosystems": [
-    "windsurf",
-    "mcp"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-17",
-   "tier": "research",
-   "weight": 6
-  },
-  "postmarkapp.com": {
-   "ecosystems": [
-    "mcp"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-16",
-   "tier": "vendor",
-   "weight": 6
-  },
   "radar.offseq.com": {
    "_added": "2026-05-30",
    "ecosystems": [
@@ -5090,19 +5006,6 @@
    "tier": "research",
    "weight": 6
   },
-  "runzero.com": {
-   "_added": "2026-05-29",
-   "ecosystems": [
-    "openclaw",
-    "cve-25253",
-    "asset-scanning"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-29",
-   "tier": "research",
-   "weight": 6
-  },
   "security.com": {
    "_added": "2026-10-16",
    "ecosystems": [
@@ -5112,44 +5015,6 @@
    ],
    "hits": 2,
    "last_hit": "2026-10-31",
-   "tier": "vendor",
-   "weight": 6
-  },
-  "security.googleblog.com": {
-   "_added": "2026-06-30",
-   "ecosystems": [
-    "ai-security",
-    "supply-chain",
-    "cve",
-    "zero-day"
-   ],
-   "hits": 0,
-   "last_decayed": "2026-10-22",
-   "last_hit": null,
-   "tier": "vendor",
-   "weight": 6
-  },
-  "semgrep.dev": {
-   "ecosystems": [
-    "npm",
-    "pypi"
-   ],
-   "hits": 2,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-18",
-   "tier": "research",
-   "weight": 6
-  },
-  "sonicwall.com": {
-   "_added": "2026-05-29",
-   "ecosystems": [
-    "openclaw",
-    "cve-25253",
-    "cve-official"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-29",
    "tier": "vendor",
    "weight": 6
   },
@@ -5173,17 +5038,6 @@
    "hits": 2,
    "last_hit": "2026-11-06",
    "tier": "vendor",
-   "weight": 6
-  },
-  "substack.com": {
-   "ecosystems": [
-    "supply-chain",
-    "ai-security"
-   ],
-   "hits": 0,
-   "last_decayed": "2026-10-22",
-   "last_hit": null,
-   "tier": "independent",
    "weight": 6
   },
   "support.claude.com": {
@@ -5218,45 +5072,6 @@
    ],
    "hits": 2,
    "last_hit": "2026-11-06",
-   "tier": "vendor",
-   "weight": 6
-  },
-  "truesec.com": {
-   "ecosystems": [
-    "npm",
-    "pypi",
-    "glassworm",
-    "vscode"
-   ],
-   "hits": 3,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-21",
-   "tier": "research",
-   "weight": 6
-  },
-  "vulnerability.circl.lu": {
-   "_added": "2026-05-27",
-   "ecosystems": [
-    "crates",
-    "rust",
-    "cve-official"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-27",
-   "tier": "official",
-   "weight": 6
-  },
-  "windsurf.com": {
-   "_added": "2026-05-29",
-   "ecosystems": [
-    "windsurf",
-    "cve-62353",
-    "vendor-security"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-29",
    "tier": "vendor",
    "weight": 6
   },
@@ -5445,15 +5260,6 @@
    "tier": "vendor",
    "weight": 6
   },
-  "redis.io": {
-   "weight": 6,
-   "hits": 2,
-   "last_hit": "2026-12-19",
-   "ecosystems": [
-    "redis"
-   ],
-   "tier": "vendor"
-  },
   "status.promptlayer.com": {
    "weight": 6,
    "hits": 2,
@@ -5462,6 +5268,236 @@
     "llm-observability"
    ],
    "tier": "vendor"
+  },
+  "nebusec.ai": {
+   "ecosystems": [
+    "managed-database",
+    "personal-agents"
+   ],
+   "hits": 2,
+   "last_hit": "2026-12-23",
+   "tier": "research",
+   "weight": 6
+  },
+  "docs.docker.com": {
+   "_added": "2026-09-18",
+   "ecosystems": [
+    "docker",
+    "docker-sandboxes",
+    "docker-sandboxes-agents",
+    "docker-sandboxes-isolation"
+   ],
+   "hits": 3,
+   "last_hit": "2026-12-23",
+   "tier": "vendor",
+   "weight": 6
+  },
+  "promptlayer.com": {
+   "weight": 6,
+   "hits": 2,
+   "last_hit": "2026-12-23",
+   "ecosystems": [
+    "llm-observability"
+   ],
+   "tier": "vendor"
+  },
+  "cloudflare.com": {
+   "_added": "2026-06-30",
+   "ecosystems": [
+    "waf",
+    "nextjs",
+    "react",
+    "supply-chain"
+   ],
+   "hits": 0,
+   "last_decayed": "2026-12-23",
+   "last_hit": null,
+   "tier": "vendor",
+   "weight": 5
+  },
+  "cybersecuritydive.com": {
+   "_added": "2026-05-31",
+   "ecosystems": [
+    "megalodon",
+    "glassworm-takedown",
+    "cisa",
+    "github"
+   ],
+   "hits": 2,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-31",
+   "tier": "aggregator",
+   "weight": 5
+  },
+  "generalanalysis.com": {
+   "ecosystems": [
+    "mcp",
+    "supabase"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-16",
+   "tier": "research",
+   "weight": 5
+  },
+  "github.com/anomalyco": {
+   "_added": "2026-05-30",
+   "ecosystems": [
+    "opencode",
+    "ai-agents",
+    "vendor-security"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-30",
+   "tier": "vendor",
+   "weight": 5
+  },
+  "nx.dev": {
+   "ecosystems": [
+    "npm"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-16",
+   "tier": "vendor",
+   "weight": 5
+  },
+  "pointguardai.com": {
+   "ecosystems": [
+    "mcp",
+    "clawhub",
+    "openclaw",
+    "opencode",
+    "cve-22813"
+   ],
+   "hits": 3,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-30",
+   "tier": "research",
+   "weight": 5
+  },
+  "policylayer.com": {
+   "ecosystems": [
+    "windsurf",
+    "mcp"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-17",
+   "tier": "research",
+   "weight": 5
+  },
+  "postmarkapp.com": {
+   "ecosystems": [
+    "mcp"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-16",
+   "tier": "vendor",
+   "weight": 5
+  },
+  "runzero.com": {
+   "_added": "2026-05-29",
+   "ecosystems": [
+    "openclaw",
+    "cve-25253",
+    "asset-scanning"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-29",
+   "tier": "research",
+   "weight": 5
+  },
+  "security.googleblog.com": {
+   "_added": "2026-06-30",
+   "ecosystems": [
+    "ai-security",
+    "supply-chain",
+    "cve",
+    "zero-day"
+   ],
+   "hits": 0,
+   "last_decayed": "2026-12-23",
+   "last_hit": null,
+   "tier": "vendor",
+   "weight": 5
+  },
+  "semgrep.dev": {
+   "ecosystems": [
+    "npm",
+    "pypi"
+   ],
+   "hits": 2,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-18",
+   "tier": "research",
+   "weight": 5
+  },
+  "sonicwall.com": {
+   "_added": "2026-05-29",
+   "ecosystems": [
+    "openclaw",
+    "cve-25253",
+    "cve-official"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-29",
+   "tier": "vendor",
+   "weight": 5
+  },
+  "substack.com": {
+   "ecosystems": [
+    "supply-chain",
+    "ai-security"
+   ],
+   "hits": 0,
+   "last_decayed": "2026-12-23",
+   "last_hit": null,
+   "tier": "independent",
+   "weight": 5
+  },
+  "truesec.com": {
+   "ecosystems": [
+    "npm",
+    "pypi",
+    "glassworm",
+    "vscode"
+   ],
+   "hits": 3,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-21",
+   "tier": "research",
+   "weight": 5
+  },
+  "vulnerability.circl.lu": {
+   "_added": "2026-05-27",
+   "ecosystems": [
+    "crates",
+    "rust",
+    "cve-official"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-27",
+   "tier": "official",
+   "weight": 5
+  },
+  "windsurf.com": {
+   "_added": "2026-05-29",
+   "ecosystems": [
+    "windsurf",
+    "cve-62353",
+    "vendor-security"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-29",
+   "tier": "vendor",
+   "weight": 5
   },
   "varonis.com": {
    "ecosystems": [
@@ -5747,17 +5783,6 @@
    "tier": "aggregator",
    "weight": 5
   },
-  "aim.security": {
-   "ecosystems": [
-    "cursor",
-    "mcp"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-16",
-   "tier": "research",
-   "weight": 5
-  },
   "alpinelinux.org": {
    "_added": "2026-10-29",
    "ecosystems": [
@@ -5776,17 +5801,6 @@
    "hits": 1,
    "last_hit": "2026-11-07",
    "tier": "research",
-   "weight": 5
-  },
-  "axios.com": {
-   "_added": "2026-05-18",
-   "ecosystems": [
-    "vibe-platform"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-18",
-   "tier": "aggregator",
    "weight": 5
   },
   "aydinnyunus.github.io": {
@@ -5906,19 +5920,6 @@
    "tier": "vendor",
    "weight": 5
   },
-  "composio.ghost.io": {
-   "_added": "2026-05-27",
-   "ecosystems": [
-    "composio",
-    "ai-agents",
-    "mcp"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-27",
-   "tier": "vendor",
-   "weight": 5
-  },
   "cryptika.com": {
    "_added": "2026-11-03",
    "ecosystems": [
@@ -5936,21 +5937,6 @@
    ],
    "hits": 1,
    "last_hit": "2026-11-04",
-   "tier": "aggregator",
-   "weight": 5
-  },
-  "cvedetails.com": {
-   "_added": "2026-05-30",
-   "ecosystems": [
-    "opencode",
-    "flowise",
-    "cve-official",
-    "vitejs",
-    "svelte"
-   ],
-   "hits": 2,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-30",
    "tier": "aggregator",
    "weight": 5
   },
@@ -5973,19 +5959,6 @@
    "tier": "vendor",
    "weight": 5
   },
-  "elementary-data.com": {
-   "_added": "2026-05-23",
-   "ecosystems": [
-    "pypi",
-    "docker",
-    "elementary-data"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-23",
-   "tier": "vendor",
-   "weight": 5
-  },
   "era.security": {
    "_added": "2026-11-06",
    "ecosystems": [
@@ -5995,17 +5968,6 @@
    ],
    "hits": 1,
    "last_hit": "2026-11-06",
-   "tier": "research",
-   "weight": 5
-  },
-  "expel.com": {
-   "ecosystems": [
-    "npm",
-    "pypi"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-17",
    "tier": "research",
    "weight": 5
   },
@@ -6060,20 +6022,6 @@
    "tier": "aggregator",
    "weight": 5
   },
-  "isomer-user-content.by.gov.sg": {
-   "_added": "2026-05-29",
-   "ecosystems": [
-    "windsurf",
-    "cve-62353",
-    "cve-official",
-    "singapore-csa"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-29",
-   "tier": "official",
-   "weight": 5
-  },
   "kernel.sh": {
    "_added": "2026-11-05",
    "ecosystems": [
@@ -6097,17 +6045,6 @@
    "tier": "aggregator",
    "weight": 5
   },
-  "lakera.ai": {
-   "ecosystems": [
-    "cursor",
-    "llm"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-16",
-   "tier": "research",
-   "weight": 5
-  },
   "lmsys.org": {
    "_added": "2026-10-27",
    "ecosystems": [
@@ -6128,19 +6065,6 @@
    "tier": "research",
    "weight": 5
   },
-  "metorial.com": {
-   "_added": "2026-05-27",
-   "ecosystems": [
-    "composio",
-    "ai-agents",
-    "mcp"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-27",
-   "tier": "research",
-   "weight": 5
-  },
   "metr.org": {
    "_added": "2026-08-29",
    "ecosystems": [
@@ -6150,18 +6074,6 @@
    ],
    "hits": 2,
    "last_hit": "2026-10-26",
-   "tier": "research",
-   "weight": 5
-  },
-  "mobb.ai": {
-   "ecosystems": [
-    "lovable",
-    "bolt",
-    "cursor"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-16",
    "tier": "research",
    "weight": 5
   },
@@ -6217,16 +6129,6 @@
    "tier": "vendor",
    "weight": 5
   },
-  "netskope.com": {
-   "ecosystems": [
-    "npm"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-16",
-   "tier": "research",
-   "weight": 5
-  },
   "notion.com": {
    "_added": "2026-11-11",
    "ecosystems": [
@@ -6258,18 +6160,6 @@
    "tier": "research",
    "weight": 5
   },
-  "picussecurity.com": {
-   "ecosystems": [
-    "npm",
-    "mcp",
-    "nginx-ui"
-   ],
-   "hits": 3,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-21",
-   "tier": "research",
-   "weight": 5
-  },
   "qovery.com": {
    "_added": "2026-11-01",
    "ecosystems": [
@@ -6288,20 +6178,6 @@
    "hits": 1,
    "last_hit": "2026-11-12",
    "tier": "official",
-   "weight": 5
-  },
-  "rescana.com": {
-   "ecosystems": [
-    "pypi",
-    "npm",
-    "cline",
-    "vercel",
-    "marimo"
-   ],
-   "hits": 4,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-23",
-   "tier": "research",
    "weight": 5
   },
   "runtimewire.com": {
@@ -6357,16 +6233,6 @@
    "tier": "vendor",
    "weight": 5
   },
-  "status.railway.com": {
-   "_added": "2026-10-22",
-   "ecosystems": [
-    "paas"
-   ],
-   "hits": 1,
-   "last_hit": "2026-10-22",
-   "tier": "vendor",
-   "weight": 5
-  },
   "status.warp.dev": {
    "_added": "2026-10-28",
    "ecosystems": [
@@ -6399,16 +6265,6 @@
    "tier": "vendor",
    "weight": 5
   },
-  "thephp.foundation": {
-   "_added": "2026-10-22",
-   "ecosystems": [
-    "php"
-   ],
-   "hits": 1,
-   "last_hit": "2026-10-22",
-   "tier": "vendor",
-   "weight": 5
-  },
   "tin.computer": {
    "_added": "2026-11-06",
    "ecosystems": [
@@ -6417,42 +6273,6 @@
    ],
    "hits": 1,
    "last_hit": "2026-11-06",
-   "tier": "independent",
-   "weight": 5
-  },
-  "upwind.io": {
-   "ecosystems": [
-    "npm",
-    "shai-hulud-3"
-   ],
-   "hits": 2,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-26",
-   "tier": "research",
-   "weight": 5
-  },
-  "veracode.com": {
-   "_added": "2026-05-21",
-   "ecosystems": [
-    "glassworm",
-    "vscode",
-    "openvsx"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-21",
-   "tier": "research",
-   "weight": 5
-  },
-  "vibe-eval.com": {
-   "ecosystems": [
-    "lovable",
-    "bolt",
-    "replit"
-   ],
-   "hits": 3,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-17",
    "tier": "independent",
    "weight": 5
   },
@@ -6617,15 +6437,6 @@
    "hits": 1,
    "last_hit": "2026-11-20",
    "tier": "vendor",
-   "weight": 5
-  },
-  "nebusec.ai": {
-   "ecosystems": [
-    "personal-agents"
-   ],
-   "hits": 1,
-   "last_hit": "2026-11-21",
-   "tier": "research",
    "weight": 5
   },
   "arstechnica.com": {
@@ -6835,18 +6646,6 @@
    "hits": 2,
    "last_hit": "2026-12-01",
    "tier": "research",
-   "weight": 5
-  },
-  "docs.docker.com": {
-   "_added": "2026-09-18",
-   "ecosystems": [
-    "docker-sandboxes",
-    "docker-sandboxes-agents",
-    "docker-sandboxes-isolation"
-   ],
-   "hits": 2,
-   "last_hit": "2026-12-02",
-   "tier": "vendor",
    "weight": 5
   },
   "airbyte.com": {
@@ -7309,14 +7108,267 @@
    ],
    "tier": "independent"
   },
-  "promptlayer.com": {
+  "nocodb.com": {
    "weight": 5,
    "hits": 1,
-   "last_hit": "2026-12-21",
+   "last_hit": "2026-12-23",
    "ecosystems": [
-    "llm-observability"
+    "saas"
    ],
    "tier": "vendor"
+  },
+  "popsqlstatus.com": {
+   "weight": 5,
+   "hits": 1,
+   "last_hit": "2026-12-23",
+   "ecosystems": [
+    "saas",
+    "managed-database"
+   ],
+   "tier": "vendor"
+  },
+  "docs.google.com": {
+   "weight": 5,
+   "hits": 1,
+   "last_hit": "2026-12-23",
+   "ecosystems": [],
+   "tier": "vendor"
+  },
+  "scylladb.com": {
+   "weight": 5,
+   "hits": 1,
+   "last_hit": "2026-12-23",
+   "ecosystems": [
+    "managed-database"
+   ],
+   "tier": "vendor"
+  },
+  "rubygems.org": {
+   "weight": 5,
+   "hits": 1,
+   "last_hit": "2026-12-23",
+   "ecosystems": [
+    "rubygems"
+   ],
+   "tier": "vendor"
+  },
+  "aim.security": {
+   "ecosystems": [
+    "cursor",
+    "mcp"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-16",
+   "tier": "research",
+   "weight": 4
+  },
+  "axios.com": {
+   "_added": "2026-05-18",
+   "ecosystems": [
+    "vibe-platform"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-18",
+   "tier": "aggregator",
+   "weight": 4
+  },
+  "composio.ghost.io": {
+   "_added": "2026-05-27",
+   "ecosystems": [
+    "composio",
+    "ai-agents",
+    "mcp"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-27",
+   "tier": "vendor",
+   "weight": 4
+  },
+  "cvedetails.com": {
+   "_added": "2026-05-30",
+   "ecosystems": [
+    "opencode",
+    "flowise",
+    "cve-official",
+    "vitejs",
+    "svelte"
+   ],
+   "hits": 2,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-30",
+   "tier": "aggregator",
+   "weight": 4
+  },
+  "elementary-data.com": {
+   "_added": "2026-05-23",
+   "ecosystems": [
+    "pypi",
+    "docker",
+    "elementary-data"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-23",
+   "tier": "vendor",
+   "weight": 4
+  },
+  "expel.com": {
+   "ecosystems": [
+    "npm",
+    "pypi"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-17",
+   "tier": "research",
+   "weight": 4
+  },
+  "isomer-user-content.by.gov.sg": {
+   "_added": "2026-05-29",
+   "ecosystems": [
+    "windsurf",
+    "cve-62353",
+    "cve-official",
+    "singapore-csa"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-29",
+   "tier": "official",
+   "weight": 4
+  },
+  "lakera.ai": {
+   "ecosystems": [
+    "cursor",
+    "llm"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-16",
+   "tier": "research",
+   "weight": 4
+  },
+  "metorial.com": {
+   "_added": "2026-05-27",
+   "ecosystems": [
+    "composio",
+    "ai-agents",
+    "mcp"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-27",
+   "tier": "research",
+   "weight": 4
+  },
+  "mobb.ai": {
+   "ecosystems": [
+    "lovable",
+    "bolt",
+    "cursor"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-16",
+   "tier": "research",
+   "weight": 4
+  },
+  "netskope.com": {
+   "ecosystems": [
+    "npm"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-16",
+   "tier": "research",
+   "weight": 4
+  },
+  "picussecurity.com": {
+   "ecosystems": [
+    "npm",
+    "mcp",
+    "nginx-ui"
+   ],
+   "hits": 3,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-21",
+   "tier": "research",
+   "weight": 4
+  },
+  "rescana.com": {
+   "ecosystems": [
+    "pypi",
+    "npm",
+    "cline",
+    "vercel",
+    "marimo"
+   ],
+   "hits": 4,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-23",
+   "tier": "research",
+   "weight": 4
+  },
+  "status.railway.com": {
+   "_added": "2026-10-22",
+   "ecosystems": [
+    "paas"
+   ],
+   "hits": 1,
+   "last_hit": "2026-10-22",
+   "tier": "vendor",
+   "weight": 4,
+   "last_decayed": "2026-12-23"
+  },
+  "thephp.foundation": {
+   "_added": "2026-10-22",
+   "ecosystems": [
+    "php"
+   ],
+   "hits": 1,
+   "last_hit": "2026-10-22",
+   "tier": "vendor",
+   "weight": 4,
+   "last_decayed": "2026-12-23"
+  },
+  "upwind.io": {
+   "ecosystems": [
+    "npm",
+    "shai-hulud-3"
+   ],
+   "hits": 2,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-26",
+   "tier": "research",
+   "weight": 4
+  },
+  "veracode.com": {
+   "_added": "2026-05-21",
+   "ecosystems": [
+    "glassworm",
+    "vscode",
+    "openvsx"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-21",
+   "tier": "research",
+   "weight": 4
+  },
+  "vibe-eval.com": {
+   "ecosystems": [
+    "lovable",
+    "bolt",
+    "replit"
+   ],
+   "hits": 3,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-17",
+   "tier": "independent",
+   "weight": 4
   },
   "dealroom.co": {
    "ecosystems": [
@@ -8114,17 +8166,6 @@
    "tier": "research",
    "weight": 4
   },
-  "advisory.splunk.com": {
-   "ecosystems": [
-    "mcp",
-    "splunk"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-08-21",
-   "tier": "research",
-   "weight": 4
-  },
   "ainowinstitute.org": {
    "ecosystems": [
     "friendly-fire",
@@ -8149,31 +8190,6 @@
    "tier": "vendor",
    "weight": 4
   },
-  "arcticwolf.com": {
-   "_added": "2026-05-22",
-   "ecosystems": [
-    "mcp",
-    "atlassian"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-22",
-   "tier": "research",
-   "weight": 4
-  },
-  "armorcode.com": {
-   "_added": "2026-05-27",
-   "ecosystems": [
-    "composio",
-    "github",
-    "ai-agents"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-27",
-   "tier": "research",
-   "weight": 4
-  },
   "beyondtrust.com": {
    "_added": "2026-09-08",
    "ecosystems": [
@@ -8183,16 +8199,6 @@
    "hits": 1,
    "last_decayed": "2026-11-10",
    "last_hit": "2026-09-08",
-   "tier": "research",
-   "weight": 4
-  },
-  "bitsight.com": {
-   "ecosystems": [
-    "mcp"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-17",
    "tier": "research",
    "weight": 4
   },
@@ -8228,19 +8234,6 @@
    "last_decayed": "2026-11-13",
    "last_hit": "2026-09-12",
    "tier": "official",
-   "weight": 4
-  },
-  "chainguard.dev": {
-   "_added": "2026-05-23",
-   "ecosystems": [
-    "pypi",
-    "docker",
-    "supply-chain"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-23",
-   "tier": "vendor",
    "weight": 4
   },
   "cnbc.com": {
@@ -8279,20 +8272,6 @@
    "tier": "independent",
    "weight": 4
   },
-  "databricks.com": {
-   "_added": "2026-06-05",
-   "ecosystems": [
-    "mlops",
-    "data-platform",
-    "ai-platform",
-    "vendor-security"
-   ],
-   "hits": 0,
-   "last_decayed": "2026-10-22",
-   "last_hit": null,
-   "tier": "vendor",
-   "weight": 4
-  },
   "digitalapplied.com": {
    "ecosystems": [
     "context7"
@@ -8301,31 +8280,6 @@
    "last_decayed": "2026-10-30",
    "last_hit": "2026-08-30",
    "tier": "independent",
-   "weight": 4
-  },
-  "escape.tech": {
-   "ecosystems": [
-    "vibe-platform",
-    "lovable",
-    "supabase",
-    "api-security",
-    "bolt",
-    "replit"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-06-11",
-   "tier": "research",
-   "weight": 4
-  },
-  "esentire.com": {
-   "ecosystems": [
-    "npm"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-16",
-   "tier": "research",
    "weight": 4
   },
   "f5.com": {
@@ -8340,18 +8294,6 @@
    "tier": "research",
    "weight": 4
   },
-  "foresiet.com": {
-   "_added": "2026-05-29",
-   "ecosystems": [
-    "openclaw",
-    "cve-25253"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-29",
-   "tier": "research",
-   "weight": 4
-  },
   "forkast.news": {
    "_added": "2026-09-13",
    "ecosystems": [
@@ -8362,18 +8304,6 @@
    "hits": 1,
    "last_decayed": "2026-11-13",
    "last_hit": "2026-09-13",
-   "tier": "aggregator",
-   "weight": 4
-  },
-  "govinfosecurity.com": {
-   "_added": "2026-05-31",
-   "ecosystems": [
-    "glassworm-takedown",
-    "crowdstrike"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-31",
    "tier": "aggregator",
    "weight": 4
   },
@@ -8398,29 +8328,6 @@
    "tier": "research",
    "weight": 4
   },
-  "hadrian.io": {
-   "_added": "2026-05-18",
-   "ecosystems": [
-    "nextjs",
-    "ssrf"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-18",
-   "tier": "research",
-   "weight": 4
-  },
-  "infoq.com": {
-   "_added": "2026-05-18",
-   "ecosystems": [
-    "claude-code"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-18",
-   "tier": "aggregator",
-   "weight": 4
-  },
   "itmeetsot.eu": {
    "_added": "2026-09-10",
    "ecosystems": [
@@ -8434,41 +8341,6 @@
    "tier": "independent",
    "weight": 4
   },
-  "kodemsecurity.com": {
-   "ecosystems": [
-    "npm",
-    "pypi"
-   ],
-   "hits": 2,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-18",
-   "tier": "research",
-   "weight": 4
-  },
-  "mondoo.com": {
-   "_added": "2026-05-24",
-   "ecosystems": [
-    "npm",
-    "shai-hulud-copycat",
-    "shai-hulud-3"
-   ],
-   "hits": 2,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-26",
-   "tier": "research",
-   "weight": 4
-  },
-  "oecd.ai": {
-   "_added": "2026-05-18",
-   "ecosystems": [
-    "antigravity"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-18",
-   "tier": "official",
-   "weight": 4
-  },
   "okta.com": {
    "ecosystems": [
     "ai-token-infostealer-market"
@@ -8477,19 +8349,6 @@
    "last_decayed": "2026-11-13",
    "last_hit": "2026-09-12",
    "tier": "research",
-   "weight": 4
-  },
-  "oracle.com": {
-   "_added": "2026-06-05",
-   "ecosystems": [
-    "cloud",
-    "database",
-    "vendor-security"
-   ],
-   "hits": 0,
-   "last_decayed": "2026-10-22",
-   "last_hit": null,
-   "tier": "vendor",
    "weight": 4
   },
   "paddo.dev": {
@@ -8504,41 +8363,6 @@
    "tier": "independent",
    "weight": 4
   },
-  "pomerium.com": {
-   "ecosystems": [
-    "mcp",
-    "supabase"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-16",
-   "tier": "research",
-   "weight": 4
-  },
-  "proarch.com": {
-   "_added": "2026-05-29",
-   "ecosystems": [
-    "openclaw",
-    "cve-25253"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-29",
-   "tier": "research",
-   "weight": 4
-  },
-  "reco.ai": {
-   "_added": "2026-05-18",
-   "ecosystems": [
-    "openclaw",
-    "vercel"
-   ],
-   "hits": 2,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-19",
-   "tier": "research",
-   "weight": 4
-  },
   "rubyhack.ai": {
    "ecosystems": [
     "rubygems-gemstuffer",
@@ -8548,32 +8372,6 @@
    "last_decayed": "2026-11-13",
    "last_hit": "2026-09-12",
    "tier": "independent",
-   "weight": 4
-  },
-  "safe.security": {
-   "_added": "2026-05-19",
-   "ecosystems": [
-    "vercel",
-    "flowise",
-    "cve-rollup"
-   ],
-   "hits": 2,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-30",
-   "tier": "research",
-   "weight": 4
-  },
-  "salesforce.com": {
-   "_added": "2026-06-05",
-   "ecosystems": [
-    "crm",
-    "ai-platform",
-    "vendor-security"
-   ],
-   "hits": 0,
-   "last_decayed": "2026-10-22",
-   "last_hit": null,
-   "tier": "vendor",
    "weight": 4
   },
   "siliconangle.com": {
@@ -8612,79 +8410,6 @@
    "tier": "aggregator",
    "weight": 4
   },
-  "trellix.com": {
-   "ecosystems": [
-    "npm"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-16",
-   "tier": "research",
-   "weight": 4
-  },
-  "vibeappscanner.com": {
-   "ecosystems": [
-    "lovable",
-    "bolt",
-    "replit",
-    "v0"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-16",
-   "tier": "research",
-   "weight": 4
-  },
-  "vibegraveyard.ai": {
-   "ecosystems": [
-    "amazon-q",
-    "semantic-kernel",
-    "windsurf",
-    "cve-62353"
-   ],
-   "hits": 3,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-29",
-   "tier": "independent",
-   "weight": 4
-  },
-  "vulnerablemcp.info": {
-   "_added": "2026-05-25",
-   "ecosystems": [
-    "mcp",
-    "mcpjam",
-    "cve-official",
-    "aws-mcp",
-    "n8n-mcp"
-   ],
-   "hits": 2,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-26",
-   "tier": "research",
-   "weight": 4
-  },
-  "witness.ai": {
-   "ecosystems": [
-    "windsurf",
-    "mcp",
-    "cve-62353"
-   ],
-   "hits": 2,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-29",
-   "tier": "research",
-   "weight": 4
-  },
-  "zscaler.com": {
-   "ecosystems": [
-    "pypi"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-16",
-   "tier": "research",
-   "weight": 4
-  },
   "techzine.eu": {
    "_added": "2026-05-20",
    "ecosystems": [
@@ -8709,6 +8434,333 @@
    "last_hit": "2026-12-10",
    "tier": "research",
    "weight": 4
+  },
+  "advisory.splunk.com": {
+   "ecosystems": [
+    "mcp",
+    "splunk"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-08-21",
+   "tier": "research",
+   "weight": 3
+  },
+  "arcticwolf.com": {
+   "_added": "2026-05-22",
+   "ecosystems": [
+    "mcp",
+    "atlassian"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-22",
+   "tier": "research",
+   "weight": 3
+  },
+  "armorcode.com": {
+   "_added": "2026-05-27",
+   "ecosystems": [
+    "composio",
+    "github",
+    "ai-agents"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-27",
+   "tier": "research",
+   "weight": 3
+  },
+  "bitsight.com": {
+   "ecosystems": [
+    "mcp"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-17",
+   "tier": "research",
+   "weight": 3
+  },
+  "chainguard.dev": {
+   "_added": "2026-05-23",
+   "ecosystems": [
+    "pypi",
+    "docker",
+    "supply-chain"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-23",
+   "tier": "vendor",
+   "weight": 3
+  },
+  "databricks.com": {
+   "_added": "2026-06-05",
+   "ecosystems": [
+    "mlops",
+    "data-platform",
+    "ai-platform",
+    "vendor-security"
+   ],
+   "hits": 0,
+   "last_decayed": "2026-12-23",
+   "last_hit": null,
+   "tier": "vendor",
+   "weight": 3
+  },
+  "escape.tech": {
+   "ecosystems": [
+    "vibe-platform",
+    "lovable",
+    "supabase",
+    "api-security",
+    "bolt",
+    "replit"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-06-11",
+   "tier": "research",
+   "weight": 3
+  },
+  "esentire.com": {
+   "ecosystems": [
+    "npm"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-16",
+   "tier": "research",
+   "weight": 3
+  },
+  "foresiet.com": {
+   "_added": "2026-05-29",
+   "ecosystems": [
+    "openclaw",
+    "cve-25253"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-29",
+   "tier": "research",
+   "weight": 3
+  },
+  "govinfosecurity.com": {
+   "_added": "2026-05-31",
+   "ecosystems": [
+    "glassworm-takedown",
+    "crowdstrike"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-31",
+   "tier": "aggregator",
+   "weight": 3
+  },
+  "hadrian.io": {
+   "_added": "2026-05-18",
+   "ecosystems": [
+    "nextjs",
+    "ssrf"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-18",
+   "tier": "research",
+   "weight": 3
+  },
+  "infoq.com": {
+   "_added": "2026-05-18",
+   "ecosystems": [
+    "claude-code"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-18",
+   "tier": "aggregator",
+   "weight": 3
+  },
+  "kodemsecurity.com": {
+   "ecosystems": [
+    "npm",
+    "pypi"
+   ],
+   "hits": 2,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-18",
+   "tier": "research",
+   "weight": 3
+  },
+  "mondoo.com": {
+   "_added": "2026-05-24",
+   "ecosystems": [
+    "npm",
+    "shai-hulud-copycat",
+    "shai-hulud-3"
+   ],
+   "hits": 2,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-26",
+   "tier": "research",
+   "weight": 3
+  },
+  "oecd.ai": {
+   "_added": "2026-05-18",
+   "ecosystems": [
+    "antigravity"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-18",
+   "tier": "official",
+   "weight": 3
+  },
+  "oracle.com": {
+   "_added": "2026-06-05",
+   "ecosystems": [
+    "cloud",
+    "database",
+    "vendor-security"
+   ],
+   "hits": 0,
+   "last_decayed": "2026-12-23",
+   "last_hit": null,
+   "tier": "vendor",
+   "weight": 3
+  },
+  "pomerium.com": {
+   "ecosystems": [
+    "mcp",
+    "supabase"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-16",
+   "tier": "research",
+   "weight": 3
+  },
+  "proarch.com": {
+   "_added": "2026-05-29",
+   "ecosystems": [
+    "openclaw",
+    "cve-25253"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-29",
+   "tier": "research",
+   "weight": 3
+  },
+  "reco.ai": {
+   "_added": "2026-05-18",
+   "ecosystems": [
+    "openclaw",
+    "vercel"
+   ],
+   "hits": 2,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-19",
+   "tier": "research",
+   "weight": 3
+  },
+  "safe.security": {
+   "_added": "2026-05-19",
+   "ecosystems": [
+    "vercel",
+    "flowise",
+    "cve-rollup"
+   ],
+   "hits": 2,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-30",
+   "tier": "research",
+   "weight": 3
+  },
+  "salesforce.com": {
+   "_added": "2026-06-05",
+   "ecosystems": [
+    "crm",
+    "ai-platform",
+    "vendor-security"
+   ],
+   "hits": 0,
+   "last_decayed": "2026-12-23",
+   "last_hit": null,
+   "tier": "vendor",
+   "weight": 3
+  },
+  "trellix.com": {
+   "ecosystems": [
+    "npm"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-16",
+   "tier": "research",
+   "weight": 3
+  },
+  "vibeappscanner.com": {
+   "ecosystems": [
+    "lovable",
+    "bolt",
+    "replit",
+    "v0"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-16",
+   "tier": "research",
+   "weight": 3
+  },
+  "vibegraveyard.ai": {
+   "ecosystems": [
+    "amazon-q",
+    "semantic-kernel",
+    "windsurf",
+    "cve-62353"
+   ],
+   "hits": 3,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-29",
+   "tier": "independent",
+   "weight": 3
+  },
+  "vulnerablemcp.info": {
+   "_added": "2026-05-25",
+   "ecosystems": [
+    "mcp",
+    "mcpjam",
+    "cve-official",
+    "aws-mcp",
+    "n8n-mcp"
+   ],
+   "hits": 2,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-26",
+   "tier": "research",
+   "weight": 3
+  },
+  "witness.ai": {
+   "ecosystems": [
+    "windsurf",
+    "mcp",
+    "cve-62353"
+   ],
+   "hits": 2,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-29",
+   "tier": "research",
+   "weight": 3
+  },
+  "zscaler.com": {
+   "ecosystems": [
+    "pypi"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-16",
+   "tier": "research",
+   "weight": 3
   },
   "computerworld.com": {
    "ecosystems": [
@@ -8944,58 +8996,6 @@
    "tier": "research",
    "weight": 3
   },
-  "community.bitwarden.com": {
-   "_added": "2026-05-23",
-   "ecosystems": [
-    "npm",
-    "bitwarden"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-23",
-   "tier": "vendor",
-   "weight": 3
-  },
-  "cremit.io": {
-   "ecosystems": [
-    "npm",
-    "cline",
-    "bitwarden"
-   ],
-   "hits": 3,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-23",
-   "tier": "research",
-   "weight": 3
-  },
-  "cyberkendra.com": {
-   "_added": "2026-05-25",
-   "ecosystems": [
-    "npm",
-    "pypi",
-    "crates",
-    "trapdoor",
-    "badhost",
-    "starlette"
-   ],
-   "hits": 2,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-28",
-   "tier": "aggregator",
-   "weight": 3
-  },
-  "cyberleveling.com": {
-   "_added": "2026-05-31",
-   "ecosystems": [
-    "megalodon",
-    "github-actions"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-31",
-   "tier": "independent",
-   "weight": 3
-  },
   "enclave.ai": {
    "ecosystems": [
     "copilot-patch-tuesday"
@@ -9004,41 +9004,6 @@
    "last_decayed": "2026-11-14",
    "last_hit": "2026-07-15",
    "tier": "research",
-   "weight": 3
-  },
-  "feedly.com": {
-   "_added": "2026-05-30",
-   "ecosystems": [
-    "flowise",
-    "cve-official"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-30",
-   "tier": "aggregator",
-   "weight": 3
-  },
-  "iansresearch.com": {
-   "_added": "2026-05-18",
-   "ecosystems": [
-    "vibe-platform"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-18",
-   "tier": "research",
-   "weight": 3
-  },
-  "infoworld.com": {
-   "_added": "2026-05-20",
-   "ecosystems": [
-    "npm",
-    "antv"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-20",
-   "tier": "aggregator",
    "weight": 3
   },
   "lyrie.ai": {
@@ -9055,68 +9020,6 @@
    "tier": "research",
    "weight": 3
   },
-  "mastodon.social": {
-   "_added": "2026-05-27",
-   "ecosystems": [
-    "crates",
-    "rust",
-    "social"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-27",
-   "tier": "independent",
-   "weight": 3
-  },
-  "medium.com": {
-   "_added": "2026-05-30",
-   "ecosystems": [
-    "opencode",
-    "cve-22812",
-    "ai-agents",
-    "researcher-writeup"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-30",
-   "tier": "independent",
-   "weight": 3
-  },
-  "nodejs-security.com": {
-   "ecosystems": [
-    "npm"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-16",
-   "tier": "research",
-   "weight": 3
-  },
-  "particula.tech": {
-   "_added": "2026-05-18",
-   "ecosystems": [
-    "semantic-kernel",
-    "ai-agents"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-18",
-   "tier": "research",
-   "weight": 3
-  },
-  "penligent.ai": {
-   "ecosystems": [
-    "claude-code",
-    "pypi",
-    "openclaw",
-    "cve-25253"
-   ],
-   "hits": 3,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-29",
-   "tier": "research",
-   "weight": 3
-  },
   "pingcap.com": {
    "_added": "2026-10-26",
    "ecosystems": [
@@ -9128,30 +9031,6 @@
    "tier": "vendor",
    "weight": 3
   },
-  "qualysec.com": {
-   "ecosystems": [
-    "npm",
-    "pypi"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-17",
-   "tier": "research",
-   "weight": 3
-  },
-  "securifyai.co": {
-   "_added": "2026-05-30",
-   "ecosystems": [
-    "opencode",
-    "cve-22812",
-    "ai-agents"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-30",
-   "tier": "research",
-   "weight": 3
-  },
   "securitybuzz.com": {
    "ecosystems": [
     "claude-ai"
@@ -9159,19 +9038,6 @@
    "hits": 1,
    "last_decayed": "2026-10-30",
    "last_hit": "2026-07-01",
-   "tier": "aggregator",
-   "weight": 3
-  },
-  "smarttech247.com": {
-   "_added": "2026-05-29",
-   "ecosystems": [
-    "openclaw",
-    "cve-25253",
-    "threat-intel"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-29",
    "tier": "aggregator",
    "weight": 3
   },
@@ -9211,18 +9077,6 @@
    "tier": "aggregator",
    "weight": 3
   },
-  "thecybersecguru.com": {
-   "ecosystems": [
-    "npm",
-    "elementary-data",
-    "pypi"
-   ],
-   "hits": 2,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-23",
-   "tier": "research",
-   "weight": 3
-  },
   "token.security": {
    "ecosystems": [
     "ipaas",
@@ -9233,28 +9087,6 @@
    "last_decayed": "2026-11-13",
    "last_hit": "2026-07-14",
    "tier": "research",
-   "weight": 3
-  },
-  "truefoundry.com": {
-   "ecosystems": [
-    "claude-code"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-16",
-   "tier": "independent",
-   "weight": 3
-  },
-  "vibecodingweekly.substack.com": {
-   "_added": "2026-05-18",
-   "ecosystems": [
-    "vibe-platform",
-    "claude-code"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-22",
-   "last_hit": "2026-05-18",
-   "tier": "independent",
    "weight": 3
   },
   "zeabur.com": {
@@ -9268,25 +9100,256 @@
    "tier": "vendor",
    "weight": 3
   },
+  "community.bitwarden.com": {
+   "_added": "2026-05-23",
+   "ecosystems": [
+    "npm",
+    "bitwarden"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-23",
+   "tier": "vendor",
+   "weight": 2
+  },
+  "cremit.io": {
+   "ecosystems": [
+    "npm",
+    "cline",
+    "bitwarden"
+   ],
+   "hits": 3,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-23",
+   "tier": "research",
+   "weight": 2
+  },
+  "cyberkendra.com": {
+   "_added": "2026-05-25",
+   "ecosystems": [
+    "npm",
+    "pypi",
+    "crates",
+    "trapdoor",
+    "badhost",
+    "starlette"
+   ],
+   "hits": 2,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-28",
+   "tier": "aggregator",
+   "weight": 2
+  },
+  "cyberleveling.com": {
+   "_added": "2026-05-31",
+   "ecosystems": [
+    "megalodon",
+    "github-actions"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-31",
+   "tier": "independent",
+   "weight": 2
+  },
+  "feedly.com": {
+   "_added": "2026-05-30",
+   "ecosystems": [
+    "flowise",
+    "cve-official"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-30",
+   "tier": "aggregator",
+   "weight": 2
+  },
+  "iansresearch.com": {
+   "_added": "2026-05-18",
+   "ecosystems": [
+    "vibe-platform"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-18",
+   "tier": "research",
+   "weight": 2
+  },
+  "infoworld.com": {
+   "_added": "2026-05-20",
+   "ecosystems": [
+    "npm",
+    "antv"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-20",
+   "tier": "aggregator",
+   "weight": 2
+  },
+  "mastodon.social": {
+   "_added": "2026-05-27",
+   "ecosystems": [
+    "crates",
+    "rust",
+    "social"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-27",
+   "tier": "independent",
+   "weight": 2
+  },
+  "medium.com": {
+   "_added": "2026-05-30",
+   "ecosystems": [
+    "opencode",
+    "cve-22812",
+    "ai-agents",
+    "researcher-writeup"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-30",
+   "tier": "independent",
+   "weight": 2
+  },
+  "nodejs-security.com": {
+   "ecosystems": [
+    "npm"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-16",
+   "tier": "research",
+   "weight": 2
+  },
+  "particula.tech": {
+   "_added": "2026-05-18",
+   "ecosystems": [
+    "semantic-kernel",
+    "ai-agents"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-18",
+   "tier": "research",
+   "weight": 2
+  },
+  "penligent.ai": {
+   "ecosystems": [
+    "claude-code",
+    "pypi",
+    "openclaw",
+    "cve-25253"
+   ],
+   "hits": 3,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-29",
+   "tier": "research",
+   "weight": 2
+  },
+  "qualysec.com": {
+   "ecosystems": [
+    "npm",
+    "pypi"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-17",
+   "tier": "research",
+   "weight": 2
+  },
+  "securifyai.co": {
+   "_added": "2026-05-30",
+   "ecosystems": [
+    "opencode",
+    "cve-22812",
+    "ai-agents"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-30",
+   "tier": "research",
+   "weight": 2
+  },
+  "smarttech247.com": {
+   "_added": "2026-05-29",
+   "ecosystems": [
+    "openclaw",
+    "cve-25253",
+    "threat-intel"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-29",
+   "tier": "aggregator",
+   "weight": 2
+  },
+  "thecybersecguru.com": {
+   "ecosystems": [
+    "npm",
+    "elementary-data",
+    "pypi"
+   ],
+   "hits": 2,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-23",
+   "tier": "research",
+   "weight": 2
+  },
+  "truefoundry.com": {
+   "ecosystems": [
+    "claude-code"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-16",
+   "tier": "independent",
+   "weight": 2
+  },
+  "vibecodingweekly.substack.com": {
+   "_added": "2026-05-18",
+   "ecosystems": [
+    "vibe-platform",
+    "claude-code"
+   ],
+   "hits": 1,
+   "last_decayed": "2026-12-23",
+   "last_hit": "2026-05-18",
+   "tier": "independent",
+   "weight": 2
+  },
+  "codeant.ai": {
+   "ecosystems": [
+    "agent-sandbox",
+    "containers",
+    "npm"
+   ],
+   "hits": 2,
+   "last_hit": "2026-12-23",
+   "tier": "research",
+   "weight": 2
+  },
   "acuvity.ai": {
    "ecosystems": [
     "mcp"
    ],
    "hits": 1,
-   "last_decayed": "2026-10-22",
+   "last_decayed": "2026-12-23",
    "last_hit": "2026-05-16",
    "tier": "research",
-   "weight": 2
+   "weight": 1
   },
   "aithinkerlab.com": {
    "ecosystems": [
     "lovable"
    ],
    "hits": 1,
-   "last_decayed": "2026-10-22",
+   "last_decayed": "2026-12-23",
    "last_hit": "2026-05-16",
    "tier": "independent",
-   "weight": 2
+   "weight": 1
   },
   "aiweekly.co": {
    "_added": "2026-05-28",
@@ -9296,10 +9359,10 @@
     "ai-agents"
    ],
    "hits": 1,
-   "last_decayed": "2026-10-22",
+   "last_decayed": "2026-12-23",
    "last_hit": "2026-05-28",
    "tier": "aggregator",
-   "weight": 2
+   "weight": 1
   },
   "aviatrix.ai": {
    "_added": "2026-05-18",
@@ -9308,20 +9371,20 @@
     "pytorch"
    ],
    "hits": 1,
-   "last_decayed": "2026-10-22",
+   "last_decayed": "2026-12-23",
    "last_hit": "2026-05-18",
    "tier": "research",
-   "weight": 2
+   "weight": 1
   },
   "awsinsider.net": {
    "ecosystems": [
     "amazon-q"
    ],
    "hits": 1,
-   "last_decayed": "2026-10-22",
+   "last_decayed": "2026-12-23",
    "last_hit": "2026-05-16",
    "tier": "aggregator",
-   "weight": 2
+   "weight": 1
   },
   "axipro.co": {
    "_added": "2026-05-27",
@@ -9330,10 +9393,10 @@
     "github"
    ],
    "hits": 1,
-   "last_decayed": "2026-10-22",
+   "last_decayed": "2026-12-23",
    "last_hit": "2026-05-27",
    "tier": "aggregator",
-   "weight": 2
+   "weight": 1
   },
   "business-standard.com": {
    "_added": "2026-05-19",
@@ -9341,10 +9404,10 @@
     "claudebleed"
    ],
    "hits": 1,
-   "last_decayed": "2026-10-22",
+   "last_decayed": "2026-12-23",
    "last_hit": "2026-05-19",
    "tier": "aggregator",
-   "weight": 2
+   "weight": 1
   },
   "cvefeed.io": {
    "_added": "2026-05-30",
@@ -9355,10 +9418,10 @@
     "praisonai"
    ],
    "hits": 2,
-   "last_decayed": "2026-10-22",
+   "last_decayed": "2026-12-23",
    "last_hit": "2026-05-30",
    "tier": "aggregator",
-   "weight": 2
+   "weight": 1
   },
   "cvereports.com": {
    "_added": "2026-05-30",
@@ -9368,10 +9431,10 @@
     "localhost-attacker"
    ],
    "hits": 1,
-   "last_decayed": "2026-10-22",
+   "last_decayed": "2026-12-23",
    "last_hit": "2026-05-30",
    "tier": "aggregator",
-   "weight": 2
+   "weight": 1
   },
   "cyberunit.com": {
    "_added": "2026-05-27",
@@ -9381,10 +9444,10 @@
     "vscode"
    ],
    "hits": 1,
-   "last_decayed": "2026-10-22",
+   "last_decayed": "2026-12-23",
    "last_hit": "2026-05-27",
    "tier": "aggregator",
-   "weight": 2
+   "weight": 1
   },
   "danusminimus.github.io": {
    "_added": "2026-05-18",
@@ -9392,10 +9455,10 @@
     "antigravity"
    ],
    "hits": 1,
-   "last_decayed": "2026-10-22",
+   "last_decayed": "2026-12-23",
    "last_hit": "2026-05-18",
    "tier": "independent",
-   "weight": 2
+   "weight": 1
   },
   "devops.com": {
    "_added": "2026-05-18",
@@ -9403,10 +9466,10 @@
     "claude-code"
    ],
    "hits": 1,
-   "last_decayed": "2026-10-22",
+   "last_decayed": "2026-12-23",
    "last_hit": "2026-05-18",
    "tier": "aggregator",
-   "weight": 2
+   "weight": 1
   },
   "firethering.com": {
    "_added": "2026-05-28",
@@ -9416,10 +9479,10 @@
     "ai-agents"
    ],
    "hits": 1,
-   "last_decayed": "2026-10-22",
+   "last_decayed": "2026-12-23",
    "last_hit": "2026-05-28",
    "tier": "aggregator",
-   "weight": 2
+   "weight": 1
   },
   "hackers-arise.com": {
    "_added": "2026-05-29",
@@ -9428,10 +9491,10 @@
     "cve-25253"
    ],
    "hits": 1,
-   "last_decayed": "2026-10-22",
+   "last_decayed": "2026-12-23",
    "last_hit": "2026-05-29",
    "tier": "independent",
-   "weight": 2
+   "weight": 1
   },
   "hackingpassion.com": {
    "_added": "2026-05-28",
@@ -9442,10 +9505,10 @@
     "vllm"
    ],
    "hits": 1,
-   "last_decayed": "2026-10-22",
+   "last_decayed": "2026-12-23",
    "last_hit": "2026-05-28",
    "tier": "independent",
-   "weight": 2
+   "weight": 1
   },
   "layer5.io": {
    "_added": "2026-05-18",
@@ -9453,20 +9516,20 @@
     "claude-code"
    ],
    "hits": 1,
-   "last_decayed": "2026-10-22",
+   "last_decayed": "2026-12-23",
    "last_hit": "2026-05-18",
    "tier": "independent",
-   "weight": 2
+   "weight": 1
   },
   "lumificyber.com": {
    "ecosystems": [
     "npm"
    ],
    "hits": 1,
-   "last_decayed": "2026-10-22",
+   "last_decayed": "2026-12-23",
    "last_hit": "2026-05-16",
    "tier": "research",
-   "weight": 2
+   "weight": 1
   },
   "nsfocusglobal.com": {
    "ecosystems": [
@@ -9474,10 +9537,10 @@
     "llm"
    ],
    "hits": 1,
-   "last_decayed": "2026-10-22",
+   "last_decayed": "2026-12-23",
    "last_hit": "2026-05-16",
    "tier": "research",
-   "weight": 2
+   "weight": 1
   },
   "nuka-ai.github.io": {
    "_added": "2026-05-18",
@@ -9485,10 +9548,10 @@
     "semantic-kernel"
    ],
    "hits": 1,
-   "last_decayed": "2026-10-22",
+   "last_decayed": "2026-12-23",
    "last_hit": "2026-05-18",
    "tier": "independent",
-   "weight": 2
+   "weight": 1
   },
   "prismor.dev": {
    "_added": "2026-05-26",
@@ -9499,10 +9562,10 @@
     "trapdoor"
    ],
    "hits": 1,
-   "last_decayed": "2026-10-22",
+   "last_decayed": "2026-12-23",
    "last_hit": "2026-05-26",
    "tier": "research",
-   "weight": 2
+   "weight": 1
   },
   "sangfor.com": {
    "_added": "2026-05-18",
@@ -9510,20 +9573,20 @@
     "openclaw"
    ],
    "hits": 1,
-   "last_decayed": "2026-10-22",
+   "last_decayed": "2026-12-23",
    "last_hit": "2026-05-18",
    "tier": "research",
-   "weight": 2
+   "weight": 1
   },
   "techtarget.com": {
    "ecosystems": [
     "pypi"
    ],
    "hits": 1,
-   "last_decayed": "2026-10-22",
+   "last_decayed": "2026-12-23",
    "last_hit": "2026-05-16",
    "tier": "aggregator",
-   "weight": 2
+   "weight": 1
   },
   "waxell.ai": {
    "ecosystems": [
@@ -9531,10 +9594,10 @@
     "ci-cd"
    ],
    "hits": 1,
-   "last_decayed": "2026-10-22",
+   "last_decayed": "2026-12-23",
    "last_hit": "2026-05-17",
    "tier": "research",
-   "weight": 2
+   "weight": 1
   },
   "dev.to": {
    "_added": "2026-05-18",
@@ -9634,16 +9697,6 @@
    "last_decayed": "2026-10-22",
    "last_hit": "2026-05-18",
    "tier": "independent",
-   "weight": 1
-  },
-  "codeant.ai": {
-   "ecosystems": [
-    "npm"
-   ],
-   "hits": 1,
-   "last_decayed": "2026-10-27",
-   "last_hit": "2026-05-16",
-   "tier": "research",
    "weight": 1
   },
   "colinmcnamara.com": {

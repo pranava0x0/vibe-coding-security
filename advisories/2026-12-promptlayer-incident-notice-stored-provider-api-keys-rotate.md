@@ -1,8 +1,8 @@
 ---
 id: 2026-12-promptlayer-incident-notice-stored-provider-api-keys-rotate
-title: "PromptLayer takes its dashboard and API offline over a security incident: revoke every provider API key ever stored there"
+title: "PromptLayer is closing after attackers stole stored provider API keys on 2026-12-18 and 2026-12-19: revoke every key ever stored there"
 date_disclosed: 2026-12-20
-last_updated: 2026-12-21
+last_updated: 2026-12-23
 severity: critical
 status: active
 ecosystems: [promptlayer, openai, anthropic, google-gemini, llm-observability]
@@ -12,7 +12,7 @@ tags: [vendor-breach, prompt-management, stored-credentials, provider-api-keys, 
 
 ## TL;DR
 
-[PromptLayer's home page](https://www.promptlayer.com/), read on 2026-12-21, is a security notice titled "PromptLayer is offline". It says the dashboard and API are offline "while we investigate a security incident". It tells customers to sign in to each provider and "revoke every API key you've ever stored in PromptLayer". The page has steps for reporting unauthorized charges to OpenAI, Anthropic and Google. It does not say how keys were exposed, when, or how many customers are affected.
+[PromptLayer's incident report](https://docs.google.com/document/d/16wFwo4O3GJU-HvmZ2vqo0UtzBjVEdu6rI_wLTUm_1Zs), dated 2026-12-22, says an attacker stole customer API keys for third-party model providers on 2026-12-18 and 2026-12-19. It confirms decryption of OpenAI and Anthropic keys and treats every stored provider credential as compromised. Account records were also read, including names, email addresses and password hashes. [PromptLayer's home page](https://promptlayer.com/) says the company is closing and the dashboard and API stay offline. Revoke every provider key you ever stored there, check billing, and request a data export if you need one.
 
 ## What happened
 
@@ -72,8 +72,32 @@ See [rotating cloud credentials](../playbooks/rotating-cloud-credentials.md).
 - Do not make a production request path depend on fetching a prompt from a third party at run time.
 - See [credential hygiene](../prevention/credential-hygiene.md).
 
+## Update 2026-12-22: incident report published, PromptLayer is closing
+
+PromptLayer's home page, dated 2026-12-22 and read on 2026-12-23, is headed "PromptLayer is closing". It says: "The PromptLayer dashboard and API will remain offline permanently." It links an incident report and a data export form.
+
+The report says:
+
+- On 2026-12-18 an attacker reached production infrastructure, "most likely through a vulnerability in our custom provider integration". A service account with excessive permissions gave access to production secrets, including database credentials and "the encryption key used to protect stored customer API keys".
+- On 2026-12-19 the attacker used a compromised GitHub access token to get elevated infrastructure permissions, and created two temporary copies of the production database.
+- The attacker queried five tables holding provider credentials and secrets. "The only provider credentials for which we have confirmed decryption to date are OpenAI and Anthropic API keys. However, given the scope of access, we consider all stored provider credentials compromised."
+- One recovered database copy showed queries returning 50,000 user records, 50,000 workspace records and 50,000 organization records. The information included names, email addresses, "password hashes where applicable", and account metadata.
+- Request logs and traces: "no evidence of bulk extraction". The storage audit configuration did not record individual file access, and Google Cloud could not recover it.
+- Prompts and datasets: "no confirmed extraction". The report says it is "unable to definitively rule out access to individual customer records".
+- The report cites "reports of unauthorized provider usage".
+
+The home page's current steps: revoke every API key you ever stored in PromptLayer directly with each provider, and update your applications with new keys. Check usage and billing, and report unauthorized activity to the provider's support team. To get a copy of your data, choose "Export only" on the form. The page says not to resubmit an existing request.
+
+The page lists three customer emails sent from `hello@promptlayer.com`, dated 2026-12-19, 2026-12-20 and 2026-12-22 in U.S. Eastern time.
+
+The steps in "If you are affected" above were read from the page on 2026-12-21. The 2026-12-22 page no longer prints the refund form step, and the deletion option is not mentioned.
+
+If you reused your PromptLayer password elsewhere, change it there. This step goes beyond the page.
+
 ## Sources
 
+- [PromptLayer, "PromptLayer Security Incident Report"](https://docs.google.com/document/d/16wFwo4O3GJU-HvmZ2vqo0UtzBjVEdu6rI_wLTUm_1Zs), dated 2026-12-22, read 2026-12-23 through the document's text export.
+- [PromptLayer home page, "Security incident and company update"](https://promptlayer.com/), dated 2026-12-22, read 2026-12-23.
 - [PromptLayer, "PromptLayer is offline"](https://www.promptlayer.com/), undated, read 2026-12-21 at about 15:10 UTC. Single source: the vendor.
 - [Hacker News item 50975620, "PromptLayer AI provider API keys exposed and abused"](https://news.ycombinator.com/item?id=50975620), posted 2026-12-20 11:11 UTC, read through the Algolia items API on 2026-12-20 and 2026-12-21. A customer relaying the vendor's email. The email itself was not opened.
 - [Hacker News item 50983806](https://news.ycombinator.com/item?id=50983806), 2026-12-21 00:59 UTC, which links the vendor page.

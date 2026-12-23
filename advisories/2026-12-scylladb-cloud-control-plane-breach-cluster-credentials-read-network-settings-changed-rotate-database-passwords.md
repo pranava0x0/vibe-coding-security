@@ -1,10 +1,10 @@
 ---
 id: 2026-12-scylladb-cloud-control-plane-breach-cluster-credentials-read-network-settings-changed-rotate-database-passwords
-title: "ScyllaDB Cloud control plane breach: stored cluster credentials read and network settings changed on some clusters; rotate every database password"
+title: "ScyllaDB Cloud breach: stored cluster credentials read, data read on clusters of 11 customers, incident closed 2026-12-21; rotate every database password"
 date_disclosed: 2026-12-18
-last_updated: 2026-12-21
+last_updated: 2026-12-23
 severity: critical
-status: active
+status: contained
 ecosystems: [scylladb, managed-database, aws, gcp]
 tools_affected: ["ScyllaDB Cloud clusters", "ScyllaDB Cloud Bring Your Own Account deployments on AWS and GCP", "ScyllaDB Cloud personal API access tokens", "ScyllaDB Cloud portal and ScyllaDB University accounts"]
 tags: [vendor-breach, managed-database, control-plane, stored-credentials, database-passwords, network-allowlist, credential-rotation, status-page]
@@ -12,7 +12,7 @@ tags: [vendor-breach, managed-database, control-plane, stored-credentials, datab
 
 ## TL;DR
 
-[ScyllaDB's status page](https://status.cloud.scylladb.com/incidents/8fs1nfq141x0) says an unauthorized party reached the ScyllaDB Cloud control plane on 2026-12-16 and 2026-12-17. The party read the credentials ScyllaDB stores to operate customer clusters, "including database passwords". On some clusters it changed network settings to allow connections from its own servers. ScyllaDB asks every Cloud customer to change the password of every CQL user and to remove users, permissions and allowed addresses they do not recognise. The portal and API returned on 2026-12-20 with every portal password reset. The incident was still marked "investigating" when read on 2026-12-20.
+[ScyllaDB says](https://www.scylladb.com/2026/12/19/scylla-cloud-security-incident/) an attacker used stolen ScyllaDB credentials between 2026-12-16 and 2026-12-18 to read secrets in its cloud accounts and open network access to some customer clusters. It read data on some of them, and ScyllaDB notified "all 11 of those customers". [NebuSec's report](https://nebusec.ai/research/scylladb-security-incident/) says the attacker returned on 2026-12-19 with credentials that had been deleted from Jenkins but not revoked. ScyllaDB closed [the status incident](https://status.cloud.scylladb.com/incidents/8fs1nfq141x0) on 2026-12-21. Every Cloud customer should still change every database user password and remove users, permissions and allowed addresses they do not recognise.
 
 ## What happened
 
@@ -93,8 +93,37 @@ These steps go beyond the status page:
 - Alert in CloudTrail or Cloud Audit Logs on actions by a vendor's cross-account role outside its normal pattern.
 - See [credential hygiene](../prevention/credential-hygiene.md).
 
+## Update 2026-12-23: incident closed, 11 customers notified of data access, attacker returned on 2026-12-19
+
+The status JSON held 14 updates when read on 2026-12-23. The update of 2026-12-21 17:58 UTC says new account sign-up is re-enabled and "We are now closing this incident." The incident was marked resolved at 18:08 UTC.
+
+ScyllaDB's incident page, in its "December 20 update", says the attacker opened network access "to a limited number of customer clusters. On some of those clusters, it then read data. We notified all 11 of those customers about the data breach." It says no path was opened for the vast majority of clusters, and that some customers "had the rules changed without an access".
+
+NebuSec, the firm ScyllaDB hired, published its report on 2026-12-22. It says:
+
+- The attack ran from 2026-12-16 to 2026-12-19 and began with a flaw in an internal build-monitoring service, which led to credentials stored in Jenkins.
+- On 2026-12-18 ScyllaDB removed the stolen credentials from Jenkins. On 2026-12-19 the attacker tried to regain access. "The second wave used credentials that had been removed from Jenkins but were still valid at their issuers."
+- ScyllaDB then locked the trust policies of the affected AWS roles. The last access NebuSec confirmed in the logs it reviewed was at 18:52 UTC on 2026-12-19.
+- The attacker opened sessions in Bring Your Own Account customer accounts through cross-account roles.
+- Findings reflect the investigation as of 14:15 UTC on 2026-12-21.
+
+Neither page reports customer data access during the 2026-12-19 return.
+
+NebuSec's steps for customers, which add to the steps below:
+
+- Bring Your Own Account on AWS: review CloudTrail in every region for activity by the Scylla Cloud cross-account role between 21:11 UTC on 2026-12-16 and 07:28 UTC on 2026-12-17.
+- If you configured cloud credentials or delegated roles in Scylla Cloud, rotate them and review their use since 2026-12-16.
+- Check firewall rules, security groups and allow-lists for entries you did not create. The report prints the attacker's addresses in a table.
+
+The Hacker News gives a wider review window from ScyllaDB's FAQ, 00:00 UTC on 2026-12-16 to 10:00 UTC on 2026-12-18. Use the wider one.
+
+`status` moves to `contained` on ScyllaDB closing the incident. The password and access review steps still apply.
+
 ## Sources
 
+- [ScyllaDB, "Scylla Cloud security incident"](https://www.scylladb.com/2026/12/19/scylla-cloud-security-incident/), with updates of 2026-12-20, 2026-12-21 and 2026-12-22, read 2026-12-23.
+- [NebuSec, incident report on the ScyllaDB Cloud security incident](https://nebusec.ai/research/scylladb-security-incident/), dated 2026-12-22, read 2026-12-23 for dates, scope and customer steps.
+- [The Hacker News, "Scylla Attacker Got Back In Using Stolen Credentials ScyllaDB Had Already Deleted From Jenkins"](https://thehackernews.com/2026/12/scylla-attacker-got-back-in-using.html), 2026-12-23.
 - [ScyllaDB Cloud status, "Security Incident"](https://status.cloud.scylladb.com/incidents/8fs1nfq141x0), opened 2026-12-18 10:51 UTC, read as JSON on 2026-12-19 and 2026-12-20. Single source: the vendor. Every fact above except the steps marked as going beyond the page.
 - [HOL, "ScyllaDB Cloud control plane breach"](https://hol.org/blog/scylladb-cloud-control-plane-breach), 2026-12-18, read through a summarizing fetch on 2026-12-19. Coverage of the status page.
 - [Hacker News item 50953936](https://news.ycombinator.com/item?id=50953936), 2 points when read on 2026-12-19. Where the sweep found the incident.
