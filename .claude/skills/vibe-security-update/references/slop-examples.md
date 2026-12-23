@@ -4,6 +4,33 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-23 (sweep review)
+
+**"Might" dropped from a vendor bulletin** (AWS Serverless MCP Server TL;DR, alert, `llms.txt` bullet)
+- Before: "content an agent processes can make AWS Serverless MCP Server before 0.2.5 create IAM roles"
+- After: "an actor who controls content the agent processes might create IAM roles"
+
+**Scope word dropped in a title** (PopSQL)
+- Before: "saved database credentials and AI provider API keys decrypted"
+- After: "some saved database credentials and AI provider API keys decrypted"
+- Why: the page says "certain" and "Some were decrypted". Check the title against the same scope words as the TL;DR.
+
+**"Obtained credentials that let them copy" written as "copied"** (NocoDB TL;DR)
+- Before: "The attacker read production configuration, copied private source code"
+- After: "obtained credentials that let them copy private source code"
+
+**One attacker written as several** (PromptLayer title)
+- Before: "after attackers stole stored provider API keys"
+- After: "after an attacker stole"
+
+**Date range in a title the records do not share** (records batch)
+- Before: "Agent and MCP records of 2026-12-21 to 2026-12-23" for seven records, three of them published on 2026-12-01 and 2026-12-11.
+- After: "Seven agent and MCP records read on 2026-12-23", with the publication dates in the TL;DR.
+
+**"Before X" range from a fixed-in statement** (VS Code forks `tools_affected`)
+- Before: "Amazon Kiro before 1.7.25"
+- After: "Amazon Kiro (1.7.25 includes the fixed component per Pluto, unconfirmed)"
+
 ## 2026-12-21 (sweep review)
 
 **"Full" dropped from a negative** (Gemini TL;DR, alert, `llms.txt` bullet)

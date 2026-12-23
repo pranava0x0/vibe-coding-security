@@ -15,6 +15,21 @@
 
 ## Archived entries
 
+## 2026-12-15
+
+```yaml
+queries: {deep: 3, medium: 1, shallow: 0}
+new: [2026-12-ai-hulud-agent-config-files-in-github-repositories-remove-and-rotate, 2026-12-google-mcp-toolbox-authrequired-not-enforced-cve-2026-115487-fixed-1-15-0]
+updated: [2026-11-vite-dev-server-code-execution-browser-external-virtual-module-cve-2026-140097, 2026-12-hashicorp-ci-bot-accounts-secrets-taken-12-repositories-release-signing-credentials-pin-versions]
+sources_added: [lupovis.io]
+sources_weighted: [thehackernews.com, securityweek.com, github.com/advisories, github.com, cveawg.mitre.org, proxy.golang.org, api.osv.dev, discuss.hashicorp.com, status.hashicorp.com, aikido.dev, hn.algolia.com, air.security]
+blockers: [x-bluesky-reddit-not-covered, zdi-index-not-fetched, certcc-aws-nodejs-nginx-httpd-pages-not-fetched, product-tabs-not-opened-except-claude-code-nextjs-vite-mcp-toolbox, status-pages-of-active-incident-files-not-re-read-except-hashicorp, openai-misalignment-index-not-read]
+classifier_events: []
+deferred_after_classifier_stop: []
+```
+
+**Notes.** Catch-up run over two days (window from 2026-12-13 06:00 UTC); 2026-12-14 had no run. All direct except three `web-fetch` agents given bare URLs (six listings, the Toolbox pull request and release, three tabs), all loaded. Read: THN, SecurityWeek and Register front pages, THN's weekly recap of 2026-12-14 with every CVE id grepped in code (in-scope misses: Kong Konnect MCP CVE-2026-13341, a July record, carried), KEV (catalog 2026.12.11, no row after 2026-12-11), the Algolia feed (126 terms, 1,069 items), the SafeDep, StepSecurity and Aikido indexes, HashiCorp's bulletin JSON and status API. Four `WebSearch` calls returned nothing dated in the window. **Sources that produced:** the `mcp` listing (Google CNA row for MCP Toolbox, whose six earlier advisories were also untracked), THN and SecurityWeek (Vite exploitation aimed at AI tool logins, Lupovis primary), HashiCorp's 2026-12-14 entry. **Judgement calls:** Toolbox is `critical` and `patched`: the fix is default behaviour in a tagged release, seven weeks before the record. The Vite and HashiCorp files keep `active`. Lupovis counts are attempts against its sensors and are written that way. **Rule 1 item:** Air Security's AI Hulud post (2026-12-10, a 105-point Algolia item) has no second firm found by search; it is filed as an `unconfirmed` blocklist file after the review round. **Declined:** mcp-memory-service CVE-2026-151186 and OpenIDEA CVE-2026-151061 (carry once), Axios CVE-2026-151519 (Moderate proxy-policy bypass), tedious, parse-nested-form-data, vanna, DB-GPT, gsd-core, mcp-tinybird, Vite GHSA-qppr-rxr4-jjq2 (beta only, Moderate), Mailbird, Etherscan, Ledger, Dropbear, F5 AI Guardrails CVE-2026-144435 (admin-only SSRF), the Register's GitLab article (no fact beyond the file). **Offensive-use reports, no file:** ARTEX on NemesIIS (THN, SecurityWeek, Register). **Checked and unchanged:** GitLab (no `v19.7` tag), Claude Code, Next.js and Convex tabs (every page-1 id tracked). **Review:** one round, 17 findings, all applied: Lupovis family order and log location, the SSH-key and sudoers steps, the exposure window moved to 2026-11-15, the Toolbox `genai-toolbox` module path and CISA-ADP score, two TL;DRs cut to five sentences. Four pairs under 2026-12-15 in `slop-examples.md`. Pattern added: `expectation-as-schedule-2026-12-15-hashicorp`. HashiCorp status re-read at 00:24 UTC on 2026-12-15, before the expected return: re-read it next run.
+
 ## 2026-12-13
 
 ```yaml
