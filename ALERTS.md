@@ -16,6 +16,10 @@ Per [CVE-2026-10614](https://cveawg.mitre.org/api/cve/CVE-2026-10614), loading a
 Google's records, starting at [CVE-2026-158226](https://cveawg.mitre.org/api/cve/CVE-2026-158226), say a caller limited by `allowed_tools` in Agent Mesh 0.1.0-rc.9 through 0.2.0 can call other MCP tools. A local process or in-cluster peer with a Biscuit for a destination can read its brokered upstream credential. Upgrade to 0.3.0 or later.
 → [advisories/2026-12-google-agent-mesh-five-cves-allowed-tools-bypass-upstream-credential-exposure-fixed-0-3-0.md](advisories/2026-12-google-agent-mesh-five-cves-allowed-tools-bypass-upstream-credential-exposure-fixed-0-3-0.md)
 
+### 2026-12-22 — **Fourteen malicious PyPI packages of 2026-12-19 and 2026-12-21 ran on piwheels builders: quarantined, do not install, rotate if you built them**
+[piwheels](https://blog.piwheels.org/2026/12/malicious-pypi-packages-targeting-piwheels-builders/) says fourteen PyPI packages uploaded on 2026-12-19 and 2026-12-21 ran on its builders, and that its users were not affected. PyPI quarantined them. Do not install them, and rotate credentials on any machine that built one from source.
+→ [advisories/2026-12-pypi-fourteen-packages-piwheels-builders-quarantined-do-not-install.md](advisories/2026-12-pypi-fourteen-packages-piwheels-builders-quarantined-do-not-install.md)
+
 ### 2026-12-22 — **Anaconda: stolen developer key used to reach build infrastructure, found 2026-11-23; all anaconda.org user API tokens rotated or revoked, no evidence artifacts were affected**
 [Anaconda](https://www.anaconda.com/blog/anaconda-security-incident) says an attacker used a developer's stolen access key to reach its build infrastructure, found on 2026-11-23, and reports no evidence that any artifact was affected. It rotated or revoked all anaconda.org user API tokens. Create new tokens for CI and expect phishing that mentions Anaconda.
 → [advisories/2026-12-anaconda-build-infrastructure-breach-stolen-developer-key-anaconda-org-api-tokens-revoked.md](advisories/2026-12-anaconda-build-infrastructure-breach-stolen-developer-key-anaconda-org-api-tokens-revoked.md)
@@ -135,6 +139,10 @@ CISA added [CVE-2025-29927](https://cveawg.mitre.org/api/cve/CVE-2025-29927) to 
 ### 2026-12-16 — **Julia ecosystem CI: an attacker took AWS keys, two PyPI tokens and a deploy key; old Julia binaries may fail signature checks after revocations**
 The [Julia security team](https://discourse.julialang.org/t/security-advisory-no-user-action-required-wide-scale-compromise-of-ci-secrets/143871) says an attacker took CI secrets of ecosystem projects, including two PyPI tokens it says were not used. All are revoked. Older Julia binaries may fail signature checks, so update to the latest supported point release.
 → [advisories/2026-12-julia-ecosystem-ci-secrets-taken-signing-key-revoked-enzyme-pypi-tokens.md](advisories/2026-12-julia-ecosystem-ci-secrets-taken-signing-key-revoked-enzyme-pypi-tokens.md)
+
+### 2026-12-15 — **Malicious Hugging Face model `AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF` targets local coding agents on Windows: remove it and rotate browser-stored credentials**
+[JFrog](https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/) reports the Hugging Face model `AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF` as malicious, aimed at coding agents on Windows that run tools without approval. Remove it. If an agent used it, rebuild the machine and change browser-saved passwords.
+→ [advisories/2026-12-hugging-face-ambreai-qwen4-gguf-model-coding-agents-windows-remove-and-rotate.md](advisories/2026-12-hugging-face-ambreai-qwen4-gguf-model-coding-agents-windows-remove-and-rotate.md)
 
 ### 2026-12-15 — **Sixteen fake Solidity extensions on Open VSX, reported by Unit 42: uninstall them and rotate developer credentials**
 [Unit 42](https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/) names 16 fake Solidity extensions that Open VSX has removed. Uninstall any that remain in your editor, remove the files they left, and rotate credentials on that machine.
