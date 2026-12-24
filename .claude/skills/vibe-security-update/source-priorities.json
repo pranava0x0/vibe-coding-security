@@ -2149,11 +2149,12 @@
     "mongodb",
     "node-tar",
     "npm",
+    "piwheels-packages",
     "pypi",
     "vscode"
    ],
-   "hits": 23,
-   "last_hit": "2026-12-23",
+   "hits": 24,
+   "last_hit": "2026-12-24",
    "tier": "official",
    "weight": 20
   },
@@ -2606,6 +2607,7 @@
     "bifrost-cve-86242",
     "bifrost-cve-90898",
     "brotli2shell-index",
+    "huggingface",
     "ironworm",
     "kimi-code-cve-17534",
     "langflow",
@@ -2618,10 +2620,10 @@
     "shai-hulud",
     "vtcode-find-bypass"
    ],
-   "hits": 10,
-   "last_hit": "2026-12-21",
+   "hits": 11,
+   "last_hit": "2026-12-24",
    "tier": "research",
-   "weight": 18
+   "weight": 19
   },
   "access.redhat.com": {
    "_added": "2026-05-20",
@@ -7215,6 +7217,17 @@
     "anaconda"
    ],
    "tier": "vendor",
+   "_added": "2026-12-24"
+  },
+  "blog.piwheels.org": {
+   "weight": 5,
+   "hits": 1,
+   "last_hit": "2026-12-24",
+   "ecosystems": [
+    "pypi",
+    "piwheels"
+   ],
+   "tier": "official",
    "_added": "2026-12-24"
   },
   "aim.security": {
