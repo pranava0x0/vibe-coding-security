@@ -4,6 +4,42 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-24 (sweep review)
+
+**"We believe" dropped from a vendor's reading of the attacker** (Logz.io TL;DR)
+- Before: "It says the attacker mainly searched logs for credentials"
+- After: "It says it believes the attacker was mainly looking for credentials in logs"
+
+**Date of first access to systems written as the date of data access** (Logz.io alert)
+- Before: "had access to customer data from 2026-12-20"
+- After: "had access to customer data, with first confirmed access to its systems on 2026-12-20"
+
+**Permission level dropped from an escalation** (ContextForge TL;DR and alert)
+- Before: "a team user becoming platform administrator"
+- After: "a user with team-scoped user management permission becoming platform administrator"
+
+**One party's post credited with another's link** (Forgejo TL;DR and alert)
+- Before: "Codeberg says the flaw was used against the Forgejo organisation on 2026-12-22."
+- After: "Codeberg said on 2026-12-22 that an exploit was used against the Forgejo organisation, and HOL ties that to this CVE."
+- Why: the post names no CVE and gives no date of use.
+
+**"Rotated or revoked" written as "revoked", and "a portion" dropped** (Anaconda title, TL;DR, alert)
+- Before: "all anaconda.org API tokens revoked" / "internal records with user names and email addresses were accessed"
+- After: "all anaconda.org user API tokens rotated or revoked" / "were accessed for a portion of users"
+
+**Precondition dropped from a credential exposure** (Agent Mesh TL;DR and alert)
+- Before: "a local process or in-cluster peer can read the upstream credentials the sidecar brokers"
+- After: "a local process or in-cluster peer that holds a Biscuit for an egress destination can read the upstream credential the sidecar brokers for it"
+
+**"Can run" written as "ran"** (records batch, step 1)
+- Before: "ran that repository's code with your user's access"
+- After: "may have run that repository's code with your user's access"
+
+**Vendor step left out** (Logz.io steps)
+- Before: three of the notice's four steps.
+- After: all four, with "Replace credentials used in your alert notification endpoints" restored.
+- Why: the steps were copied from the status entry, and the notice page has one more. Compare both lists in code.
+
 ## 2026-12-23 (sweep review)
 
 **"Might" dropped from a vendor bulletin** (AWS Serverless MCP Server TL;DR, alert, `llms.txt` bullet)

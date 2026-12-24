@@ -25,7 +25,7 @@ Four CVE records published on 2026-12-23 cover tools this audience runs. Every o
 
 The records were read on 2026-12-24.
 
-Both `transformers` records score 7.8 with a local vector that needs user interaction: the victim loads a model repository or directory the attacker controls. The record for CVE-2026-10614 names 5.9.0 in its description and "before 5.10.1" in its range.
+Both `transformers` records score 7.8 with a local vector that needs user interaction: the victim loads a model repository or directory the attacker controls. The record for CVE-2026-10614 names 5.9.0 in its description and gives a range of before 5.10.1.
 
 The MongoDB record lists three npm packages and the Docker image `mongodb/mongodb-mcp-server`, each 3.0.0 to before 3.6.0. Its only reference is the v3.6.0 release.
 
@@ -39,11 +39,11 @@ PyPI's newest versions when read: `transformers` 5.27.1 and `open-webui` 0.14.3.
 
 ## If you are affected
 
-1. Upgrade `transformers` to 5.12.0 or later. An agent or notebook that loaded an untrusted model repository on an older version ran that repository's code with your user's access. Rotate the credentials that process could read.
+1. Upgrade `transformers` to 5.12.0 or later. An agent or notebook that loaded an untrusted model repository on an older version may have run that repository's code with your user's access. Rotate the credentials that process could read.
 2. Upgrade Open WebUI to 0.12.4 or later. If users opened chat links from outside before the upgrade, sign them out and rotate their API keys.
 3. Upgrade MongoDB MCP Server to 3.6.0 and treat exports made on a shared instance as read by its other users.
 
-The rotation and sign-out steps are cautions and are not in the records.
+The rotation and sign-out steps, and the advice on exports, are cautions and are not in the records.
 
 See [if your local AI agent was exploited](../playbooks/if-your-local-ai-agent-was-exploited.md).
 

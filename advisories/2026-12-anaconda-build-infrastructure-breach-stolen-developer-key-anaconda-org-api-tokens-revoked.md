@@ -1,6 +1,6 @@
 ---
 id: 2026-12-anaconda-build-infrastructure-breach-stolen-developer-key-anaconda-org-api-tokens-revoked
-title: "Anaconda: stolen developer key used to reach build infrastructure, found 2026-11-23; all anaconda.org API tokens revoked, no evidence artifacts were affected"
+title: "Anaconda: stolen developer key used to reach build infrastructure, found 2026-11-23; all anaconda.org user API tokens rotated or revoked, no evidence artifacts were affected"
 date_disclosed: 2026-12-22
 last_updated: 2026-12-24
 severity: medium
@@ -12,7 +12,7 @@ tags: [vendor-breach, package-registry, build-infrastructure, stolen-credential,
 
 ## TL;DR
 
-[Anaconda's notice of 2026-12-22](https://www.anaconda.com/blog/anaconda-security-incident) says an attacker used a developer's stolen access key to reach its software build infrastructure, found on 2026-11-23, and took more credentials from there to reach other systems. Anaconda says there is "no evidence that this incident affected any artifacts" or its repositories. It revoked all user API tokens for anaconda.org and says internal records with user names and email addresses were accessed. Create new anaconda.org tokens for CI and expect phishing that mentions Anaconda.
+[Anaconda's notice of 2026-12-22](https://www.anaconda.com/blog/anaconda-security-incident) says an attacker used a developer's stolen access key to reach its software build infrastructure, found on 2026-11-23, and took more credentials from there to reach other systems. Anaconda says there is "no evidence that this incident affected any artifacts" or the supply chain security of its repositories. It rotated or revoked all user API tokens for anaconda.org and says internal records with user names and email addresses were accessed for a portion of users. Create new anaconda.org tokens for CI and expect phishing that mentions Anaconda.
 
 ## What happened
 

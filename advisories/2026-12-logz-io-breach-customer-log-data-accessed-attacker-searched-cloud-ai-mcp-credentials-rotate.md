@@ -12,7 +12,7 @@ tags: [vendor-breach, saas-breach, observability, secrets-in-logs, provider-api-
 
 ## TL;DR
 
-[Logz.io's status page](https://status.logz.io/incidents/l3kg65v5hd5y) says an attacker stole API tokens, reached restricted networks and had access to customer data. Logz.io says: "Please assume that the data you sent to Logz.io was accessed." It says the attacker mainly searched logs for credentials, with a focus on Google Cloud service account keys, private keys and Vertex AI and Gemini credentials, and also searched for MCP configuration. Rotate every secret that may appear in your logs and create new Logz.io API tokens.
+[Logz.io's status page](https://status.logz.io/incidents/l3kg65v5hd5y) says an attacker stole API tokens and reached restricted networks, and that its investigation indicates the attacker had access to customer data. Logz.io says: "Please assume that the data you sent to Logz.io was accessed." It says it believes the attacker was mainly looking for credentials in logs, with a focus on Google Cloud service account keys, private keys and Vertex AI and Gemini credentials. The attacker also searched for MCP configuration. Rotate every secret that may appear in your logs and create new Logz.io API tokens.
 
 ## What happened
 
@@ -35,12 +35,12 @@ What the attacker searched for, per the 2026-12-23 update:
 - Google Cloud service accounts and authentication: `"type": "service_account"`, `client_email`, `gserviceaccount.com`, `GOOGLE_APPLICATION_CREDENTIALS`, `AIza`, and related names.
 - Vertex AI, Gemini and other AI services: `aiplatform`, `vertexai`, `gemini`, `generateContent`, `LLM_CREDENTIALS`, and related names.
 - Access tokens and sessions: `Bearer`, `x-auth-token`, `logz-user-session`, `refresh_token`.
-- General secrets: `token`, `secret`, `credentials`, `api_key`, `apiKey`.
+- General secrets: `token`, `secret`, `credentials`, `iam_credentials`, `api_key`, `apiKey`.
 - AI agent (MCP) configuration: `mcpServers`, `mcp.json`, `claude_desktop_config`, and `google-sheets` combined with `mcp`.
 
 Logz.io says the list is not complete. The full list is in the status entry.
 
-What Logz.io says it has no evidence of, "at this point": exposure of shipping tokens, and access to data in the Logz.io archive. Shipping tokens were not revoked.
+Logz.io says it has no evidence so far that shipping tokens were exposed, or that data in the cold tier or the Logz.io archive was accessed. Shipping tokens were not revoked.
 
 ## Am I affected?
 
@@ -58,9 +58,10 @@ Logz.io's steps:
 
 1. Rotate all secrets that may appear in your data, including API keys, access tokens, passwords and connection strings.
 2. Check those credentials for unusual activity.
-3. Create new Logz.io API tokens in the Logz.io UI and update the integrations that used the old ones.
-4. If you archive to Amazon S3, check whether the IAM role used for Logz.io archiving also has read access. Logz.io says archiving does not need it. Review AWS CloudTrail for access to the archive.
-5. Main account admins: read the account-specific findings under Settings > Admin Zone.
+3. Replace credentials used in your alert notification endpoints, "such as Slack webhooks and paging keys".
+4. Create new Logz.io API tokens in the Logz.io UI and update the integrations that used the old ones.
+5. If you archive to Amazon S3, check whether the IAM role used for Logz.io archiving also has read access. Logz.io says archiving does not need it. Review AWS CloudTrail for access to the archive.
+6. Main account admins: read the account-specific findings under Settings > Admin Zone.
 
 These steps go beyond the vendor's pages:
 
