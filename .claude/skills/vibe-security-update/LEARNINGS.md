@@ -278,3 +278,14 @@ Four things from **2026-12-23**, a catch-up run over two days:
 `source-priorities.json` decayed 136 sources in one batch. 150 sources carried `last_decayed: 2026-10-22`, so the 60-day rule came due for them together. Expect the next large batch about 2027-02-21.
 
 A Hacker News URL printed to a fixed width returned HTTP 200 for the wrong path (the Microsoft JSON.parse post). It was re-fetched from the JSON field. The ZDI index parser returned 1,285 rows and nothing new, which was not verified against the page. No `WebSearch` ran. X, Bluesky and Reddit stay "not covered".
+
+## 111. A log platform's breach is a secrets-in-logs incident; a forge's own post can be read through its Mastodon API; a second vendor batch moves a home file's target; and a row filed yesterday can be planned again
+
+1. **Logz.io's status entry (a 6-point Algolia item) listed the attacker's search terms, which name Google Cloud keys, Vertex AI and Gemini credentials and MCP client configuration files.** The notice page says resolved and the status entry says identified. **Rule:** for a logging, tracing or analytics vendor, read `incidents/<id>.json` whole and the notice page it links. The reader's action is rotating what their logs hold, so quote the vendor's own search strings.
+2. **Forgejo's release notes (codeberg.org, 429) and Mastodon post (floss.social, 403) could not be read. Codeberg's post came back from `social.anoxinon.de/api/v1/statuses/<id>`, and the MITRE record gave the ranges.** **Rule:** try a Mastodon instance's status API before calling a post unreadable, and quote it as a post card.
+3. **Eleven IBM ContextForge records published on one day pointed to eleven bulletins on two dates with two fixed versions, and the November home file's target (1.1.1) was inside all of them.** **Rule:** check each new range against the home file's fixed version, verify the table against the records in code, and change the home file's title, step, ALERTS entry and README row.
+4. **`mcp-shell-server` CVE-2026-85735 was filed on 2026-12-23 and showed on the pip listing again on 2026-12-24.** **Rule:** grep every row's id before drafting it.
+5. **A Hacker News text item claimed two LiteLLM advisories were exploited together. The vendor pages and KEV said nothing.** No Update was written.
+
+`WebFetch` reached `github.com` listings and tabs. `hn.algolia.com` took about three seconds a call, so 97 terms ran past the two-minute limit and finished in the background. Run the feed as a background command first. No `WebSearch` ran. X, Bluesky and Reddit stay "not covered", apart from one X post read through `api.fxtwitter.com`.
+

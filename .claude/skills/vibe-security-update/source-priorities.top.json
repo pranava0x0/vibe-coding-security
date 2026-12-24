@@ -5,14 +5,14 @@
   {
    "domain": "thehackernews.com",
    "weight": 20.0,
-   "hits": 152,
-   "last_hit": "2026-12-23"
+   "hits": 153,
+   "last_hit": "2026-12-24"
   },
   {
    "domain": "github.com/advisories",
    "weight": 20.0,
-   "hits": 102,
-   "last_hit": "2026-12-23"
+   "hits": 103,
+   "last_hit": "2026-12-24"
   },
   {
    "domain": "github.com",
@@ -29,14 +29,14 @@
   {
    "domain": "cveawg.mitre.org",
    "weight": 20.0,
-   "hits": 72,
-   "last_hit": "2026-12-23"
+   "hits": 73,
+   "last_hit": "2026-12-24"
   },
   {
    "domain": "registry.npmjs.org",
    "weight": 20.0,
-   "hits": 72,
-   "last_hit": "2026-12-23"
+   "hits": 73,
+   "last_hit": "2026-12-24"
   },
   {
    "domain": "theregister.com",
@@ -47,14 +47,14 @@
   {
    "domain": "hn.algolia.com",
    "weight": 20.0,
-   "hits": 64,
-   "last_hit": "2026-12-23"
+   "hits": 65,
+   "last_hit": "2026-12-24"
   },
   {
    "domain": "pypi.org",
    "weight": 20.0,
-   "hits": 57,
-   "last_hit": "2026-12-23"
+   "hits": 58,
+   "last_hit": "2026-12-24"
   },
   {
    "domain": "vulncheck.com",
@@ -107,8 +107,8 @@
   {
    "domain": "api.osv.dev",
    "weight": 20.0,
-   "hits": 23,
-   "last_hit": "2026-12-23"
+   "hits": 24,
+   "last_hit": "2026-12-24"
   },
   {
    "domain": "wiz.io",
@@ -125,8 +125,8 @@
   {
    "domain": "ibm.com",
    "weight": 20.0,
-   "hits": 14,
-   "last_hit": "2026-12-03"
+   "hits": 15,
+   "last_hit": "2026-12-24"
   },
   {
    "domain": "zerodayinitiative.com",
