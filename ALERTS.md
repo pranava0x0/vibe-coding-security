@@ -2,11 +2,27 @@
 
 > Single scannable feed. Latest on top. Each entry links to a full advisory.
 >
-> **Last refreshed:** 2026-12-23. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
+> **Last refreshed:** 2026-12-24. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
 
 ---
 
 ## 🔴 ACTIVE — react now
+
+### 2026-12-23 — **Four records of 2026-12-23: Transformers model loading runs code without `trust_remote_code`, Open WebUI chat link XSS, MongoDB MCP Server export reads**
+Per [CVE-2026-10614](https://cveawg.mitre.org/api/cve/CVE-2026-10614), loading a model repository with `transformers` before 5.10.1 runs its code with `trust_remote_code` off. Open WebUI before 0.12.4 leaks a session token through a crafted chat link. Upgrade `transformers` to 5.12.0, Open WebUI to 0.12.4 and MongoDB MCP Server to 3.6.0.
+→ [advisories/2026-12-agent-and-model-records-december-23-transformers-open-webui-mongodb-mcp-server.md](advisories/2026-12-agent-and-model-records-december-23-transformers-open-webui-mongodb-mcp-server.md)
+
+### 2026-12-23 — **Google Agent Mesh 0.1.0-rc.9 through 0.2.0: five CVEs bypass `allowed_tools`, expose upstream credentials and mint tokens for other destinations; fixed in 0.3.0**
+Google's records, starting at [CVE-2026-158226](https://cveawg.mitre.org/api/cve/CVE-2026-158226), say a caller limited by `allowed_tools` in Agent Mesh 0.1.0-rc.9 through 0.2.0 can call other MCP tools. A local process or in-cluster peer can read brokered upstream credentials. Upgrade to 0.3.0 or later.
+→ [advisories/2026-12-google-agent-mesh-five-cves-allowed-tools-bypass-upstream-credential-exposure-fixed-0-3-0.md](advisories/2026-12-google-agent-mesh-five-cves-allowed-tools-bypass-upstream-credential-exposure-fixed-0-3-0.md)
+
+### 2026-12-22 — **Anaconda: stolen developer key used to reach build infrastructure, found 2026-11-23; all anaconda.org API tokens revoked, no evidence artifacts were affected**
+[Anaconda](https://www.anaconda.com/blog/anaconda-security-incident) says an attacker used a developer's stolen access key to reach its build infrastructure, found on 2026-11-23, and reports no evidence that any artifact was affected. It revoked all anaconda.org user API tokens. Create new tokens for CI and expect phishing that mentions Anaconda.
+→ [advisories/2026-12-anaconda-build-infrastructure-breach-stolen-developer-key-anaconda-org-api-tokens-revoked.md](advisories/2026-12-anaconda-build-infrastructure-breach-stolen-developer-key-anaconda-org-api-tokens-revoked.md)
+
+### 2026-12-22 — **Forgejo Actions: a logged-in user can run a workflow with repository secrets (CVE-2026-159194, 9.9, exploited on Codeberg); fixed in 17.0.5 and 15.0.15**
+[CVE-2026-159194](https://cveawg.mitre.org/api/cve/CVE-2026-159194) lets a logged-in user of Forgejo before 15.0.15, or 16.0.0 to before 17.0.5, run their own workflow with repository secrets. Codeberg says it was used against the Forgejo organisation on 2026-12-22. Upgrade to 17.0.5 or 15.0.15 and rotate exposed repository secrets.
+→ [advisories/2026-12-forgejo-actions-cve-2026-159194-pull-request-target-secrets-exploited-on-codeberg-fixed-17-0-5-15-0-15.md](advisories/2026-12-forgejo-actions-cve-2026-159194-pull-request-target-secrets-exploited-on-codeberg-fixed-17-0-5-15-0-15.md)
 
 ### 2026-12-22 — **Malicious `pymilvus` 3.0.6 on PyPI for about 30 minutes on 2026-12-22: remove it, pin 3.0.5 or 3.0.7, and rotate credentials**
 [SafeDep](https://safedep.io/blog/pymilvus-pypi-compromise) says `pymilvus` 3.0.6 was on PyPI from 07:24 to about 07:56 UTC on 2026-12-22 and is malicious. Remove it and pin 3.0.5 or 3.0.7. Rotate cloud, Git and AI tool credentials on any machine that imported it.
@@ -15,6 +31,10 @@
 ### 2026-12-22 — **mcp-memory-service: 19 CVEs on 2026-12-22, eight Critical, for missing authentication, a default API key and dashboard XSS; all fixed by 13.6.0**
 VulnCheck published 19 CVEs for the `mcp-memory-service` MCP server on 2026-12-22, eight scored 9.3, starting at [CVE-2026-157275](https://cveawg.mitre.org/api/cve/CVE-2026-157275). They cover network transports without authentication, a default API key and dashboard XSS. Upgrade to 13.6.0 or later and replace a compose-file API key.
 → [advisories/2026-12-mcp-memory-service-nineteen-vulncheck-cves-missing-authentication-default-api-key-fixed-13-6-0.md](advisories/2026-12-mcp-memory-service-nineteen-vulncheck-cves-missing-authentication-default-api-key-fixed-13-6-0.md)
+
+### 2026-12-21 — **Logz.io breach: assume the logs you sent were accessed; the attacker searched for cloud keys, AI service credentials and MCP configuration; rotate**
+[Logz.io](https://status.logz.io/incidents/l3kg65v5hd5y) says an attacker with stolen API tokens had access to customer data from 2026-12-20, and searched logs for Google Cloud keys, AI service credentials and MCP configuration. Rotate every secret that may appear in your logs and create new Logz.io API tokens.
+→ [advisories/2026-12-logz-io-breach-customer-log-data-accessed-attacker-searched-cloud-ai-mcp-credentials-rotate.md](advisories/2026-12-logz-io-breach-customer-log-data-accessed-attacker-searched-cloud-ai-mcp-credentials-rotate.md)
 
 ### 2026-12-21 — **VS Code forks lack the Restricted Mode fix for CVE-2026-70094: Pluto reports Antigravity, Positron and Anysphere's IDE vulnerable after VS Code 1.145.3**
 [Pluto](https://pluto.security/blog/ai-ides-zero-click-rce/) reports that opening a folder in Antigravity IDE 2.8.0, Positron 2026.11.1-4 and Anysphere's build 3.34.14 runs a program the folder chooses, before the trust prompt. VS Code fixed this in 1.145.3. Do not open untrusted folders in a fork until it ships the fix.
@@ -147,6 +167,10 @@ The [Julia security team](https://discourse.julialang.org/t/security-advisory-no
 ### 2026-12-15 — **mcp-atlassian: 36 CVE records on 2026-12-15, one a 10.0 SSE authentication bypass (CVE-2026-152979); the newest fix is 0.24.9**
 [CVE-2026-152979](https://cveawg.mitre.org/api/cve/CVE-2026-152979) says `mcp-atlassian` 0.22.0 before 0.23.1 lets an unauthenticated caller run tools over SSE with the operator's Atlassian credentials when `ALLOW_GLOBAL_CRED_FALLBACK` is enabled. It is one of 36 records published on 2026-12-15. Upgrade to 0.24.9 or later.
 → [advisories/2026-12-mcp-atlassian-36-cve-records-sse-authentication-bypass-ssrf-allowlist-bypass-fixed-0-24-9.md](advisories/2026-12-mcp-atlassian-36-cve-records-sse-authentication-bypass-ssrf-allowlist-bypass-fixed-0-24-9.md)
+
+### 2026-12-14 — **IBM ContextForge MCP Gateway: eleven High CVEs in bulletins of 2026-12-14 and 2026-12-22, seven fixed in 1.1.2, four in 1.1.3; upgrade to 1.1.3**
+IBM bulletins, starting with [7300250](https://www.ibm.com/support/pages/node/7300250), cover eleven High CVEs in ContextForge MCP Gateway 1.0.0 through 1.1.2. They include a team user becoming platform administrator and use of another tenant's A2A agent credentials. Upgrade `mcp-contextforge-gateway` to 1.1.3 or later.
+→ [advisories/2026-12-ibm-contextforge-mcp-gateway-eleven-cves-december-14-22-admin-escalation-account-takeover-fixed-1-1-3.md](advisories/2026-12-ibm-contextforge-mcp-gateway-eleven-cves-december-14-22-admin-escalation-account-takeover-fixed-1-1-3.md)
 
 ### 2026-12-14 — **npm targets 2027-02-28 to expire bypass-2FA granular tokens that publish directly; move CI publishing to trusted publishing or staged publishing**
 [GitHub](https://blog.github.com/changelog/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga/) says npm targets 2027-02-28 to expire granular tokens that bypass 2FA and publish directly. Workflows that use one will stop publishing. Move release jobs to trusted publishing or staged publishing before then.
@@ -680,8 +704,8 @@ The Advisory Database published 31 `nltk` advisories from 2026-11-13 to 2026-11-
 [PostgreSQL](https://www.postgresql.org/about/news/postgresql-187-1712-1616-1520-1425-and-19-rc-2-released-3442/) fixes 52 CVEs, including CVE-2026-6460, which lets a database user who can create objects run code as the server. Update to 18.7, 17.12, 16.16, 15.20 or 14.25, and update client tools.
 → [advisories/2026-11-postgresql-november-12-release-52-cves-type-confusion-code-execution-cve-2026-6460-fixed-18-7.md](advisories/2026-11-postgresql-november-12-release-52-cves-type-confusion-code-execution-cve-2026-6460-fixed-18-7.md)
 
-### 2026-11-12 — **IBM ContextForge MCP Gateway: eight CVEs; a request header overrides the gateway's upstream credential (CVE-2026-110279, 8.1); upgrade to 1.1.1**
-[CVE Services](https://cveawg.mitre.org/api/cve/CVE-2026-110279) records that an authenticated ContextForge MCP Gateway user can replace the gateway-held upstream credential with an `X-Upstream-Authorization` header (CVE-2026-110279, 8.1). Upgrade `mcp-contextforge-gateway` to 1.1.1.
+### 2026-11-12 — **IBM ContextForge MCP Gateway: eight November CVEs, a request header overrides the upstream credential (CVE-2026-110279, 8.1); fixed in 1.1.1, now upgrade to 1.1.3**
+[CVE Services](https://cveawg.mitre.org/api/cve/CVE-2026-110279) records that an authenticated ContextForge MCP Gateway user can replace the gateway-held upstream credential with an `X-Upstream-Authorization` header (CVE-2026-110279, 8.1). That is fixed in 1.1.1. Upgrade `mcp-contextforge-gateway` to 1.1.3 or later, because eleven December CVEs affect 1.1.1.
 → [advisories/2026-11-ibm-contextforge-mcp-gateway-eight-cves-upstream-credential-override-identity-replay-fixed-1-1-1.md](advisories/2026-11-ibm-contextforge-mcp-gateway-eight-cves-upstream-credential-override-identity-replay-fixed-1-1-1.md)
 
 ### 2026-11-12 — **LiteLLM proxy: an authenticated caller can read server environment values, including the master key, through Azure Entra request parameters (GHSA-2rwg-2wh4-7c4f); fixed 1.109.1**
