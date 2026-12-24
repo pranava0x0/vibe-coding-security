@@ -13,7 +13,7 @@ tags: [cve, mcp, mcp-gateway, contextforge, ibm, a2a, authorization-bypass, priv
 
 ## TL;DR
 
-IBM published eleven CVE records for ContextForge MCP Gateway on 2026-12-23, each scored High and each pointing to its own bulletin. Seven cover 1.0.0 through 1.1.1 and are fixed in 1.1.2, starting with [bulletin 7300250](https://www.ibm.com/support/pages/node/7300250) of 2026-12-14. Four cover 1.0.0 through 1.1.2 and are fixed in 1.1.3, starting with [bulletin 7302156](https://www.ibm.com/support/pages/node/7302156) of 2026-12-22. They include a team user becoming platform administrator, account takeover, and use of another tenant's A2A agent credentials. Upgrade `mcp-contextforge-gateway` to 1.1.3 or later. After upgrading, review gateways that have a client certificate configured.
+IBM published eleven CVE records for ContextForge MCP Gateway on 2026-12-23, each scored High and each pointing to its own bulletin. Seven cover 1.0.0 through 1.1.1 and are fixed in 1.1.2, starting with [bulletin 7300250](https://www.ibm.com/support/pages/node/7300250) of 2026-12-14. Four cover 1.0.0 through 1.1.2 and are fixed in 1.1.3, starting with [bulletin 7302156](https://www.ibm.com/support/pages/node/7302156) of 2026-12-22. They include a user with team-scoped user management permission becoming platform administrator, account takeover, and use of another tenant's A2A agent credentials. Upgrade `mcp-contextforge-gateway` to 1.1.3 or later, then review gateways that have a client certificate configured.
 
 ## What happened
 
@@ -47,10 +47,10 @@ The [file of 2026-11-12](2026-11-ibm-contextforge-mcp-gateway-eight-cves-upstrea
 
 1. Upgrade to 1.1.3 or later.
 2. Bulletin 7302175 says upgrading does not disable existing gateways. After upgrading, review every gateway that has a client certificate configured and was created or modified by a user who is not a platform administrator. Remove it or have a platform administrator reconfigure it.
-3. After any password reset made on an affected version, revoke that user's session tokens and the API tokens the user created. This is the bulletin 7300251 stopgap.
+3. After any password reset or change made on an affected version, revoke that user's session tokens and the API tokens the user created. Bulletin 7300251 gives this as its stopgap, with a short `TOKEN_EXPIRY`.
 4. Review role assignments for unexpected global or cross-team roles, `platform_admin` in particular. This is from bulletin 7300254.
 
-If you cannot upgrade, each bulletin gives its own stopgap. The ones that are a single setting:
+If you cannot upgrade, each bulletin gives its own stopgap. The shortest ones:
 
 - CVE-2026-127068: set `MCPGATEWAY_ELICITATION_ENABLED=false`.
 - CVE-2026-130564: keep `SSO_ALLOW_PROVIDER_LINKING` at `false`, the default.

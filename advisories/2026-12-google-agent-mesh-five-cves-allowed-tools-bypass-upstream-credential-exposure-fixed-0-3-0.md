@@ -13,7 +13,7 @@ tags: [cve, mcp, a2a, agent-mesh, google, authorization-bypass, header-spoofing,
 
 ## TL;DR
 
-Google published five CVE records for Agent Mesh on 2026-12-23, scored 7.1 to 8.6, covering `github.com/google/agentmesh` 0.1.0-rc.9 to before 0.3.0. Per [CVE-2026-158226](https://cveawg.mitre.org/api/cve/CVE-2026-158226) and CVE-2026-158227, a caller limited to some MCP tools can call others. Per CVE-2026-158228, a local process or in-cluster peer can read the upstream credentials the sidecar brokers. The Go module proxy dates 0.3.0 2026-11-27. Upgrade to 0.3.0 or later and rotate the static secrets the node held.
+Google published five CVE records for Agent Mesh on 2026-12-23, scored 7.1 to 8.6, covering `github.com/google/agentmesh` 0.1.0-rc.9 to before 0.3.0. Per [CVE-2026-158226](https://cveawg.mitre.org/api/cve/CVE-2026-158226) and CVE-2026-158227, a caller limited to some MCP tools can call others. Per CVE-2026-158228, a local process or in-cluster peer that holds a Biscuit for an egress destination can read the upstream credential the sidecar brokers for it. The Go module proxy dates 0.3.0 2026-11-27. Upgrade to 0.3.0 or later and rotate the static secrets the node held.
 
 ## What happened
 
@@ -27,7 +27,7 @@ All five records are from the Google CNA and were read on 2026-12-24. Each gives
 | CVE-2026-158230 | 7.6 | `POST /sts/token` ignored storage errors when reading egress destinations and skipped the `served_by` and audience checks | fails closed with HTTP 500 |
 | CVE-2026-158228 | 7.1 | the `agentmesh-node` sidecar's `/ext_authz`, gRPC and `/oauth/token` endpoints did not authenticate the caller as a trusted gateway and returned the brokered upstream credential to any caller with a Biscuit for that destination | credentials are returned only over the Unix socket or to a verified mTLS client certificate |
 
-CVE-2026-158226 and CVE-2026-158227 need a caller that already holds a task-attenuated Biscuit. CVE-2026-158229 needs an enrolled node authorized for a destination with no broker.
+CVE-2026-158226 and CVE-2026-158227 need a caller that already holds a task-attenuated Biscuit. CVE-2026-158228 needs a Biscuit authorized for the egress destination. CVE-2026-158229 needs an enrolled node authorized for a destination with no broker.
 
 The Go module proxy lists v0.2.0 (2026-11-02), v0.3.0 (2026-11-27) and v0.4.0 for `github.com/google/agentmesh`. The records were published 26 days after the fixed tag.
 
@@ -45,8 +45,10 @@ The [file of 2026-09-04](2026-10-google-agent-mesh-sam-unauthenticated-libp2p-in
 
 1. Upgrade the nodes and the control plane to v0.3.0 or later.
 2. After the upgrade, the sidecar returns credentials only over the Unix socket set with `--socket-path` or to an mTLS client verified with `--tls-ca`, per CVE-2026-158228. Check that your gateway uses one of them.
-3. Rotate static secrets held in the node secrets directory if untrusted processes or pods could reach the sidecar on an affected version. This step is a caution and is not in the records.
+3. Rotate static secrets held in the node secrets directory if untrusted processes or pods could reach the sidecar on an affected version.
 4. Review MCP tool calls made through the mesh on affected versions for tools outside each task's `allowed_tools`.
+
+Steps 3 and 4, and the check in step 2, are cautions and are not in the records.
 
 See [MCP hygiene](../prevention/mcp-hygiene.md).
 

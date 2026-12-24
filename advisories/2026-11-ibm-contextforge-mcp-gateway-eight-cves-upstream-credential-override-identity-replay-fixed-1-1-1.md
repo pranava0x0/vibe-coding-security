@@ -59,7 +59,7 @@ pip show mcp-contextforge-gateway | grep -i '^version'
 
 ## Update 2026-12-24: 1.1.1 is inside eleven newer ranges
 
-IBM bulletins of 2026-12-14 and 2026-12-22 cover eleven more CVEs. Seven affect 1.0.0 through 1.1.1 and four affect 1.0.0 through 1.1.2. The upgrade target is now 1.1.3 or later, on PyPI since 2026-12-09. See the [file of 2026-12-14](2026-12-ibm-contextforge-mcp-gateway-eleven-cves-december-14-22-admin-escalation-account-takeover-fixed-1-1-3.md).
+Eleven IBM bulletins, ten of them dated 2026-12-14 or 2026-12-22 and one undated, cover eleven more CVEs. Seven affect 1.0.0 through 1.1.1 and four affect 1.0.0 through 1.1.2. The upgrade target is now 1.1.3 or later, on PyPI since 2026-12-09. See the [file of 2026-12-14](2026-12-ibm-contextforge-mcp-gateway-eleven-cves-december-14-22-admin-escalation-account-takeover-fixed-1-1-3.md).
 
 ## Sources
 
