@@ -1,8 +1,8 @@
 ---
 id: 2026-11-ibm-contextforge-mcp-gateway-eight-cves-upstream-credential-override-identity-replay-fixed-1-1-1
-title: "IBM ContextForge MCP Gateway: eight CVEs; a request header overrides the gateway's upstream credential (CVE-2026-110279, 8.1); upgrade to 1.1.1"
+title: "IBM ContextForge MCP Gateway: eight November CVEs, a request header overrides the upstream credential (CVE-2026-110279, 8.1); fixed in 1.1.1, now upgrade to 1.1.3"
 date_disclosed: 2026-11-12
-last_updated: 2026-11-14
+last_updated: 2026-12-24
 severity: high
 status: patched
 ecosystems: [mcp, pypi, python, ibm, mcp-gateway]
@@ -11,7 +11,7 @@ tags: [cve, mcp, mcp-gateway, contextforge, ibm, credential-handling, identity-p
 ---
 
 ## TL;DR
-IBM published eight CVEs for ContextForge MCP Gateway on 2026-11-12 and 2026-11-13. Two are High. CVE-2026-110279 (8.1) lets an authenticated user replace the credential the gateway holds for an upstream MCP server by sending an `X-Upstream-Authorization` header. CVE-2026-110278 (7.4) sends user identity to upstream servers configured not to receive it. Five ids are fixed in 1.1.0 and three need 1.1.1. Upgrade `mcp-contextforge-gateway` to 1.1.1, which is on PyPI.
+IBM published eight CVEs for ContextForge MCP Gateway on 2026-11-12 and 2026-11-13. Two are High. CVE-2026-110279 (8.1) lets an authenticated user replace the credential the gateway holds for an upstream MCP server by sending an `X-Upstream-Authorization` header. CVE-2026-110278 (7.4) sends user identity to upstream servers configured not to receive it. Five ids are fixed in 1.1.0 and three need 1.1.1. Upgrade `mcp-contextforge-gateway` to 1.1.1, which is on PyPI. As of 2026-12-24 the target is 1.1.3 or later, because eleven newer CVEs affect 1.1.1.
 
 ## What happened
 
@@ -48,7 +48,7 @@ pip show mcp-contextforge-gateway | grep -i '^version'
 
 ## If you are affected
 
-1. Upgrade to 1.1.1.
+1. Upgrade to 1.1.3 or later. 1.1.1 fixes the eight ids in this file and is inside the ranges of eleven newer ones.
 2. If you cannot upgrade, apply IBM's workarounds. Strip `X-Upstream-Authorization` at the reverse proxy in front of the gateway for all MCP endpoints. Set `IDENTITY_PROPAGATION_ENABLED=false`. Set `DCR_ALLOWED_ISSUERS` or `DCR_ENABLED=false`. Keep `admin.import` for platform administrators.
 3. Review upstream MCP server logs for calls made with a credential other than the gateway's. This step is this file's advice.
 
@@ -56,6 +56,10 @@ pip show mcp-contextforge-gateway | grep -i '^version'
 
 - Treat an MCP gateway as a credential store. Put it behind a proxy that drops headers users should not set.
 - See [prevention/mcp-hygiene.md](../prevention/mcp-hygiene.md).
+
+## Update 2026-12-24: 1.1.1 is inside eleven newer ranges
+
+IBM bulletins of 2026-12-14 and 2026-12-22 cover eleven more CVEs. Seven affect 1.0.0 through 1.1.1 and four affect 1.0.0 through 1.1.2. The upgrade target is now 1.1.3 or later, on PyPI since 2026-12-09. See the [file of 2026-12-14](2026-12-ibm-contextforge-mcp-gateway-eleven-cves-december-14-22-admin-escalation-account-takeover-fixed-1-1-3.md).
 
 ## Sources
 
