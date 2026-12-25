@@ -16,7 +16,7 @@ tags: [vendor-breach, agent-memory, session-forgery, stored-credentials, provide
 
 ## What happened
 
-Every fact here is from Mem0's post, read on 2026-12-21. Mem0 is a hosted memory service for AI agents.
+This section follows Mem0's post, read on 2026-12-21. Mem0 is a hosted memory service for AI agents.
 
 | Date | What the post says |
 |---|---|

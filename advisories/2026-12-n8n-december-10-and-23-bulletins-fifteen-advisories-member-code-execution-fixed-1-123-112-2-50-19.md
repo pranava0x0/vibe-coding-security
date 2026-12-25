@@ -16,7 +16,7 @@ n8n's bulletins of [2026-12-10](https://community.n8n.io/t/335101) and [2026-12-
 
 ## What happened
 
-The counts are made in code from the two bulletin texts. Eight of the 15 advisory pages were opened: the seven High and GHSA-3jgj-pgcx-f7g2. The seven Medium rows marked "not opened" carry only the bulletin's title.
+Eight of the 15 advisory pages were opened: the seven High and GHSA-3jgj-pgcx-f7g2. The seven Medium rows marked "not opened" carry only the bulletin's title.
 
 ### Bulletin of 2026-12-23: seven advisories
 
@@ -70,11 +70,11 @@ Read on 2026-12-25.
 | 3.7.5 | absent | 2026-12-23 |
 | 3.8.1 | absent | 2026-12-23 |
 
-npm `latest` is 2.50.20, published 2026-12-24. The npm `stable` tag is 2.49.9 and the `beta` and `next` tags are 2.50.5. Both are below the fixed 2.x versions of the two bulletins.
+npm `latest` is 2.50.20, published 2026-12-24. The npm `stable` tag is 2.49.9 and the `beta` and `next` tags are 2.50.5. All three tags are below the fixed 2.x versions of the two bulletins.
 
 ### n8n Academy incident
 
-[n8n's post of 2026-12-16](https://community.n8n.io/t/337282) says a misconfigured storage setting at the third-party provider that runs the n8n Academy gave an attacker access from 2026-10-25. On 2026-11-28 the attacker copied usernames, email addresses, basic account details and, "for some accounts, passwords in hashed (scrambled) form". On 2026-12-10 and 2026-12-11 the attacker sent scam emails from the Academy's address. n8n says the Academy "doesn't hold your n8n workflows or credentials". It reset the passwords of every learner account whose email address was copied.
+[n8n's post of 2026-12-16](https://community.n8n.io/t/337282) says a misconfigured storage setting at the third-party provider that runs the n8n Academy gave an attacker access from 2026-10-25. On 2026-11-28 the attacker copied some Academy account information: usernames, email addresses, basic account details and, "for some accounts, passwords in hashed (scrambled) form". On 2026-12-10 and 2026-12-11 the attacker sent scam emails from the Academy's address. n8n says the Academy "doesn’t hold your n8n workflows or credentials". It reset the passwords of every learner account whose email address was copied.
 
 ## Am I affected?
 
@@ -89,7 +89,7 @@ npm `latest` is 2.50.20, published 2026-12-24. The npm `stable` tag is 2.49.9 an
 1. Upgrade to 1.123.112, 2.50.19, or the Docker image 3.7.5 or 3.8.1, or later. Those versions are above the 2026-12-10 fixes.
 2. Until then, n8n's workarounds are to restrict the instance to fully trusted users and remove workflow creation and editing rights from other users. Its pages also suggest excluding the Edit Image, Code, Onfleet and Notion nodes through `NODES_EXCLUDE` where they are not needed. Each of those pages says the workarounds "do not fully remediate the risk".
 3. For the community packages advisory, n8n's workarounds are `N8N_UNVERIFIED_PACKAGES_ENABLED=false` and `N8N_COMMUNITY_PACKAGES_PREVENT_LOADING=true`.
-4. Academy users: change the Academy password anywhere else you used it, and delete scam emails from the Academy address.
+4. Academy users: change the Academy password anywhere else you used it, and delete scam emails from the Academy address. If you entered a password after such an email, n8n says to change it. If you entered payment details, it says to contact your bank.
 
 This step goes beyond the vendor's pages: if untrusted members could run workflows before you upgraded, rotate the instance encryption key and the credentials stored in n8n. GHSA-74cg-w924-5fhq and GHSA-35pc-7m6h-6c56 name the instance encryption key as readable.
 

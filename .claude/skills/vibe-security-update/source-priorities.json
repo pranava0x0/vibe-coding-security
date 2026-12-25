@@ -10135,6 +10135,17 @@
    "last_hit": "2026-05-16",
    "tier": "aggregator",
    "weight": 1
+  },
+  "bad-packages.kam193.eu": {
+   "weight": 5,
+   "hits": 1,
+   "last_hit": "2026-12-25",
+   "ecosystems": [
+    "pypi",
+    "adalflow"
+   ],
+   "tier": "research",
+   "_added": "2026-12-25"
   }
  }
 }

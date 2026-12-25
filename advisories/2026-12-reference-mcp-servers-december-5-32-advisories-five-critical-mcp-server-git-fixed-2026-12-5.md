@@ -16,7 +16,7 @@ The [reference MCP servers tab](https://github.com/modelcontextprotocol/servers/
 
 ## What happened
 
-The tab was read on 2026-12-06, pages 1 to 5 of 7. Pages 1 to 3 hold 30 rows dated 2026-12-05 and page 4 holds two more above rows from 2026-11-27. The counts were made in code from the rows as listed.
+The tab was read on 2026-12-06, pages 1 to 5 of 7. Pages 1 to 3 hold 30 rows dated 2026-12-05 and page 4 holds two more above rows from 2026-11-27.
 
 | Severity label | Rows |
 |---|---|

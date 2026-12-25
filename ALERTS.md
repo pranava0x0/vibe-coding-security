@@ -9,11 +9,19 @@
 ## 🔴 ACTIVE — react now
 
 ### 2026-12-25 — **ZeroTier breach of 2026-12-18 to 2026-12-22: hosted controller keys could have been accessed; recreate networks and reset MFA**
-[ZeroTier](https://status.zerotier.com/posts/details/PEAUZTB) says an attacker was in its systems from 2026-12-18 to 2026-12-22 and could have accessed hosted controller keys, which allow adding devices to a user's network. It has no evidence the keys were used. Create new networks, migrate devices and enroll MFA again.
+[ZeroTier](https://status.zerotier.com/posts/details/PEAUZTB) says its preliminary findings show an attacker in its systems from 2026-12-18 to 2026-12-22 who could have accessed hosted controller keys, which allow adding devices to a user's network. It cannot confirm the keys were accessed. Create new networks, migrate devices and enroll MFA again.
 → [advisories/2026-12-zerotier-breach-hosted-controller-keys-possibly-accessed-recreate-networks-reset-mfa.md](advisories/2026-12-zerotier-breach-hosted-controller-keys-possibly-accessed-recreate-networks-reset-mfa.md)
 
+### 2026-12-24 — **Compromised `anacron` package in Debian testing and unstable and Ubuntu 26.10 (CVE-2026-159651): upgrade to 2.3-53.1 or 2.3-50ubuntu1.1**
+Debian's `anacron` 2.3-46 through 2.3-53 (testing and unstable) and Ubuntu 26.10's 2.3-50ubuntu1 carry a compromised change, per the [Debian tracker](https://security-tracker.debian.org/tracker/CVE-2026-159651). Stable and LTS releases are not affected. Upgrade to 2.3-53.1 or 2.3-50ubuntu1.1 and rebuild images.
+→ [advisories/2026-12-debian-ubuntu-anacron-2-3-46-to-2-3-53-compromised-package-upgrade.md](advisories/2026-12-debian-ubuntu-anacron-2-3-46-to-2-3-53-compromised-package-upgrade.md)
+
+### 2026-12-24 — **Compromised `adalflow` 1.1.5 to 1.1.13 on PyPI, 2026-12-24: remove, pin 1.1.4, rebuild the machine and rotate credentials**
+[StepSecurity](https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack) reports that `adalflow` 1.1.5 through 1.1.13 on PyPI were malicious, and PyPI quarantined the project. Remove them, pin 1.1.4, rebuild machines that installed one and rotate their credentials.
+→ [advisories/2026-12-pypi-adalflow-1-1-5-to-1-1-13-compromised-releases-remove-and-rotate.md](advisories/2026-12-pypi-adalflow-1-1-5-to-1-1-13-compromised-releases-remove-and-rotate.md)
+
 ### 2026-12-24 — **Eclipse Adoptium CI incident of 2026-12-24: two bot accounts printed CI secrets, marketplace signing key used; no Temurin release file seen changed**
-[SafeDep](https://safedep.io/blog/adoptium-ci-secrets) and StepSecurity report that two Adoptium bot accounts printed CI secrets on 2026-12-24 and that the marketplace signing key was used. Neither saw a Temurin release file changed. Verify Temurin 17 archives fetched that day and pause apt installs from `packages.adoptium.net`.
+[SafeDep](https://safedep.io/blog/adoptium-ci-secrets) and StepSecurity report that two Adoptium bot accounts printed CI secrets on 2026-12-24 and that the marketplace signing key was used. Neither saw a Temurin release file changed. Verify Temurin 17 Linux x64 archives fetched through the marketplace that day and pause apt installs from `packages.adoptium.net`.
 → [advisories/2026-12-adoptium-ci-bot-accounts-secrets-printed-marketplace-signing-key-used-temurin-api-offline.md](advisories/2026-12-adoptium-ci-bot-accounts-secrets-printed-marketplace-signing-key-used-temurin-api-offline.md)
 
 ### 2026-12-24 — **Ten agent, MCP and automation records read on 2026-12-25: mcporter and fetch-mcp fixed, Huginn 2026.12.25, one-mcp and Budibase without a named fixed release**

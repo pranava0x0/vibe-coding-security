@@ -5,6 +5,8 @@ One file per incident. Latest at the top.
 | Date disclosed | ID | Severity | Status |
 |---|---|---|---|
 | 2026-12-25 | [ZeroTier breach of 2026-12-18 to 2026-12-22: hosted controller keys could have been accessed; recreate networks and reset MFA](2026-12-zerotier-breach-hosted-controller-keys-possibly-accessed-recreate-networks-reset-mfa.md) | high | active |
+| 2026-12-24 | [Compromised `anacron` package in Debian testing and unstable and Ubuntu 26.10 (CVE-2026-159651): upgrade to 2.3-53.1 or 2.3-50ubuntu1.1](2026-12-debian-ubuntu-anacron-2-3-46-to-2-3-53-compromised-package-upgrade.md) | high | patched |
+| 2026-12-24 | [Compromised `adalflow` 1.1.5 to 1.1.13 on PyPI, 2026-12-24: remove, pin 1.1.4, rebuild the machine and rotate credentials](2026-12-pypi-adalflow-1-1-5-to-1-1-13-compromised-releases-remove-and-rotate.md) | critical | contained |
 | 2026-12-24 | [Eclipse Adoptium CI incident of 2026-12-24: two bot accounts printed CI secrets, marketplace signing key used; no Temurin release file seen changed](2026-12-adoptium-ci-bot-accounts-secrets-printed-marketplace-signing-key-used-temurin-api-offline.md) | high | active |
 | 2026-12-24 | [Ten agent, MCP and automation records read on 2026-12-25: mcporter and fetch-mcp fixed, Huginn 2026.12.25, one-mcp and Budibase without a named fixed release](2026-12-agent-mcp-automation-records-december-25-mcporter-fetch-mcp-huginn-quarkus-one-mcp-9router-budibase.md) | high | active |
 | 2026-12-23 | [n8n December 2026 bulletins: 15 advisories, four let a workflow member run code on the host; fixed 1.123.112, 2.50.19, Docker 3.7.5, 3.8.1](2026-12-n8n-december-10-and-23-bulletins-fifteen-advisories-member-code-execution-fixed-1-123-112-2-50-19.md) | high | patched |

@@ -16,7 +16,7 @@ tags: [vendor-breach, saas-breach, ssrf, stored-credentials, ci-cd, source-code,
 
 ## What happened
 
-Every fact here is from NocoDB's report, read on 2026-12-23. All times are UTC.
+This section follows NocoDB's report, read on 2026-12-23. All times are UTC.
 
 | When | What the report says |
 |---|---|
