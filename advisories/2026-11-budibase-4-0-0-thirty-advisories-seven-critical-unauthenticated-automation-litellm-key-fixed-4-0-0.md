@@ -76,7 +76,7 @@ See [playbooks/if-your-webapp-was-compromised.md](../playbooks/if-your-webapp-wa
 
 Single source: the vendor, plus the GitHub CNA records.
 
-- [Budibase security advisories](https://github.com/Budibase/budibase/security/advisories), pages 1 to 13, fetched 2026-11-23: GHSA id, severity and date per row. Counts were made in code.
+- [Budibase security advisories](https://github.com/Budibase/budibase/security/advisories), pages 1 to 13, fetched 2026-11-23: GHSA id, severity and date per row.
 - [GHSA-5rq2-4mjm-m7q2](https://github.com/Budibase/budibase/security/advisories/GHSA-5rq2-4mjm-m7q2), [GHSA-wr7j-r9v4-6rjh](https://github.com/Budibase/budibase/security/advisories/GHSA-wr7j-r9v4-6rjh), [GHSA-c24r-7gmq-4rgm](https://github.com/Budibase/budibase/security/advisories/GHSA-c24r-7gmq-4rgm), fetched 2026-11-23 through a summarizing fetch: score, vector, range, patched version, impact. Paraphrased, not quoted.
 - [CVE-2026-122247](https://cveawg.mitre.org/api/cve/CVE-2026-122247) and [CVE-2026-122244](https://cveawg.mitre.org/api/cve/CVE-2026-122244), CNA GitHub, published 2026-11-20: descriptions, ranges, scores.
 - `npm view @budibase/server versions` and `time`, run 2026-11-23.

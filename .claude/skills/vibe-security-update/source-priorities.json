@@ -1,5 +1,5 @@
 {
- "last_updated": "2026-12-24",
+ "last_updated": "2026-12-25",
  "notes": "Scope change 2026-11-16 (owner request, not a sweep): 3D, simulation and scientific-computing tools added to the rotation (LEARNINGS §75); three backfill advisories (Blender five-CVE batch, OpenUSD CVE-2026-92211, blender-mcp four CVEs); added projects.blender.org, download.blender.org, docs.blender.org; weighted cveawg.mitre.org, zerodayinitiative.com, github.com, access.redhat.com, pypi.org. Sweep 2026-10-16: direct WebSearch/WebFetch + curl in the main session, no subagents. Five new advisories (Archon CVE-2026-111322, TanStack Start CVE-2026-102989, Junie CLI CVE-2026-111091, Podman CVE-2026-94603, CERT-In CIAD-2026-0049) and three updates; weighted cveawg.mitre.org, vulncheck.com, hackmd.io, github.com, github.com/advisories, ox.security, tanstack.com, lovable.dev, netlify.com, jetbrains.com, access.redhat.com, thehackernews.com, securityweek.com, alignment.openai.com, coindesk.com, nextjs.org, gendigital.com, registry.npmjs.org, api.npmjs.org, hn.algolia.com (the re-hits on tanstack.com, lovable.dev, jetbrains.com and access.redhat.com cleared their last_decayed); added cert-in.org.in, junie.jetbrains.com, wionews.com, security.com; decayed cymulate.com and dailycve.com (first decay batch since 2026-09-13). Sweep 2026-10-15: direct WebSearch/WebFetch + curl in the main session, no subagents. Three new advisories (Next.js/React 10-14 out-of-band, IntentKit CVE-2026-76066, Claude Code Desktop SneakPeek) and six updates; weighted github.com, thehackernews.com, noma.security, vulncheck.com, cveawg.mitre.org, lasso.security, blog.gitguardian.com, hackmd.io, registry.npmjs.org; added previdian.com; 0 decayed. Sweep 2026-10-14: direct WebSearch/WebFetch + curl in the main session, no subagents. Seven new advisories (VS Code 1.141.1 ten-CVE batch, Visual Studio Copilot CVE-2026-103572, n8n 10-14 ten-advisory batch, Bisheng CERT/CC cluster, npm SlugFest, Docker Hub GhostPat, Meta GitHub breach), two updates. New: bloom.security, ghostpat.com, docker.com, docs.npmjs.com. MSRC month CVRF and the sug/v2.0 FAQ were the source for both Microsoft files; kb.cert.org for Bisheng. Sweep 2026-10-13: direct WebSearch/WebFetch + curl in the main session, no subagents. Six new advisories (GitLab 19.4.2 CVSS 10.0, Continue CLI / VulnCheck agent-sandbox batch, Claude Desktop git.exe search path, Zod/nub/standard-schema repository compromise, MALFEX npm native-addon loader, the deferred CyberXero offensive-use file) and four updates (Conductor MCP SSRF, Coder GCE audience, Barracuda pickup, VulnCheck wave pointer). No search produced a new file; the HN Algolia feed, the THN front page, the advisory-database agent/mcp/claude listings, the Claude Code tab and the SafeDep blog index did. No new sources; sixteen weighted. Decay (60-day rule) touched 0 sources.",
  "version": 1,
  "sources": {
@@ -263,6 +263,7 @@
     "aidlc-cve-120497",
     "airflow",
     "amplify-cve-108096",
+    "anacron",
     "archon-cve-111322",
     "authlib-cve-96760",
     "aws",
@@ -341,6 +342,7 @@
     "hex",
     "holaos",
     "homarr",
+    "huginn",
     "instatic-cve-121458",
     "intentkit",
     "jan",
@@ -367,6 +369,7 @@
     "mcp",
     "mcp-gateway-registry-cve-125926",
     "mcp-python-sdk-cve-116684-116685-116686",
+    "mcporter",
     "mem0-cve-116575",
     "mercury-cve-111057-111058",
     "mlflow-cve-116691-116692",
@@ -439,14 +442,15 @@
     "xinference",
     "zitadel-cve-records"
    ],
-   "hits": 73,
-   "last_hit": "2026-12-24",
+   "hits": 74,
+   "last_hit": "2026-12-25",
    "tier": "official",
    "weight": 20
   },
   "github.com": {
    "ecosystems": [
     "9router",
+    "adalflow-issue-532",
     "advisory-db-mcp-recency-listing",
     "agent-device",
     "agentscope",
@@ -638,6 +642,7 @@
     "n8n-july22-batch",
     "n8n-sept16-ghsa-recheck",
     "n8n-sept2-batch-ghsa",
+    "n8n-tab-december-23-batch",
     "n8n-tab-october-14-batch",
     "n8n-tab-october-28-batch",
     "n8n-ten-advisory-batch",
@@ -774,8 +779,8 @@
     "zitadel-advisories-walk-2026-10-05",
     "zod"
    ],
-   "hits": 102,
-   "last_hit": "2026-12-21",
+   "hits": 103,
+   "last_hit": "2026-12-25",
    "tier": "independent",
    "weight": 20
   },
@@ -789,6 +794,7 @@
     "adk-ghsa-hjvp",
     "advisory-db-claude-agent-queries",
     "adx-mcp-server",
+    "agent",
     "agent-claude-listings-2026-12-13",
     "agent-listing-10-30",
     "agent-listing-2026-10-18-omnigent-coder",
@@ -899,6 +905,7 @@
     "litellm-cve-89032",
     "litellm-ghsa-7hp6",
     "litellm-ghsa-7hp6-reviewed",
+    "llm",
     "llm-listing-2026-10-27-llama-cpp",
     "llm-listing-2026-10-29",
     "llm-listing-2026-11-02",
@@ -1011,8 +1018,8 @@
     "vscode",
     "wordpress"
    ],
-   "hits": 103,
-   "last_hit": "2026-12-24",
+   "hits": 104,
+   "last_hit": "2026-12-25",
    "tier": "official",
    "weight": 20
   },
@@ -1020,10 +1027,13 @@
    "_added": "2026-09-13",
    "ecosystems": [
     "1984-hosting",
+    "adalflow",
+    "adoptium",
     "ai-coding-agents",
     "ai-gateways",
     "airbyte",
     "alwaysdata",
+    "anacron",
     "bi",
     "bitrise",
     "cdn",
@@ -1097,10 +1107,11 @@
     "vscode-marketplace",
     "warp",
     "workos-item-50345712",
+    "zerotier",
     "zod"
    ],
-   "hits": 65,
-   "last_hit": "2026-12-24",
+   "hits": 66,
+   "last_hit": "2026-12-25",
    "tier": "aggregator",
    "weight": 20
   },
@@ -1181,6 +1192,7 @@
   "pypi.org": {
    "_added": "2026-09-17",
    "ecosystems": [
+    "adalflow-quarantined",
     "ag2-1-3-1-autogen-0-14-1",
     "agentscope",
     "agentscope-release-dates",
@@ -1211,6 +1223,7 @@
     "gitpython-3.2.1",
     "google-adk-1.39.1-2.7.0",
     "graphify",
+    "graphifyy-0.9.133",
     "graphifyy-0.9.70",
     "langflow-1-11-3-date",
     "langflow-1-12-4-1-12-5-dates",
@@ -1258,8 +1271,8 @@
     "usd-core",
     "zotero-mcp-name-collision"
    ],
-   "hits": 58,
-   "last_hit": "2026-12-24",
+   "hits": 59,
+   "last_hit": "2026-12-25",
    "tier": "official",
    "weight": 20
   },
@@ -1320,11 +1333,13 @@
     "mcp-sanitizer",
     "mcp-sdk-1.30.1",
     "mcp-video-analyzer",
+    "mcporter",
     "mem0ai-3-1-6-time",
     "modelcontextprotocol-sdk-1.31.0-1.32.0",
     "mongodb",
     "n8n-1.123.83-2.42.1-release-times",
     "n8n-2.39.6-2.40.1-release-times",
+    "n8n-dist-tags-2026-12-25",
     "n8n-fix-publish-times-2026-10-14",
     "n8n-fix-publish-times-2026-10-28",
     "n8n-no-3-x-version",
@@ -1384,13 +1399,14 @@
     "wppconnect-time-dist-tags-deprecation",
     "zod"
    ],
-   "hits": 73,
-   "last_hit": "2026-12-24",
+   "hits": 74,
+   "last_hit": "2026-12-25",
    "tier": "official",
    "weight": 20
   },
   "safedep.io": {
    "ecosystems": [
+    "adoptium",
     "ai-coding-assistant-hijack-469-locations",
     "antd-img-crop-forged-commit",
     "antv",
@@ -1398,6 +1414,7 @@
     "cline",
     "dirtyblanket-express-typosquat",
     "durabletask",
+    "fork-pull-requests-second-wave",
     "fragment-api-py-14-4-2",
     "github",
     "github-account-campaign-2026-11-10",
@@ -1421,11 +1438,10 @@
     "sckit-implant-framework",
     "tensorlake-mini-shai-hulud",
     "terraform",
-    "wppconnect-2-4-1",
-    "fork-pull-requests-second-wave"
+    "wppconnect-2-4-1"
    ],
-   "hits": 35,
-   "last_hit": "2026-12-23",
+   "hits": 36,
+   "last_hit": "2026-12-25",
    "tier": "research",
    "weight": 20
   },
@@ -1595,6 +1611,8 @@
   },
   "stepsecurity.io": {
    "ecosystems": [
+    "adalflow",
+    "adoptium",
     "antv",
     "artex-leaked-secrets",
     "asyncapi-miasma",
@@ -1635,14 +1653,15 @@
     "vapi-ai",
     "vscode"
    ],
-   "hits": 41,
-   "last_hit": "2026-12-20",
+   "hits": 42,
+   "last_hit": "2026-12-25",
    "tier": "research",
    "weight": 20
   },
   "thehackernews.com": {
    "ecosystems": [
     "actions-cool-reenabled",
+    "adoptium",
     "agentforger",
     "ai-agent",
     "ai-agents",
@@ -1651,6 +1670,7 @@
     "amazon-artex-llm-gateways",
     "amazon-q",
     "anaconda",
+    "anacron",
     "anthropic-threat-report",
     "anthropic-unintended-model-actions",
     "antigravity",
@@ -1880,8 +1900,8 @@
     "whitecobra",
     "wikimedia-openai-agents"
    ],
-   "hits": 153,
-   "last_hit": "2026-12-24",
+   "hits": 154,
+   "last_hit": "2026-12-25",
    "tier": "aggregator",
    "weight": 20
   },
@@ -2139,6 +2159,7 @@
   "api.osv.dev": {
    "_added": "2026-11-01",
    "ecosystems": [
+    "adalflow",
     "antd-img-crop-zero-records",
     "better-auth-query",
     "braintrust",
@@ -2153,8 +2174,8 @@
     "pypi",
     "vscode"
    ],
-   "hits": 24,
-   "last_hit": "2026-12-24",
+   "hits": 25,
+   "last_hit": "2026-12-25",
    "tier": "official",
    "weight": 20
   },
@@ -2635,16 +2656,17 @@
     "miasma",
     "npm",
     "podman-cve-94603-score-8.6",
+    "quarkus-mcp",
     "quay-cve-123710-110697",
     "redhat",
     "rhsb",
     "securitydata-api",
     "supabase"
    ],
-   "hits": 9,
-   "last_hit": "2026-12-23",
+   "hits": 10,
+   "last_hit": "2026-12-25",
    "tier": "official",
-   "weight": 18
+   "weight": 19
   },
   "services.nvd.nist.gov": {
    "ecosystems": [
@@ -3206,6 +3228,23 @@
    "tier": "vendor",
    "weight": 13
   },
+  "hub.docker.com": {
+   "ecosystems": [
+    "budibase",
+    "docker",
+    "mcpjungle",
+    "milvus",
+    "n8n",
+    "supabase",
+    "supabase-studio",
+    "typebot",
+    "whodb"
+   ],
+   "hits": 9,
+   "last_hit": "2026-12-25",
+   "tier": "official",
+   "weight": 13
+  },
   "netlify.com": {
    "_added": "2026-05-18",
    "ecosystems": [
@@ -3311,21 +3350,6 @@
    ],
    "hits": 8,
    "last_hit": "2026-11-20",
-   "tier": "official",
-   "weight": 12
-  },
-  "hub.docker.com": {
-   "ecosystems": [
-    "docker",
-    "mcpjungle",
-    "milvus",
-    "supabase",
-    "supabase-studio",
-    "typebot",
-    "whodb"
-   ],
-   "hits": 8,
-   "last_hit": "2026-12-16",
    "tier": "official",
    "weight": 12
   },
@@ -3456,6 +3480,22 @@
    "hits": 7,
    "last_hit": "2026-12-09",
    "tier": "official",
+   "weight": 11
+  },
+  "community.n8n.io": {
+   "_added": "2026-09-13",
+   "ecosystems": [
+    "n8n",
+    "n8n-2026-09-30-security-release",
+    "n8n-academy",
+    "n8n-security-update-2026-09-02",
+    "n8n-security-update-2026-10-28",
+    "n8n-security-update-2026-12-10",
+    "n8n-security-update-2026-12-23"
+   ],
+   "hits": 7,
+   "last_hit": "2026-12-25",
+   "tier": "vendor",
    "weight": 11
   },
   "simonwillison.net": {
@@ -3596,19 +3636,6 @@
    "hits": 4,
    "last_hit": "2026-11-20",
    "tier": "research",
-   "weight": 10
-  },
-  "community.n8n.io": {
-   "_added": "2026-09-13",
-   "ecosystems": [
-    "n8n",
-    "n8n-2026-09-30-security-release",
-    "n8n-security-update-2026-09-02",
-    "n8n-security-update-2026-10-28"
-   ],
-   "hits": 6,
-   "last_hit": "2026-11-26",
-   "tier": "vendor",
    "weight": 10
   },
   "huggingface.co": {
@@ -5326,6 +5353,16 @@
    "tier": "research",
    "weight": 6
   },
+  "api.fxtwitter.com": {
+   "ecosystems": [
+    "adoptium",
+    "social"
+   ],
+   "hits": 2,
+   "last_hit": "2026-12-25",
+   "tier": "independent",
+   "weight": 6
+  },
   "cloudflare.com": {
    "_added": "2026-06-30",
    "ecosystems": [
@@ -6528,15 +6565,6 @@
    "tier": "independent",
    "weight": 5
   },
-  "api.fxtwitter.com": {
-   "ecosystems": [
-    "social"
-   ],
-   "hits": 1,
-   "last_hit": "2026-11-25",
-   "tier": "independent",
-   "weight": 5
-  },
   "defang.io": {
    "ecosystems": [
     "saas",
@@ -7229,6 +7257,49 @@
    ],
    "tier": "official",
    "_added": "2026-12-24"
+  },
+  "status.zerotier.com": {
+   "weight": 5,
+   "hits": 1,
+   "last_hit": "2026-12-25",
+   "ecosystems": [
+    "zerotier"
+   ],
+   "tier": "vendor",
+   "_added": "2026-12-25"
+  },
+  "openwall.com": {
+   "weight": 5,
+   "hits": 1,
+   "last_hit": "2026-12-25",
+   "ecosystems": [
+    "debian",
+    "anacron"
+   ],
+   "tier": "independent",
+   "_added": "2026-12-25"
+  },
+  "security-tracker.debian.org": {
+   "weight": 5,
+   "hits": 1,
+   "last_hit": "2026-12-25",
+   "ecosystems": [
+    "debian",
+    "anacron"
+   ],
+   "tier": "official",
+   "_added": "2026-12-25"
+  },
+  "ubuntu.com": {
+   "weight": 5,
+   "hits": 1,
+   "last_hit": "2026-12-25",
+   "ecosystems": [
+    "ubuntu",
+    "anacron"
+   ],
+   "tier": "vendor",
+   "_added": "2026-12-25"
   },
   "aim.security": {
    "ecosystems": [
@@ -10064,6 +10135,17 @@
    "last_hit": "2026-05-16",
    "tier": "aggregator",
    "weight": 1
+  },
+  "bad-packages.kam193.eu": {
+   "weight": 5,
+   "hits": 1,
+   "last_hit": "2026-12-25",
+   "ecosystems": [
+    "pypi",
+    "adalflow"
+   ],
+   "tier": "research",
+   "_added": "2026-12-25"
   }
  }
 }

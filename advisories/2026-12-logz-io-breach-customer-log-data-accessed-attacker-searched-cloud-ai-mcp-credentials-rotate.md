@@ -16,7 +16,7 @@ tags: [vendor-breach, saas-breach, observability, secrets-in-logs, provider-api-
 
 ## What happened
 
-Every fact here is from the status entry and [Logz.io's notice page](https://logz.io/important-notice-to-customers/), read on 2026-12-24. Status entry times are converted to UTC.
+This section follows the status entry and [Logz.io's notice page](https://logz.io/important-notice-to-customers/), read on 2026-12-24. Status entry times are converted to UTC.
 
 | When (UTC) | What Logz.io says |
 |---|---|

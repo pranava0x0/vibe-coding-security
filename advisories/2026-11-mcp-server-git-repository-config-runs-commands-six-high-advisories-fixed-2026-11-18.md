@@ -76,7 +76,7 @@ npm ls -g @modelcontextprotocol/server-filesystem @modelcontextprotocol/server-e
 
 Single source: the vendor repository's advisories and its CNA records.
 
-- [modelcontextprotocol/servers security advisories](https://github.com/modelcontextprotocol/servers/security/advisories), pages 1 to 3, fetched 2026-11-24: id, severity and date for every row. Counts were made in code from the saved rows.
+- [modelcontextprotocol/servers security advisories](https://github.com/modelcontextprotocol/servers/security/advisories), pages 1 to 3, fetched 2026-11-24: id, severity and date for every row.
 - The nine advisory pages linked above, fetched 2026-11-24 through a summarizing fetch. Paraphrased, not quoted.
 - [CVE-2026-134465](https://cveawg.mitre.org/api/cve/CVE-2026-134465) and [CVE-2026-134492](https://cveawg.mitre.org/api/cve/CVE-2026-134492): CNA Anthropic, published 2026-11-23. Titles, ranges, scores, references.
 - [GitHub Advisory Database listing for `mcp`](https://github.com/advisories?query=mcp+sort%3Apublished-desc), fetched 2026-11-24: the two CVE rows and their database ids.

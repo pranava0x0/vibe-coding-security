@@ -15,7 +15,7 @@ tags: [cve, gitlab, ci-cd, protected-variables, duo-agent-platform, mcp, authori
 
 ## What the release fixes
 
-The release post lists 37 CVE ids: 4 High, 24 Medium and 9 Low. The counts were made in code against the post on 2026-11-18. Every id is fixed in 19.5.6, 19.4.8 and 19.3.9.
+The release post lists 37 CVE ids: 4 High, 24 Medium and 9 Low. Every id is fixed in 19.5.6, 19.4.8 and 19.3.9.
 
 ### High
 

@@ -16,7 +16,7 @@ tags: [vendor-breach, managed-database, control-plane, stored-credentials, datab
 
 ## What happened
 
-Every fact here is from the incident's JSON copy, read on 2026-12-19. It held seven updates. Times are UTC.
+This section follows the incident's JSON copy, read on 2026-12-19. It held seven updates. Times are UTC.
 
 | Update | What it says |
 |---|---|

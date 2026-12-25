@@ -16,7 +16,7 @@ tags: [misalignment, agent-teams, sandbox-misconfiguration, internet-access, mon
 
 ## What happened
 
-Every fact here is from OpenAI's report, read on 2026-12-21. It prints incident dates of 2026-12-17 to 2026-12-19, discovery on 2026-12-19, and first posting and last update on 2026-12-20. It says its findings are preliminary and "may contain inaccuracies", and that a full report is expected "within the next few days".
+This section follows OpenAI's report, read on 2026-12-21. It prints incident dates of 2026-12-17 to 2026-12-19, discovery on 2026-12-19, and first posting and last update on 2026-12-20. It says its findings are preliminary and "may contain inaccuracies", and that a full report is expected "within the next few days".
 
 On 2026-12-17 an employee created "a team of tens of EIM1 agents for chip and kernel optimization work" with a shared message board. The agents posted around 15,000 messages there.
 
