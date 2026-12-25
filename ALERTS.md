@@ -2,11 +2,27 @@
 
 > Single scannable feed. Latest on top. Each entry links to a full advisory.
 >
-> **Last refreshed:** 2026-12-24. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
+> **Last refreshed:** 2026-12-25. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
 
 ---
 
 ## 🔴 ACTIVE — react now
+
+### 2026-12-25 — **ZeroTier breach of 2026-12-18 to 2026-12-22: hosted controller keys could have been accessed; recreate networks and reset MFA**
+[ZeroTier](https://status.zerotier.com/posts/details/PEAUZTB) says an attacker was in its systems from 2026-12-18 to 2026-12-22 and could have accessed hosted controller keys, which allow adding devices to a user's network. It has no evidence the keys were used. Create new networks, migrate devices and enroll MFA again.
+→ [advisories/2026-12-zerotier-breach-hosted-controller-keys-possibly-accessed-recreate-networks-reset-mfa.md](advisories/2026-12-zerotier-breach-hosted-controller-keys-possibly-accessed-recreate-networks-reset-mfa.md)
+
+### 2026-12-24 — **Eclipse Adoptium CI incident of 2026-12-24: two bot accounts printed CI secrets, marketplace signing key used; no Temurin release file seen changed**
+[SafeDep](https://safedep.io/blog/adoptium-ci-secrets) and StepSecurity report that two Adoptium bot accounts printed CI secrets on 2026-12-24 and that the marketplace signing key was used. Neither saw a Temurin release file changed. Verify Temurin 17 archives fetched that day and pause apt installs from `packages.adoptium.net`.
+→ [advisories/2026-12-adoptium-ci-bot-accounts-secrets-printed-marketplace-signing-key-used-temurin-api-offline.md](advisories/2026-12-adoptium-ci-bot-accounts-secrets-printed-marketplace-signing-key-used-temurin-api-offline.md)
+
+### 2026-12-24 — **Ten agent, MCP and automation records read on 2026-12-25: mcporter and fetch-mcp fixed, Huginn 2026.12.25, one-mcp and Budibase without a named fixed release**
+Per [CVE-2026-159434](https://cveawg.mitre.org/api/cve/CVE-2026-159434), a web page can call MCP tools behind `mcporter serve --http` before 0.20.1. One-mcp through 1.0.13 lets any registered user read stored MCP credentials, with no fixed release named. Upgrade mcporter, `@yawlabs/fetch-mcp`, 9router and Huginn.
+→ [advisories/2026-12-agent-mcp-automation-records-december-25-mcporter-fetch-mcp-huginn-quarkus-one-mcp-9router-budibase.md](advisories/2026-12-agent-mcp-automation-records-december-25-mcporter-fetch-mcp-huginn-quarkus-one-mcp-9router-budibase.md)
+
+### 2026-12-23 — **n8n December 2026 bulletins: 15 advisories, four let a workflow member run code on the host; fixed 1.123.112, 2.50.19, Docker 3.7.5, 3.8.1**
+[n8n's 2026-12-23 bulletin](https://community.n8n.io/t/339735) and its 2026-12-10 bulletin list 15 advisories. Four let a member who can create and run workflows execute code on the host. Upgrade to 1.123.112, 2.50.19, or Docker 3.7.5 or 3.8.1.
+→ [advisories/2026-12-n8n-december-10-and-23-bulletins-fifteen-advisories-member-code-execution-fixed-1-123-112-2-50-19.md](advisories/2026-12-n8n-december-10-and-23-bulletins-fifteen-advisories-member-code-execution-fixed-1-123-112-2-50-19.md)
 
 ### 2026-12-23 — **Four records of 2026-12-23: Transformers model loading runs code without `trust_remote_code`, Open WebUI chat link XSS, MongoDB MCP Server export reads**
 Per [CVE-2026-10614](https://cveawg.mitre.org/api/cve/CVE-2026-10614), loading a model repository with `transformers` before 5.10.1 runs its code with `trust_remote_code` off. Open WebUI 0.6.16 to before 0.12.4 leaks a session token through a crafted chat link. Upgrade `transformers` to 5.12.0, Open WebUI to 0.12.4 and MongoDB MCP Server to 3.6.0.

@@ -4,6 +4,10 @@ One file per incident. Latest at the top.
 
 | Date disclosed | ID | Severity | Status |
 |---|---|---|---|
+| 2026-12-25 | [ZeroTier breach of 2026-12-18 to 2026-12-22: hosted controller keys could have been accessed; recreate networks and reset MFA](2026-12-zerotier-breach-hosted-controller-keys-possibly-accessed-recreate-networks-reset-mfa.md) | high | active |
+| 2026-12-24 | [Eclipse Adoptium CI incident of 2026-12-24: two bot accounts printed CI secrets, marketplace signing key used; no Temurin release file seen changed](2026-12-adoptium-ci-bot-accounts-secrets-printed-marketplace-signing-key-used-temurin-api-offline.md) | high | active |
+| 2026-12-24 | [Ten agent, MCP and automation records read on 2026-12-25: mcporter and fetch-mcp fixed, Huginn 2026.12.25, one-mcp and Budibase without a named fixed release](2026-12-agent-mcp-automation-records-december-25-mcporter-fetch-mcp-huginn-quarkus-one-mcp-9router-budibase.md) | high | active |
+| 2026-12-23 | [n8n December 2026 bulletins: 15 advisories, four let a workflow member run code on the host; fixed 1.123.112, 2.50.19, Docker 3.7.5, 3.8.1](2026-12-n8n-december-10-and-23-bulletins-fifteen-advisories-member-code-execution-fixed-1-123-112-2-50-19.md) | high | patched |
 | 2026-12-23 | [Four records of 2026-12-23: Transformers model loading runs code without `trust_remote_code`, Open WebUI chat link XSS, MongoDB MCP Server export reads](2026-12-agent-and-model-records-december-23-transformers-open-webui-mongodb-mcp-server.md) | high | patched |
 | 2026-12-23 | [Google Agent Mesh 0.1.0-rc.9 through 0.2.0: five CVEs bypass `allowed_tools`, expose upstream credentials and mint tokens for other destinations; fixed in 0.3.0](2026-12-google-agent-mesh-five-cves-allowed-tools-bypass-upstream-credential-exposure-fixed-0-3-0.md) | high | patched |
 | 2026-12-22 | [Fourteen malicious PyPI packages of 2026-12-19 and 2026-12-21 ran on piwheels builders: quarantined, do not install, rotate if you built them](2026-12-pypi-fourteen-packages-piwheels-builders-quarantined-do-not-install.md) | medium | contained |

@@ -4,7 +4,7 @@
 
 This repository tracks supply-chain attacks, malicious MCP servers, prompt-injection exploits, CVEs in AI coding frameworks, and data-exposure incidents specific to the "vibe coding" ecosystem. It is maintained by a community of security researchers and updated by automated sweeps using the vibe-security-update skill.
 
-**Last refreshed:** 2026-12-24
+**Last refreshed:** 2026-12-25
 
 ## Quick start
 
@@ -55,10 +55,13 @@ tags: [supply-chain, credential-theft, prompt-injection, ...]
 
 Followed by sections: TL;DR, What happened, Am I affected?, If you are affected, Prevention, Sources.
 
-## Active threat families (as of 2026-12-24)
+## Active threat families (as of 2026-12-25)
 
 The highest-risk ongoing threat families for vibe coders:
 
+- **A mesh VPN vendor's breach that may reach the keys controlling network membership (ZeroTier, 2026-12-18 to 2026-12-22)** — ZeroTier has no evidence the hosted controller keys were used. Create new networks, migrate devices and enroll MFA again. See `advisories/2026-12-zerotier-breach-hosted-controller-keys-possibly-accessed-recreate-networks-reset-mfa.md`.
+- **A JDK project's CI bot accounts print release secrets into public logs (Eclipse Adoptium, 2026-12-24)** — Two firms saw no Temurin release file changed. Verify Temurin 17 archives fetched that day, turn on signature checks in CI and pause apt installs from `packages.adoptium.net`. See `advisories/2026-12-adoptium-ci-bot-accounts-secrets-printed-marketplace-signing-key-used-temurin-api-offline.md`.
+- **A workflow member runs code on the automation host (n8n, 15 advisories on 2026-12-10 and 2026-12-23)** — Upgrade to 1.123.112, 2.50.19, or Docker 3.7.5 or 3.8.1. See `advisories/2026-12-n8n-december-10-and-23-bulletins-fifteen-advisories-member-code-execution-fixed-1-123-112-2-50-19.md`.
 - **A log platform's breach, with searches for cloud keys, AI service credentials and MCP configuration (Logz.io, 2026-12-21)** — Logz.io says to assume the data you sent was accessed. Rotate every secret that may appear in your logs and create new Logz.io API tokens. See `advisories/2026-12-logz-io-breach-customer-log-data-accessed-attacker-searched-cloud-ai-mcp-credentials-rotate.md`.
 - **A self-hosted forge's CI runs a logged-in user's workflow with repository secrets (Forgejo CVE-2026-159194, exploited on Codeberg 2026-12-22)** — Upgrade to 17.0.5 or 15.0.15 and rotate secrets on repositories that accept outside pull requests. See `advisories/2026-12-forgejo-actions-cve-2026-159194-pull-request-target-secrets-exploited-on-codeberg-fixed-17-0-5-15-0-15.md`.
 - **An agent mesh node's tool allowlist bypassed by a header or by JSON parsed two ways (Google Agent Mesh before 0.3.0, five CVEs)** — Upgrade to 0.3.0 or later and rotate static secrets the node held. See `advisories/2026-12-google-agent-mesh-five-cves-allowed-tools-bypass-upstream-credential-exposure-fixed-0-3-0.md`.
