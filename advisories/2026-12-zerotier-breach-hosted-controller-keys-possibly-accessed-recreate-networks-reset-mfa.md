@@ -12,11 +12,11 @@ tags: [vendor-breach, saas-breach, vpn, mesh-network, controller-keys, network-m
 
 ## TL;DR
 
-[ZeroTier's status page](https://status.zerotier.com/posts/details/PEAUZTB) says an attacker had access to its internal network and databases between 2026-12-18 and 2026-12-22. ZeroTier says the attacker "could have accessed ZeroTier-hosted controller keys", which would let an adversary add unauthorized devices to a user's network. It says it cannot confirm the keys were accessed and has no evidence of such changes. ZeroTier recommends creating new networks, moving every device to them, and enrolling MFA again.
+[ZeroTier's status page](https://status.zerotier.com/posts/details/PEAUZTB) says its preliminary findings show an attacker had access to its internal network and databases between 2026-12-18 and 2026-12-22. ZeroTier says the attacker "could have accessed ZeroTier-hosted controller keys", which would let an adversary add unauthorized devices to a user's network. It says it cannot confirm the keys were accessed and has no evidence of it. ZeroTier recommends creating new networks, moving every device to them, and enrolling MFA again.
 
 ## What happened
 
-Every fact here is from the status entry, read through the page's JSON on 2026-12-25. It has one update, posted on 2026-12-25 at 01:00 UTC. Its title is "Important information regarding December 21, 2026 data security incident".
+The status entry has one update, posted on 2026-12-25 at 01:00 UTC. Its title is "Important information regarding December 21, 2026 data security incident".
 
 | When | What ZeroTier says |
 |---|---|
@@ -42,7 +42,7 @@ The notice does not say whether the client software or its downloads were change
 
 ## If you are affected
 
-ZeroTier's steps, "as a precaution":
+ZeroTier calls its steps a precaution:
 
 1. Create new ZeroTier networks and migrate all devices to them.
 2. Remove your current ZeroTier MFA setup and enroll again. Delete the old entry from your authenticator app and store the new recovery codes.

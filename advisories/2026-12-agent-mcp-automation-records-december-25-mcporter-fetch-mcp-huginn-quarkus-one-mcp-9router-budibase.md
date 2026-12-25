@@ -26,7 +26,7 @@ The records were read on 2026-12-25. Registry dates are from the npm `time` fiel
 | Huginn | CVE-2026-159646, VulnCheck, 2026-12-25 | 7.1 (4.0) | before 2026.12.25 | 2026.12.25 | a Liquid error skips an ownership check, so a logged-in user can link other users' Agents or Scenarios |
 | Huginn | CVE-2026-159647, VulnCheck, 2026-12-25 | 7.4 (4.0) | before 2026.12.25 | 2026.12.25 | an Agent can be bound to an unused Service id. When a victim's OAuth Service later gets that id, the attacker uses the victim's token |
 | Huginn | CVE-2026-159644, VulnCheck, 2026-12-25 | 7.1 (4.0) | before 2026.12.25 | 2026.12.25 | a redirect to a non-HTTP URL lets a logged-in user write local files with the Huginn process's permissions |
-| Quarkus MCP server (HTTP) | CVE-2026-157950, Red Hat, 2026-12-24 | 8.8 (3.1), marked draft | Red Hat build of Apicurio Registry 3: "Affected" | none listed | transient notification connections use predictable sequential ids with no ownership check. An authenticated attacker can "intercept, modify, or terminate notification streams belonging to other users" |
+| Quarkus MCP server (HTTP) | CVE-2026-157950, Red Hat, 2026-12-24 | 8.8 (3.1) | Red Hat build of Apicurio Registry 3, affected | none listed | transient notification connections use predictable sequential ids with no ownership check. An authenticated attacker can "intercept, modify, or terminate notification streams belonging to other users" |
 | one-mcp | CVE-2026-159135, VulnCheck, 2026-12-23 | 7.1 (4.0) | through 1.0.13 | no version named | `GET /api/mcp_market/installed` lacks the admin check. An ordinary account reads "administrator-configured API keys, bearer tokens and passwords" |
 | 9router | CVE-2026-158945, VulnCheck, 2026-12-23 | 7.1 (4.0) | before 0.4.30 | 0.4.30, npm 2026-05-11 | the OAuth callback page posts the code and state to any opener window. An attacker can capture the code and exchange it for an upstream LLM provider API token |
 | Budibase | CVE-2026-159423, VulnCheck, 2026-12-24 | 5.3 (4.0) | through 4.6.0 | no version named | a logged-in non-builder user who sends a non-browser User-Agent reads and writes rows in development workspace tables |
@@ -36,7 +36,7 @@ What the registries and vendor data show:
 - npm `latest` when read: `mcporter` 0.20.1, `@yawlabs/fetch-mcp` 0.8.13, `9router` 0.6.5.
 - Huginn has no registry package. The records reference a `v2026.12.25` release, which was not opened.
 - The one-mcp and Budibase records each reference a fix commit and no release. Docker Hub's newest `budibase/budibase` version tag when read was `v4.6.0-cloud.3`, pushed 2026-12-22. No source read says a Budibase or one-mcp release contains the commit.
-- [Red Hat's data for CVE-2026-157950](https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-157950.json) rates it Important, lists no erratum and gives no mitigation. The record names only the Red Hat build of Apicurio Registry 3. It gives no version for the upstream Quarkus MCP server extension.
+- [Red Hat's data for CVE-2026-157950](https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-157950.json) rates it Important, marks the score as draft, gives the fix state "Affected", lists no erratum and gives no mitigation. The record names only the Red Hat build of Apicurio Registry 3. It gives no version for the upstream Quarkus MCP server extension.
 - The 9router and fetch-mcp fixes predate their records by months. An install updated since then is past them.
 
 ## Am I affected?
@@ -44,16 +44,16 @@ What the registries and vendor data show:
 - `npm ls -g mcporter` shows 0.11.0 to below 0.20.1 and you run `mcporter serve --http`.
 - `npm ls @yawlabs/fetch-mcp` shows 0.3.0 to below 0.7.1.
 - You run Huginn from a checkout or image older than 2026.12.25 with more than one user.
-- You run one-mcp 1.0.13 or older with self-registration open.
+- You run one-mcp 1.0.13 or older and it has any non-administrator account, or self-registration is open.
 - `npm ls -g 9router` shows a version below 0.4.30.
 - You run Budibase 4.6.0 or older with non-builder users.
-- You run the Red Hat build of Apicurio Registry 3 with its MCP server enabled.
+- You run the Red Hat build of Apicurio Registry 3. The record names its `quarkus-mcp-server-http` package and no setting.
 
 ## If you are affected
 
 1. Upgrade mcporter to 0.20.1, `@yawlabs/fetch-mcp` to 0.7.1 or later, 9router to 0.4.30 or later, and Huginn to 2026.12.25.
-2. mcporter: stop `serve --http` until you upgrade. A loopback bind does not stop a request that comes through your own browser.
-3. one-mcp: disable self-registration or put the instance behind your own login, then rotate every API key, bearer token and password stored in its MCP service settings.
+2. mcporter: stop `serve --http` until you upgrade.
+3. one-mcp: remove accounts you do not trust, disable self-registration or put the instance behind your own login, then rotate every API key, bearer token and password stored in its MCP service settings.
 4. fetch-mcp on a cloud host: if an agent fetched untrusted URLs on an affected version, rotate the instance role's credentials.
 5. Budibase and Quarkus MCP: watch the vendor's releases and errata. No fixed version is named.
 

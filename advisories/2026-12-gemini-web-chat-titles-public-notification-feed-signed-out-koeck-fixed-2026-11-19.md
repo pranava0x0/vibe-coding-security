@@ -16,7 +16,7 @@ Researcher [Paul Koeck](https://paul.koeck.dev/writeups/gemini-chat-titles) wrot
 
 ## What happened
 
-Every fact here is from Koeck's write-up, read on 2026-12-21.
+This section follows Koeck's write-up, read on 2026-12-21.
 
 Gemini streams task updates to the browser through a Google service the post calls Punctual. Koeck says the browser's subscription included his own user ID as a filter. He left the filter out and "updates started coming in for chats that weren't mine". He then repeated the test signed out, with "No cookies, no OAuth token", and got the "Same feed."
 

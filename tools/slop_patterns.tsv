@@ -28,3 +28,5 @@ framework-list-or-other-2026-12-18-node	\b(Next\.js|Express|Fastify|Django|Flask
 semicolon-still-affected-2026-12-18-litellm	; [0-9][0-9.]+ is still (affected|vulnerable)\b	Split it into two sentences, or fold the version into the upgrade step.
 every-flaw-needs-2026-12-19-aws	\b[Ee]very \w+ flaw needs\b	Count the rows that share the condition in code and name the ones that differ.
 readers-of-this-corpus-2026-12-21-openai	\breaders of this corpus\b	Describe the setup or the condition. Do not write about the corpus or its readers.
+every-fact-here-2026-12-25-zerotier	\b[Ee]very fact here is from\b	Cut it. The Sources list says where each fact comes from and how the page was read.
+counts-made-in-code-2026-12-25-n8n	\b[Cc]ounts? (are|is|was|were) made in code\b	Cut it. Say how many pages were opened and leave the method to the run log.

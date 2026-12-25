@@ -16,7 +16,7 @@ tags: [vendor-breach, package-registry, build-infrastructure, stolen-credential,
 
 ## What happened
 
-Every fact here is from the notice, signed by Anaconda's CEO and read on 2026-12-24. The notice appeared 29 days after the date it gives for detection.
+This section follows the notice, signed by Anaconda's CEO and read on 2026-12-24. The notice appeared 29 days after the date it gives for detection.
 
 - 2026-11-23: the security team "identified an unauthorized user accessing Anaconda systems". The notice says containment "was completed within a few hours". It does not say when the access began.
 - Anaconda says it rotated or revoked credentials and integrations that may have been exposed, and "to be safe, this included all user API tokens for anaconda.org".
