@@ -4,6 +4,41 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-25 (sweep review)
+
+**"Preliminary findings" dropped from a breach window** (ZeroTier TL;DR, alert)
+- Before: "says an attacker had access to its internal network and databases between 2026-12-18 and 2026-12-22"
+- After: "says its preliminary findings show an attacker had access ... between 2026-12-18 and 2026-12-22"
+
+**Ambiguous "no evidence" resolved in one direction** (ZeroTier TL;DR, alert, `llms.txt` bullet)
+- Before: "has no evidence the keys were used"
+- After: "cannot confirm the keys were accessed and has no evidence of it"
+- Why: the vendor's "this" has no clear referent. Keep the vendor's own pairing.
+
+**"Some" dropped from a data list** (n8n Academy)
+- Before: "the attacker copied usernames, email addresses"
+- After: "the attacker copied some Academy account information: usernames, email addresses"
+
+**One firm's word put in the other firm's row** (Adoptium timeline)
+- Before: "the legacy `adoptopenjdk/centos7_build_image`", sourced to SafeDep
+- After: the image name, with SafeDep's sentence that Temurin build configurations list it.
+
+**"Neither says how" where one firm offers a reading** (Adoptium)
+- Before: "Neither firm says how."
+- After: "Neither firm says how the first account was taken. StepSecurity says the timing suggests the second was taken with a token from the first."
+
+**Condition narrowed to one route** (one-mcp, Am I affected?)
+- Before: "with self-registration open"
+- After: "it has any non-administrator account, or self-registration is open"
+
+**Sentence about how the file was made** (ZeroTier, n8n)
+- Before: "Every fact here is from the status entry, read through the page's JSON" / "The counts are made in code from the two bulletin texts."
+- After: cut. The Sources list says how each page was read.
+
+**Duration attached to the wrong verb** (Adoptium TL;DR)
+- Before: "was used to sign a changed download link for about four minutes"
+- After: "was used to sign a changed download link that stayed in place for about four minutes"
+
 ## 2026-12-24 (sweep review)
 
 **"We believe" dropped from a vendor's reading of the attacker** (Logz.io TL;DR)

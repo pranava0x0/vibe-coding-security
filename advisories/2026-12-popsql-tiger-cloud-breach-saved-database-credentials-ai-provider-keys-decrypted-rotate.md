@@ -16,7 +16,7 @@ tags: [vendor-breach, saas-breach, stored-credentials, provider-api-keys, oauth-
 
 ## What happened
 
-Every fact here is from the status page update stamped "December 21, 2026, 22:18 UTC", read on 2026-12-23. PopSQL is a SQL editor owned by Tiger Data, which runs Tiger Cloud.
+This section follows the status page update stamped "December 21, 2026, 22:18 UTC", read on 2026-12-23. PopSQL is a SQL editor owned by Tiger Data, which runs Tiger Cloud.
 
 | When (UTC) | What the page says |
 |---|---|
