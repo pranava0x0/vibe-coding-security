@@ -2,11 +2,35 @@
 
 > Single scannable feed. Latest on top. Each entry links to a full advisory.
 >
-> **Last refreshed:** 2026-12-24. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
+> **Last refreshed:** 2026-12-25. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
 
 ---
 
 ## 🔴 ACTIVE — react now
+
+### 2026-12-25 — **ZeroTier breach of 2026-12-18 to 2026-12-22: hosted controller keys could have been accessed; recreate networks and reset MFA**
+[ZeroTier](https://status.zerotier.com/posts/details/PEAUZTB) says its preliminary findings show an attacker in its systems from 2026-12-18 to 2026-12-22 who could have accessed hosted controller keys, which allow adding devices to a user's network. It cannot confirm the keys were accessed. Create new networks, migrate devices and enroll MFA again.
+→ [advisories/2026-12-zerotier-breach-hosted-controller-keys-possibly-accessed-recreate-networks-reset-mfa.md](advisories/2026-12-zerotier-breach-hosted-controller-keys-possibly-accessed-recreate-networks-reset-mfa.md)
+
+### 2026-12-24 — **Compromised `anacron` package in Debian testing and unstable and Ubuntu 26.10 (CVE-2026-159651): upgrade to 2.3-53.1 or 2.3-50ubuntu1.1**
+Debian's `anacron` 2.3-46 through 2.3-53 (testing and unstable) and Ubuntu 26.10's 2.3-50ubuntu1 carry a compromised change, per the [Debian tracker](https://security-tracker.debian.org/tracker/CVE-2026-159651). Stable and LTS releases are not affected. Upgrade to 2.3-53.1 or 2.3-50ubuntu1.1 and rebuild images.
+→ [advisories/2026-12-debian-ubuntu-anacron-2-3-46-to-2-3-53-compromised-package-upgrade.md](advisories/2026-12-debian-ubuntu-anacron-2-3-46-to-2-3-53-compromised-package-upgrade.md)
+
+### 2026-12-24 — **Compromised `adalflow` 1.1.5 to 1.1.13 on PyPI, 2026-12-24: remove, pin 1.1.4, rebuild the machine and rotate credentials**
+[StepSecurity](https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack) reports that `adalflow` 1.1.5 through 1.1.13 on PyPI were malicious, and PyPI quarantined the project. Remove them, pin 1.1.4, rebuild machines that installed one and rotate their credentials.
+→ [advisories/2026-12-pypi-adalflow-1-1-5-to-1-1-13-compromised-releases-remove-and-rotate.md](advisories/2026-12-pypi-adalflow-1-1-5-to-1-1-13-compromised-releases-remove-and-rotate.md)
+
+### 2026-12-24 — **Eclipse Adoptium CI incident of 2026-12-24: two bot accounts printed CI secrets, marketplace signing key used; no Temurin release file seen changed**
+[SafeDep](https://safedep.io/blog/adoptium-ci-secrets) and StepSecurity report that two Adoptium bot accounts printed CI secrets on 2026-12-24 and that the marketplace signing key was used. Neither saw a Temurin release file changed. Verify Temurin 17 Linux x64 archives fetched through the marketplace that day and pause apt installs from `packages.adoptium.net`.
+→ [advisories/2026-12-adoptium-ci-bot-accounts-secrets-printed-marketplace-signing-key-used-temurin-api-offline.md](advisories/2026-12-adoptium-ci-bot-accounts-secrets-printed-marketplace-signing-key-used-temurin-api-offline.md)
+
+### 2026-12-24 — **Ten agent, MCP and automation records read on 2026-12-25: mcporter and fetch-mcp fixed, Huginn 2026.12.25, one-mcp and Budibase without a named fixed release**
+Per [CVE-2026-159434](https://cveawg.mitre.org/api/cve/CVE-2026-159434), a web page can call MCP tools behind `mcporter serve --http` before 0.20.1. One-mcp through 1.0.13 lets any registered user read stored MCP credentials, with no fixed release named. Upgrade mcporter, `@yawlabs/fetch-mcp`, 9router and Huginn.
+→ [advisories/2026-12-agent-mcp-automation-records-december-25-mcporter-fetch-mcp-huginn-quarkus-one-mcp-9router-budibase.md](advisories/2026-12-agent-mcp-automation-records-december-25-mcporter-fetch-mcp-huginn-quarkus-one-mcp-9router-budibase.md)
+
+### 2026-12-23 — **n8n December 2026 bulletins: 15 advisories, four let a workflow member run code on the host; fixed 1.123.112, 2.50.19, Docker 3.7.5, 3.8.1**
+[n8n's 2026-12-23 bulletin](https://community.n8n.io/t/339735) and its 2026-12-10 bulletin list 15 advisories. Four let a member who can create and run workflows execute code on the host. Upgrade to 1.123.112, 2.50.19, or Docker 3.7.5 or 3.8.1.
+→ [advisories/2026-12-n8n-december-10-and-23-bulletins-fifteen-advisories-member-code-execution-fixed-1-123-112-2-50-19.md](advisories/2026-12-n8n-december-10-and-23-bulletins-fifteen-advisories-member-code-execution-fixed-1-123-112-2-50-19.md)
 
 ### 2026-12-23 — **Four records of 2026-12-23: Transformers model loading runs code without `trust_remote_code`, Open WebUI chat link XSS, MongoDB MCP Server export reads**
 Per [CVE-2026-10614](https://cveawg.mitre.org/api/cve/CVE-2026-10614), loading a model repository with `transformers` before 5.10.1 runs its code with `trust_remote_code` off. Open WebUI 0.6.16 to before 0.12.4 leaks a session token through a crafted chat link. Upgrade `transformers` to 5.12.0, Open WebUI to 0.12.4 and MongoDB MCP Server to 3.6.0.

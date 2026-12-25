@@ -142,11 +142,11 @@ when the CVE is already tracked — `patched` → `active` is exactly what
   `sharp`). Always re-fetch the release post on release day rather than carrying
   the pre-announcement's count forward.
 
-## 7 to 53 and 55 to 100. Archived
+## 7 to 53 and 55 to 104. Archived
 
 Sections §7 to §53 live in [`LEARNINGS.archive.md`](LEARNINGS.archive.md) with their original numbers (§7 to §49 moved 2026-10-30, §50 to §53 moved 2026-11-10, to keep Step 0 inside its reading budget). When Step 0's files pass about 72,000 tokens (`tests/test_sweep_context.py` fails at 80,000), move the oldest four sections the same way and update the `LEARNINGS.md` §N references in `SKILL.md` to `LEARNINGS.archive.md` §N. Grep that file by section number when a rule cites one; do not read it whole.
 
-§55 to §59 moved to `LEARNINGS.archive.md` on 2026-11-20 §60 on 2026-11-24 §61 to §64 on 2026-11-25 §65 to §68 on 2026-12-01 §69 to §72 on 2026-12-05 §73 to §80 on 2026-12-06 §81 to §84 on 2026-12-10 §85 to §92 on 2026-12-12 §93 to §96 on 2026-12-19 and §97 to §100 on 2026-12-23, to keep Step 0 inside its token budget. Grep them there.
+§55 to §59 moved to `LEARNINGS.archive.md` on 2026-11-20 §60 on 2026-11-24 §61 to §64 on 2026-11-25 §65 to §68 on 2026-12-01 §69 to §72 on 2026-12-05 §73 to §80 on 2026-12-06 §81 to §84 on 2026-12-10 §85 to §92 on 2026-12-12 §93 to §96 on 2026-12-19 §97 to §100 on 2026-12-23 and §101 to §104 on 2026-12-25, to keep Step 0 inside its token budget. Grep them there.
 
 ## 54. Two weeks of classifier stops: every one was the sweep's own prose about malicious software
 
@@ -165,51 +165,6 @@ The other eleven runs logged no stop or switch, and the 2026-10-17 `WebFetch` su
 2. **The switch is the second flag, and it can come from a different file.** On 10-19 the stopped Apex file was not re-sent; the edit that switched the session was to the existing GhostAction advisory. **Rule:** after a stop, touch no malicious-artifact or campaign file for the rest of the run.
 3. **Where the class sits in the run decides what a switch costs.** On 10-19 the stop came after the checkpoint but before Step 4, so source priorities, the run log, `LEARNINGS.md`, both review rounds and the merge ran on Opus 4.8. **Rule:** write the class last, after the PR's review rounds, so a stop leaves only the gate, the commit and the merge.
 4. **Text a run writes about malware is read back by every later run.** The 10-19 deferral line and §53 carried the Apex behaviour list, and Step 0 loads both. Both were rewritten to names and sources. **Rule:** run-log notes and `LEARNINGS.md` name malicious artifacts by package and source only.
-
-## 101. Five database rows can stand for fifteen advisories on three vendor tabs; an analytics vendor's breach post is a provider-key incident; a bot-walled vendor notice can be read through a third party; and an index banner is not a date
-
-Five things from **2026-12-12**:
-
-1. **The reviewed npm listing showed five Convex rows dated 2026-12-11 and 2026-12-12. The vendor's three tabs (`get-convex/convex-auth`, `convex-backend`, `convex-helpers`) held 15 advisories from 2026-08-18 to 2026-12-09, five of them Critical.** One Critical says the fix in the version another Critical calls patched is incomplete, and a home file here still sent readers to an older version. **Rule:** when a listing row names a backend or auth SDK, open every advisory tab of the vendor's organisation, save id, severity and date per row, and count in code. Take the upgrade target from the newest advisory on the package, and update any home file whose fixed version is now inside a later range.
-2. **PostHog's breach post (a 172-point Algolia item, no outlet the same day) says 329 AI provider keys were taken from plain-text data such as LLM traces, AI chats and SQL queries.** **Rule:** a breach at an analytics, session-replay or LLM-observability vendor is in scope. File it for the keys in the stored data, and copy the vendor's counts with the nouns it attaches to them.
-3. **Letta's notice returned 403 to `curl` and `WebFetch`, and the Wayback Machine was offline. A third-party incident page (breachidents) reproduced the notice.** **Rule:** file as `unconfirmed`, quote the notice as reproduced by the third party, use none of that page's own analysis, and list the vendor URL as not opened with its HTTP status.
-4. **SafeDep's index showed "New Blog: Microsoft agent-framework Compromised Twice on PyPI". The post is dated 2026-11-18 and the corpus has had the file since then.** An Algolia item on 2026-12-12 linked an Arch notice dated 2026-06-12. **Rule:** read the post's own date and grep its package name before treating an index banner or a forum submission as new.
-5. **`archive.org/wayback/available` returned an HTML error page with inline images that filled the tool output.** **Rule:** pipe that call through `head -c 300`.
-
-The summarizing fetch quoted a PostHog timeline cell with different capitalisation than the page: check each quotation against the saved page in code. Four `WebSearch` calls returned nothing dated in the window. X, Bluesky and Reddit stay "not covered".
-
-## 102. A research CNA can split an old record into a second id; a vendor's fixed version can differ in shape from the marketplace's; a third id on a tracked driver moves the upgrade target; and a quiet Sunday still has listing rows
-
-Four things from **2026-12-13**:
-
-1. **VulnCheck published CVE-2026-150649 for Letta's published PostgreSQL port and default login. The October record CVE-2026-77936 already described that default beside the unauthenticated API, and the new record's Lasso reference is the October page, whose URL and text carry only the old id.** **Rule:** when a new record's reference page prints a different id for the same product, fetch both records, say which half each covers, give a Critical its own file and add an Update to the home file. Re-read the releases page and the registry before writing "no fixed release".
-2. **Spring's advisory for CVE-2026-123885 gives 2.5.0 as the fixed Spring Tools version for VS Code, Cursor and Theia. The VS Marketplace and Open VSX list `vmware.vscode-spring-boot` with versions such as 2.5.2026120300.** The row was on the `claude` listing because the advisory names the Claude Code extension as not affected. **Rule:** `spring.io/security/<cve>` renders to `curl`. Print the vendor's version and the marketplace's versions with dates as two facts, and say the advisory prints no extension id when it does not.
-3. **MongoDB's third driver id (CVE-2026-126835, record 2026-11-12, database row 2026-12-10) is fixed in 7.9.0. The home file's title and steps said 7.8.0.** The id grep missed and the product grep hit. **Rule:** for each listing row on a product with a home file, grep the id. On a miss, compare the fixed version with the file's upgrade target and change the title, TL;DR, step, ALERTS entry and README row together.
-4. **Sunday's feed had no vendor post. The three files came from the `agent`, `claude` and reviewed npm listings, and a 3-point Algolia item linked a study dated 2026-11-18.** **Rule:** on a quiet day read all five listings before any search, and date a study by its own page.
-
-`github.com/<org>/<repo>/blob/main/<file>` returned 404 for a file that the pinned-commit URL served: cite the commit URL the record references and say the branch copy was not read. Printing whole `source-priorities.json` entries filled the tool output.
-
-
-## 103. A vendor CNA can publish a record whose only reference is a fix pull request seven weeks old; the Go module proxy is the registry for a Go MCP server; and an exploited framework bug can turn into a hunt for AI coding tool logins
-
-Three things from **2026-12-15**:
-
-1. **Google published CVE-2026-115487 for MCP Toolbox on 2026-12-14 with one reference, pull request 4254, merged 2026-10-12 and shipped in v1.15.0 on 2026-10-23 with no security wording. The repository's advisory tab was empty. OSV held six earlier Toolbox advisories from May and June, none of them in this corpus.** **Rule:** for a Go MCP server, `proxy.golang.org/<module>/@v/list` and `@v/<version>.info` give the tags and their times, and `api.osv.dev/v1/query` with `"ecosystem":"Go"` returns every advisory on the module. Run both before writing the file, and table any untracked ids in it.
-2. **Lupovis's post on Vite CVE-2026-140097 (dated 2026-12-13) says attempts against its sensors went first for the Claude Code, Codex, Antigravity and Gemini CLI login files. THN and SecurityWeek carried it on 2026-12-14.** **Rule:** when exploitation of a web-stack CVE targets AI tool credentials, add the vendor sign-out and key revocation steps the researcher gives to the home file's steps and its ALERTS entry, and keep the counts as sensor attempts.
-3. **A 105-point Algolia item linked Air Security's AI Hulud post, dated 2026-12-10: poisoned agent configuration files in about 385 repositories. One `WebSearch` returned only older Shai-Hulud coverage.** **Rule:** a campaign against agent configuration files in repositories is a rule 1 file whatever the package registry shows. When search finds no second firm, file it `unconfirmed` after the review rounds.
-
-
-## 104. A listing page is a floor for a research-CNA wave; an advisory can call a container image or an extension an npm package; a second wave can put the home file's fixed version back in range; and a storage researcher's table reaches the backend stack
-
-Five things from **2026-12-16**:
-
-1. **The `mcp` listing's first page held 25 `mcp-atlassian` rows dated 2026-12-16. The NVD keyword search for the package over the week returned 36 records, 35 from VulnCheck and one from VulDB.** **Rule:** when one package fills a listing page, run `services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=<pkg>&pubStartDate=…&pubEndDate=…`, fetch every id from CVE Services, and build the severity counts, the fixed-version table and the title's number in code. Print vendor GHSA ids from the records unlinked unless the page was opened.
-2. **22 of the 36 ranges start at the first release, and the September home file told readers 0.22.0 was the fix.** **Rule:** after a second wave on a package with a home file, compare the home file's fixed version with every new range and add an Update that names the new target, with the ALERTS entry and `llms.txt` bullet pointing at the new file.
-3. **Supabase's Storage advisory lists the package as npm `@supabase/storage-api`. The npm registry has no such package, and the fix is the Docker image tag `v1.89.10`. The database row for the Coder VS Code extension lists npm `coder.coder-remote`, which is a marketplace id.** **Rule:** run the registry query for the name on the row. On "Not found", read `hub.docker.com/v2/repositories/<org>/<name>/tags?name=<prefix>` or `open-vsx.org/api/<publisher>/<extension>/<version>` and name that channel with its date.
-4. **Act Security's PickBucket post (a 3-point Algolia item) tables more than 20 S3-compatible servers. The Supabase advisory behind one row was five weeks old and had no CVE, no database row and no file here.** **Rule:** for a cross-vendor researcher table, open the vendor page of each row the audience runs (Supabase, MinIO), print the rest as the researcher's table, and say which rows were checked.
-5. **Three firms (Aikido, StepSecurity, SafeDep) published on the Redis CI event within a day, and the vendor had said nothing.** The first address filter missed a defanged address in an outlet article. **Rule:** the filter for outlet and firm pages strips any token containing `[.]` or `[:]` as well as URLs and dotted quads. Check the vendor's blog index and write what was read.
-
-HashiCorp's Discourse JSON reported post version 2 where earlier reads reported 8: print the number as read and compare `updated_at` instead. A `WebFetch` of a vendor advisory returned no Impact or Patches text: say so in Sources and take hosted-service claims only from a page that states them. `WebSearch` was not run. X, Bluesky and Reddit stay "not covered".
 
 ## 105. A vendor post can replace "no vendor statement" within a day; a bulletin can be four months younger than its fix; and a KEV row can name a flaw with no home file
 
@@ -289,3 +244,14 @@ A Hacker News URL printed to a fixed width returned HTTP 200 for the wrong path 
 
 `WebFetch` reached `github.com` listings and tabs. `hn.algolia.com` took about three seconds a call, so 97 terms ran past the two-minute limit and finished in the background. Run the feed as a background command first. No `WebSearch` ran. X, Bluesky and Reddit stay "not covered", apart from one X post read through `api.fxtwitter.com`.
 
+## 112. A scheduled vendor bulletin can go unread for a month; a PagerDuty status page has its own API; a distribution tracker gives the per-release status of a backdoored package; and an API a vendor calls offline can answer
+
+Five things from **2026-12-25**:
+
+1. **n8n's bulletins of 2026-12-10 and 2026-12-23 (15 advisories, seven High) and its Academy incident post of 2026-12-16 had no file. The run logs since 2026-11-26 list product tabs as not opened.** **Rule:** run `community.n8n.io/search.json?q=Security%20update%20<Month>%20<year>%20order%3Alatest` every run and grep each bulletin date. Do the same for every vendor with a bulletin cadence before any tab is skipped. The 3.x fixed versions are Docker tags only, and npm's `stable`, `beta` and `next` dist-tags sat below the fixed 2.x versions.
+2. **ZeroTier's notice is on a PagerDuty-hosted status page. The HTML holds no text. `<host>/api/posts/<id>` returns the updates as JSON.** **Rule:** when a status page renders nothing to `curl`, look for a `script id="data"` block and try `/api/posts/<id>` before using a summarizing fetch.
+3. **Debian's `anacron` backdoor was on oss-security, the THN front page and a 640-point item. The Debian tracker and Ubuntu's CVE page give the affected and fixed version for each release.** **Rule:** a compromised distribution package is a rule 1 file. Read the trackers for versions, and fetch the mailing-list post through the restricted filter, because it carries a test script.
+4. **Adoptium said it took its API offline. The endpoint returned HTTP 200 the next day.** **Rule:** print the status and read time. Do not write "restored" without a vendor sentence.
+5. **A 1-point item linked a GitHub issue by a supply-chain firm's CTO about compromised PyPI releases of an LLM library. OSV had `MAL-` records for it and a companion package within two hours, and PyPI's simple index showed `project-status: quarantined` with an empty file list.** **Rule:** for a compromise reported only in an issue, run the OSV package query for the package and every companion name the issue gives, and read `project-status`. A quarantined project lists no files, so upload times come from the issue.
+
+`WebFetch` reached `github.com` listings, tabs and advisory pages, four calls at a time. No `WebSearch` ran. X, Bluesky and Reddit stay "not covered", apart from one X post read through `api.fxtwitter.com`.
