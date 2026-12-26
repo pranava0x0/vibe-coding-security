@@ -4,6 +4,28 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-26 (sweep review)
+
+**Condition dropped from a lead sentence** (Adminer TL;DR, alert, `llms.txt` bullet)
+- Before: "lets anyone who can open its login page run code on the web server"
+- After: "lets anyone who can open its login page run code on the web server when PHP has the `pdo_pgsql` driver"
+
+**Outlet's narrower observation written as "the same state"** (Adminer)
+- Before: "The Hacker News reported the same image state"
+- After: "The Hacker News reported on 2026-12-25 that `latest` still mapped to 6.3.2 in the tag listing and the build manifest."
+
+**"Publicly" dropped from a no-attacks sentence** (Adminer)
+- Before: "It reported no attacks on real installations"
+- After: "no attacks on real installations had been publicly reported at publication"
+
+**"Can" dropped from a conditional leak** (mcp-server-git TL;DR)
+- Before: "a failed fetch puts that token in the model's context"
+- After: "a failed fetch can put that token in the model's context"
+
+**Default-off condition dropped from a record's claim** (DeepTutor TL;DR, alert)
+- Before: "a web page can call DeepTutor's admin API and run MCP server commands on the host through 1.7.7"
+- After: "a web page a DeepTutor user visits can call its admin API ... when authentication is off, the default"
+
 ## 2026-12-26 (sweep self-review)
 
 **Action the sweep did not take** (Adminer, step 2)

@@ -7,12 +7,12 @@ severity: high
 status: active
 ecosystems: [pypi, npm, go, mcp]
 tools_affected: ["DeepTutor (PyPI deeptutor) through 1.7.7 (CVE-2026-158901)", "Ruflo (npm @claude-flow/cli) before 3.7.0-alpha.70 (CVE-2026-158889)", "llm-d-router 0.4.0 through 1.1.0 (CVE-2026-160128)", "Dagu before 2.27.0 (CVE-2026-160115)", "Future AGI before 1.64.0 (CVE-2026-160107)"]
-tags: [cve, batch, research-cna, cors, mcp, plugin-registry, signature-verification, denial-of-service, missing-authorization, xss, no-fixed-release]
+tags: [cve, batch, research-cna, cors, mcp, plugin-registry, signature-verification, denial-of-service, incorrect-authorization, xss, no-fixed-release]
 ---
 
 ## TL;DR
 
-Five VulnCheck records published from 2026-12-23 to 2026-12-26 cover agent and LLM tools. Per [CVE-2026-158901](https://cveawg.mitre.org/api/cve/CVE-2026-158901), a web page a DeepTutor user visits can call its admin API and run MCP server commands on the host, through 1.7.7, the newest PyPI release. Per [CVE-2026-158889](https://cveawg.mitre.org/api/cve/CVE-2026-158889), Ruflo before 3.7.0-alpha.70 never checked its plugin registry's signature. Upgrade Ruflo, Dagu and Future AGI. Turn on authentication in DeepTutor.
+Five VulnCheck records published from 2026-12-23 to 2026-12-26 cover agent and LLM tools. Per [CVE-2026-158901](https://cveawg.mitre.org/api/cve/CVE-2026-158901), a web page a DeepTutor user visits can call its admin API and run MCP server commands on the host when authentication is off, the default. It covers DeepTutor through 1.7.7, the newest PyPI release. Per [CVE-2026-158889](https://cveawg.mitre.org/api/cve/CVE-2026-158889), Ruflo before 3.7.0-alpha.70 never checked its plugin registry's signature. Upgrade Ruflo, Dagu and Future AGI, and turn on authentication in DeepTutor.
 
 ## What happened
 
@@ -50,7 +50,7 @@ What the registries show:
 4. Future AGI: upgrade to 1.64.0 or later.
 5. llm-d-router: limit request size and who can reach the router, and watch the repository for a release.
 
-The DeepTutor review step and the Ruflo reinstall step are this file's advice. The records list no steps.
+The records list no steps beyond the fixed versions. The other steps are this file's advice.
 
 See [if your local AI agent was exploited](../playbooks/if-your-local-ai-agent-was-exploited.md).
 

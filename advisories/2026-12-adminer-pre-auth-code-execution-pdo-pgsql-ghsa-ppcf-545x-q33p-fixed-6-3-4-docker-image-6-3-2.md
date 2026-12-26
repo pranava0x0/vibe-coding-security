@@ -12,7 +12,7 @@ tags: [adminer, pre-auth, remote-code-execution, database-admin, docker-official
 
 ## TL;DR
 
-Adminer 6.3.3 and older lets anyone who can open its login page run code on the web server, per [the maintainer's advisory GHSA-ppcf-545x-q33p](https://github.com/vrana/adminer/security/advisories/GHSA-ppcf-545x-q33p) of 2026-12-25, rated 9.8. Adminer 6.3.4 fixes it. The Docker official image had no 6.3.4 tag when read on 2026-12-26 at 15:09 UTC, and `latest` was 6.3.2. The advisory has no CVE id, so scanners keyed on CVE will not flag it. Replace the file with 6.3.4, or take the container off any network an untrusted client can reach.
+Adminer 6.3.3 and older lets anyone who can open its login page run code on the web server when PHP has the `pdo_pgsql` driver. [The maintainer's advisory GHSA-ppcf-545x-q33p](https://github.com/vrana/adminer/security/advisories/GHSA-ppcf-545x-q33p) of 2026-12-25 rates it 9.8. Adminer 6.3.4 fixes it, and the Docker official image was still 6.3.2 when read on 2026-12-26 at 15:09 UTC. The advisory has no CVE id, so scanners keyed on CVE will not flag it. Replace the file with 6.3.4, or take the container off any network an untrusted client can reach.
 
 ## What happened
 
@@ -42,7 +42,7 @@ Docker image state, read 2026-12-26 at 15:09 UTC:
 | Docker Hub tag API, `library/adminer` | `latest`, `6` and `standalone` last pushed 2026-12-21. Newest version tag 6.3.2 |
 | [`docker-library/official-images` file for adminer](https://github.com/docker-library/official-images/blob/master/library/adminer) | `latest` and `6` map to 6.3.2. `5` maps to 5.5.1 |
 
-Both mapped versions are inside the affected range. [The Hacker News](https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html) reported the same image state on 2026-12-25 and said the project listed no fixed 5.x release. It reported no attacks on real installations at publication.
+Both mapped versions are inside the affected range. [The Hacker News](https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html) reported on 2026-12-25 that `latest` still mapped to 6.3.2 in the tag listing and the build manifest. It said the project listed no fixed 5.x release, and that no attacks on real installations had been publicly reported at publication.
 
 Code runs as the web server's account. The advisory says that in the Docker image this account owns the web directory, so an attacker could change Adminer and collect database logins typed into it.
 

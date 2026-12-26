@@ -12,7 +12,7 @@ tags: [mcp, mcp-server-git, reference-servers, credential-leak, git-remote-url, 
 
 ## TL;DR
 
-`mcp-server-git` 2026.12.18 and older returns raw Git error text to the MCP client, per [advisory GHSA-wmqp-mjqx-wrvr](https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-wmqp-mjqx-wrvr) of 2026-12-25, labelled High. On a partial clone whose remote URL holds a token, a failed fetch puts that token in the model's context. Version 2026.12.25 fixes it. The advisory has no CVE id. Upgrade, and move tokens out of remote URLs.
+`mcp-server-git` 2026.12.18 and older returns raw Git error text to the MCP client, per [advisory GHSA-wmqp-mjqx-wrvr](https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-wmqp-mjqx-wrvr) of 2026-12-25, labelled High. On a partial clone whose remote URL holds a token, a failed fetch can put that token in the model's context. Version 2026.12.25 fixes it. The advisory has no CVE id. Upgrade, and move tokens out of remote URLs.
 
 ## What happened
 
@@ -45,13 +45,13 @@ The vendor tab's first page also showed three Low rows that have no file here an
 - `git config --get-regexp '^remote\..*\.url$'` and `git config --get-regexp 'insteadof'` print a URL with a token before `@`, after `?` or after `#`.
 - `git config --get remote.origin.promisor` prints `true`, which marks a partial clone.
 
-All three must hold for the conditions the page describes.
+All three must hold. The page also requires that Git cannot prompt and has no credential helper.
 
 ## If you are affected
 
 1. Upgrade to `mcp-server-git` 2026.12.25. If your MCP configuration pins a version, change the pin.
 2. Move tokens out of remote URLs into a credential helper, then check the commands above print none.
-3. If an agent ran Git tools on such a repository with an affected version, rotate the token. Transcripts and model provider logs may hold it. This step is a cautious check. The advisory lists no rotation step.
+3. If an agent ran Git tools on such a repository with an affected version, rotate the token. Transcripts and model provider logs may hold it. Rotation is this file's advice. The advisory lists no rotation step.
 
 See [if your GitHub PAT leaked](../playbooks/if-your-github-pat-leaked.md).
 
@@ -63,7 +63,7 @@ See [if your GitHub PAT leaked](../playbooks/if-your-github-pat-leaked.md).
 
 ## Sources
 
-- [modelcontextprotocol/servers advisory GHSA-wmqp-mjqx-wrvr](https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-wmqp-mjqx-wrvr), published 2026-12-25, read twice on 2026-12-26. Single source: the vendor.
+- [modelcontextprotocol/servers advisory GHSA-wmqp-mjqx-wrvr](https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-wmqp-mjqx-wrvr), published 2026-12-25, read 2026-12-26. Single source: the vendor.
 - [The reference servers' advisory tab](https://github.com/modelcontextprotocol/servers/security/advisories), page 1, read 2026-12-26.
 - [PyPI simple index for `mcp-server-git`](https://pypi.org/simple/mcp-server-git/), read 2026-12-26 for upload times.
 - OSV had no record for the id when queried on 2026-12-26.
