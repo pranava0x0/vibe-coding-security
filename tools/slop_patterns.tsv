@@ -30,3 +30,4 @@ every-flaw-needs-2026-12-19-aws	\b[Ee]very \w+ flaw needs\b	Count the rows that 
 readers-of-this-corpus-2026-12-21-openai	\breaders of this corpus\b	Describe the setup or the condition. Do not write about the corpus or its readers.
 every-fact-here-2026-12-25-zerotier	\b[Ee]very fact here is from\b	Cut it. The Sources list says where each fact comes from and how the page was read.
 counts-made-in-code-2026-12-25-n8n	\b[Cc]ounts? (are|is|was|were) made in code\b	Cut it. Say how many pages were opened and leave the method to the run log.
+pulling-gave-2026-12-26-adminer	\b[Pp]ulling\b[^.\n]{0,30}\bstill gave\b	Say what the tag API showed and when. Do not describe a pull that was not made.
