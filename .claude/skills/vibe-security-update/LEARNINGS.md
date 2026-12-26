@@ -255,3 +255,13 @@ Five things from **2026-12-25**:
 5. **A 1-point item linked a GitHub issue by a supply-chain firm's CTO about compromised PyPI releases of an LLM library. OSV had `MAL-` records for it and a companion package within two hours, and PyPI's simple index showed `project-status: quarantined` with an empty file list.** **Rule:** for a compromise reported only in an issue, run the OSV package query for the package and every companion name the issue gives, and read `project-status`. A quarantined project lists no files, so upload times come from the issue.
 
 `WebFetch` reached `github.com` listings, tabs and advisory pages, four calls at a time. No `WebSearch` ran. X, Bluesky and Reddit stay "not covered", apart from one X post read through `api.fxtwitter.com`.
+
+## 113. A vendor fix can be a day ahead of the official container image; a PHP tool's advisories live on Packagist with no CVE; and a tracked tab can hold Low rows nobody grepped
+
+Three things from **2026-12-26**:
+
+1. **Adminer 6.3.4 fixed a pre-auth code execution on 2026-12-25. The Docker official image was still 6.3.2 the next day, and its `5` tag mapped to a version inside the range.** **Rule:** for a tool the audience runs from an official image, read `hub.docker.com/v2/repositories/library/<name>/tags` and the `docker-library/official-images` library file. Print both with the read time and set `mitigated`.
+2. **The advisory had no CVE and no OSV record. Packagist's API listed 29 advisories for the package, five since 2026-11-20, none with a CVE id.** **Rule:** for a Composer package, `packagist.org/api/security-advisories/?packages[]=<vendor>/<name>` is the listing. Count over the whole list in code, not over the rows printed.
+3. **The reference-servers tab showed a High row dated 2026-12-25 and three Low rows from 2026-12-11 and 2026-12-18 with no file.** **Rule:** grep every page-1 id of a tracked tab each run. Name unfiled Low rows in the day's file for that product.
+
+A 617-point item was a forum thread from 2026-10-27 about one user's compromised laptop with no source identified: declined. `WebFetch` reached `github.com` listings and tabs, three calls at a time. No `WebSearch` ran.

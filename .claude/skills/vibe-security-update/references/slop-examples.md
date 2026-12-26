@@ -4,6 +4,22 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-26 (sweep self-review)
+
+**Action the sweep did not take** (Adminer, step 2)
+- Before: "Pulling `latest` on 2026-12-26 still gave 6.3.2."
+- After: "The `latest` tag on 2026-12-26 was still 6.3.2."
+- Why: the tag API was read. No image was pulled.
+
+**Count and "none" from the rows printed** (Adminer, Prevention)
+- Before: "This is the project's fifth Packagist advisory since 2026-11-20, and none has a CVE id."
+- After: "Packagist's API lists five advisories for the package dated 2026-11-20 or later. The CVE field is empty on all five."
+- Why: the first draft counted six printed rows of 29. The count was redone over the whole list.
+
+**Command literal from memory** (mcp-server-git, Am I affected?)
+- Before: "`pip show mcp-server-git` or `uvx mcp-server-git --version` shows"
+- After: "`pip show mcp-server-git` shows 2026.12.18 or older, or your MCP configuration pins such a version."
+
 ## 2026-12-25 (sweep review)
 
 **"Preliminary findings" dropped from a breach window** (ZeroTier TL;DR, alert)
