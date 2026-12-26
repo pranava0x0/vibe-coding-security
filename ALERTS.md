@@ -2,11 +2,19 @@
 
 > Single scannable feed. Latest on top. Each entry links to a full advisory.
 >
-> **Last refreshed:** 2026-12-25. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
+> **Last refreshed:** 2026-12-26. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
 
 ---
 
 ## 🔴 ACTIVE — react now
+
+### 2026-12-25 — **Adminer through 6.3.3: code execution from the login page without an account (GHSA-ppcf-545x-q33p); fixed in 6.3.4, Docker image still 6.3.2**
+Adminer 6.3.3 and older with the `pdo_pgsql` driver lets anyone who can open its login page run code on the server, per [the maintainer's advisory](https://github.com/vrana/adminer/security/advisories/GHSA-ppcf-545x-q33p). Version 6.3.4 fixes it, and the Docker official image was still 6.3.2 on 2026-12-26. Replace the file or unpublish the container.
+→ [advisories/2026-12-adminer-pre-auth-code-execution-pdo-pgsql-ghsa-ppcf-545x-q33p-fixed-6-3-4-docker-image-6-3-2.md](advisories/2026-12-adminer-pre-auth-code-execution-pdo-pgsql-ghsa-ppcf-545x-q33p-fixed-6-3-4-docker-image-6-3-2.md)
+
+### 2026-12-25 — **mcp-server-git through 2026.12.18 returns Git error text holding remote URL tokens to the model (GHSA-wmqp-mjqx-wrvr); fixed in 2026.12.25**
+`mcp-server-git` 2026.12.18 and older returns Git error text to the model, per [the vendor advisory](https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-wmqp-mjqx-wrvr). On a partial clone, a token in the remote URL can reach the model's context. Upgrade to 2026.12.25 and move tokens out of remote URLs.
+→ [advisories/2026-12-mcp-server-git-error-text-leaks-remote-url-tokens-ghsa-wmqp-mjqx-wrvr-fixed-2026-12-25.md](advisories/2026-12-mcp-server-git-error-text-leaks-remote-url-tokens-ghsa-wmqp-mjqx-wrvr-fixed-2026-12-25.md)
 
 ### 2026-12-25 — **ZeroTier breach of 2026-12-18 to 2026-12-22: hosted controller keys could have been accessed; recreate networks and reset MFA**
 [ZeroTier](https://status.zerotier.com/posts/details/PEAUZTB) says its preliminary findings show an attacker in its systems from 2026-12-18 to 2026-12-22 who could have accessed hosted controller keys, which allow adding devices to a user's network. It cannot confirm the keys were accessed. Create new networks, migrate devices and enroll MFA again.
@@ -27,6 +35,10 @@ Debian's `anacron` 2.3-46 through 2.3-53 (testing and unstable) and Ubuntu 26.10
 ### 2026-12-24 — **Ten agent, MCP and automation records read on 2026-12-25: mcporter and fetch-mcp fixed, Huginn 2026.12.25, one-mcp and Budibase without a named fixed release**
 Per [CVE-2026-159434](https://cveawg.mitre.org/api/cve/CVE-2026-159434), a web page can call MCP tools behind `mcporter serve --http` before 0.20.1. One-mcp through 1.0.13 lets any registered user read stored MCP credentials, with no fixed release named. Upgrade mcporter, `@yawlabs/fetch-mcp`, 9router and Huginn.
 → [advisories/2026-12-agent-mcp-automation-records-december-25-mcporter-fetch-mcp-huginn-quarkus-one-mcp-9router-budibase.md](advisories/2026-12-agent-mcp-automation-records-december-25-mcporter-fetch-mcp-huginn-quarkus-one-mcp-9router-budibase.md)
+
+### 2026-12-23 — **Five agent and LLM tool records read on 2026-12-26: DeepTutor and llm-d-router without a fixed release; Ruflo, Dagu and Future AGI fixed**
+Per [CVE-2026-158901](https://cveawg.mitre.org/api/cve/CVE-2026-158901), a web page a DeepTutor user visits can call its admin API and run MCP server commands on the host when authentication is off, the default, through 1.7.7. No fixed release is named. Enable authentication and upgrade Ruflo, Dagu and Future AGI.
+→ [advisories/2026-12-agent-llm-records-december-26-deeptutor-ruflo-llm-d-router-dagu-future-agi.md](advisories/2026-12-agent-llm-records-december-26-deeptutor-ruflo-llm-d-router-dagu-future-agi.md)
 
 ### 2026-12-23 — **n8n December 2026 bulletins: 15 advisories, four let a workflow member run code on the host; fixed 1.123.112, 2.50.19, Docker 3.7.5, 3.8.1**
 [n8n's 2026-12-23 bulletin](https://community.n8n.io/t/339735) and its 2026-12-10 bulletin list 15 advisories. Four let a member who can create and run workflows execute code on the host. Upgrade to 1.123.112, 2.50.19, or Docker 3.7.5 or 3.8.1.

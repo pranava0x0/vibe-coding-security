@@ -4,6 +4,44 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-26 (sweep review)
+
+**Condition dropped from a lead sentence** (Adminer TL;DR, alert, `llms.txt` bullet)
+- Before: "lets anyone who can open its login page run code on the web server"
+- After: "lets anyone who can open its login page run code on the web server when PHP has the `pdo_pgsql` driver"
+
+**Outlet's narrower observation written as "the same state"** (Adminer)
+- Before: "The Hacker News reported the same image state"
+- After: "The Hacker News reported on 2026-12-25 that `latest` still mapped to 6.3.2 in the tag listing and the build manifest."
+
+**"Publicly" dropped from a no-attacks sentence** (Adminer)
+- Before: "It reported no attacks on real installations"
+- After: "no attacks on real installations had been publicly reported at publication"
+
+**"Can" dropped from a conditional leak** (mcp-server-git TL;DR)
+- Before: "a failed fetch puts that token in the model's context"
+- After: "a failed fetch can put that token in the model's context"
+
+**Default-off condition dropped from a record's claim** (DeepTutor TL;DR, alert)
+- Before: "a web page can call DeepTutor's admin API and run MCP server commands on the host through 1.7.7"
+- After: "a web page a DeepTutor user visits can call its admin API ... when authentication is off, the default"
+
+## 2026-12-26 (sweep self-review)
+
+**Action the sweep did not take** (Adminer, step 2)
+- Before: "Pulling `latest` on 2026-12-26 still gave 6.3.2."
+- After: "The `latest` tag on 2026-12-26 was still 6.3.2."
+- Why: the tag API was read. No image was pulled.
+
+**Count and "none" from the rows printed** (Adminer, Prevention)
+- Before: "This is the project's fifth Packagist advisory since 2026-11-20, and none has a CVE id."
+- After: "Packagist's API lists five advisories for the package dated 2026-11-20 or later. The CVE field is empty on all five."
+- Why: the first draft counted six printed rows of 29. The count was redone over the whole list.
+
+**Command literal from memory** (mcp-server-git, Am I affected?)
+- Before: "`pip show mcp-server-git` or `uvx mcp-server-git --version` shows"
+- After: "`pip show mcp-server-git` shows 2026.12.18 or older, or your MCP configuration pins such a version."
+
 ## 2026-12-25 (sweep review)
 
 **"Preliminary findings" dropped from a breach window** (ZeroTier TL;DR, alert)

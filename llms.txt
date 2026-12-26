@@ -4,7 +4,7 @@
 
 This repository tracks supply-chain attacks, malicious MCP servers, prompt-injection exploits, CVEs in AI coding frameworks, and data-exposure incidents specific to the "vibe coding" ecosystem. It is maintained by a community of security researchers and updated by automated sweeps using the vibe-security-update skill.
 
-**Last refreshed:** 2026-12-25
+**Last refreshed:** 2026-12-26
 
 ## Quick start
 
@@ -55,10 +55,12 @@ tags: [supply-chain, credential-theft, prompt-injection, ...]
 
 Followed by sections: TL;DR, What happened, Am I affected?, If you are affected, Prevention, Sources.
 
-## Active threat families (as of 2026-12-25)
+## Active threat families (as of 2026-12-26)
 
 The highest-risk ongoing threat families for vibe coders:
 
+- **A database admin tool in a compose stack that runs code for anyone who reaches its login page (Adminer through 6.3.3 with the `pdo_pgsql` driver, GHSA-ppcf-545x-q33p)** — Replace the file with 6.3.4. The Docker official image was still 6.3.2 on 2026-12-26, so unpublish the container's port. See `advisories/2026-12-adminer-pre-auth-code-execution-pdo-pgsql-ghsa-ppcf-545x-q33p-fixed-6-3-4-docker-image-6-3-2.md`.
+- **An MCP server that returns raw tool error text holding credentials to the model (`mcp-server-git` through 2026.12.18)** — Upgrade to 2026.12.25 and keep tokens out of Git remote URLs. See `advisories/2026-12-mcp-server-git-error-text-leaks-remote-url-tokens-ghsa-wmqp-mjqx-wrvr-fixed-2026-12-25.md`.
 - **A mesh VPN vendor's breach that may reach the keys controlling network membership (ZeroTier, 2026-12-18 to 2026-12-22)** — ZeroTier cannot confirm the hosted controller keys were accessed and has no evidence of it. Create new networks, migrate devices and enroll MFA again. See `advisories/2026-12-zerotier-breach-hosted-controller-keys-possibly-accessed-recreate-networks-reset-mfa.md`.
 - **An LLM library's PyPI releases replaced for two hours (`adalflow` 1.1.5 to 1.1.13, 2026-12-24)** — PyPI quarantined the project. Remove them, pin 1.1.4, rebuild machines that installed one and rotate their credentials. See `advisories/2026-12-pypi-adalflow-1-1-5-to-1-1-13-compromised-releases-remove-and-rotate.md`.
 - **A compromised distribution package in Debian testing and unstable and Ubuntu 26.10 (`anacron`, CVE-2026-159651)** — Stable and LTS releases are not affected. Upgrade to 2.3-53.1 or 2.3-50ubuntu1.1 and rebuild images. See `advisories/2026-12-debian-ubuntu-anacron-2-3-46-to-2-3-53-compromised-package-upgrade.md`.
