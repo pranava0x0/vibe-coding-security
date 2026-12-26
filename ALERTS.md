@@ -9,7 +9,7 @@
 ## 🔴 ACTIVE — react now
 
 ### 2026-12-25 — **Adminer through 6.3.3: code execution from the login page without an account (GHSA-ppcf-545x-q33p); fixed in 6.3.4, Docker image still 6.3.2**
-Adminer 6.3.3 and older lets anyone who can open its login page run code on the server, per [the maintainer's advisory](https://github.com/vrana/adminer/security/advisories/GHSA-ppcf-545x-q33p). Version 6.3.4 fixes it, and the Docker official image was still 6.3.2 on 2026-12-26. Replace the file or unpublish the container.
+Adminer 6.3.3 and older with the `pdo_pgsql` driver lets anyone who can open its login page run code on the server, per [the maintainer's advisory](https://github.com/vrana/adminer/security/advisories/GHSA-ppcf-545x-q33p). Version 6.3.4 fixes it, and the Docker official image was still 6.3.2 on 2026-12-26. Replace the file or unpublish the container.
 → [advisories/2026-12-adminer-pre-auth-code-execution-pdo-pgsql-ghsa-ppcf-545x-q33p-fixed-6-3-4-docker-image-6-3-2.md](advisories/2026-12-adminer-pre-auth-code-execution-pdo-pgsql-ghsa-ppcf-545x-q33p-fixed-6-3-4-docker-image-6-3-2.md)
 
 ### 2026-12-25 — **mcp-server-git through 2026.12.18 returns Git error text holding remote URL tokens to the model (GHSA-wmqp-mjqx-wrvr); fixed in 2026.12.25**
@@ -37,7 +37,7 @@ Per [CVE-2026-159434](https://cveawg.mitre.org/api/cve/CVE-2026-159434), a web p
 → [advisories/2026-12-agent-mcp-automation-records-december-25-mcporter-fetch-mcp-huginn-quarkus-one-mcp-9router-budibase.md](advisories/2026-12-agent-mcp-automation-records-december-25-mcporter-fetch-mcp-huginn-quarkus-one-mcp-9router-budibase.md)
 
 ### 2026-12-23 — **Five agent and LLM tool records read on 2026-12-26: DeepTutor and llm-d-router without a fixed release; Ruflo, Dagu and Future AGI fixed**
-Per [CVE-2026-158901](https://cveawg.mitre.org/api/cve/CVE-2026-158901), a web page can call DeepTutor's admin API and run MCP server commands on the host through 1.7.7, with no fixed release named. Enable authentication in DeepTutor. Upgrade Ruflo, Dagu and Future AGI.
+Per [CVE-2026-158901](https://cveawg.mitre.org/api/cve/CVE-2026-158901), a web page a DeepTutor user visits can call its admin API and run MCP server commands on the host when authentication is off, the default, through 1.7.7. No fixed release is named. Enable authentication and upgrade Ruflo, Dagu and Future AGI.
 → [advisories/2026-12-agent-llm-records-december-26-deeptutor-ruflo-llm-d-router-dagu-future-agi.md](advisories/2026-12-agent-llm-records-december-26-deeptutor-ruflo-llm-d-router-dagu-future-agi.md)
 
 ### 2026-12-23 — **n8n December 2026 bulletins: 15 advisories, four let a workflow member run code on the host; fixed 1.123.112, 2.50.19, Docker 3.7.5, 3.8.1**
