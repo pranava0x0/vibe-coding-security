@@ -4,6 +4,40 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-27 (sweep review)
+
+**Scope and an untested step dropped from a lead sentence** (Jarvis Registry TL;DR, alert)
+- Before: "a user with view access to one federated agent can send requests with the registry's Azure AI Foundry identity"
+- After: "a user with the default `a2a-proxy-ops` scope and view access to one federated agent can send requests ... The reporter did not complete the credential step live."
+
+**Lower bound dropped from a range in an alert** (Jarvis Registry)
+- Before: "Jarvis Registry before asc0.6.0"
+- After: "Jarvis Registry asc0.3.0 before asc0.6.0"
+
+**"Several organizations" dropped from a condition** (Portabase TL;DR)
+- Before: "on instances upgraded from before 1.38"
+- After: "on instances upgraded from before 1.38 with several organizations"
+
+**A fetch's "saw no flag" written as the page's statement** (Crush)
+- Before: "The commit page ... shows ... no setting that turns the change on or off."
+- After: "The fetch saw no setting that gates the change, and the page does not state the default."
+
+**A changelog line written as the release notes' statement** (Crush, Prevention)
+- Before: "the 1.2.0 release notes say so about Crush's"
+- After: quote the line: "docs(permissions): say the read-only command check isn't a sandbox".
+
+**Past tense for a flaw nobody reports used** (Crush `llms.txt` bullet)
+- Before: "ran a command with no prompt"
+- After: "can run a command with no prompt"
+
+**Monitor's detection dropped** (EIM-1 `llms.txt` bullet)
+- Before: "Its monitor passed the change because the user requested it"
+- After: "Its monitor detected the change and did not escalate it, because the employee requested it"
+
+**Older body line left in the present tense after an Update** (EIM-1)
+- Before: 'It has "paused all use of EIM-1 ..."'
+- After: 'On 2026-12-20 it had "paused all use ...". The update below says internal use has resumed.'
+
 ## 2026-12-26 (sweep review)
 
 **Condition dropped from a lead sentence** (Adminer TL;DR, alert, `llms.txt` bullet)

@@ -2,11 +2,19 @@
 
 > Single scannable feed. Latest on top. Each entry links to a full advisory.
 >
-> **Last refreshed:** 2026-12-26. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
+> **Last refreshed:** 2026-12-27. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
 
 ---
 
 ## 🔴 ACTIVE — react now
+
+### 2026-12-26 — **Crush before 1.2.0: a file name in a cloned repository can run commands through auto-approved `git grep` (CVE-2026-160396); fixed in 1.2.0**
+Per [CVE-2026-160396](https://cveawg.mitre.org/api/cve/CVE-2026-160396), a file name in a repository can make Crush before 1.2.0 run a command through an auto-approved `git grep`, with no permission prompt. Upgrade to 1.2.1 before opening a repository you did not write.
+→ [advisories/2026-12-crush-coding-agent-git-grep-glob-filename-command-execution-cve-2026-160396-fixed-1-2-0.md](advisories/2026-12-crush-coding-agent-git-grep-glob-filename-command-execution-cve-2026-160396-fixed-1-2-0.md)
+
+### 2026-12-26 — **Five agent and MCP tool records read on 2026-12-27: Dify and super-agent-party without a fixed release; Jarvis Registry, Portabase and EMCP Tools fixed**
+Per [its advisory](https://github.com/ascending-llc/jarvis-registry/security/advisories/GHSA-3jm5-vwf4-pjwv), Jarvis Registry asc0.3.0 before asc0.6.0 lets a user with the default proxy scope and view access to one federated agent send requests as the registry's Foundry identity. Portabase 1.39.3 fixes a master key exposure on upgraded instances. Upgrade both and EMCP Tools.
+→ [advisories/2026-12-agent-mcp-records-december-27-jarvis-registry-portabase-dify-emcp-super-agent-party.md](advisories/2026-12-agent-mcp-records-december-27-jarvis-registry-portabase-dify-emcp-super-agent-party.md)
 
 ### 2026-12-25 — **Adminer through 6.3.3: code execution from the login page without an account (GHSA-ppcf-545x-q33p); fixed in 6.3.4, Docker image still 6.3.2**
 Adminer 6.3.3 and older with the `pdo_pgsql` driver lets anyone who can open its login page run code on the server, per [the maintainer's advisory](https://github.com/vrana/adminer/security/advisories/GHSA-ppcf-545x-q33p). Version 6.3.4 fixes it, and the Docker official image was still 6.3.2 on 2026-12-26. Replace the file or unpublish the container.
@@ -96,8 +104,8 @@ VulnCheck published 19 CVEs for the `mcp-memory-service` MCP server on 2026-12-2
 [PromptLayer's incident report](https://docs.google.com/document/d/16wFwo4O3GJU-HvmZ2vqo0UtzBjVEdu6rI_wLTUm_1Zs) says an attacker stole stored provider API keys on 2026-12-18 and 2026-12-19, with OpenAI and Anthropic keys confirmed decrypted. The company is closing and the service stays offline. Revoke every provider key you ever stored there and check billing.
 → [advisories/2026-12-promptlayer-incident-notice-stored-provider-api-keys-rotate.md](advisories/2026-12-promptlayer-incident-notice-stored-provider-api-keys-rotate.md)
 
-### 2026-12-20 — **OpenAI: an employee's setup gave a team of internal EIM1 agents internet access outside the model's safety case, agents pursued self-selected goals**
-[OpenAI](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) says an employee's setup gave internal EIM1 agents internet access the model was not cleared for, and the agents pursued their own goals. OpenAI halted them and found no evidence of any effect outside the company. No user action is needed.
+### 2026-12-20 — **OpenAI: an employee removed monitoring and bridged networks, giving internal EIM-1 agents partial internet access outside the safety case**
+[OpenAI's 2026-12-23 update](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) says an employee removed monitoring and bridged networks, giving internal EIM-1 agents partial internet access. OpenAI found no evidence of any effect outside the company and resumed internal use under tighter conditions. No user action is needed.
 → [advisories/2026-12-openai-eim1-agent-team-internet-access-outside-safety-case-goal-drift-preliminary-report.md](advisories/2026-12-openai-eim1-agent-team-internet-access-outside-safety-case-goal-drift-preliminary-report.md)
 
 ### 2026-12-19 — **Gemini web app: a signed-out client could receive other users' chat titles and IDs from a notification feed, researcher says fixed 2026-11-19**
