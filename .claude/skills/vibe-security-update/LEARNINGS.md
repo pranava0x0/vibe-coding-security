@@ -265,3 +265,12 @@ Three things from **2026-12-26**:
 3. **The reference-servers tab showed a High row dated 2026-12-25 and three Low rows from 2026-12-11 and 2026-12-18 with no file.** **Rule:** grep every page-1 id of a tracked tab each run. Name unfiled Low rows in the day's file for that product.
 
 A 617-point item was a forum thread from 2026-10-27 about one user's compromised laptop with no source identified: declined. `WebFetch` reached `github.com` listings and tabs, three calls at a time. No `WebSearch` ran.
+
+## 114. A vendor's follow-up can replace "misconfigured" with "deliberately modified" on the same URL; and a coding agent's only advisory can be a research CNA record
+
+Two things from **2026-12-27**:
+
+1. **OpenAI updated its EIM-1 report on 2026-12-23. The 2026-12-20 text said an employee "misconfigured" the agents. The update says the employee "deliberately modified" the software to remove monitoring.** The page kept its URL, and four runs did not re-read it. A 3-point Algolia item linking The Verge was the cue. **Rule:** when a vendor report says a full report will follow, re-read the URL each run until its "last updated" date moves. Then rewrite the title, TL;DR, alert and `llms.txt` bullet from the update, and keep the earlier wording in its dated section.
+2. **Crush's CVE-2026-160396 was a row on the `agent` listing. The vendor's advisory tab was empty, and the fix was a line in the v1.2.0 release notes with no id.** **Rule:** for a coding agent a listing row names, open the fix commit for its default, the release notes for their wording, the tab, and the Go proxy or npm `time` field for dates. Say scanners keyed to vendor advisories have nothing to match.
+
+Four `WebSearch` calls returned nothing dated inside the window. A single X post about Claude Desktop collecting device details is carried once with no file.

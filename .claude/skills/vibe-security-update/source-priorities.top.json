@@ -11,14 +11,14 @@
   {
    "domain": "github.com",
    "weight": 20.0,
-   "hits": 104,
-   "last_hit": "2026-12-26"
+   "hits": 105,
+   "last_hit": "2026-12-27"
   },
   {
    "domain": "github.com/advisories",
    "weight": 20.0,
-   "hits": 104,
-   "last_hit": "2026-12-25"
+   "hits": 105,
+   "last_hit": "2026-12-27"
   },
   {
    "domain": "securityweek.com",
@@ -29,14 +29,14 @@
   {
    "domain": "cveawg.mitre.org",
    "weight": 20.0,
-   "hits": 75,
-   "last_hit": "2026-12-26"
+   "hits": 76,
+   "last_hit": "2026-12-27"
   },
   {
    "domain": "registry.npmjs.org",
    "weight": 20.0,
-   "hits": 75,
-   "last_hit": "2026-12-26"
+   "hits": 76,
+   "last_hit": "2026-12-27"
   },
   {
    "domain": "theregister.com",
@@ -47,8 +47,8 @@
   {
    "domain": "hn.algolia.com",
    "weight": 20.0,
-   "hits": 66,
-   "last_hit": "2026-12-25"
+   "hits": 67,
+   "last_hit": "2026-12-27"
   },
   {
    "domain": "pypi.org",

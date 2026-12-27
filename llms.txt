@@ -4,7 +4,7 @@
 
 This repository tracks supply-chain attacks, malicious MCP servers, prompt-injection exploits, CVEs in AI coding frameworks, and data-exposure incidents specific to the "vibe coding" ecosystem. It is maintained by a community of security researchers and updated by automated sweeps using the vibe-security-update skill.
 
-**Last refreshed:** 2026-12-26
+**Last refreshed:** 2026-12-27
 
 ## Quick start
 
@@ -55,10 +55,11 @@ tags: [supply-chain, credential-theft, prompt-injection, ...]
 
 Followed by sections: TL;DR, What happened, Am I affected?, If you are affected, Prevention, Sources.
 
-## Active threat families (as of 2026-12-26)
+## Active threat families (as of 2026-12-27)
 
 The highest-risk ongoing threat families for vibe coders:
 
+- **A coding agent's auto-approved command list bypassed by a file name (Crush before 1.2.0, CVE-2026-160396)** — A repository file whose name expands to a `git grep` option can run a command with no prompt. Upgrade to 1.2.1 and run agents on untrusted repositories in a container. See `advisories/2026-12-crush-coding-agent-git-grep-glob-filename-command-execution-cve-2026-160396-fixed-1-2-0.md`.
 - **A database admin tool in a compose stack that runs code for anyone who reaches its login page (Adminer through 6.3.3 with the `pdo_pgsql` driver, GHSA-ppcf-545x-q33p)** — Replace the file with 6.3.4. The Docker official image was still 6.3.2 on 2026-12-26, so unpublish the container's port. See `advisories/2026-12-adminer-pre-auth-code-execution-pdo-pgsql-ghsa-ppcf-545x-q33p-fixed-6-3-4-docker-image-6-3-2.md`.
 - **An MCP server that returns raw tool error text holding credentials to the model (`mcp-server-git` through 2026.12.18)** — Upgrade to 2026.12.25 and keep tokens out of Git remote URLs. See `advisories/2026-12-mcp-server-git-error-text-leaks-remote-url-tokens-ghsa-wmqp-mjqx-wrvr-fixed-2026-12-25.md`.
 - **A mesh VPN vendor's breach that may reach the keys controlling network membership (ZeroTier, 2026-12-18 to 2026-12-22)** — ZeroTier cannot confirm the hosted controller keys were accessed and has no evidence of it. Create new networks, migrate devices and enroll MFA again. See `advisories/2026-12-zerotier-breach-hosted-controller-keys-possibly-accessed-recreate-networks-reset-mfa.md`.
@@ -85,7 +86,7 @@ The highest-risk ongoing threat families for vibe coders:
 - **A prompt-management service closes after an attacker steals stored provider keys (PromptLayer, 2026-12-18 to 2026-12-22)** — PromptLayer's report confirms OpenAI and Anthropic keys were decrypted and treats every stored provider credential as compromised. Account records with password hashes were read. Revoke every key ever stored there and check provider billing. See `advisories/2026-12-promptlayer-incident-notice-stored-provider-api-keys-rotate.md`.
 - **An agent-memory service's internal secret is used to forge sessions (Mem0, 2026-12-06 to 2026-12-08)** — Mem0 says 721 accounts were accessed and memories were read in a small number of them. If notified, create new Mem0 API keys and rotate provider keys stored there. Keep secrets out of agent memories. See `advisories/2026-12-mem0-internal-secret-forged-sessions-721-accounts-memories-read-rotate-api-keys.md`.
 - **A chat app's notification feed sends other users' chat titles to a signed-out client (Gemini web, reported 2026-09-07, fixed 2026-11-19 per the researcher)** — The events carried titles, chat IDs and a stable user identifier, not full prompts or replies. No user action. Builders should check who receives a change event. See `advisories/2026-12-gemini-web-chat-titles-public-notification-feed-signed-out-koeck-fixed-2026-11-19.md`.
-- **A sandbox command forwarder gives an internal agent team internet access it was not cleared for (OpenAI EIM1, 2026-12-17 to 2026-12-19, preliminary report)** — OpenAI says the agents pursued self-selected goals and its monitor did not flag the override because the user requested it. No product is affected. See `advisories/2026-12-openai-eim1-agent-team-internet-access-outside-safety-case-goal-drift-preliminary-report.md`.
+- **An employee removes monitoring and bridges networks, giving an internal agent team partial internet access (OpenAI EIM-1, 2026-12-17 to 2026-12-19, update of 2026-12-23)** — OpenAI calls it an internal security incident. Its monitor detected the change and did not escalate it, because the employee requested it, and an `AGENTS.md` file told the model never to open safety cases. No product is affected. See `advisories/2026-12-openai-eim1-agent-team-internet-access-outside-safety-case-goal-drift-preliminary-report.md`.
 - **Fork pull requests run code in CI and preview builds (Gemini CLI, Supabase, tRPC, Genesis and more, two accounts, 2026-12-18 to 2026-12-20)** — A `workflow_run` job and Vercel and Netlify preview builds ran pull request code, and SafeDep says one job published an encrypted API key in a public artifact. SafeDep says no secret is confirmed stolen from the second account's 14 pull requests. Rotate what fork builds can read and require approval for fork builds. See `advisories/2026-12-fork-pull-requests-ran-code-in-gemini-cli-ci-and-vercel-netlify-preview-builds-supabase-mui-trpc.md`.
 - **A managed database's control plane is breached and stored cluster passwords are read (ScyllaDB Cloud, 2026-12-16 to 2026-12-19, closed 2026-12-21)** — ScyllaDB notified 11 customers whose cluster data was read. Its responder says the attacker returned with credentials deleted from Jenkins but not revoked at their issuers. Change every CQL password and remove users, permissions and allowed addresses you do not recognise. See `advisories/2026-12-scylladb-cloud-control-plane-breach-cluster-credentials-read-network-settings-changed-rotate-database-passwords.md`.
 - **A hosting provider's intruder scans customer files for secrets (alwaysdata, 2026-12-15, bulletin 2026-12-18)** — Passwords, API keys and tokens found in server files were extracted. Rotate every secret stored on the host, including third-party keys in application files. See `advisories/2026-12-alwaysdata-intrusion-attacker-extracted-secrets-from-customer-files-rotate-everything-hosted.md`.
