@@ -13,7 +13,7 @@ Per [CVE-2026-160396](https://cveawg.mitre.org/api/cve/CVE-2026-160396), a file 
 → [advisories/2026-12-crush-coding-agent-git-grep-glob-filename-command-execution-cve-2026-160396-fixed-1-2-0.md](advisories/2026-12-crush-coding-agent-git-grep-glob-filename-command-execution-cve-2026-160396-fixed-1-2-0.md)
 
 ### 2026-12-26 — **Five agent and MCP tool records read on 2026-12-27: Dify and super-agent-party without a fixed release; Jarvis Registry, Portabase and EMCP Tools fixed**
-Per [its advisory](https://github.com/ascending-llc/jarvis-registry/security/advisories/GHSA-3jm5-vwf4-pjwv), Jarvis Registry before asc0.6.0 lets a user with view access to one federated agent send requests as the registry's Foundry identity. Portabase 1.39.3 fixes a master key exposure on upgraded instances. Upgrade both and EMCP Tools.
+Per [its advisory](https://github.com/ascending-llc/jarvis-registry/security/advisories/GHSA-3jm5-vwf4-pjwv), Jarvis Registry asc0.3.0 before asc0.6.0 lets a user with the default proxy scope and view access to one federated agent send requests as the registry's Foundry identity. Portabase 1.39.3 fixes a master key exposure on upgraded instances. Upgrade both and EMCP Tools.
 → [advisories/2026-12-agent-mcp-records-december-27-jarvis-registry-portabase-dify-emcp-super-agent-party.md](advisories/2026-12-agent-mcp-records-december-27-jarvis-registry-portabase-dify-emcp-super-agent-party.md)
 
 ### 2026-12-25 — **Adminer through 6.3.3: code execution from the login page without an account (GHSA-ppcf-545x-q33p); fixed in 6.3.4, Docker image still 6.3.2**
