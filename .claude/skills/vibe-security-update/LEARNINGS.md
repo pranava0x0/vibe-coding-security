@@ -274,3 +274,14 @@ Two things from **2026-12-27**:
 2. **Crush's CVE-2026-160396 was a row on the `agent` listing. The vendor's advisory tab was empty, and the fix was a line in the v1.2.0 release notes with no id.** **Rule:** for a coding agent a listing row names, open the fix commit for its default, the release notes for their wording, the tab, and the Go proxy or npm `time` field for dates. Say scanners keyed to vendor advisories have nothing to match.
 
 Four `WebSearch` calls returned nothing dated inside the window. A single X post about Claude Desktop collecting device details is carried once with no file.
+
+## 115. A carried social post can become the day's lead overnight; a thread title can say "trojan" where the sources say device check; and a breach notice can arrive seven weeks late with no vendor page
+
+Three things from **2026-12-28**:
+
+1. **The X post carried once on 2026-12-27 had a reply from an Anthropic employee's account within a day, a 2,019-point thread, two analyses and outlet coverage.** **Rule:** re-read every carried social post first on the next run through `api.fxtwitter.com/<handle>/status/<id>`, including `replying_to_status`, and read the Algolia item for the links commenters post. Card the reply, give the account's profile line, and never write "the vendor said" for an employee's post.
+2. **The thread title said the engineer confirmed a trojan. The reply and both analyses describe a device check for abuse prevention, and neither analysis saw chat text read.** **Rule:** print the thread title as the title. Take the module's reach from the analysts and its build list from whoever inspected the downloads. An offline run's field count is capability, and the analysts say so.
+3. **Mistral's notice went by email on 2026-12-24 for sandboxes created on 2026-11-03 and 2026-11-04. The only vendor words are in outlets' quotations and an AFP statement in French.** **Rule:** when a vendor breach exists only as an email and a wire statement, quote each outlet's translation as that outlet's, keep the wire's original language beside a translation, and open the vendor's product documentation for what the exposed environment holds. Two translations of one email are two quotations.
+
+`raw.githubusercontent.com` returned the GitHub-hosted reports to `curl`. `WebFetch` reached `github.com` listings and advisory pages, four calls at a time.
+
