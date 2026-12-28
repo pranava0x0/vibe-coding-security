@@ -9,9 +9,7 @@ abstract: >-
   diagnostics, and links to recovery playbooks. Machine-readable via JSON,
   Atom, and llms.txt / llms-full.txt.
 authors:
-  - given-names: Pranava
-    family-names: Raparla
-    alias: pranava0x0
+  - name: pranava0x0
 type: dataset
 license: CC0-1.0
 repository-code: "https://github.com/pranava0x0/vibe-coding-security"

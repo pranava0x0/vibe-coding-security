@@ -42,3 +42,6 @@ dist/
 # External-link checker output (tools/check-external-links.py)
 tools/dead-links.json
 tools/linkcheck-*.log
+
+# Tool state
+.sessions/

@@ -8,6 +8,7 @@ This repository tracks supply-chain attacks, malicious MCP servers, prompt-injec
 
 ## Quick start
 
+- Before a PR, merge or install: [`QUICKCHECK.md`](QUICKCHECK.md) routes by task, and `python tools/quickcheck.py <name>` looks a package, CVE or GHSA id up in the corpus.
 - Read [`ALERTS.md`](ALERTS.md) for the scannable active/recent/historical threat feed.
 - Browse [`advisories/`](advisories/) for full incident writeups with IOCs and remediation steps.
 - Use [`playbooks/`](playbooks/) for step-by-step incident-response procedures.

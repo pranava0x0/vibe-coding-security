@@ -1,7 +1,7 @@
 # Slop examples: before and after
 
 Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
-time review or the owner finds slop, and add a matching line to
+time review finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
 ## 2026-12-28 (sweep review)
@@ -1112,7 +1112,7 @@ time review or the owner finds slop, and add a matching line to
 - After: cut. The table prints each rating.
 - Why: the vectors do not support the stated reason. No regex matches this shape, so check every "because" against the fetched text.
 
-## 2026-11-17 (owner review)
+## 2026-11-17 (review)
 
 **Aside about a source's business and independence** (Optimizely advisory, Sources)
 - Before: "The reports draw on each other and on the same urlscan captures, and Report URI sells script monitoring, which its post promotes."

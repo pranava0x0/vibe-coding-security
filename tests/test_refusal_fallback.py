@@ -5,7 +5,7 @@ Why this file exists
 The daily cloud routine runs this skill on Fable 5.1. A safety classifier
 flagged the model's own advisory text about a worm, the run re-sent it, and
 Claude Code's refusal fallback emitted `model_refusal_fallback` and finished
-the session on Opus 4.8. The owner chose to keep that switch on, because a
+the session on Opus 4.8. That switch stays on, because a
 refused turn would otherwise end an unattended run. The guard is now: the
 switch is allowed but every model event is logged in fallback.log.md, and a
 classifier-stop protocol in SKILL.md tells the run not to re-send flagged text.
@@ -77,7 +77,7 @@ def test_settings_json_sets_only_the_two_fallback_keys(repo_root: Path):
 
 
 def test_fallback_log_is_well_formed(repo_root: Path):
-    why = " The log is the owner's audit trail for model switches and must stay machine-readable."
+    why = " The log is the audit trail for model switches and must stay machine-readable."
     path = repo_root / FALLBACK_LOG
     assert path.exists(), f"{FALLBACK_LOG} is missing." + why
     lines = path.read_text(encoding="utf-8").splitlines()
@@ -100,7 +100,7 @@ def test_skill_requires_fallback_log_rows(repo_root: Path):
     assert count >= 2, (
         f"SKILL.md mentions fallback.log.md {count} time(s), expected at least 2 (the "
         "file table and the rule that every model event gets a row). Without both, "
-        "switches stop being logged and the owner loses the audit trail."
+        "switches stop being logged and the audit trail is lost."
     )
 
 

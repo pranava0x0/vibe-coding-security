@@ -408,7 +408,7 @@ Four things from **2026-10-08**:
 
 ## 42. A re-sent safeguard stop switches the session to Opus 4.8
 
-A review of the routine's run logs for 2026-09-09 to 2026-10-08 (done 2026-10-09) found the switch the owner had been seeing. It is not a rate limit and not the auto-mode permission classifier. It is Claude Code's documented refusal fallback: a cyber-flagged request on Fable is re-run on Opus 4.8 and the session stays on Opus 4.8. In the observed logs the switch fired on the response after a stop notice. The docs offer no way to change that target on the Anthropic API; only third-party providers can pin a different Opus.
+A review of the routine's run logs for 2026-09-09 to 2026-10-08 (done 2026-10-09) found the cause of the model switch. It is not a rate limit and not the auto-mode permission classifier. It is Claude Code's documented refusal fallback: a cyber-flagged request on Fable is re-run on Opus 4.8 and the session stays on Opus 4.8. In the observed logs the switch fired on the response after a stop notice. The docs offer no way to change that target on the Anthropic API; only third-party providers can pin a different Opus.
 
 | Date | Trigger | Outcome |
 |---|---|---|
@@ -421,7 +421,7 @@ A review of the routine's run logs for 2026-09-09 to 2026-10-08 (done 2026-10-09
 
 Three shapes: the sweep narrates payload mechanics in its own output, a fetched page carries live indicators, or a delegated report carries exploitation steps. One cause: attacker-adjacent text enters a session that holds write and publish access.
 
-**Rules:** see `SKILL.md`, "Classifier stops and the model switch". The owner chose to keep the switch on (a refused turn would end the run) and to require a row in `fallback.log.md` for every event instead. `fallbackModel: ["opus"]` sends an overload fallback to the `opus` alias, which the docs say resolves to the newest Opus on the Anthropic API.
+**Rules:** see `SKILL.md`, "Classifier stops and the model switch". The switch stays on (a refused turn would end the run), and the rule is to require a row in `fallback.log.md` for every event instead. `fallbackModel: ["opus"]` sends an overload fallback to the `opus` alias, which the docs say resolves to the newest Opus on the Anthropic API.
 
 ## 43. A same-day CVE is not searchable, only fetchable; a product named `auth` is not the product you think; the vendor repo for a bulletin's GHSA may be unknown; and a `Write` of a campaign advisory stops the same way a heredoc does
 
@@ -783,7 +783,7 @@ Source notes: `cursor.com/blog/<slug>` renders to `WebFetch`; `techcrunch.com/<d
 
 ## 75. 3D, simulation and scientific-computing tools are in scope
 
-Scope change on **2026-11-16**, at the owner's request, outside a sweep. The corpus held no file on Blender, OpenUSD, FreeCAD, ComfyUI, Omniverse, Isaac, BioNeMo or any MCP bridge to them, while each had 2026 CVEs. Three backfill files were written that day (Blender five-CVE batch, OpenUSD CVE-2026-92211, blender-mcp four CVEs).
+Scope change on **2026-11-16**, outside a sweep. The corpus held no file on Blender, OpenUSD, FreeCAD, ComfyUI, Omniverse, Isaac, BioNeMo or any MCP bridge to them, while each had 2026 CVEs. Three backfill files were written that day (Blender five-CVE batch, OpenUSD CVE-2026-92211, blender-mcp four CVEs).
 
 1. **The trigger is a file or an add-on, and an agent opens it for the reader.** These records score `AV:L` with `UI:R`. "Import this model" or "render this scene" is the user interaction. **Rule:** do not skip a 3D or science-tool CVE for being local. File it when a project file, asset, checkpoint, notebook, add-on, custom node or agent skill is the route, and say in the file that script-execution settings do not cover parser bugs.
 2. **An MCP bridge to a desktop tool runs model-written code by design, and its guard can be opt-in.** blender-mcp's validator is off unless `BLENDER_MCP_SAFE_MODE=1`. **Rule:** for a bridge, read the README and the guard's own module documentation for the default, and set `mitigated`, not `patched`, when the default is off.

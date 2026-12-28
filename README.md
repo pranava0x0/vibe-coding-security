@@ -12,6 +12,7 @@
 
 ## How to use this repo
 
+0. **About to open a PR, merge or install something?** → [QUICKCHECK.md](QUICKCHECK.md). One table, by what you are about to do.
 1. **Hit by something right now?** → start at [ALERTS.md](ALERTS.md). It's a single scannable feed, latest on top.
 2. **Wondering if a specific incident matters to you?** → [advisories/](advisories/) — one file per incident, with concrete `am I affected?` checks.
 3. **Already compromised and need to recover?** → [playbooks/](playbooks/) — credential rotation, package removal, blast-radius assessment.
