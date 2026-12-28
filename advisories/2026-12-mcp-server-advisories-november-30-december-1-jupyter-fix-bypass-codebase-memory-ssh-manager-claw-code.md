@@ -2,7 +2,7 @@
 id: 2026-12-mcp-server-advisories-november-30-december-1-jupyter-fix-bypass-codebase-memory-ssh-manager-claw-code
 title: "MCP server CVEs, 2026-11-30 to 12-01: Jupyter MCP fix bypass (CVE-2026-137189), codebase-memory-mcp, mcp-ssh-manager, claw-code and four more"
 date_disclosed: 2026-11-30
-last_updated: 2026-12-01
+last_updated: 2026-12-28
 severity: high
 status: patched
 ecosystems: [mcp, npm, pypi, ai-agents]
@@ -11,7 +11,7 @@ tags: [mcp, cve-batch, jupyter, incomplete-fix, command-injection, ssrf, credent
 ---
 
 ## TL;DR
-Thirteen CVE records for eight MCP servers and agent tools appeared on 2026-11-30 and 2026-12-01, twelve on the advisory database listings and one in an AWS bulletin. The lead is [CVE-2026-137189](https://cveawg.mitre.org/api/cve/CVE-2026-137189): a forged `Host` header passes the check that fixed two earlier Jupyter MCP Server flaws, and 2.1.3 fixes it. Seven products have fixed releases, dated 2026-07-08 to 2026-10-23 on the registries. [CVE-2026-128115](https://cveawg.mitre.org/api/cve/CVE-2026-128115) in claw-code names no fix.
+Thirteen CVE records for eight MCP servers and agent tools appeared on 2026-11-30 and 2026-12-01, twelve on the advisory database listings and one in an AWS bulletin. The lead is [CVE-2026-137189](https://cveawg.mitre.org/api/cve/CVE-2026-137189): a forged `Host` header passes the check that fixed two earlier Jupyter MCP Server flaws, and 2.1.3 fixes it. A later record, CVE-2026-160650, covers 0.22.1 before 2.2.6, so upgrade to 2.2.6 or later. Seven products have fixed releases, dated 2026-07-08 to 2026-10-23 on the registries. [CVE-2026-128115](https://cveawg.mitre.org/api/cve/CVE-2026-128115) in claw-code names no fix.
 
 ## What happened
 
@@ -74,3 +74,7 @@ Compare each version with the table. For Jupyter MCP Server, also check whether 
 - [AWS security bulletin 2026-204](https://aws.amazon.com/security/security-bulletins/rss/2026-204-aws/): Strands Agents Tools, the deprecation and the rotation advice.
 - npm and PyPI registries for each package: publish times.
 - Not opened: the eleven vendor advisory pages, and the Fluid Attacks advisory for claw-code.
+
+## Update 2026-12-28
+
+[CVE-2026-160650](https://cveawg.mitre.org/api/cve/CVE-2026-160650), published by VulnCheck on 2026-12-28, covers `jupyter-mcp-server` 0.22.1 before 2.2.6. The `connect_to_jupyter` MCP tool lets a caller repoint the server at another Jupyter address and token. Version 2.1.3, the fix this file gives for CVE-2026-137189, is inside that range. PyPI dates 2.2.6 2026-11-17 and its newest release, 2.3.4, 2026-12-28. The vendor page GHSA-rvjm-7hvp-f868 printed patched versions "None" when read on 2026-12-28. See [the 2026-12-28 batch](2026-12-agent-mcp-records-december-28-vibe-kanban-opencoop-ecc-jupyter-mcp-aegra-agent-orchestrator.md).
