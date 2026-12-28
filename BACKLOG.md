@@ -139,3 +139,6 @@ Deferred from the sweep restructure (context cost, delegation rules, budget-fitt
 | Single scannable feed (`ALERTS.md`) | [HN front page](https://news.ycombinator.com/), [Socket Threat Feed](https://socket.dev/threat-feed) |
 | "Edit on GitHub" + "View raw markdown" | [docs.github.com](https://docs.github.com/), [supabase.com/docs](https://supabase.com/docs) |
 | `.well-known/security.txt` | [securitytxt.org](https://securitytxt.org/) standard |
+
+- **Prevention guide: obtaining open-weight models safely.** Publisher verification, file format (safetensors and GGUF versus pickle), hashes, licences, `trust_remote_code`, runtime exposure (Ollama, llama.cpp, LM Studio, NIM). The sweep now files these incidents; the evergreen guide is not written.
+- **Slim the long Markdown files.** `SKILL.md` and `CONTRIBUTING.md` carry more rules than a run can hold. Cut to the rules a test does not already enforce.

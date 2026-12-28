@@ -82,6 +82,7 @@ SECTIONS: list[tuple[str, str, str]] = [
 
 TOP_LEVEL_PAGES: list[tuple[str, str]] = [
     ("ALERTS.md", "alerts.html"),
+    ("QUICKCHECK.md", "quickcheck.html"),
     ("CONTRIBUTING.md", "contributing.html"),
     ("SECURITY.md", "security.html"),
     ("CHANGELOG.md", "changelog.html"),
@@ -457,6 +458,10 @@ def build_sidebar(current: Page, all_pages: list[Page]) -> str:
     alerts = next((p for p in all_pages if p.output_path == Path("alerts.html")), None)
     if alerts:
         parts.append(_nav_link(alerts, current, "nav-alerts", "⚠ Alerts"))
+
+    quick = next((p for p in all_pages if p.output_path == Path("quickcheck.html")), None)
+    if quick:
+        parts.append(_nav_link(quick, current, "nav-alerts", "✓ Quick check"))
 
     for slug, label, _ in SECTIONS:
         index_page = next((p for p in all_pages if p.section == slug and p.is_index), None)

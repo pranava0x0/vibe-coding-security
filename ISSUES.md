@@ -20,7 +20,7 @@ _None open._
 
 ### No coverage of 3D, simulation and scientific-computing tools — 2026-11-16
 
-The corpus had no file on Blender, OpenUSD, FreeCAD, ComfyUI, Omniverse, Isaac, BioNeMo or the MCP bridges to them, and the sweep's query list never named them. The owner's digital-twin project checked this corpus before installing Blender and `usd-core` and found nothing, while both had CVEs published in the previous three weeks. Root cause: **content gap** (audience definition stopped at web and agent tooling). Fix: a rotation list and a new query in the sweep's query file, filing criteria in the skill, `LEARNINGS.md` §75 with the channels, nine unfiled CVE ids and two other leads, a section in `sources/advisory-feeds.md`, and three backfill advisories (Blender, OpenUSD, blender-mcp), then five more the same day (FreeCAD, ComfyUI, ComfyUI-Manager, NVIDIA BioNeMo, NVIDIA Isaac Lab).
+The corpus had no file on Blender, OpenUSD, FreeCAD, ComfyUI, Omniverse, Isaac, BioNeMo or the MCP bridges to them, and the sweep's query list never named them. Blender and `usd-core` both had CVEs published in the previous three weeks. Root cause: **content gap** (audience definition stopped at web and agent tooling). Fix: a rotation list and a new query in the sweep's query file, filing criteria in the skill, `LEARNINGS.md` §75 with the channels, nine unfiled CVE ids and two other leads, a section in `sources/advisory-feeds.md`, and three backfill advisories (Blender, OpenUSD, blender-mcp), then five more the same day (FreeCAD, ComfyUI, ComfyUI-Manager, NVIDIA BioNeMo, NVIDIA Isaac Lab).
 
 ### Browser automation coverage — 2026-11-03
 
