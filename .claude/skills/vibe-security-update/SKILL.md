@@ -626,6 +626,8 @@ Don't repeat queries already run within the last 24h (check `runs.log.md`).
 
 **A carried social post is the next run's first fetch, and a vendor breach can exist only as an email and a wire statement.** On 2026-12-28 the X post carried the day before had a reply from an Anthropic employee's account, a 2,019-point Algolia item and two analyses on GitHub, read through `raw.githubusercontent.com`. `api.fxtwitter.com` returns a reply's `replying_to_status`. Mistral's Vibe sandbox notice was on the THN and SecurityWeek front pages with no vendor page: Le Figaro carried the AFP statement, and Mistral's own documentation said what a sandbox holds (`LEARNINGS.md` §115).
 
+**Open-model and digital-twin rotation (`queries.md` is at its cap, so the strings live here).** Each sweep, run two of these as `WebSearch` calls and rotate: `Ollama CVE OR security advisory {year}`, `Gemma OR Nemotron OR open-weight model security advisory {year}`, `Hugging Face malicious model OR GGUF backdoor {year}`, `NVIDIA NIM OR NGC OR Omniverse security bulletin {year}`, `digital twin platform vulnerability {year}`, `open source model supply chain provenance {year}`. Also open `github.com/ollama/ollama/security/advisories` and the `NVIDIA/product-security` mirror. A file on how to obtain open models safely (publisher, format, hash, licence, `trust_remote_code`) belongs in `prevention/` and is on `BACKLOG.md`.
+
 **Report source-access gaps as "not covered," never as "nothing found."** The standing gaps are listed in `queries.md`; a future sweep reading the log needs to know whether a quiet category was quiet or merely unreachable.
 
 ### Step 2 — Triage findings
@@ -639,10 +641,12 @@ For each unique candidate incident pulled from results, decide:
 - CVE in core vibe-coding web stack (Next.js, React, Svelte, Vite, Tailwind, FastAPI, Streamlit, Prisma, NextAuth.js, Supabase) with practical exploitation path, OR
 - Malicious MCP server, OR
 - CVE, malicious add-on or malicious project file in a 3D, simulation or scientific-computing tool the audience drives with a coding agent (Blender, OpenUSD, FreeCAD, ComfyUI, Omniverse and Isaac, Jupyter, bioinformatics workflow engines), or in an MCP bridge or agent skill for one (`LEARNINGS.archive.md` §75), OR
+- CVE, malicious model file or compromised release in the open-model stack the audience runs locally or self-hosts: runtimes and servers (Ollama, llama.cpp, LM Studio, vLLM, SGLang, Xinference), open-weight model families and their loaders (Gemma, Nemotron, Qwen, Llama, DeepSeek; GGUF, safetensors, `trust_remote_code`), the hubs they are obtained from (Hugging Face, the Ollama library, NVIDIA NGC and NIM), and digital-twin platforms (Omniverse, Isaac Sim, OpenUSD pipelines), OR
 - Prompt-injection PoC against vibe-coding tool, OR
 - Vibe platform data exposure with PII impact, OR
 - Cross-ecosystem worm (npm ↔ PyPI ↔ RubyGems with identical payload), OR
-- Significant supply-chain hygiene incident at a major AI vendor (e.g., source-map leak, accidental token exposure)
+- Significant supply-chain hygiene incident at a major AI vendor (e.g., source-map leak, accidental token exposure), OR
+- An AI coding tool, agent or platform that publishes or sends private information its user did not choose to share: session links or transcripts made public, account email or identity in commits, headers or telemetry, local paths or file contents uploaded, shared conversations indexed by search engines. Link [private information hygiene](../../../prevention/private-information-hygiene.md) from the file.
 
 Use the template in `CONTRIBUTING.md`. A rule 1 file ("Classifier stops and the model switch") uses the malicious-artifact template there and is written last, after the review rounds. Filename: `YYYY-MM-short-id.md`. Follow the **Writing rules** section at the end of this file for every file you write.
 
@@ -817,7 +821,7 @@ If any step fails, **fix it before committing** (or revert the offending advisor
 
 **Slop loop (every run).** `tools/slop_scan.py` reads `tools/slop_patterns.tsv`; `tests/test_prose.py` fails the gate on any pattern hit in the corpus and on style hits in advisories disclosed on or after 2026-11-17. Before committing, reread each new TL;DR and `ALERTS.md` entry for slop the list missed: asides about a source's motives or business, notes about this file's own reasoning, openers, morals, and sentences that pack two facts. For each one found, rewrite it and add a pattern line to `tools/slop_patterns.tsv` in the same commit, then run `python tools/slop_scan.py --all` and fix any older file the new pattern catches. Append each before/after pair to [`references/slop-examples.md`](references/slop-examples.md), and read that file before writing any prose. Name the added patterns in the run log.
 
-Then the lightweight checks: frontmatter complete on new files; `ALERTS.md` parses; `advisories/README.md` has a row per advisory; no secret/PII pasted in.
+Then the lightweight checks: frontmatter complete on new files; `ALERTS.md` parses; `advisories/README.md` has a row per advisory; no secret/PII pasted in. `tests/test_repo_hygiene.py` is part of the gate. Fix the file it names. Do not widen the test's allow list to pass.
 
 ### Step 7 — Commit + push
 
@@ -891,6 +895,7 @@ These apply to advisories, `ALERTS.md` entries, README rows, run-log notes, PR d
 - **Numbers and ids stay exact.** Dates as `YYYY-MM-DD`. Versions, CVE and GHSA ids as the source prints them. No rounding words where the source gave a number.
 - **Say what you did not do.** "Not covered" beats "nothing found"; "unconfirmed" beats a confident guess.
 - **PR descriptions and summaries** are a list of what changed, with advisory ids and counts. No preamble, no sign-off.
+- **Self-contained.** Every file describes this repository only. See `CLAUDE.md`.
 
 ## Sweep discipline
 
