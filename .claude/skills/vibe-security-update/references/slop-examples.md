@@ -4,6 +4,13 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-28 (sweep self-review)
+
+**Count made by eye, with a clause that hedged it** (agent and MCP batch TL;DR)
+- Before: "Eight of the ten records name a fixed version that the registries queried carry or that the record lists."
+- After: "Nine of the ten records name a fixed version."
+- Why: the table has nine rows with a fixed version. The count was redone in code.
+
 ## 2026-12-27 (sweep review)
 
 **Scope and an untested step dropped from a lead sentence** (Jarvis Registry TL;DR, alert)

@@ -2,11 +2,19 @@
 
 > Single scannable feed. Latest on top. Each entry links to a full advisory.
 >
-> **Last refreshed:** 2026-12-27. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
+> **Last refreshed:** 2026-12-28. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
 
 ---
 
 ## 🔴 ACTIVE — react now
+
+### 2026-12-27 — **Claude Desktop shipped an encrypted device check, Umber Finch: test turned off per an Anthropic engineer, file absent from 20.3155.2 and 19.39161.8**
+Claude Desktop 20.3155.1 carries an encrypted device check that an offline run showed building a 136-field report, per [LiteLoaderCC](https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md). An Anthropic engineer's X post says the test is off. Update to 20.3155.2 or 19.39161.8.
+→ [advisories/2026-12-claude-desktop-umber-finch-device-check-test-turned-off-file-removed-20-3155-2.md](advisories/2026-12-claude-desktop-umber-finch-device-check-test-turned-off-file-removed-20-3155-2.md)
+
+### 2026-12-27 — **Ten agent and MCP tool records read on 2026-12-28: Vibe Kanban, OpenCOOP, ECC, Jupyter MCP Server, Aegra and five more**
+A web page can run commands through Vibe Kanban before 0.1.47 by DNS rebinding while it runs, per [the vendor advisory](https://github.com/BloopAI/vibe-kanban/security/advisories/GHSA-6x2m-grfc-8m6f). Nine more records cover OpenCOOP, ECC, Jupyter MCP Server and others. Upgrade each, and remove model-context-shell.
+→ [advisories/2026-12-agent-mcp-records-december-28-vibe-kanban-opencoop-ecc-jupyter-mcp-aegra-agent-orchestrator.md](advisories/2026-12-agent-mcp-records-december-28-vibe-kanban-opencoop-ecc-jupyter-mcp-aegra-agent-orchestrator.md)
 
 ### 2026-12-26 — **Crush before 1.2.0: a file name in a cloned repository can run commands through auto-approved `git grep` (CVE-2026-160396); fixed in 1.2.0**
 Per [CVE-2026-160396](https://cveawg.mitre.org/api/cve/CVE-2026-160396), a file name in a repository can make Crush before 1.2.0 run a command through an auto-approved `git grep`, with no permission prompt. Upgrade to 1.2.1 before opening a repository you did not write.
@@ -27,6 +35,10 @@ Adminer 6.3.3 and older with the `pdo_pgsql` driver lets anyone who can open its
 ### 2026-12-25 — **ZeroTier breach of 2026-12-18 to 2026-12-22: hosted controller keys could have been accessed; recreate networks and reset MFA**
 [ZeroTier](https://status.zerotier.com/posts/details/PEAUZTB) says its preliminary findings show an attacker in its systems from 2026-12-18 to 2026-12-22 who could have accessed hosted controller keys, which allow adding devices to a user's network. It cannot confirm the keys were accessed. Create new networks, migrate devices and enroll MFA again.
 → [advisories/2026-12-zerotier-breach-hosted-controller-keys-possibly-accessed-recreate-networks-reset-mfa.md](advisories/2026-12-zerotier-breach-hosted-controller-keys-possibly-accessed-recreate-networks-reset-mfa.md)
+
+### 2026-12-24 — **Mistral Vibe sandboxes created on 2026-11-03 and 2026-11-04 accessed by an intruder: rotate secrets those tasks held**
+Mistral told customers an intruder accessed Vibe sandboxes created on 2026-11-03 and 2026-11-04 that could hold source code, uploads and session history, per [SecurityWeek](https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/). If notified, replace every credential those tasks held.
+→ [advisories/2026-12-mistral-vibe-sandboxes-intruder-access-november-3-4-source-code-secrets-rotate.md](advisories/2026-12-mistral-vibe-sandboxes-intruder-access-november-3-4-source-code-secrets-rotate.md)
 
 ### 2026-12-24 — **Compromised `anacron` package in Debian testing and unstable and Ubuntu 26.10 (CVE-2026-159651): upgrade to 2.3-53.1 or 2.3-50ubuntu1.1**
 Debian's `anacron` 2.3-46 through 2.3-53 (testing and unstable) and Ubuntu 26.10's 2.3-50ubuntu1 carry a compromised change, per the [Debian tracker](https://security-tracker.debian.org/tracker/CVE-2026-159651). Stable and LTS releases are not affected. Upgrade to 2.3-53.1 or 2.3-50ubuntu1.1 and rebuild images.
@@ -469,7 +481,7 @@ Docker Sandboxes 0.43.0 to before 0.55.0 let a changed third-party kit send a st
 → [advisories/2025-12-react2shell-rce.md](advisories/2025-12-react2shell-rce.md)
 
 ### 2026-11-30 — **MCP server CVEs, 2026-11-30 to 12-01: Jupyter MCP fix bypass (CVE-2026-137189), codebase-memory-mcp, mcp-ssh-manager, claw-code and four more**
-A forged `Host` header bypasses the earlier Jupyter MCP Server fix, per [CVE-2026-137189](https://cveawg.mitre.org/api/cve/CVE-2026-137189), fixed in 2.1.3. Twelve more records cover codebase-memory-mcp, mcp-ssh-manager, PowerShell MCP and four others. claw-code 0.1.11 to 0.1.16 has no named fix.
+A forged `Host` header bypasses the earlier Jupyter MCP Server fix, per [CVE-2026-137189](https://cveawg.mitre.org/api/cve/CVE-2026-137189). Upgrade to 2.2.6, the version CVE-2026-160650 names. Twelve more records cover codebase-memory-mcp, mcp-ssh-manager and others, and claw-code 0.1.11 to 0.1.16 has no named fix.
 → [advisories/2026-12-mcp-server-advisories-november-30-december-1-jupyter-fix-bypass-codebase-memory-ssh-manager-claw-code.md](advisories/2026-12-mcp-server-advisories-november-30-december-1-jupyter-fix-bypass-codebase-memory-ssh-manager-claw-code.md)
 
 ### 2026-11-29 — **OpenHands agent server: an unreadable settings.json turns confirmation mode off (CVE-2026-138167); fix proposed, not merged**
