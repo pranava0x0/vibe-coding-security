@@ -4,6 +4,36 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review or the owner finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-28 (sweep review)
+
+**One source's build check credited to both** (Claude Desktop TL;DR)
+- Before: "Update to 20.3155.2 or 19.39161.8, which both sources say lack the file."
+- After: "Sulat says both lack the file, and LiteLoaderCC confirms 20.3155.2."
+
+**"Files" added to a no-read sentence** (Claude Desktop)
+- Before: "Neither analysis reports the module reading files or chats."
+- After: "Neither analysis reports the module reading chats. LiteLoaderCC reports it checking the hosts file for a fixed list of domains."
+
+**"A limited number" dropped from an alert** (Mistral)
+- Before: "an intruder accessed Vibe sandboxes created on 2026-11-03 and 2026-11-04"
+- After: "an intruder accessed a limited number of Vibe sandboxes created on ..."
+
+**Outlet's step written as the vendor's** (Mistral, step 1)
+- Before: "Revoke and replace, at the issuing service, every credential those tasks could have read. This is Mistral's instruction."
+- After: Mistral's wording ("may have been stored in an affected sandbox"), then "The Hacker News adds to do it at the issuing service."
+
+**Exposure window from one platform's first release** (Claude Desktop, Am I affected?)
+- Before: "You ran Claude Desktop between 2026-12-15 and 2026-12-28"
+- After: "on a build that carries the file. Sulat first found it in a Linux release of 2026-12-15."
+
+**One plugin generalised to all** (Claude Desktop, step 3)
+- Before: "Sulat notes they run with deep access to the machine."
+- After: "Sulat notes that the one it examined runs with deep access to the machine."
+
+**Range from the description, not the version field** (fastapi-fullstack row)
+- Before: "before 0.2.23"
+- After: "0.2.8 before 0.2.23 per the record's version field"
+
 ## 2026-12-28 (sweep self-review)
 
 **Count made by eye, with a clause that hedged it** (agent and MCP batch TL;DR)
