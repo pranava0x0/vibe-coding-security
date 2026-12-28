@@ -6,13 +6,13 @@ last_updated: 2026-12-28
 severity: medium
 status: mitigated
 ecosystems: [claude-desktop, anthropic, windows, macos, linux]
-tools_affected: ["Claude Desktop 20.3155.1 (file present, per two analyses)", "Claude Desktop 19.39161.4 (file present, per LiteLoaderCC)", "Claude Desktop 20.3155.2 and 19.39161.8 (file absent, per Sulat and LiteLoaderCC)"]
+tools_affected: ["Claude Desktop 20.3155.1 (file present, per two analyses)", "Claude Desktop 19.39161.4 (file present, per LiteLoaderCC)", "Claude Desktop 20.3155.2 (file absent, per Sulat and LiteLoaderCC)", "Claude Desktop 19.39161.8 (file absent, per Sulat)"]
 tags: [vendor-shipped, device-fingerprinting, privacy, telemetry, abuse-prevention, undisclosed-collection, no-vendor-advisory, social-post-statement, reverse-engineering-report]
 ---
 
 ## TL;DR
 
-Claude Desktop 20.3155.1 carries an encrypted module, `umber-finch.bin`, that Anthropic's server can unlock to report details of the computer, per [LiteLoaderCC's analysis](https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md) and [Sulat](https://news.sulat.com/2026/12/28/claude-desktop-device-check/). An offline Windows run made 153 system queries and built a 136-field report. The analysts found no query for chat text. An X account whose profile says it works on Claude Code at Anthropic wrote that it was a test on some accounts and is turned off. Update to 20.3155.2 or 19.39161.8, which both sources say lack the file.
+Claude Desktop 20.3155.1 carries an encrypted module, `umber-finch.bin`, that Anthropic's server can unlock to report details of the computer, per [LiteLoaderCC's analysis](https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md) and [Sulat](https://news.sulat.com/2026/12/28/claude-desktop-device-check/). An offline Windows run made 153 system queries and built a 136-field report. The analysts found no query for chat text. An X account whose profile says it works on Claude Code at Anthropic wrote that it was a test on some accounts and is turned off. Update to 20.3155.2 or 19.39161.8. Sulat says both lack the file, and LiteLoaderCC confirms 20.3155.2.
 
 ## What happened
 
@@ -38,12 +38,12 @@ A second reply followed on 2026-12-28:
 
 No Anthropic page about the check was found. [TNW](https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic) says the posts do not give the number of accounts, the data collected or how long it is kept.
 
-What the LiteLoaderCC report says, for Windows builds 19.39161.4 and 20.3155.1:
+What the LiteLoaderCC report says, for Windows builds 19.39161.4 (static analysis) and 20.3155.1 (live capture and offline run):
 
 - The check runs only when the app is signed in to a first-party Claude account. A remote switch gates it. The authors found no user setting for it.
 - The server's first reply carries the key that decrypts the module, and names the checks to run.
 - In the one live session the authors captured, on 2026-12-25, the server's reply named 26 checks.
-- Run offline, the decrypted module made 153 native queries and produced 136 fields. The report says this output describes the test process with placeholder inputs and is not what a real client sent.
+- Run offline, the decrypted module made 153 native queries and produced 136 fields. The report says this output describes the test process with some placeholder inputs and is not what a real client sent.
 - Categories queried: machine identifiers (Windows MachineGuid, TPM keys), hardware and firmware, network interfaces, proxy and DNS settings, listening ports, loaded modules, security software state, virtual machine signs, user names, session type.
 - The wrapper counts key and mouse events for five seconds. It does not record which keys.
 - The 153 queries include none that reads chat text. Some native commands were not decoded, so the authors do not rule out other branches.
@@ -62,13 +62,13 @@ Which builds carry the file:
 
 LiteLoaderCC's second report says other reporting channels in 20.3155.2 "were not re-audited". Sulat says that turning off the app's analytics setting did not stop the check, citing a separate audit.
 
-The Hacker News thread about the reply is titled "Anthropic engineer confirms putting a trojan in Claude Desktop" (2,019 points when read). The reply and both analyses describe a device check for abuse prevention. Neither analysis reports the module reading files or chats.
+The Hacker News thread about the reply is titled "Anthropic engineer confirms putting a trojan in Claude Desktop" (2,013 points when read). The reply and both analyses describe a device check for abuse prevention. Neither analysis reports the module reading chats. LiteLoaderCC reports it checking the hosts file for a fixed list of domains.
 
 `status` is `mitigated`. The statement that the test is off is one employee's post, and the file's removal is the two analysts' finding. Anthropic has published neither.
 
 ## Am I affected?
 
-- You ran Claude Desktop between 2026-12-15 and 2026-12-28 signed in to a Claude account. The reply says the test covered "some" accounts and does not say which.
+- You ran Claude Desktop signed in to a Claude account on a build that carries the file. Sulat first found it in a Linux release of 2026-12-15. The reply says the test covered "some" accounts and does not say which.
 - Your installed build still carries the file. Sulat gives this check for a Mac with Node.js. It prints a line if the file is there:
 
 ```bash
@@ -81,7 +81,7 @@ No source read gives a way to tell whether the check ran for your account.
 
 1. Update Claude Desktop to 20.3155.2 or 19.39161.8.
 2. If you manage work machines, ask Anthropic in writing whether your accounts were in the test, which fields were collected and how long they are kept. This step is Sulat's suggestion.
-3. Do not install plugins that claim to block or fake the check. Sulat notes they run with deep access to the machine.
+3. Do not install plugins that claim to block or fake the check. Sulat notes that the one it examined runs with deep access to the machine.
 
 ## Prevention
 

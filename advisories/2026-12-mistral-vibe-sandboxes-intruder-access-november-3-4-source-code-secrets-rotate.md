@@ -25,11 +25,12 @@ Mistral has published no advisory. The facts below come from outlets that quote 
 | 2026-12-24 | Mistral began notifying affected customers by email | SecurityWeek; [Le Figaro with AFP](https://www.lefigaro.fr/secteur/high-tech/ia-incident-de-securite-en-novembre-chez-mistral-qui-a-depuis-renforce-sa-plateforme-20261227) |
 | 2026-12-27 | Mistral confirmed the incident to AFP | Le Figaro with AFP |
 
+The Hacker News describes the sandboxes as temporary cloud workspaces where Vibe runs coding and office tasks.
+
 What the email says, as the outlets quote it:
 
-- The sandboxes are temporary cloud workspaces where Vibe runs coding and office tasks.
 - Depending on the task, an affected sandbox may have held source code from GitHub repositories, files uploaded to Vibe, and the content and history of Vibe sessions.
-- The Hacker News quotes it: "We cannot confirm precisely what data was present in each sandbox or what was actually copied". SecurityWeek's translation says "which data".
+- The Hacker News quotes it: "We cannot confirm precisely what data was present in each sandbox or what was actually copied". SecurityWeek's version of the quote reads "which data".
 - Nothing shared with Vibe after 2026-11-04 is affected.
 - Affected users should revoke and replace credentials or secrets that may have been stored in an affected sandbox and check their accounts for unusual activity.
 
@@ -51,16 +52,16 @@ SecurityWeek notes a separate Mistral incident in May 2026, tracked in [the TanS
 
 ## Am I affected?
 
-- You received Mistral's email of 2026-12-24. Mistral told AFP it notified affected customers directly.
+- You received Mistral's notice, which it began sending on 2026-12-24. Mistral told AFP it notified affected customers directly.
 - You ran Vibe Code or Vibe Work tasks on 2026-11-03 or 2026-11-04. Nothing shared after 2026-11-04 is affected, per the email.
 
 List what those tasks touched: repositories, uploaded files, and any key, token or password typed into a session, kept in a repository file or set in the sandbox.
 
 ## If you are affected
 
-1. Revoke and replace, at the issuing service, every credential those tasks could have read. This is Mistral's instruction.
-2. Review each issuing service's logs for use after 2026-11-04.
-3. Review the Mistral GitHub App's repository grants in your GitHub settings and remove the ones you do not need. This step and the next come from The Hacker News, not from Mistral.
+1. Revoke and replace every credential or secret that may have been stored in an affected sandbox. This is Mistral's instruction. The Hacker News adds to do it at the issuing service.
+2. Review each issuing service's logs for use after 2026-11-04. This step and the next two come from The Hacker News, not from Mistral.
+3. Review the Mistral GitHub App's repository grants in your GitHub settings and remove the ones you do not need.
 4. Export the GitHub logs you still have. The Hacker News notes that GitHub keeps organization Git events for seven days, so clone and push events from early November are gone unless you streamed them elsewhere.
 5. Treat source code in those sandboxes as possibly read. Rotate any secret committed in it. See [auditing a repo](../playbooks/auditing-a-vibe-coded-repo.md).
 

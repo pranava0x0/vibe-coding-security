@@ -37,7 +37,7 @@ Adminer 6.3.3 and older with the `pdo_pgsql` driver lets anyone who can open its
 → [advisories/2026-12-zerotier-breach-hosted-controller-keys-possibly-accessed-recreate-networks-reset-mfa.md](advisories/2026-12-zerotier-breach-hosted-controller-keys-possibly-accessed-recreate-networks-reset-mfa.md)
 
 ### 2026-12-24 — **Mistral Vibe sandboxes created on 2026-11-03 and 2026-11-04 accessed by an intruder: rotate secrets those tasks held**
-Mistral told customers an intruder accessed Vibe sandboxes created on 2026-11-03 and 2026-11-04 that could hold source code, uploads and session history, per [SecurityWeek](https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/). If notified, replace every credential those tasks held.
+Mistral told customers an intruder accessed a limited number of Vibe sandboxes created on 2026-11-03 and 2026-11-04. They could hold source code, uploads and session history, per [SecurityWeek](https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/). If notified, replace every credential those tasks held.
 → [advisories/2026-12-mistral-vibe-sandboxes-intruder-access-november-3-4-source-code-secrets-rotate.md](advisories/2026-12-mistral-vibe-sandboxes-intruder-access-november-3-4-source-code-secrets-rotate.md)
 
 ### 2026-12-24 — **Compromised `anacron` package in Debian testing and unstable and Ubuntu 26.10 (CVE-2026-159651): upgrade to 2.3-53.1 or 2.3-50ubuntu1.1**
