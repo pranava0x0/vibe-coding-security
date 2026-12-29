@@ -1,18 +1,18 @@
 ---
 id: 2026-12-claude-desktop-umber-finch-device-check-test-turned-off-file-removed-20-3155-2
-title: "Claude Desktop shipped an encrypted device check, Umber Finch: test turned off per an Anthropic engineer, file absent from 20.3155.2 and 19.39161.8"
+title: "Claude Desktop ran a device check, Umber Finch, on under 10% of personal accounts from 2026-12-15 to 2026-12-27; Anthropic removed it in 20.3155.2"
 date_disclosed: 2026-12-27
-last_updated: 2026-12-28
+last_updated: 2026-12-29
 severity: medium
 status: mitigated
 ecosystems: [claude-desktop, anthropic, windows, macos, linux]
 tools_affected: ["Claude Desktop 20.3155.1 (file present, per two analyses)", "Claude Desktop 19.39161.4 (file present, per LiteLoaderCC)", "Claude Desktop 20.3155.2 (file absent, per Sulat and LiteLoaderCC)", "Claude Desktop 19.39161.8 (file absent, per Sulat)"]
-tags: [vendor-shipped, device-fingerprinting, privacy, telemetry, abuse-prevention, undisclosed-collection, no-vendor-advisory, social-post-statement, reverse-engineering-report]
+tags: [vendor-statement, vendor-shipped, device-fingerprinting, privacy, telemetry, abuse-prevention, undisclosed-collection, reverse-engineering-report]
 ---
 
 ## TL;DR
 
-Claude Desktop 20.3155.1 carries an encrypted module, `umber-finch.bin`, that Anthropic's server can unlock to report details of the computer, per [LiteLoaderCC's analysis](https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md) and [Sulat](https://news.sulat.com/2026/12/28/claude-desktop-device-check/). An offline Windows run made 153 system queries and built a 136-field report. The analysts found no query for chat text. An X account whose profile says it works on Claude Code at Anthropic wrote that it was a test on some accounts and is turned off. Update to 20.3155.2 or 19.39161.8. Sulat says both lack the file, and LiteLoaderCC confirms 20.3155.2.
+[Anthropic says](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude) Claude Desktop ran a fraud prevention test from 2026-12-15 to 2026-12-27 on fewer than 10% of Free, Pro, Max and Ultra accounts, and that the test is off for all users. The check sent hashed machine identifiers, hardware models, operating system, disk encryption, antivirus, VPN and remote-management status. Anthropic says it did not read chats, documents or typed text, and that it is deleting the data. Update Claude Desktop to 20.3155.2 (stable), 20.9373.0 (latest) or 19.39161.8 (staggered) to remove the inactive code. The mobile apps still carry related code until an update ships.
 
 ## What happened
 
@@ -36,7 +36,7 @@ A second reply followed on 2026-12-28:
 >
 > [@addyosmani on X, 2026-12-28](https://x.com/addyosmani/status/2137377593381032216)
 
-No Anthropic page about the check was found. [TNW](https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic) says the posts do not give the number of accounts, the data collected or how long it is kept.
+No Anthropic page about the check was found on 2026-12-28. One was published by 2026-12-29, per the Update below. [TNW](https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic) says the posts do not give the number of accounts, the data collected or how long it is kept.
 
 What the LiteLoaderCC report says, for Windows builds 19.39161.4 (static analysis) and 20.3155.1 (live capture and offline run):
 
@@ -75,11 +75,11 @@ The Hacker News thread about the reply is titled "Anthropic engineer confirms pu
 npx @electron/asar list "/Applications/Claude.app/Contents/Resources/app.asar" | grep umber
 ```
 
-No source read gives a way to tell whether the check ran for your account.
+No source read gives a way to tell whether the check ran for your account. Anthropic's page of 2026-12-29 says the test never ran on Team, Enterprise or API accounts.
 
 ## If you are affected
 
-1. Update Claude Desktop to 20.3155.2 or 19.39161.8.
+1. Update Claude Desktop to 20.3155.2 (stable), 20.9373.0 (latest) or 19.39161.8 (staggered), the builds Anthropic names.
 2. If you manage work machines, ask Anthropic in writing whether your accounts were in the test, which fields were collected and how long they are kept. This step is Sulat's suggestion.
 3. Do not install plugins that claim to block or fake the check. Sulat notes that the one it examined runs with deep access to the machine.
 
@@ -88,8 +88,37 @@ No source read gives a way to tell whether the check ran for your account.
 - A desktop agent app can read more of the machine than a browser tab. Use the web client on machines where that matters.
 - See [agent sandboxing](../prevention/agent-sandboxing.md).
 
+## Update 2026-12-29: Anthropic's support page gives the dates, the share of accounts, the data and the fixed builds
+
+Anthropic published ["Removing a fraud prevention test from Claude"](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude). The sections above this Update describe what was known on 2026-12-28, before the page existed.
+
+What the page states:
+
+- The test ran in Claude Desktop "from December 15 to 27" and reached "fewer than 10% of Free, Pro, Max and Ultra accounts using the app".
+- It "never ran on Team or Enterprise plans, API accounts, or Claude Code in the terminal". A personal account on a work device may have been included.
+- Data collected, which "varied by device": machine IDs, hardware serial numbers and TPM public keys, hashed on the computer before sending. Processor, memory, graphics card and disk model. Operating system version, disk encryption status and antivirus status. Connection type, including whether a VPN or proxy was in use. Whether the computer was accessed remotely or managed by an employer or school. Whether certain tools were present, "such as ones used to disguise a device".
+- "This code was broader than the test required, and could have allowed for access to data that we did not collect."
+- Anthropic is deleting the data, "except in limited circumstances where we're legally required to keep it".
+- Builds with the code removed: 20.3155.2 on the stable channel, 20.9373.0 or higher on the latest channel, 19.39161.8 or higher on the staggered channel.
+- The iOS and Android apps "also included code related to a similar test". It is turned off, and coming app updates will remove it.
+- A file named Umber Finch on the computer "does not mean that the device check ran or that any data was collected".
+
+Anthropic's account and the analysts' differ on one point. LiteLoaderCC's offline run built a 136-field report, and Anthropic says the code "could have allowed for access to data that we did not collect". Neither source lists which fields were sent for an account in the test.
+
+[The Verge](https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner) reported the removal on 2026-12-29.
+
+`status` stays `mitigated`: the desktop code is removed in the builds above, and the mobile apps still carry the related code until their updates ship.
+
+What to do now:
+
+1. Update Claude Desktop. On Linux with apt, Anthropic gives `sudo apt update && sudo apt upgrade`. On managed machines, ask IT to install the update.
+2. Update the iOS and Android apps when the next versions arrive.
+3. The page gives no way to check whether an account was in the test. Anthropic says no action is needed for deletion.
+
 ## Sources
 
+- [Anthropic support: Removing a fraud prevention test from Claude](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude), marked "Updated today" when read on 2026-12-29. The page prints no publication date.
+- [The Verge, 2026-12-29](https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner).
 - [LiteLoaderCC, device check analysis, dated 2026-12-25](https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md) (in Chinese), read through `raw.githubusercontent.com` on 2026-12-28.
 - [LiteLoaderCC, risk-control report, update of 2026-12-28](https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/README.en.md): the 20.3155.2 check. Only its opening sections were read.
 - [Sulat, 2026-12-28](https://news.sulat.com/2026/12/28/claude-desktop-device-check/): the per-build file check and the `asar` command.

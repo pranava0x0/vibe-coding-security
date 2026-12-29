@@ -4,7 +4,7 @@
 
 This repository tracks supply-chain attacks, malicious MCP servers, prompt-injection exploits, CVEs in AI coding frameworks, and data-exposure incidents specific to the "vibe coding" ecosystem. It is maintained by a community of security researchers and updated by automated sweeps using the vibe-security-update skill.
 
-**Last refreshed:** 2026-12-28
+**Last refreshed:** 2026-12-29
 
 ## Quick start
 
@@ -56,12 +56,16 @@ tags: [supply-chain, credential-theft, prompt-injection, ...]
 
 Followed by sections: TL;DR, What happened, Am I affected?, If you are affected, Prevention, Sources.
 
-## Active threat families (as of 2026-12-28)
+## Active threat families (as of 2026-12-29)
 
 The highest-risk ongoing threat families for vibe coders:
 
+- **A package registry breached through its own import step (Ansible Galaxy, offline since 2026-12-26)** — Two firms say the intruder reached Galaxy's credentials and users' GitHub OAuth tokens from 2026-12-07. Revoke the "Ansible Galaxy" grant in GitHub, replace Galaxy API tokens, and compare collections fetched since 2026-12-07 with their git tags. See `advisories/2026-12-ansible-galaxy-breach-offline-since-december-26-revoke-github-oauth-grant-check-collections.md`.
+- **An exploited MCP server whose fix is a commit that never reached npm, in an archived repository (UI-TARS `mcp-http-server` 1.2.4, CVE-2026-81735)** — In HTTP mode the servers run commands for anyone who can reach the port. Run them over stdio or remove them. See `advisories/2026-12-ui-tars-mcp-servers-cve-2026-81735-exploited-npm-never-fixed-repository-archived.md`.
+- **A full-stack framework's unauthenticated code execution with no CVE (Livewire 4.3.2 through 4.4.13, GHSA-cj62-77f8-5j8p)** — Any reachable component that uses `WithPagination` is enough. Upgrade to 4.4.14 and rotate `APP_KEY` if the application may have been targeted. See `advisories/2026-12-laravel-livewire-unauthenticated-code-execution-paginated-components-ghsa-cj62-77f8-5j8p-fixed-4-4-14.md`.
+- **A sandboxed agent that can write Git hooks on the host (OpenClaw through 2026.12.23, CVE-2026-161555, no fixed release named)** — Nine more agent and MCP records are in the same file. See `advisories/2026-12-agent-mcp-records-december-29-multica-openclaw-gmail-mcp-godot-mcp-langroid-browser-use.md`.
 - **A cloud coding agent's sandboxes accessed by an intruder (Mistral Vibe, sandboxes created 2026-11-03 and 2026-11-04)** — Mistral cannot confirm what was copied. Customers were told on 2026-12-24. If notified, replace every credential those tasks held and check issuers' logs after 2026-11-04. See `advisories/2026-12-mistral-vibe-sandboxes-intruder-access-november-3-4-source-code-secrets-rotate.md`.
-- **A desktop AI app that shipped an encrypted, server-unlocked device check (Claude Desktop `umber-finch.bin`, present in 20.3155.1)** — An Anthropic engineer's X post says it was a test on some accounts and is off. Update to 20.3155.2 or 19.39161.8. See `advisories/2026-12-claude-desktop-umber-finch-device-check-test-turned-off-file-removed-20-3155-2.md`.
+- **A desktop AI app that ran an undisclosed device check on a share of personal accounts (Claude Desktop, 2026-12-15 to 2026-12-27)** — Anthropic says fewer than 10% of Free, Pro, Max and Ultra accounts were in the test, that it did not read chats, and that the data is being deleted. Update to 20.3155.2 (stable), 20.9373.0 (latest) or 19.39161.8 (staggered). See `advisories/2026-12-claude-desktop-umber-finch-device-check-test-turned-off-file-removed-20-3155-2.md`.
 - **A local agent tool whose 127.0.0.1 API a web page can reach by DNS rebinding (Vibe Kanban before 0.1.47, CVE-2026-160695)** — Upgrade to 0.1.47 or later. Nine more agent and MCP records are in the same file. See `advisories/2026-12-agent-mcp-records-december-28-vibe-kanban-opencoop-ecc-jupyter-mcp-aegra-agent-orchestrator.md`.
 - **A coding agent's auto-approved command list bypassed by a file name (Crush before 1.2.0, CVE-2026-160396)** — A repository file whose name expands to a `git grep` option can run a command with no prompt. Upgrade to 1.2.1 and run agents on untrusted repositories in a container. See `advisories/2026-12-crush-coding-agent-git-grep-glob-filename-command-execution-cve-2026-160396-fixed-1-2-0.md`.
 - **A database admin tool in a compose stack that runs code for anyone who reaches its login page (Adminer through 6.3.3 with the `pdo_pgsql` driver, GHSA-ppcf-545x-q33p)** — Replace the file with 6.3.4. The Docker official image was still 6.3.2 on 2026-12-26, so unpublish the container's port. See `advisories/2026-12-adminer-pre-auth-code-execution-pdo-pgsql-ghsa-ppcf-545x-q33p-fixed-6-3-4-docker-image-6-3-2.md`.
