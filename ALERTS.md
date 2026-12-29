@@ -2,19 +2,43 @@
 
 > Single scannable feed. Latest on top. Each entry links to a full advisory.
 >
-> **Last refreshed:** 2026-12-28. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
+> **Last refreshed:** 2026-12-29. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
 
 ---
 
 ## 🔴 ACTIVE — react now
 
-### 2026-12-27 — **Claude Desktop shipped an encrypted device check, Umber Finch: test turned off per an Anthropic engineer, file absent from 20.3155.2 and 19.39161.8**
-Claude Desktop 20.3155.1 carries an encrypted device check that an offline run showed building a 136-field report, per [LiteLoaderCC](https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md). An Anthropic engineer's X post says the test is off. Update to 20.3155.2 or 19.39161.8.
+### 2026-12-29 — **Livewire 4.3.2 through 4.4.13: unauthenticated code execution through paginated components (GHSA-cj62-77f8-5j8p, no CVE); fixed in 4.4.14**
+Livewire 4.3.2 through 4.4.13 lets an unauthenticated attacker run PHP code through any reachable component that uses `WithPagination`, per [the vendor advisory](https://github.com/livewire/livewire/security/advisories/GHSA-cj62-77f8-5j8p). It has no CVE. Upgrade to 4.4.14, and rotate `APP_KEY` if the application may have been targeted.
+→ [advisories/2026-12-laravel-livewire-unauthenticated-code-execution-paginated-components-ghsa-cj62-77f8-5j8p-fixed-4-4-14.md](advisories/2026-12-laravel-livewire-unauthenticated-code-execution-paginated-components-ghsa-cj62-77f8-5j8p-fixed-4-4-14.md)
+
+### 2026-12-29 — **Google: attacker copied code of Gemini 4 Hydrogen and Carbon from a testing environment on 2026-12-24 and 2026-12-25; no signs of customer data access**
+[Google says](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) an attacker copied code of two Gemini 4 models from a standalone testing environment. It reports no signs of access to customer, user or training data. No user action is asked.
+→ [advisories/2026-12-google-gemini-testing-environment-intrusion-model-code-copied-no-customer-data.md](advisories/2026-12-google-gemini-testing-environment-intrusion-model-code-copied-no-customer-data.md)
+
+### 2026-12-29 — **Ten agent and MCP records read on 2026-12-29: Multica, OpenClaw, Gmail-MCP-Server, godot-mcp, Langroid, browser-use and two more**
+Per [CVE-2026-161555](https://cveawg.mitre.org/api/cve/CVE-2026-161555), a sandboxed OpenClaw agent through 2026.12.23 can write Git hooks on the host. Nine more records cover Multica, Gmail-MCP-Server, godot-mcp, Langroid and others, and seven name no fixed release. Upgrade Langroid, jcodemunch-mcp and ccglass, and restrict the rest.
+→ [advisories/2026-12-agent-mcp-records-december-29-multica-openclaw-gmail-mcp-godot-mcp-langroid-browser-use.md](advisories/2026-12-agent-mcp-records-december-29-multica-openclaw-gmail-mcp-godot-mcp-langroid-browser-use.md)
+
+### 2026-12-28 — **node-forge: seven X.509 advisories on 2026-12-28, two High with stated conditions; all fixed by 1.5.0**
+node-forge published seven X.509 advisories, fixed in 1.4.6 and 1.5.0. The two rated High need a certificate from a CA the application trusts, per [GHSA-9qhm-wq3j-j774](https://api.osv.dev/v1/vulns/GHSA-9qhm-wq3j-j774). Upgrade to 1.5.0 or later if your code verifies or issues certificates with it.
+→ [advisories/2026-12-node-forge-seven-advisories-december-28-certificate-checks-fixed-1-5-0.md](advisories/2026-12-node-forge-seven-advisories-december-28-certificate-checks-fixed-1-5-0.md)
+
+### 2026-12-27 — **Claude Desktop ran a device check, Umber Finch, on under 10% of personal accounts from 2026-12-15 to 2026-12-27; Anthropic removed it in 20.3155.2**
+[Anthropic says](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude) Claude Desktop ran a device check on fewer than 10% of personal accounts from 2026-12-15 to 2026-12-27 and that it did not read chats. Update to 20.3155.2 (stable), 20.9373.0 (latest) or 19.39161.8 (staggered).
 → [advisories/2026-12-claude-desktop-umber-finch-device-check-test-turned-off-file-removed-20-3155-2.md](advisories/2026-12-claude-desktop-umber-finch-device-check-test-turned-off-file-removed-20-3155-2.md)
 
 ### 2026-12-27 — **Ten agent and MCP tool records read on 2026-12-28: Vibe Kanban, OpenCOOP, ECC, Jupyter MCP Server, Aegra and five more**
 A web page can run commands through Vibe Kanban before 0.1.47 by DNS rebinding while it runs, per [the vendor advisory](https://github.com/BloopAI/vibe-kanban/security/advisories/GHSA-6x2m-grfc-8m6f). Nine more records cover OpenCOOP, ECC, Jupyter MCP Server and others. Upgrade each, and remove model-context-shell.
 → [advisories/2026-12-agent-mcp-records-december-28-vibe-kanban-opencoop-ecc-jupyter-mcp-aegra-agent-orchestrator.md](advisories/2026-12-agent-mcp-records-december-28-vibe-kanban-opencoop-ecc-jupyter-mcp-aegra-agent-orchestrator.md)
+
+### 2026-12-26 — **Ansible Galaxy offline since 2026-12-26 after a breach two firms date to 2026-12-07: revoke its GitHub OAuth grant, check fetched collections**
+The Ansible Community team [confirmed a security incident](https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041) at Galaxy, offline since 2026-12-26. Two firms say the intruder reached users' GitHub OAuth tokens. Revoke the "Ansible Galaxy" grant in GitHub, replace Galaxy API tokens and compare collections fetched since 2026-12-07 with their git tags.
+→ [advisories/2026-12-ansible-galaxy-breach-offline-since-december-26-revoke-github-oauth-grant-check-collections.md](advisories/2026-12-ansible-galaxy-breach-offline-since-december-26-revoke-github-oauth-grant-check-collections.md)
+
+### 2026-12-26 — **UI-TARS MCP servers in HTTP mode give anyone on the network commands or file access (CVE-2026-81735): exploited, no npm fix, repository archived**
+UI-TARS MCP servers started in HTTP mode give anyone who can reach the port commands or file access, and [Pluto Security](https://pluto.security/blog/cvss-10-in-bytedance/) says the flaw is exploited. npm has no fixed release and the repository is archived. Run them over stdio or remove them.
+→ [advisories/2026-12-ui-tars-mcp-servers-cve-2026-81735-exploited-npm-never-fixed-repository-archived.md](advisories/2026-12-ui-tars-mcp-servers-cve-2026-81735-exploited-npm-never-fixed-repository-archived.md)
 
 ### 2026-12-26 — **Crush before 1.2.0: a file name in a cloned repository can run commands through auto-approved `git grep` (CVE-2026-160396); fixed in 1.2.0**
 Per [CVE-2026-160396](https://cveawg.mitre.org/api/cve/CVE-2026-160396), a file name in a repository can make Crush before 1.2.0 run a command through an auto-approved `git grep`, with no permission prompt. Upgrade to 1.2.1 before opening a repository you did not write.
@@ -1037,7 +1061,7 @@ Twelve n8n advisories, no CVEs, fixed in 2.45.5 and 2.46.1, and in 1.123.89 for 
 → [advisories/2026-10-n8n-october-28-twelve-advisory-batch-deprecated-code-nodes-expression-isolation-graphicsmagick.md](advisories/2026-10-n8n-october-28-twelve-advisory-batch-deprecated-code-nodes-expression-isolation-graphicsmagick.md)
 
 ### 2026-10-27 — **node-forge before 1.4.1: RSA signature forgery for e=3 keys (CVE-2026-85393) and PKCS#12 integrity bypass (CVE-2026-118782); upgrade to 1.4.1 or later**
-node-forge 1.4.0 and earlier accept forged RSA PKCS#1 v1.5 signatures for keys with public exponent 3 (CVE-2026-85393 and a second advisory whose printed CVE id has no record yet) and let crafted PKCS#12 input bypass the password integrity check (CVE-2026-118782). Fixed in 1.4.1 on npm 2026-10-27. The newest is 1.4.3. 53,233,919 weekly downloads. Run `npm ls node-forge` and upgrade or add an override.
+node-forge 1.4.0 and earlier accept forged RSA PKCS#1 v1.5 signatures for keys with public exponent 3 (CVE-2026-85393 and a second advisory whose printed CVE id has no record yet) and let crafted PKCS#12 input bypass the password integrity check (CVE-2026-118782). Fixed in 1.4.1 on npm 2026-10-27. Seven advisories of 2026-12-28 move the target to 1.5.0. 53,233,919 weekly downloads. Run `npm ls node-forge` and upgrade or add an override.
 → [advisories/2026-11-node-forge-rsa-signature-forgery-low-exponent-keys-pkcs12-mac-bypass-fixed-1-4-1.md](advisories/2026-11-node-forge-rsa-signature-forgery-low-exponent-keys-pkcs12-mac-bypass-fixed-1-4-1.md)
 
 ### 2026-10-27 — **Red Hat OpenShift AI model gateway injects another tenant's provider API keys when a request names their model (CVE-2026-117574, 9.1); no fix listed**

@@ -2,7 +2,7 @@
 id: 2026-10-mcp-typescript-sdk-october-batch-cross-client-message-delivery-task-session-audience-redirects
 title: "MCP TypeScript SDK: six advisories (2026-10-02 to 10-15) for cross-client message delivery, task hijack, audience, redirects and DoS; fixed 1.32.0 and 2.3.0, two opt-in"
 date_disclosed: 2026-10-15
-last_updated: 2026-10-22
+last_updated: 2026-12-29
 severity: high
 status: mitigated
 ecosystems: [npm, typescript, mcp, ai-agents]
@@ -50,6 +50,14 @@ Why it is here: this SDK is under most TypeScript MCP servers the audience write
 
 - [MCP hygiene](../prevention/mcp-hygiene.md): one server instance per session, body limits at the edge, audience-bound tokens, and no custom headers to servers you do not control.
 
+## Update 2026-12-29: the request-size advisory now has a CVE id, CVE-2026-160880
+
+VulnCheck published [CVE-2026-160880](https://cveawg.mitre.org/api/cve/CVE-2026-160880) on 2026-12-28 for GHSA-f897-62hf-6gxq, which this file listed with no CVE. The record scores it 8.7 under CVSS 4.0 and 7.5 under 3.1. CVE-keyed scanners flag `@modelcontextprotocol/sdk` 1.10.0 through 1.30.0 from that date.
+
+The record lists one package, `@modelcontextprotocol/sdk`, with a second range of 2.0.0 before 2.1.0. npm has no 2.x version of that package. The vendor advisory puts the 2.x ranges on `@modelcontextprotocol/server`, `node` and `hono`.
+
+Nothing changes for an install already on the versions this file names. npm's newest `@modelcontextprotocol/sdk` was 1.32.3 on 2026-12-29.
+
 ## Sources
 - [modelcontextprotocol/typescript-sdk — security advisories tab](https://github.com/modelcontextprotocol/typescript-sdk/security/advisories) — fetched 2026-10-22: ten advisories, the six above dated 2026-10-02 to 10-15.
 - [GHSA-22jm-h49p-29qw — Experimental tasks were not tied to the session that created them](https://github.com/advisories/GHSA-22jm-h49p-29qw) — fetched 2026-10-22: CVE-2026-111767, 8.6 and vector, range, the deprecation note, remediation, PR #2925, reporter cipher-creator.
@@ -57,6 +65,7 @@ Why it is here: this SDK is under most TypeScript MCP servers the audience write
 - [GHSA-rvq5-wwqv-78pq — Server bearer authentication accepted tokens issued for another service](https://github.com/advisories/GHSA-rvq5-wwqv-78pq) — fetched 2026-10-22: CVE-2026-111771, 6.8, the four package ranges, "upgrading alone does not enable the fix," `expectedResource`, reporter gdegrange.
 - [GHSA-jm63-cq47-j5jp — Shared transport or server instances delivered one HTTP client's messages to another](https://github.com/advisories/GHSA-jm63-cq47-j5jp) — fetched 2026-10-22: CVE-2026-111770, 7.7 and vector, CWE-362, the `id`-only matching, the README examples, the not-affected list, `ALREADY_CONNECTED`, PR #2918, reporters.
 - [GHSA-46jr-4wx8-v453 — One HTTP request within the default size limit could exhaust server memory during validation](https://github.com/advisories/GHSA-46jr-4wx8-v453) — fetched 2026-10-22: CVE-2026-111768, 7.5, ranges, `maxToolInputElements` off by default, the two-step mitigation, PRs #2926 and #2927, reporter root-Brainoverflow.
+- [CVE-2026-160880](https://cveawg.mitre.org/api/cve/CVE-2026-160880), VulnCheck, 2026-12-28, and npm registry `time` for `@modelcontextprotocol/sdk`, read 2026-12-29.
 - [GHSA-f897-62hf-6gxq — HTTP server transports and handlers did not limit request body size or JSON-RPC batch length](https://github.com/modelcontextprotocol/typescript-sdk/security/advisories/GHSA-f897-62hf-6gxq) — fetched 2026-10-22: no CVE, 7.5, the four package ranges, the 4 MiB and 100-message limits, `maxRequestBodySize`, seven reporters.
 - [CVE Services — CVE-2026-111767](https://cveawg.mitre.org/api/cve/CVE-2026-111767) — fetched 2026-10-22: GitHub CNA, published 2026-10-20, 8.6; CVE-2026-111768 through 111771 returned `CVE_RECORD_DNE` the same day.
 - [GitHub Advisory Database — `mcp` listing sorted by published date](https://github.com/advisories?query=mcp+sort%3Apublished-desc) — fetched 2026-10-22: five rows dated 2026-10-20 with the CVE ids above.

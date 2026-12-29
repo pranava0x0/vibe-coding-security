@@ -2,7 +2,7 @@
 id: 2026-11-node-forge-rsa-signature-forgery-low-exponent-keys-pkcs12-mac-bypass-fixed-1-4-1
 title: "node-forge before 1.4.1: RSA signature forgery for e=3 keys (CVE-2026-85393) and PKCS#12 integrity bypass (CVE-2026-118782); upgrade to 1.4.1 or later"
 date_disclosed: 2026-10-27
-last_updated: 2026-11-13
+last_updated: 2026-12-29
 severity: high
 status: patched
 ecosystems: [npm, javascript, cryptography]
@@ -11,7 +11,7 @@ tags: [cve, node-forge, npm, cryptography, signature-forgery, rsa, pkcs12, x509,
 ---
 
 ## TL;DR
-node-forge 1.4.0 and earlier accept forged RSA PKCS#1 v1.5 signatures for keys with public exponent 3, and accept PKCS#12 files whose password check an attacker can bypass. Three vendor advisories cover this, all fixed in 1.4.1, published to npm on 2026-10-27. The package had 53,233,919 downloads in the week 2026-11-06 to 2026-11-12. Run `npm ls node-forge` and upgrade to 1.4.1 or later. The newest release is 1.4.3.
+node-forge 1.4.0 and earlier accept forged RSA PKCS#1 v1.5 signatures for keys with public exponent 3, and accept PKCS#12 files whose password check an attacker can bypass. Three vendor advisories cover this, all fixed in 1.4.1, published to npm on 2026-10-27. The package had 53,233,919 downloads in the week 2026-11-06 to 2026-11-12. Run `npm ls node-forge` and upgrade to 1.4.1 or later. The newest release was 1.4.3 on 2026-11-13. Seven advisories of 2026-12-28 move the target to 1.5.0, per the Update below.
 
 ## What happened
 
@@ -57,6 +57,10 @@ grep -n 'node-forge@' yarn.lock pnpm-lock.yaml 2>/dev/null
 - [npm hardening](../prevention/npm-hardening.md) and the [package vetting checklist](../prevention/package-vetting-checklist.md): keep lockfiles reviewed and run `npm audit` in CI so a transitive cryptography library does not sit a major fix behind.
 - Prefer the platform's `crypto` module or WebCrypto for signature verification in new code. Generated code often reaches for a pure-JavaScript library where the runtime already has one.
 - Do not treat a PKCS#12 password check as authentication of the file's source.
+
+## Update 2026-12-29: seven more advisories, upgrade target is now 1.5.0
+
+node-forge published seven certificate-check advisories on 2026-12-28, fixed in 1.4.6 and 1.5.0. Version 1.4.1 is inside four of their ranges. See [the 2026-12-28 file](2026-12-node-forge-seven-advisories-december-28-certificate-checks-fixed-1-5-0.md) for the conditions each one states.
 
 ## Sources
 
