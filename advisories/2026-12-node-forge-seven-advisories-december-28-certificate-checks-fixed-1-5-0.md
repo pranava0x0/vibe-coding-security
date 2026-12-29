@@ -1,6 +1,6 @@
 ---
 id: 2026-12-node-forge-seven-advisories-december-28-certificate-checks-fixed-1-5-0
-title: "node-forge: seven certificate-check advisories on 2026-12-28, two High with stated conditions; all fixed by 1.5.0"
+title: "node-forge: seven X.509 advisories on 2026-12-28, two High with stated conditions; all fixed by 1.5.0"
 date_disclosed: 2026-12-28
 last_updated: 2026-12-29
 severity: medium
@@ -20,9 +20,9 @@ The rows below come from the OSV copy of each advisory, read on 2026-12-29. Scor
 
 | Advisory | CVE | Label, score | Affected | Fixed | Condition the advisory states |
 |---|---|---|---|---|---|
-| GHSA-q5xr-2c22-5qfr | CVE-2026-161164 | High, 7.4 | before 1.4.6 | 1.4.6 | PEM data with a misplaced `=` decodes differently while the signature verifies. To issue certificates, the attacker needs a trusted CA's certificate and key, and the certificate must encode `cA` as FALSE explicitly. The advisory says few CAs do this |
-| GHSA-9qhm-wq3j-j774 | CVE-2026-159117 | High, 7.4 | 1.4.3 before 1.5.0 | 1.5.0 | `forge.http` and `forge.xhr` with the default check compare the host with the common name only. The attacker needs a name-constrained CA certificate from a trusted CA and must intercept the connection |
-| GHSA-j9p8-jr9h-jf4f | CVE-2026-159116 | Moderate, 5.9 | before 1.5.0 | 1.5.0 | the CA store holds a certificate that is not a CA, such as a pinned server certificate, or one with a path length limit, and the attacker has its private key |
+| GHSA-q5xr-2c22-5qfr | CVE-2026-161164 | High, 7.4 | before 1.4.6 | 1.4.6 | PEM data with a misplaced `=` decodes differently while the signature verifies. To issue certificates, the attacker needs a certificate issued by a trusted CA, with its key, and the certificate must encode `cA` as FALSE explicitly. The advisory says few CAs do this |
+| GHSA-9qhm-wq3j-j774 | CVE-2026-159117 | High, 7.4 | 1.4.3 before 1.5.0 | 1.5.0 | `forge.http` and `forge.xhr` with the default check, and `forge.tls` clients with the README's check, compare the host with the common name only. The attacker needs a name-constrained CA certificate from a trusted CA and must intercept the connection |
+| GHSA-j9p8-jr9h-jf4f | CVE-2026-159116 | Moderate, 5.9 | before 1.5.0 | 1.5.0 | the CA store holds a certificate that is not a CA, such as a pinned server certificate, or one with a path length limit. The attacker needs the key of that certificate or of a CA below the limited one |
 | GHSA-v27q-xm59-5w47 | CVE-2026-159119 | Moderate, 5.9 | before 1.4.6 | 1.4.6 | the application issues certificates for names supplied by others and allows characters above 0xFF |
 | GHSA-4f24-j528-49r3 | CVE-2026-159115 | Low, 3.7 | before 1.5.0 | 1.5.0 | the application looks certificates up by `serialNumber` string or fingerprint, for example in a revocation list |
 | GHSA-cr65-7wx4-q5vw | CVE-2026-159118 | Low, 3.7 | 1.4.3 before 1.4.6 | 1.4.6 | the application relies on directory-name constraints of a CA certificate |

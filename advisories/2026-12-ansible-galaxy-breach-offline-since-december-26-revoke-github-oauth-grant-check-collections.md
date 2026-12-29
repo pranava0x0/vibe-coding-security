@@ -12,7 +12,7 @@ tags: [incident, registry-breach, ansible, oauth-tokens, api-tokens, no-root-cau
 
 ## TL;DR
 
-The Ansible Community team [confirmed a security incident](https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041) at Ansible Galaxy and took the site offline on 2026-12-26. [Lava](https://lava.security/blog/ansible-galaxy-compromise) and [StepSecurity](https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure) date the intrusion to 2026-12-07 and say it reached Galaxy's own credentials and its users' GitHub OAuth tokens. StepSecurity checked 1,026 collection versions published in that window and found no malicious change. If you ever signed in to Galaxy with GitHub, revoke the "Ansible Galaxy" grant in GitHub and replace your Galaxy API token. Keep the copies of collections you fetched since 2026-12-07 and compare them with their git tags.
+Ansible Galaxy went offline on 2026-12-26, and the Ansible Community team [confirmed a security incident](https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041) there on 2026-12-28. [Lava](https://lava.security/blog/ansible-galaxy-compromise) and [StepSecurity](https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure) date the intrusion to 2026-12-07 and say it reached Galaxy's own credentials and its users' GitHub OAuth tokens. StepSecurity checked 1,026 collection versions published in that window and found no malicious change in what a public mirror kept. It says this is not an all-clear. If you ever signed in to Galaxy with GitHub, revoke the "Ansible Galaxy" grant in GitHub, replace your Galaxy API token, and compare collections fetched since 2026-12-07 with their git tags.
 
 ## What happened
 
@@ -26,11 +26,11 @@ StepSecurity, published 2026-12-28, says code uploaded to Galaxy ran on Galaxy's
 |---|---|---|
 | Collection versions published 2026-12-07 to 2026-12-26 | 1,026 across 318 collections, recovered from a public mirror | |
 | Compared file for file with a git tag | 374, all matched apart from build-time files | |
-| Compared with the previous version | 652. It calls 648 of the changes "ordinary maintenance" | |
+| Compared with the previous version | 652. It calls 648 "ordinary maintenance". Three more come from a namespace that says it does security research, and the last is the row below | |
 | Not traced to source | `os_migrate.vmware_migration_kit` 2.4.0 ships binaries built outside CI. Its previous version does too | |
-| Same-version replacements logged from 2026-12-01 | 16 logged, 7 recovered. It names `artis3n.tailscale` 1.2.1 as not recovered | [The Hacker News](https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html) says nine could not be recovered |
+| Same-version replacements logged from 2026-12-01 | 16 logged, 7 recovered, nine not recovered, including `artis3n.tailscale` 1.2.1 | |
 | Tokens | The intruder's code selected users' GitHub OAuth tokens | [SecurityWeek](https://www.securityweek.com/red-hat-investigating-ansible-galaxy-hack/) reports Lava found 31 Galaxy API tokens and 62 GitHub user tokens in public import logs |
-| Whether a token was used | Not stated | The Hacker News: nothing published establishes that any token was taken or used |
+| Whether a token was used | Not stated | [The Hacker News](https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html) says nothing published shows a token was used |
 
 StepSecurity says its review covers what the mirror kept, not what every user received.
 

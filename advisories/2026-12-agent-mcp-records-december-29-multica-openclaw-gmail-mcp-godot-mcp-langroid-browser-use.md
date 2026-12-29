@@ -1,7 +1,7 @@
 ---
 id: 2026-12-agent-mcp-records-december-29-multica-openclaw-gmail-mcp-godot-mcp-langroid-browser-use
-title: "Ten agent and MCP records read on 2026-12-29: Multica, OpenClaw, Gmail-MCP-Server, godot-mcp, Langroid, browser-use and three more"
-date_disclosed: 2026-12-28
+title: "Ten agent and MCP records read on 2026-12-29: Multica, OpenClaw, Gmail-MCP-Server, godot-mcp, Langroid, browser-use and two more"
+date_disclosed: 2026-12-29
 last_updated: 2026-12-29
 severity: high
 status: active
@@ -25,7 +25,7 @@ Every row is single source, the CNA record, read on 2026-12-29. No vendor adviso
 | OpenClaw, npm `@openclaw/openshell-sandbox` | CVE-2026-161555 | 8.6, 8.2 | through 2026.12.23 | none named. References a pull request and a commit | a sandboxed agent reaches host-only `.git` and hooks folders through the OpenShell mirror file tools |
 | OpenClaw, npm `@openclaw/codex` | CVE-2026-161554 | 6.8, 5.5 | through 2026.12.23 | none named. References a pull request and a commit | a symlink in an allowed folder lets `fs/copy` read a file the Codex read policy denies |
 | Gmail-MCP-Server, npm `@gongrzhe/server-gmail-autoauth-mcp` | CVE-2026-161558 | 8.7, 8.8 | 1.1.10 through 1.1.11 | none on npm. The fix references are in the fork `ArtyMcLabin/Gmail-MCP-Server` | `download_attachment` writes outside the save path when an attachment's file name holds `../` |
-| godot-mcp, npm `@coding-solo/godot-mcp` | CVE-2026-161559 | 7.3, 7.0 | through 0.1.1 | none on npm. References a commit | `add_node` loads a class from an unsanitized type argument. The record needs a planted GDScript file and prompt injection |
+| godot-mcp, npm `@coding-solo/godot-mcp` | CVE-2026-161559 | 7.3, 7.0 | through 0.1.1 | none on npm. References a commit | `add_node` loads a class from an unsanitized type argument. The record says an attacker must plant a GDScript file and use prompt injection |
 | Langroid, PyPI `langroid` | CVE-2026-161362 | 8.6, 8.1 | 0.65.7 before 0.70.6 | 0.70.6, PyPI 2026-11-28 | `TaskTool` enables a tool in a sub-agent that the parent registered with `use=False` and `handle=False` |
 | browser-use, PyPI `browser-use` | CVE-2026-160849 | 5.3, 4.3 | through 1.0.12 | none on PyPI. References a commit | a wildcard in `allowed_domains` matches across domain labels, so a look-alike host passes the allowlist |
 | jcodemunch-mcp, PyPI | CVE-2026-160869 | 1.0, 2.2 | 1.108.94 before 1.108.566 | 1.108.566, PyPI 2026-12-26 | a local race in `index_dependency` can copy a file from outside the package folder into the index |

@@ -4,6 +4,41 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-29 (sweep review)
+
+**Caveat dropped from a lead sentence** (Ansible Galaxy TL;DR)
+- Before: "StepSecurity checked 1,026 collection versions published in that window and found no malicious change."
+- After: "... and found no malicious change in what a public mirror kept."
+
+**Two events given one date** (Ansible Galaxy TL;DR)
+- Before: "confirmed a security incident at Ansible Galaxy and took the site offline on 2026-12-26"
+- After: "went offline on 2026-12-26, and the Ansible Community team confirmed a security incident there on 2026-12-28"
+
+**An outlet's repeat of a firm's count printed as a disagreement** (Ansible Galaxy table)
+- Before: StepSecurity "names `artis3n.tailscale` 1.2.1 as not recovered" beside "The Hacker News says nine could not be recovered"
+- After: "16 logged, 7 recovered, nine not recovered, including `artis3n.tailscale` 1.2.1", all in the StepSecurity column.
+- Why: the firm's page gives the nine further down. Grep the number in the saved page before writing that sources differ.
+
+**One server's impact written for all** (UI-TARS title, alert, `llms.txt`)
+- Before: "run commands for anyone on the network"
+- After: "give anyone on the network commands or file access"
+
+**"No signs of" written as "no"** (Google title, alert)
+- Before: "no customer data" / "It reports no access to customer, user or training data."
+- After: "no signs of customer data access" / "It reports no signs of access to ..."
+
+**Whose key** (node-forge table)
+- Before: "the attacker needs a trusted CA's certificate and key"
+- After: "the attacker needs a certificate issued by a trusted CA, with its key"
+
+**"Differ" where two statements agree** (Claude Desktop Update)
+- Before: "Anthropic's account and the analysts' differ on one point."
+- After: "Neither account lists which fields were sent for an account in the test."
+
+**Remainder by hand in a title** (records batch)
+- Before: six products named, "and three more", for ten records
+- After: "and two more". Two products have two records each.
+
 ## 2026-12-28 (sweep review)
 
 **One source's build check credited to both** (Claude Desktop TL;DR)

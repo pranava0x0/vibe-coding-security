@@ -1,6 +1,6 @@
 ---
 id: 2026-12-google-gemini-testing-environment-intrusion-model-code-copied-no-customer-data
-title: "Google: attacker copied code of Gemini 4 Hydrogen and Carbon from a testing environment on 2026-12-24 and 2026-12-25; no customer data"
+title: "Google: attacker copied code of Gemini 4 Hydrogen and Carbon from a testing environment on 2026-12-24 and 2026-12-25; no signs of customer data access"
 date_disclosed: 2026-12-29
 last_updated: 2026-12-29
 severity: low
@@ -31,7 +31,7 @@ A Hacker News item linking the post had 255 points on 2026-12-29.
 
 ## Am I affected?
 
-No user or customer action follows from the post. Google reports no access to customer or user data.
+No user or customer action follows from the post. Google reports no signs of access to customer or user data.
 
 ## If you are affected
 

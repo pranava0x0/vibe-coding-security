@@ -12,17 +12,17 @@
 Livewire 4.3.2 through 4.4.13 lets an unauthenticated attacker run PHP code through any reachable component that uses `WithPagination`, per [the vendor advisory](https://github.com/livewire/livewire/security/advisories/GHSA-cj62-77f8-5j8p). It has no CVE. Upgrade to 4.4.14, and rotate `APP_KEY` if the application may have been targeted.
 → [advisories/2026-12-laravel-livewire-unauthenticated-code-execution-paginated-components-ghsa-cj62-77f8-5j8p-fixed-4-4-14.md](advisories/2026-12-laravel-livewire-unauthenticated-code-execution-paginated-components-ghsa-cj62-77f8-5j8p-fixed-4-4-14.md)
 
-### 2026-12-29 — **Google: attacker copied code of Gemini 4 Hydrogen and Carbon from a testing environment on 2026-12-24 and 2026-12-25; no customer data**
-[Google says](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) an attacker copied code of two Gemini 4 models from a standalone testing environment. It reports no access to customer, user or training data. No user action is asked.
+### 2026-12-29 — **Google: attacker copied code of Gemini 4 Hydrogen and Carbon from a testing environment on 2026-12-24 and 2026-12-25; no signs of customer data access**
+[Google says](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) an attacker copied code of two Gemini 4 models from a standalone testing environment. It reports no signs of access to customer, user or training data. No user action is asked.
 → [advisories/2026-12-google-gemini-testing-environment-intrusion-model-code-copied-no-customer-data.md](advisories/2026-12-google-gemini-testing-environment-intrusion-model-code-copied-no-customer-data.md)
 
-### 2026-12-28 — **node-forge: seven certificate-check advisories on 2026-12-28, two High with stated conditions; all fixed by 1.5.0**
-node-forge published seven certificate-check advisories, fixed in 1.4.6 and 1.5.0. The two rated High need a certificate from a CA the application trusts, per [GHSA-9qhm-wq3j-j774](https://api.osv.dev/v1/vulns/GHSA-9qhm-wq3j-j774). Upgrade to 1.5.0 or later if your code verifies or issues certificates with it.
-→ [advisories/2026-12-node-forge-seven-advisories-december-28-certificate-checks-fixed-1-5-0.md](advisories/2026-12-node-forge-seven-advisories-december-28-certificate-checks-fixed-1-5-0.md)
-
-### 2026-12-28 — **Ten agent and MCP records read on 2026-12-29: Multica, OpenClaw, Gmail-MCP-Server, godot-mcp, Langroid, browser-use and three more**
+### 2026-12-29 — **Ten agent and MCP records read on 2026-12-29: Multica, OpenClaw, Gmail-MCP-Server, godot-mcp, Langroid, browser-use and two more**
 Per [CVE-2026-161555](https://cveawg.mitre.org/api/cve/CVE-2026-161555), a sandboxed OpenClaw agent through 2026.12.23 can write Git hooks on the host. Nine more records cover Multica, Gmail-MCP-Server, godot-mcp, Langroid and others, and seven name no fixed release. Upgrade Langroid, jcodemunch-mcp and ccglass, and restrict the rest.
 → [advisories/2026-12-agent-mcp-records-december-29-multica-openclaw-gmail-mcp-godot-mcp-langroid-browser-use.md](advisories/2026-12-agent-mcp-records-december-29-multica-openclaw-gmail-mcp-godot-mcp-langroid-browser-use.md)
+
+### 2026-12-28 — **node-forge: seven X.509 advisories on 2026-12-28, two High with stated conditions; all fixed by 1.5.0**
+node-forge published seven X.509 advisories, fixed in 1.4.6 and 1.5.0. The two rated High need a certificate from a CA the application trusts, per [GHSA-9qhm-wq3j-j774](https://api.osv.dev/v1/vulns/GHSA-9qhm-wq3j-j774). Upgrade to 1.5.0 or later if your code verifies or issues certificates with it.
+→ [advisories/2026-12-node-forge-seven-advisories-december-28-certificate-checks-fixed-1-5-0.md](advisories/2026-12-node-forge-seven-advisories-december-28-certificate-checks-fixed-1-5-0.md)
 
 ### 2026-12-27 — **Claude Desktop ran a device check, Umber Finch, on under 10% of personal accounts from 2026-12-15 to 2026-12-27; Anthropic removed it in 20.3155.2**
 [Anthropic says](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude) Claude Desktop ran a device check on fewer than 10% of personal accounts from 2026-12-15 to 2026-12-27 and that it did not read chats. Update to 20.3155.2 (stable), 20.9373.0 (latest) or 19.39161.8 (staggered).
@@ -36,8 +36,8 @@ A web page can run commands through Vibe Kanban before 0.1.47 by DNS rebinding w
 The Ansible Community team [confirmed a security incident](https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041) at Galaxy, offline since 2026-12-26. Two firms say the intruder reached users' GitHub OAuth tokens. Revoke the "Ansible Galaxy" grant in GitHub, replace Galaxy API tokens and compare collections fetched since 2026-12-07 with their git tags.
 → [advisories/2026-12-ansible-galaxy-breach-offline-since-december-26-revoke-github-oauth-grant-check-collections.md](advisories/2026-12-ansible-galaxy-breach-offline-since-december-26-revoke-github-oauth-grant-check-collections.md)
 
-### 2026-12-26 — **UI-TARS MCP servers in HTTP mode run commands for anyone on the network (CVE-2026-81735): exploited, no npm fix, repository archived**
-UI-TARS MCP servers started in HTTP mode run commands for anyone who can reach the port, and [Pluto Security](https://pluto.security/blog/cvss-10-in-bytedance/) says the flaw is exploited. npm has no fixed release and the repository is archived. Run them over stdio or remove them.
+### 2026-12-26 — **UI-TARS MCP servers in HTTP mode give anyone on the network commands or file access (CVE-2026-81735): exploited, no npm fix, repository archived**
+UI-TARS MCP servers started in HTTP mode give anyone who can reach the port commands or file access, and [Pluto Security](https://pluto.security/blog/cvss-10-in-bytedance/) says the flaw is exploited. npm has no fixed release and the repository is archived. Run them over stdio or remove them.
 → [advisories/2026-12-ui-tars-mcp-servers-cve-2026-81735-exploited-npm-never-fixed-repository-archived.md](advisories/2026-12-ui-tars-mcp-servers-cve-2026-81735-exploited-npm-never-fixed-repository-archived.md)
 
 ### 2026-12-26 — **Crush before 1.2.0: a file name in a cloned repository can run commands through auto-approved `git grep` (CVE-2026-160396); fixed in 1.2.0**

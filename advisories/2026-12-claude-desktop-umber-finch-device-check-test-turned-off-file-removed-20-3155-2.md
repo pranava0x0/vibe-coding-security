@@ -64,11 +64,11 @@ LiteLoaderCC's second report says other reporting channels in 20.3155.2 "were no
 
 The Hacker News thread about the reply is titled "Anthropic engineer confirms putting a trojan in Claude Desktop" (2,013 points when read). The reply and both analyses describe a device check for abuse prevention. Neither analysis reports the module reading chats. LiteLoaderCC reports it checking the hosts file for a fixed list of domains.
 
-`status` is `mitigated`. The statement that the test is off is one employee's post, and the file's removal is the two analysts' finding. Anthropic has published neither.
+`status` is `mitigated`. On 2026-12-28 the statement that the test is off was one employee's post, and the file's removal was the two analysts' finding. Anthropic published both on its support page by 2026-12-29.
 
 ## Am I affected?
 
-- You ran Claude Desktop signed in to a Claude account on a build that carries the file. Sulat first found it in a Linux release of 2026-12-15. The reply says the test covered "some" accounts and does not say which.
+- You ran Claude Desktop signed in to a Claude account on a build that carries the file. Sulat first found it in a Linux release of 2026-12-15. Anthropic says the test reached fewer than 10% of Free, Pro, Max and Ultra accounts using the app.
 - Your installed build still carries the file. Sulat gives this check for a Mac with Node.js. It prints a line if the file is there:
 
 ```bash
@@ -80,7 +80,7 @@ No source read gives a way to tell whether the check ran for your account. Anthr
 ## If you are affected
 
 1. Update Claude Desktop to 20.3155.2 (stable), 20.9373.0 (latest) or 19.39161.8 (staggered), the builds Anthropic names.
-2. If you manage work machines, ask Anthropic in writing whether your accounts were in the test, which fields were collected and how long they are kept. This step is Sulat's suggestion.
+2. If people used personal accounts on work machines, Sulat suggests asking Anthropic in writing whether those accounts were in the test. Anthropic says Team and Enterprise accounts were not.
 3. Do not install plugins that claim to block or fake the check. Sulat notes that the one it examined runs with deep access to the machine.
 
 ## Prevention
@@ -96,14 +96,15 @@ What the page states:
 
 - The test ran in Claude Desktop "from December 15 to 27" and reached "fewer than 10% of Free, Pro, Max and Ultra accounts using the app".
 - It "never ran on Team or Enterprise plans, API accounts, or Claude Code in the terminal". A personal account on a work device may have been included.
-- Data collected, which "varied by device": machine IDs, hardware serial numbers and TPM public keys, hashed on the computer before sending. Processor, memory, graphics card and disk model. Operating system version, disk encryption status and antivirus status. Connection type, including whether a VPN or proxy was in use. Whether the computer was accessed remotely or managed by an employer or school. Whether certain tools were present, "such as ones used to disguise a device".
-- "This code was broader than the test required, and could have allowed for access to data that we did not collect."
+- Data collected, which "varied by device": machine IDs, hardware serial numbers and TPM public keys, hashed on the computer before sending, except a public key the app created, which Anthropic says it hashed before storing. Processor, memory, graphics card and disk model. Operating system version, disk encryption status and antivirus status. Connection type, including whether a VPN or proxy was in use. Time zone, language and country. Whether the computer was accessed remotely or managed by an employer or school. Whether certain tools were present, "such as ones used to disguise a device".
+- The code was "broader than the test required, and could have allowed for access to data that we did not collect".
 - Anthropic is deleting the data, "except in limited circumstances where we're legally required to keep it".
 - Builds with the code removed: 20.3155.2 on the stable channel, 20.9373.0 or higher on the latest channel, 19.39161.8 or higher on the staggered channel.
 - The iOS and Android apps "also included code related to a similar test". It is turned off, and coming app updates will remove it.
-- A file named Umber Finch on the computer "does not mean that the device check ran or that any data was collected".
+- A file named Umber Finch on the computer "does not mean that the device check ran or that any data was collected". The page says Claude Desktop created it when asking the server for permission to run the check. The page does not say whether this is the bundled `umber-finch.bin` the analysts list.
+- The test "never ran on third-party Claude nor Claude for Government".
 
-Anthropic's account and the analysts' differ on one point. LiteLoaderCC's offline run built a 136-field report, and Anthropic says the code "could have allowed for access to data that we did not collect". Neither source lists which fields were sent for an account in the test.
+LiteLoaderCC's offline run built a 136-field report. Neither account lists which fields were sent for an account in the test.
 
 [The Verge](https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner) reported the removal on 2026-12-29.
 
