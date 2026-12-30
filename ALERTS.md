@@ -2,11 +2,23 @@
 
 > Single scannable feed. Latest on top. Each entry links to a full advisory.
 >
-> **Last refreshed:** 2026-12-29. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
+> **Last refreshed:** 2026-12-30. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
 
 ---
 
 ## 🔴 ACTIVE — react now
+
+### 2026-12-30 — **Agent and stack records read on 2026-12-30: Pulumi MCP Server, Needle, RAGFlow, Hermes Agent, Mission Control, Mongoose, Cube and more**
+Per [CVE-2026-82515](https://cveawg.mitre.org/api/cve/CVE-2026-82515), the HTTP transport of `@pulumi/mcp-server` before 0.3.0 lets a remote caller run code with no credential. Nineteen more records cover Needle, RAGFlow, Hermes Agent, Mongoose and others. Upgrade the packages the file lists.
+→ [advisories/2026-12-agent-and-stack-records-december-30-pulumi-mcp-needle-ragflow-hermes-agent-mission-control-mongoose-cube.md](advisories/2026-12-agent-and-stack-records-december-30-pulumi-mcp-needle-ragflow-hermes-agent-mission-control-mongoose-cube.md)
+
+### 2026-12-30 — **HTML Minifier: nine advisories, XSS and template injection after minification; fixed in html-minifier 5.6.4, no fix for html-minifier-terser**
+Minifying a page with `html-minifier` before 5.6.4 can turn escaped untrusted text into script or template code, per [GHSA-fqqw-8w82-9whr](https://api.osv.dev/v1/vulns/GHSA-fqqw-8w82-9whr). `html-minifier-terser` through 8.0.0 has no fix. Upgrade, or stop minifying pages that hold user text.
+→ [advisories/2026-12-html-minifier-nine-advisories-xss-template-injection-fixed-5-6-4-html-minifier-terser-no-fix.md](advisories/2026-12-html-minifier-nine-advisories-xss-template-injection-fixed-5-6-4-html-minifier-terser-no-fix.md)
+
+### 2026-12-29 — **Vite+: five more advisories let a cloned repository run code through the vp CLI; four fixed in 1.11.1, the fifth in 1.12.0**
+Vite+ before 1.12.0 lets a cloned repository run code when `vp` is used inside it, per [GHSA-wjh6-3hx9-jchm](https://api.osv.dev/v1/vulns/GHSA-wjh6-3hx9-jchm) and four more advisories. Two reopen the registry flaw fixed in 1.5.1. Upgrade to 1.12.0.
+→ [advisories/2026-12-vite-plus-five-advisories-cloned-repository-code-execution-fixed-1-12-0.md](advisories/2026-12-vite-plus-five-advisories-cloned-repository-code-execution-fixed-1-12-0.md)
 
 ### 2026-12-29 — **Livewire 4.3.2 through 4.4.13: unauthenticated code execution through paginated components (GHSA-cj62-77f8-5j8p, no CVE); fixed in 4.4.14**
 Livewire 4.3.2 through 4.4.13 lets an unauthenticated attacker run PHP code through any reachable component that uses `WithPagination`, per [the vendor advisory](https://github.com/livewire/livewire/security/advisories/GHSA-cj62-77f8-5j8p). It has no CVE. Upgrade to 4.4.14, and rotate `APP_KEY` if the application may have been targeted.
@@ -20,8 +32,8 @@ Livewire 4.3.2 through 4.4.13 lets an unauthenticated attacker run PHP code thro
 Per [CVE-2026-161555](https://cveawg.mitre.org/api/cve/CVE-2026-161555), a sandboxed OpenClaw agent through 2026.12.23 can write Git hooks on the host. Nine more records cover Multica, Gmail-MCP-Server, godot-mcp, Langroid and others, and seven name no fixed release. Upgrade Langroid, jcodemunch-mcp and ccglass, and restrict the rest.
 → [advisories/2026-12-agent-mcp-records-december-29-multica-openclaw-gmail-mcp-godot-mcp-langroid-browser-use.md](advisories/2026-12-agent-mcp-records-december-29-multica-openclaw-gmail-mcp-godot-mcp-langroid-browser-use.md)
 
-### 2026-12-28 — **node-forge: seven X.509 advisories on 2026-12-28, two High with stated conditions; all fixed by 1.5.0**
-node-forge published seven X.509 advisories, fixed in 1.4.6 and 1.5.0. The two rated High need a certificate from a CA the application trusts, per [GHSA-9qhm-wq3j-j774](https://api.osv.dev/v1/vulns/GHSA-9qhm-wq3j-j774). Upgrade to 1.5.0 or later if your code verifies or issues certificates with it.
+### 2026-12-28 — **node-forge: 30 advisories from 2026-12-28 to 2026-12-30, 14 rated High; all fixed by 1.5.0**
+Thirty node-forge advisories cover X.509 chain checks, the `forge.tls` client and parsing that blocks the process. One certificate with an oversized RSA key stalls a server that verifies it, per [GHSA-fmgx-xj44-xhxr](https://api.osv.dev/v1/vulns/GHSA-fmgx-xj44-xhxr). Upgrade to 1.5.0 or later.
 → [advisories/2026-12-node-forge-seven-advisories-december-28-certificate-checks-fixed-1-5-0.md](advisories/2026-12-node-forge-seven-advisories-december-28-certificate-checks-fixed-1-5-0.md)
 
 ### 2026-12-27 — **Claude Desktop ran a device check, Umber Finch, on under 10% of personal accounts from 2026-12-15 to 2026-12-27; Anthropic removed it in 20.3155.2**
@@ -115,6 +127,10 @@ Google's records, starting at [CVE-2026-158226](https://cveawg.mitre.org/api/cve
 ### 2026-12-22 — **mcp-memory-service: 19 CVEs on 2026-12-22, eight Critical, for missing authentication, a default API key and dashboard XSS; all fixed by 13.6.0**
 VulnCheck published 19 CVEs for the `mcp-memory-service` MCP server on 2026-12-22, eight scored 9.3, starting at [CVE-2026-157275](https://cveawg.mitre.org/api/cve/CVE-2026-157275). They cover network transports without authentication, a default API key and dashboard XSS. Upgrade to 13.6.0 or later and replace a compose-file API key.
 → [advisories/2026-12-mcp-memory-service-nineteen-vulncheck-cves-missing-authentication-default-api-key-fixed-13-6-0.md](advisories/2026-12-mcp-memory-service-nineteen-vulncheck-cves-missing-authentication-default-api-key-fixed-13-6-0.md)
+
+### 2026-12-21 — **Apache Software Foundation: intruder reached internal systems, backups and stored credentials through a public Syncope demo (CVE-2026-149407)**
+[The Apache Software Foundation says](https://infra.apache.org/blog/security-notice-2026.html) an intruder reached some internal systems, backups and stored credentials through a public Syncope demo. It does not believe source code or releases were affected. Syncope operators should upgrade to 4.1.5 or 4.2.0.
+→ [advisories/2026-12-apache-software-foundation-infrastructure-intrusion-syncope-demo-cve-2026-149407.md](advisories/2026-12-apache-software-foundation-infrastructure-intrusion-syncope-demo-cve-2026-149407.md)
 
 ### 2026-12-21 — **Logz.io breach: assume the logs you sent were accessed; the attacker searched for cloud keys, AI service credentials and MCP configuration; rotate**
 [Logz.io](https://status.logz.io/incidents/l3kg65v5hd5y) says an attacker with stolen API tokens had access to customer data, with first confirmed access to its systems on 2026-12-20. It searched logs for Google Cloud keys, AI service credentials and MCP configuration. Rotate every secret that may appear in your logs and create new Logz.io API tokens.
@@ -493,7 +509,7 @@ PraisonAI's `aiui` before 0.3.155 serves agent routes with no authentication eve
 → [advisories/2026-12-coder-december-1-three-advisories-first-user-setup-race-extra-owner-fixed-2-39-5.md](advisories/2026-12-coder-december-1-three-advisories-first-user-setup-race-extra-owner-fixed-2-39-5.md)
 
 ### 2026-12-01 — **Vite+: a cloned repository's .npmrc could run code through the vp CLI (CVE-2026-137191, CVE-2026-137190); fixed in 1.5.1**
-Vite+ before 1.5.1 let a cloned repository's `.npmrc` make the `vp` CLI download and run code, per [CVE-2026-137191](https://cveawg.mitre.org/api/cve/CVE-2026-137191). A second flaw ran registry-supplied text in the shell. Upgrade to 1.5.1 or later.
+Vite+ before 1.5.1 let a cloned repository's `.npmrc` make the `vp` CLI download and run code, per [CVE-2026-137191](https://cveawg.mitre.org/api/cve/CVE-2026-137191). A second flaw ran registry-supplied text in the shell. Five later advisories cover 1.5.1, so upgrade to 1.12.0 or later.
 → [advisories/2026-12-vite-plus-cloned-repository-npmrc-code-execution-cve-2026-137190-137191-fixed-1-5-1.md](advisories/2026-12-vite-plus-cloned-repository-npmrc-code-execution-cve-2026-137190-137191-fixed-1-5-1.md)
 
 ### 2026-11-30 — **Docker Sandboxes: a changed third-party kit could send a stored provider key to a new host (CVE-2026-136998); fixed in 0.55.0**
@@ -516,8 +532,8 @@ The OpenHands agent server through 1.64.1 turns confirmation mode off when it ca
 A failed approval-hook reload leaves PicoClaw running tools with no approval, per [issue 3456](https://github.com/sipeed/picoclaw/issues/3456), tracked as CVE-2026-138106. The record's fix, 0.5.4, exists only in the `afjcjsbx/picoclaw` fork. On `sipeed/picoclaw`, restart after config changes and do not reload.
 → [advisories/2026-11-picoclaw-approval-hook-reload-fails-open-cve-2026-138106-fix-only-in-afjcjsbx-fork.md](advisories/2026-11-picoclaw-approval-hook-reload-fails-open-cve-2026-138106-fix-only-in-afjcjsbx-fork.md)
 
-### 2026-11-28 — **node-tar: 28 advisories on 2026-11-28, link escapes and forged headers; fixed in 8.0.x, and npm still bundles 7.x**
-`tar` before 8.0.0 lets a crafted archive create links outside the extraction directory or forge entry paths, per [the maintainer's advisories](https://github.com/isaacs/node-tar/security/advisories). npm 12.2.3, pacote and node-gyp still pin 7.x, which has one of the fixes. Upgrade direct uses to 8.0.5 on Node 22.
+### 2026-11-28 — **node-tar: 28 advisories on 2026-11-28 and 15 more by 2026-12-30; fixed through 8.2.2, and npm still bundles 7.x**
+`tar` before 8.0.0 lets a crafted archive create links outside the extraction directory or forge entry paths, per [the maintainer's advisories](https://github.com/isaacs/node-tar/security/advisories). Fifteen more advisories by 2026-12-30 are fixed up to 8.2.2. npm 12.2.3 and pacote still pin 7.x. Upgrade direct uses to 8.2.2 on Node 22.
 → [advisories/2026-11-node-tar-28-advisories-link-escape-pax-header-forgery-fixed-8-0-0-no-7-x-fix.md](advisories/2026-11-node-tar-28-advisories-link-escape-pax-header-forgery-fixed-8-0-0-no-7-x-fix.md)
 
 ### 2026-11-28 — **cross-spawn: command injection on Windows through batch-file arguments (CVE-2026-137199); fixed in 7.1.0 and 6.0.7**

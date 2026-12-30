@@ -2,7 +2,7 @@
 id: 2026-12-claude-desktop-umber-finch-device-check-test-turned-off-file-removed-20-3155-2
 title: "Claude Desktop ran a device check, Umber Finch, on under 10% of personal accounts from 2026-12-15 to 2026-12-27; Anthropic removed it in 20.3155.2"
 date_disclosed: 2026-12-27
-last_updated: 2026-12-29
+last_updated: 2026-12-30
 severity: medium
 status: mitigated
 ecosystems: [claude-desktop, anthropic, windows, macos, linux]
@@ -116,7 +116,22 @@ What to do now:
 2. Update the iOS and Android apps when the next versions arrive.
 3. The page gives no way to check whether an account was in the test. Anthropic says no action is needed for deletion.
 
+## Update 2026-12-30: a static analysis of the iOS app, and a second flag name in a forum thread
+
+[Batuhan Saka](https://batuhan.sh/blog/claude-ios-t2003-and-duet/) inspected the Claude iOS app, version 1.261223.19, without running it. The post says the app ships an encrypted 3,447-byte table named `t2003.bin`, a native collector with 55 active probes, and a report path to `/device_check_token`. It says the Claude Duet app ships neither. The author did not capture traffic or decrypt the table, and writes "Code presence shows capability, not how often a personal account triggers it."
+
+The post lists what it did not find in either app: background scheduled tasks, Bluetooth or local network probing, a screenshot observer and clipboard pattern scanning.
+
+Anthropic's support page, read again on 2026-12-30, still says the iOS and Android code is "turned off and no longer collecting data" and that coming app updates will remove it.
+
+A [Hacker News thread](https://news.ycombinator.com/item?id=51104907) of 2026-12-29, 218 points, is titled *What is "Glistening Summit"? Evidence of more fingerprinting inside Claude?* It links a Reddit post that was not opened. One commenter reports a `cai_glistening_summit.next` entry in the browser's local storage for claude.ai, and no `device_check_token` request in four minutes of captured traffic on 2026-12-29. No analysis read describes what that flag controls, and Anthropic's page does not mention it.
+
+Nothing here changes the steps above. `status` stays `mitigated` until the mobile updates ship.
+
 ## Sources
+
+- [Batuhan Saka, "Inside Claude on iOS: Device Checks, Telemetry, and Claude Duet"](https://batuhan.sh/blog/claude-ios-t2003-and-duet/), dated 2026-12-29, updated 2026-12-30, read 2026-12-30. Static analysis only
+- [Hacker News item 51104907](https://news.ycombinator.com/item?id=51104907), 2026-12-29, read through the Algolia items API. The Reddit post it links was not opened
 
 - [Anthropic support: Removing a fraud prevention test from Claude](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude), marked "Updated today" when read on 2026-12-29. The page prints no publication date.
 - [The Verge, 2026-12-29](https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner).

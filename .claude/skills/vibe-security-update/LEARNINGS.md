@@ -253,3 +253,13 @@ Four things from **2026-12-29**:
 
 `WebFetch` reached `github.com` listings, two calls and then four. No `WebSearch` ran.
 
+## 117. A fork can be the unfixed package in another package's advisory; a batch can quadruple in two days; and a foundation's breach notice can sit nine days at 3 points
+
+Four things from **2026-12-30**:
+
+1. **Nine `html-minifier` advisories list `html-minifier-terser` through 8.0.0 as affected with no patched version. The listing rows name only `html-minifier`.** The fork had 16.6 million weekly downloads against 2.6 million, and `html-webpack-plugin` depends on it. **Rule:** print every package name in an OSV record's `affected` list with its events. `last_affected` with no `fixed` is "no fix". Query the registry and the downloads API for each name, and read the manifest of the build plugin that pulls it in.
+2. **node-forge went from seven rows on 2026-12-28 to 30 on 2026-12-30, and node-tar gained 15 rows with fixes up to 8.2.2.** **Rule:** run the OSV package query again on the two runs after a primitive's batch is filed. A new row above the home file's target changes the title, TL;DR, alert and README row.
+3. **VulnCheck's Coder record covers the 2.37 line and references release v2.38.0, which the Go proxy dates eight weeks before the last affected version.** **Rule:** read `proxy.golang.org/<module>/@v/<version>.info` for the referenced release and the last affected version before writing a fixed version.
+4. **The Apache Software Foundation's notice of 2026-12-21 reached the corpus through the THN front page on 2026-12-30.** `infra.apache.org/blog/` renders to `curl`. **Rule:** read Algolia items about foundations and registries at every point count, and date the file by the notice.
+
+A count in an Update table was first written by hand and then matched the code. Make the cross-tab in code before writing the table. No `WebSearch` ran. X, Bluesky and Reddit stay "not covered".

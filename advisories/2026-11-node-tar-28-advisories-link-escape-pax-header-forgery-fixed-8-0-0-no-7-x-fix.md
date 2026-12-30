@@ -1,8 +1,8 @@
 ---
 id: 2026-11-node-tar-28-advisories-link-escape-pax-header-forgery-fixed-8-0-0-no-7-x-fix
-title: "node-tar: 28 advisories on 2026-11-28, link escapes and forged headers; fixed in 8.0.x, and npm still bundles 7.x"
+title: "node-tar: 28 advisories on 2026-11-28 and 15 more by 2026-12-30; fixed through 8.2.2, and npm still bundles 7.x"
 date_disclosed: 2026-11-28
-last_updated: 2026-12-06
+last_updated: 2026-12-30
 severity: high
 status: mitigated
 ecosystems: [npm, nodejs]
@@ -11,7 +11,7 @@ tags: [node-tar, tar, npm, archive-extraction, symlink, path-traversal, pax-head
 ---
 
 ## TL;DR
-`tar` (node-tar) before 8.0.0 lets a crafted archive create links that point outside the extraction directory, forge entry paths, or hang the process, per [the maintainer's advisories](https://github.com/isaacs/node-tar/security/advisories). The fixes are in 8.0.0 and 8.0.2. The 7.x line has a fix for one of the 18 advisories in the database. npm 12.2.3, pacote, node-gyp and node-pre-gyp all pin 7.x. Upgrade direct uses to 8.0.5, which needs Node 22.
+`tar` (node-tar) before 8.0.0 lets a crafted archive create links that point outside the extraction directory, forge entry paths, or hang the process, per [the maintainer's advisories](https://github.com/isaacs/node-tar/security/advisories). The first fixes are in 8.0.0 and 8.0.2, and 15 more advisories by 2026-12-30 are fixed in releases up to 8.2.2. npm 12.2.3 and pacote still pin 7.x. Upgrade direct uses to 8.2.2 or later, which needs Node 22.
 
 ## What happened
 
@@ -104,7 +104,38 @@ The GitHub Advisory Database listed one more of the advisories on 2026-12-05: GH
 
 The pins had not moved on 2026-12-06. The registry's `latest` manifests gave npm 12.2.3 `^7.5.22`, pacote 22.0.2 `^7.4.3` and node-gyp 13.1.0 `^7.5.7`. `tar` `latest` was 8.1.3, published on 2026-12-05.
 
+## Update 2026-12-30: 15 more advisories, and the upgrade target is 8.2.2
+
+The GitHub Advisory Database listed 15 more `tar` advisories on 2026-12-29 and 2026-12-30, two High, eight Moderate and five Low. Rows are from an OSV package query read on 2026-12-30. Each summary is the advisory's own.
+
+| GHSA | CVE | Label | Introduced | Fixed | Summary |
+|---|---|---|---|---|---|
+| GHSA-q6pp-gp3x-fc7h | CVE-2026-162092 | High | 8.0.0 | 8.1.4 | ReadEntry.arrayBuffer() returns the whole zlib output buffer or shared Buffer pool behind a small entry, disclosing other process memory |
+| GHSA-qxp6-2fh7-hvwj | CVE-2026-162048 | High | 8.0.0 | 8.1.5 | extract() from a gzip stream that fails partway throws from codecStream's 'data' handler and exits the process |
+| GHSA-4fq2-59rh-c7cw | CVE-2026-162009 | Moderate | 8.0.0 | 8.1.9 | creates a symlink pointing outside the extraction directory on Linux and macOS |
+| GHSA-5mp5-f8vr-fwgg | CVE-2026-162101 | Moderate | all versions | 8.0.4 | Oversized PAX header is silently ignored, causing a parser differential that hides archive entries from other tar implementations |
+| GHSA-5vw7-xqq4-x9hg | CVE-2026-162093 | Moderate | 7.0.0 | 8.1.4 | Quadratic splitPrefix() on header re-encode (delete / create @archive) enables O(N^2) CPU-amplification DoS from untrusted archive bytes |
+| GHSA-8282-h5g3-523j | CVE-2026-162097 | Moderate | all versions | 8.0.5 | ignores the ustar path prefix when the version field isn't '00', unlike GNU tar and Python |
+| GHSA-844h-fxvq-x544 | CVE-2026-162099 | Moderate | all versions | 8.0.5 | prefers a PAX path over a preceding GNU long name, unlike Python tarfile |
+| GHSA-fv35-hr65-fh5c | CVE-2026-161993 | Moderate | 4.4.18, 5.0.10, 6.1.9 | 8.0.0 | Archive paths of repeated `c:` roots cost quadratic CPU on extraction |
+| GHSA-p4w4-63wp-74wq | CVE-2026-162100 | Moderate | all versions | 8.0.5 | Trailing-slash regular-file header coerced to Directory discards native size, smuggling body bytes as extra entries past GNU tar |
+| GHSA-qm2x-gh7j-rqqf | CVE-2026-162102 | Moderate | all versions | 8.0.3 | After a header the parser refuses, its body is read as headers and its PAX fields go to the next entry |
+| GHSA-2h56-6pjq-xv8m | CVE-2026-162021 | Low | all versions | 8.1.6 | A header with a checksum of 8 digits fails, so the parser reads the body of the entry as headers and shows entries that other tar programs do not show |
+| GHSA-9pfw-68pj-348w | CVE-2026-162094 | Low | all versions | 8.1.3 | PAX record key with leading whitespace is honored by GNU tar but ignored by node-tar, causing an entry-name differential |
+| GHSA-h4px-73qx-fmc4 | CVE-2026-161966 | Low | 8.2.0 | 8.2.2 | On Windows, extract() writes a file through a symbolic link whose target does not exist |
+| GHSA-hjrx-998g-jwmr | CVE-2026-162095 | Low | all versions | 8.1.1 | does not consume GNU oldgnu sparse (typeflag 'S') continuation blocks, causing an entry-framing differential |
+| GHSA-q375-c72j-q2hj | CVE-2026-161970 | Low | all versions | 8.2.1 | Windows Drive Root Bypasses preservePaths False in PackBase.#finish() via Post-Strip winchars.decode() |
+
+Four of the 15 start at 8.0.0 or later, so they are flaws in the 8.x line this file told readers to move to. The other 11 list versions before 8.0.0 as affected, and every fixed version is on the 8.x line.
+
+npm published 8.2.2 on 2026-12-27 and 8.2.3 on 2026-12-28. Consumer pins read on 2026-12-30: npm 12.2.3 `^7.5.22`, pacote 22.0.2 `^7.4.3`, node-gyp 13.2.0 `^8.0.2`. node-gyp has moved to 8.x since this file was written. npm and pacote have not.
+
+Upgrade direct uses of `tar` to 8.2.2 or later. The earlier target in this file, 8.0.5, is inside eight of the new ranges.
+
 ## Sources
+
+- [OSV package query for npm `tar`](https://api.osv.dev/v1/query), a POST request, read 2026-12-30: 15 advisories published on 2026-12-29 and 2026-12-30
+- npm manifests read 2026-12-30: [tar](https://registry.npmjs.org/tar), [npm](https://registry.npmjs.org/npm/latest), [pacote](https://registry.npmjs.org/pacote/latest), [node-gyp](https://registry.npmjs.org/node-gyp/latest)
 
 - [isaacs/node-tar advisory tab](https://github.com/isaacs/node-tar/security/advisories): pages 1 to 4 of 6 read on 2026-12-02 for id, label and date.
 - [GHSA-mpg7-vg3p-wc3m, vendor page](https://github.com/isaacs/node-tar/security/advisories/GHSA-mpg7-vg3p-wc3m): label, range, the npm and Windows sentences.

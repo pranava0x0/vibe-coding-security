@@ -4,6 +4,26 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-30 (sweep self-review)
+
+**Count of advisories that carry a quotation, made by eye** (html-minifier)
+- Before: "Four of the advisories say ... (the latest when last checked, 2026-12-26)"
+- After: "Three of the advisories say ... A fourth gives the check date as 2026-12-27."
+- Why: a string match over the nine saved records found the sentence in three.
+
+**A number where the source lists names** (html-minifier table)
+- Before: "The text says three of its cases do not affect it"
+- After: "The text says the `srcdoc` and `style` attribute cases do not affect it"
+
+**Product fact from memory in a prevention line** (Apache Software Foundation)
+- Before: "Verify release signatures and checksums for Apache downloads, as the projects' download pages describe."
+- After: "Verify the signature or checksum a project publishes for a release before installing it."
+- Why: no download page was opened.
+
+**A claim about what a page lacks, from a truncated print** (Claude Desktop Update)
+- Before: "The page names no mobile version."
+- After: cut. The line had been printed to 400 characters.
+
 ## 2026-12-29 (sweep review)
 
 **Caveat dropped from a lead sentence** (Ansible Galaxy TL;DR)
