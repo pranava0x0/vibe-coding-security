@@ -81,7 +81,7 @@ Five of the 23 added rows, with the condition each advisory states:
 
 The other 18 added rows were read by title, label and fixed version only.
 
-This file's `severity` moved from `medium` to `high` on 2026-12-30. GHSA-fmgx-xj44-xhxr needs no trusted certificate, and it applies to any server that parses certificates from strangers with node-forge.
+This file's `severity` moved from `medium` to `high` on 2026-12-30. GHSA-fmgx-xj44-xhxr needs no trusted certificate, and it applies to any server that verifies certificates or CSRs from strangers with node-forge.
 
 ## Sources
 

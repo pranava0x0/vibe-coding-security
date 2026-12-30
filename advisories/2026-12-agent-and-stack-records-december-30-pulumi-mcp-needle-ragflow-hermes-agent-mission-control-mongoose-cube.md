@@ -6,13 +6,13 @@ last_updated: 2026-12-30
 severity: high
 status: active
 ecosystems: [mcp, ai-agents, npm, pypi, go]
-tools_affected: ["@pulumi/mcp-server before 0.3.0 (CVE-2026-82515, CVE-2026-82516)", "needle 3.1.0 before 3.5.3 and 4.0.0 before 4.0.1 (CVE-2026-162148)", "RAGFlow 0.26.2 before 0.27.3 and 1.0.0-rc1 before 1.0.0-rc3 (CVE-2026-162161)", "Hermes Agent before 1.0.1 with private URLs allowed (CVE-2026-162417)", "Mission Control before 3.0.0 (CVE-2026-162428)", "Magpie 0.1.4629 before 0.1.7844 (CVE-2026-162057)", "Coder 2.37.0 through 2.37.15 (CVE-2026-162053)", "Skyphone before 0.3.5 (CVE-2026-161875)", "MCP Registry before 1.8.57 (CVE-2026-162304)", "Passenger 0.5.0 before 0.5.12 (CVE-2026-162452)", "RedAmon 2.1.0 before 8.2.1 (CVE-2026-162457)", "Cloudpods through 4.1.0-rc.4 (CVE-2026-162302)", "SQLBot 1.10.0 through 1.10.4 (CVE-2026-161588)", "llm-d-router 0.4.0 through 1.1.0 (CVE-2026-162006)", "mongoose before 6.13.15, 7.8.17, 8.24.14 and 9.13.5 (CVE-2026-162116)", "@cubejs-backend Athena, Pinot, Dremio and JDBC drivers before 1.4.4, 1.6.70 and 1.7.12 (CVE-2026-161196, CVE-2026-161198)", "minimatch 11.0.0 before 11.0.25 (CVE-2026-162207)"]
+tools_affected: ["@pulumi/mcp-server 0.1.6 before 0.3.0 (CVE-2026-82515) and before 0.3.0 (CVE-2026-82516)", "needle 3.1.0 before 3.5.3 and 4.0.0 before 4.0.1 (CVE-2026-162148)", "RAGFlow 0.26.2 before 0.27.3 and 1.0.0-rc1 before 1.0.0-rc3 (CVE-2026-162161)", "Hermes Agent before 1.0.1 with private URLs allowed (CVE-2026-162417)", "Mission Control before 3.0.0 (CVE-2026-162428)", "Magpie 0.1.4629 before 0.1.7844 (CVE-2026-162057)", "Coder 2.37.0 through 2.37.15 (CVE-2026-162053)", "Skyphone before 0.3.5 (CVE-2026-161875)", "MCP Registry before 1.8.57 (CVE-2026-162304)", "Passenger 0.5.0 before 0.5.12 (CVE-2026-162452)", "RedAmon 2.1.0 before 8.2.1 (CVE-2026-162457)", "Cloudpods through 4.1.0-rc.4 (CVE-2026-162302)", "SQLBot 1.10.0 through 1.10.4 (CVE-2026-161588)", "llm-d-router 0.4.0 through 1.1.0 (CVE-2026-162006)", "mongoose before 6.13.15, 7.8.17, 8.24.14 and 9.13.5 (CVE-2026-162116)", "@cubejs-backend Athena, Pinot, Dremio and JDBC drivers before 1.4.4, 1.6.70 and 1.7.12 (CVE-2026-161196, CVE-2026-161198)", "minimatch 11.0.0 before 11.0.25 (CVE-2026-162207)"]
 tags: [cve, batch, research-cna, mcp, missing-authentication, ssrf, cloud-metadata, tls, sql-injection, no-fixed-release, registry-lacks-fix]
 ---
 
 ## TL;DR
 
-Twenty CVE records for agent tools, MCP servers and stack libraries were read on 2026-12-30. Per [CVE-2026-82515](https://cveawg.mitre.org/api/cve/CVE-2026-82515), the HTTP transport of `@pulumi/mcp-server` before 0.3.0 takes no credential and lets a remote caller run a provider of their choosing. Per [CVE-2026-162161](https://cveawg.mitre.org/api/cve/CVE-2026-162161), any logged-in RAGFlow user can change system settings and run commands as root in the API container. Upgrade the packages in the table. Cloudpods, SQLBot and llm-d-router have no fixed release named, and PyPI has no fixed Hermes Agent.
+Twenty CVE records for agent tools, MCP servers and stack libraries were read on 2026-12-30. Per [CVE-2026-82515](https://cveawg.mitre.org/api/cve/CVE-2026-82515), the HTTP transport of `@pulumi/mcp-server` 0.1.6 before 0.3.0 takes no credential and lets a remote caller run a provider of their choosing. Per [CVE-2026-162161](https://cveawg.mitre.org/api/cve/CVE-2026-162161), any logged-in RAGFlow user can change system settings and run commands as root in the API container. Upgrade the packages in the table. Cloudpods, SQLBot and llm-d-router have no fixed release named, and PyPI has no fixed Hermes Agent.
 
 ## What happened
 
@@ -64,7 +64,7 @@ pip show hermes-agent 2>/dev/null | grep -E '^(Name|Version)'
 - `@pulumi/mcp-server` before 0.3.0 started with its HTTP transport.
 - `needle` in the listed ranges, in code that passes its own `agent` and sets `rejectUnauthorized: false` on any request.
 - RAGFlow, Mission Control, Magpie, Skyphone, Passenger or RedAmon below the fixed version in the table.
-- Hermes Agent with private URLs allowed, on a cloud host.
+- Hermes Agent with private URLs allowed, on a cloud host that has a NAT64 or 6to4 network path.
 - Coder 2.37.x with MCP servers configured.
 - `mongoose` below the fixed version for your line, in code that passes request data as query or aggregate options.
 - A Cube deployment on Athena, Pinot, Dremio or JDBC with driver packages below the fixed versions.
@@ -78,7 +78,7 @@ pip show hermes-agent 2>/dev/null | grep -E '^(Name|Version)'
 5. Mongoose, minimatch, Cube drivers, Magpie, Skyphone, Passenger, RedAmon, MCP Registry: upgrade to the fixed version in the table.
 6. Hermes Agent: keep private URLs disallowed, which is the default per the record.
 7. Coder: move to a release line above 2.37. The record names no 2.37.x fix.
-8. Cloudpods, SQLBot, llm-d-router: no fixed release is named. Limit who can reach the service, and apply the referenced commit if you build from source.
+8. Cloudpods, SQLBot, llm-d-router: no fixed release is named. Limit who can reach the service. For Cloudpods and SQLBot, apply the referenced commit if you build from source.
 
 ## Prevention
 

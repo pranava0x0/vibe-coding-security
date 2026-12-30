@@ -124,7 +124,7 @@ The post lists what it did not find in either app: background scheduled tasks, B
 
 Anthropic's support page, read again on 2026-12-30, still says the iOS and Android code is "turned off and no longer collecting data" and that coming app updates will remove it.
 
-A [Hacker News thread](https://news.ycombinator.com/item?id=51104907) of 2026-12-29, 218 points, is titled *What is "Glistening Summit"? Evidence of more fingerprinting inside Claude?* It links a Reddit post that was not opened. One commenter reports a `cai_glistening_summit.next` entry in the browser's local storage for claude.ai, and no `device_check_token` request in four minutes of captured traffic on 2026-12-29. No analysis read describes what that flag controls, and Anthropic's page does not mention it.
+A [Hacker News thread](https://news.ycombinator.com/item?id=51104907) of 2026-12-29, 218 points, is titled *What is "Glistening Summit"? Evidence of more fingerprinting inside Claude?* It links a Reddit post that was not opened. One commenter reports a `cai_glistening_summit.next` entry in the browser's local storage for claude.ai, and no `device_check_token` request in about four minutes of captured traffic on 2026-12-29. No analysis read describes what that flag controls, and Anthropic's page does not mention it.
 
 Nothing here changes the steps above. `status` stays `mitigated` until the mobile updates ship.
 

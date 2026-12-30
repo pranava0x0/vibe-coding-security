@@ -22,7 +22,7 @@ Rows are from the OSV copies of the vendor advisories, read 2026-12-30.
 |---|---|---|---|---|
 | GHSA-9hp4-wvx6-pwcw | CVE-2026-162180 | 1.2.0 before 1.11.1 | 1.11.1 | `vp install`, or any command that provisions the project's package manager, downloads it from the registry named in the repository's `.npmrc` and runs it |
 | GHSA-ff83-cvp9-h5h3 | CVE-2026-162142 | 0.1.0 before 1.11.1 | 1.11.1 | an unpinned pnpm download from the repository's registry is stored in a shared directory and reused by other projects |
-| GHSA-w3fr-4c3g-xhw3 | CVE-2026-162119 | 0.2.2 before 1.11.1 | 1.11.1 | `vp migrate` or `vp --version` loads a `.pnp.cjs` file from the repository or a parent directory |
+| GHSA-w3fr-4c3g-xhw3 | CVE-2026-162119 | 0.2.2 before 1.11.1 | 1.11.1 | `vp migrate` or `vp --version` loads a `.pnp.cjs` file from the repository or a parent directory, when the project declares `vite-plus` and the package is not resolved from `node_modules` |
 | GHSA-h9gv-f842-2hfx | CVE-2026-162169 | 0.1.15 before 1.11.1 | 1.11.1 | pressing Tab after `vp run`, with dynamic shell completion enabled, runs a `vite-plus` package committed in the repository's `node_modules` |
 | GHSA-wjh6-3hx9-jchm | CVE-2026-162118 | 0.1.0 through 1.11.1 | 1.12.0 | when npm launches Vite+ in a project, npm forwards the project's registry setting through the environment |
 
@@ -62,4 +62,4 @@ npm ls -g vite-plus
 - [GitHub Advisory Database, reviewed npm listing](https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm+sort%3Apublished-desc), read 2026-12-30. It showed four of the five rows
 - [npm registry, vite-plus](https://registry.npmjs.org/vite-plus), read 2026-12-30
 - Earlier file: [Vite+ CVE-2026-137191 and CVE-2026-137190](2026-12-vite-plus-cloned-repository-npmrc-code-execution-cve-2026-137190-137191-fixed-1-5-1.md)
-- Not opened: the vendor advisory pages and the four fix pull requests
+- Not opened: the vendor advisory pages and the five fix pull requests

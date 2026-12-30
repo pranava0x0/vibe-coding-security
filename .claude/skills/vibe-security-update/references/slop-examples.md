@@ -24,6 +24,18 @@ time review finds slop, and add a matching line to
 - Before: "The page names no mobile version."
 - After: cut. The line had been printed to 400 characters.
 
+**Hedge strengthened** (Apache Software Foundation, review)
+- Before: "The foundation reports no change to source code or releases"
+- After: "The foundation says it does not believe source code or releases were affected"
+
+**Two of five written as five** (Vite+ `llms.txt` bullet, review)
+- Before: "Five more advisories reopen the flaw 1.5.1 fixed."
+- After: "Five more advisories, two of which reopen the flaw 1.5.1 fixed."
+
+**Lower bound of one record dropped where two records share a product** (Pulumi, review)
+- Before: "`@pulumi/mcp-server` before 0.3.0" beside CVE-2026-82515
+- After: "0.1.6 before 0.3.0". Only the second record starts at the first release.
+
 ## 2026-12-29 (sweep review)
 
 **Caveat dropped from a lead sentence** (Ansible Galaxy TL;DR)

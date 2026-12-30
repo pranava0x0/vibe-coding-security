@@ -9,11 +9,11 @@
 ## 🔴 ACTIVE — react now
 
 ### 2026-12-30 — **Agent and stack records read on 2026-12-30: Pulumi MCP Server, Needle, RAGFlow, Hermes Agent, Mission Control, Mongoose, Cube and more**
-Per [CVE-2026-82515](https://cveawg.mitre.org/api/cve/CVE-2026-82515), the HTTP transport of `@pulumi/mcp-server` before 0.3.0 lets a remote caller run code with no credential. Nineteen more records cover Needle, RAGFlow, Hermes Agent, Mongoose and others. Upgrade the packages the file lists.
+Per [CVE-2026-82515](https://cveawg.mitre.org/api/cve/CVE-2026-82515), the HTTP transport of `@pulumi/mcp-server` 0.1.6 before 0.3.0 lets a remote caller run code with no credential. Nineteen more records cover Needle, RAGFlow, Hermes Agent, Mongoose and others. Upgrade the packages the file lists.
 → [advisories/2026-12-agent-and-stack-records-december-30-pulumi-mcp-needle-ragflow-hermes-agent-mission-control-mongoose-cube.md](advisories/2026-12-agent-and-stack-records-december-30-pulumi-mcp-needle-ragflow-hermes-agent-mission-control-mongoose-cube.md)
 
 ### 2026-12-30 — **HTML Minifier: nine advisories, XSS and template injection after minification; fixed in html-minifier 5.6.4, no fix for html-minifier-terser**
-Minifying a page with `html-minifier` before 5.6.4 can turn escaped untrusted text into script or template code, per [GHSA-fqqw-8w82-9whr](https://api.osv.dev/v1/vulns/GHSA-fqqw-8w82-9whr). `html-minifier-terser` through 8.0.0 has no fix. Upgrade, or stop minifying pages that hold user text.
+Minifying a page with `html-minifier` before 5.6.4 can turn escaped untrusted text into template code, per [GHSA-fqqw-8w82-9whr](https://api.osv.dev/v1/vulns/GHSA-fqqw-8w82-9whr). `html-minifier-terser` through 8.0.0 has no fix. Upgrade, or stop minifying pages that hold user text.
 → [advisories/2026-12-html-minifier-nine-advisories-xss-template-injection-fixed-5-6-4-html-minifier-terser-no-fix.md](advisories/2026-12-html-minifier-nine-advisories-xss-template-injection-fixed-5-6-4-html-minifier-terser-no-fix.md)
 
 ### 2026-12-29 — **Vite+: five more advisories let a cloned repository run code through the vp CLI; four fixed in 1.11.1, the fifth in 1.12.0**
@@ -533,7 +533,7 @@ A failed approval-hook reload leaves PicoClaw running tools with no approval, pe
 → [advisories/2026-11-picoclaw-approval-hook-reload-fails-open-cve-2026-138106-fix-only-in-afjcjsbx-fork.md](advisories/2026-11-picoclaw-approval-hook-reload-fails-open-cve-2026-138106-fix-only-in-afjcjsbx-fork.md)
 
 ### 2026-11-28 — **node-tar: 28 advisories on 2026-11-28 and 15 more by 2026-12-30; fixed through 8.2.2, and npm still bundles 7.x**
-`tar` before 8.0.0 lets a crafted archive create links outside the extraction directory or forge entry paths, per [the maintainer's advisories](https://github.com/isaacs/node-tar/security/advisories). Fifteen more advisories by 2026-12-30 are fixed up to 8.2.2. npm 12.2.3 and pacote still pin 7.x. Upgrade direct uses to 8.2.2 on Node 22.
+`tar` before 8.0.0 lets a crafted archive create links outside the extraction directory or forge entry paths, per [the maintainer's advisories](https://github.com/isaacs/node-tar/security/advisories). Fifteen more advisories by 2026-12-30 are fixed up to 8.2.2, and npm 12.2.3 and pacote still pin 7.x. Upgrade direct uses to 8.2.2 on Node 22.
 → [advisories/2026-11-node-tar-28-advisories-link-escape-pax-header-forgery-fixed-8-0-0-no-7-x-fix.md](advisories/2026-11-node-tar-28-advisories-link-escape-pax-header-forgery-fixed-8-0-0-no-7-x-fix.md)
 
 ### 2026-11-28 — **cross-spawn: command injection on Windows through batch-file arguments (CVE-2026-137199); fixed in 7.1.0 and 6.0.7**

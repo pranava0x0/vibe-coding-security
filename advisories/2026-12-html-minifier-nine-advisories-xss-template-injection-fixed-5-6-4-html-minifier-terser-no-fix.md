@@ -12,7 +12,7 @@ tags: [cve, html-minifier, html-minifier-terser, npm, xss, template-injection, d
 
 ## TL;DR
 
-Nine advisories for npm `html-minifier` reached the GitHub Advisory Database on 2026-12-29 and 2026-12-30. Minifying a page can turn correctly escaped untrusted text into script or template code, per [GHSA-fqqw-8w82-9whr](https://api.osv.dev/v1/vulns/GHSA-fqqw-8w82-9whr) and [GHSA-8qm5-hj8f-2jcg](https://api.osv.dev/v1/vulns/GHSA-8qm5-hj8f-2jcg). `html-minifier` 5.6.4 fixes all nine. `html-minifier-terser` is listed as affected through 8.0.0 in eight of them, with no patched version. If you minify pages that carry user-supplied text, move to `html-minifier` 5.6.4 or later, or stop minifying those pages.
+Nine advisories for npm `html-minifier` reached the GitHub Advisory Database on 2026-12-29 and 2026-12-30. Minifying a page can turn correctly escaped untrusted text into script or template code, per [GHSA-fqqw-8w82-9whr](https://api.osv.dev/v1/vulns/GHSA-fqqw-8w82-9whr) and [GHSA-rhj3-8v7v-9x9v](https://api.osv.dev/v1/vulns/GHSA-rhj3-8v7v-9x9v). `html-minifier` 5.6.4 fixes all nine. `html-minifier-terser` is listed as affected through 8.0.0 in eight of them, with no patched version. If you minify pages that carry user-supplied text, move to `html-minifier` 5.6.4 or later, or stop minifying those pages.
 
 ## What happened
 
@@ -30,7 +30,7 @@ All nine advisories are from the `j9t/html-minifier` repository, which npm lists
 | GHSA-64vc-xmc6-68xc | CVE-2026-162112 | Moderate | 5.6.0 | affected through 8.0.0 | the non-default `minifyURLs` option rewrites a same-origin URL to a `javascript:` URL or another host |
 | GHSA-82cr-xv6r-xmmx | CVE-2026-162115 | Moderate | 5.5.1 | not listed | `minifyCSS` decodes CSS escapes inside `style` elements. Default options are not affected |
 
-Three of the advisories say `html-minifier-terser` "is affected in all versions through 8.0.0 (the latest when last checked, 2026-12-26), and there is no known patched version." A fourth gives the check date as 2026-12-27. Two reference open issues in the `terser/html-minifier-terser` repository, numbers 249 and 250. Neither issue was opened.
+Three of the advisories say `html-minifier-terser` "is affected in all versions through 8.0.0 (the latest when last checked, 2026-12-26), and there is no known patched version." A fourth gives the check date as 2026-12-27. Two reference issues in the `terser/html-minifier-terser` repository, numbers 249 and 250. Neither issue was opened.
 
 Five of the advisories say `html-minifier-next` "is deprecated and will not be patched". npm's deprecation notice on its newest version, 9.1.4, reads "Continued as html-minifier".
 
