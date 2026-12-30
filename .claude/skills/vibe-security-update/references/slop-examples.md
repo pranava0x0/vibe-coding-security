@@ -4,6 +4,38 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-30 (sweep self-review)
+
+**Count of advisories that carry a quotation, made by eye** (html-minifier)
+- Before: "Four of the advisories say ... (the latest when last checked, 2026-12-26)"
+- After: "Three of the advisories say ... A fourth gives the check date as 2026-12-27."
+- Why: a string match over the nine saved records found the sentence in three.
+
+**A number where the source lists names** (html-minifier table)
+- Before: "The text says three of its cases do not affect it"
+- After: "The text says the `srcdoc` and `style` attribute cases do not affect it"
+
+**Product fact from memory in a prevention line** (Apache Software Foundation)
+- Before: "Verify release signatures and checksums for Apache downloads, as the projects' download pages describe."
+- After: "Verify the signature or checksum a project publishes for a release before installing it."
+- Why: no download page was opened.
+
+**A claim about what a page lacks, from a truncated print** (Claude Desktop Update)
+- Before: "The page names no mobile version."
+- After: cut. The line had been printed to 400 characters.
+
+**Hedge strengthened** (Apache Software Foundation, review)
+- Before: "The foundation reports no change to source code or releases"
+- After: "The foundation says it does not believe source code or releases were affected"
+
+**Two of five written as five** (Vite+ `llms.txt` bullet, review)
+- Before: "Five more advisories reopen the flaw 1.5.1 fixed."
+- After: "Five more advisories, two of which reopen the flaw 1.5.1 fixed."
+
+**Lower bound of one record dropped where two records share a product** (Pulumi, review)
+- Before: "`@pulumi/mcp-server` before 0.3.0" beside CVE-2026-82515
+- After: "0.1.6 before 0.3.0". Only the second record starts at the first release.
+
 ## 2026-12-29 (sweep review)
 
 **Caveat dropped from a lead sentence** (Ansible Galaxy TL;DR)

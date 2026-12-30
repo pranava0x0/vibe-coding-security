@@ -1,18 +1,18 @@
 ---
 id: 2026-12-node-forge-seven-advisories-december-28-certificate-checks-fixed-1-5-0
-title: "node-forge: seven X.509 advisories on 2026-12-28, two High with stated conditions; all fixed by 1.5.0"
+title: "node-forge: 30 advisories from 2026-12-28 to 2026-12-30, 14 rated High; all fixed by 1.5.0"
 date_disclosed: 2026-12-28
-last_updated: 2026-12-29
-severity: medium
+last_updated: 2026-12-30
+severity: high
 status: patched
 ecosystems: [npm, javascript, cryptography]
-tools_affected: ["node-forge (npm) before 1.5.0 (four advisories)", "node-forge (npm) before 1.4.6 (three advisories)", "applications that verify or issue X.509 certificates with node-forge", "applications that use forge.http or forge.xhr with the default certificate check"]
+tools_affected: ["node-forge (npm) before 1.5.0 (six of 30 advisories)", "node-forge (npm) before 1.4.6 (eight)", "node-forge (npm) before 1.4.5 (sixteen)", "applications that use the forge.tls client", "applications that verify or issue X.509 certificates with node-forge", "applications that use forge.http or forge.xhr with the default certificate check"]
 tags: [cve, node-forge, npm, cryptography, x509, certificate-validation, transitive-dependency, patched]
 ---
 
 ## TL;DR
 
-node-forge published seven advisories on 2026-12-28 about how it verifies and issues X.509 certificates. Three are fixed in 1.4.6 and four in 1.5.0, both on npm since 2026-12-27. The two rated High score 7.4 and need a certificate from a CA the application already trusts, per [GHSA-q5xr-2c22-5qfr](https://api.osv.dev/v1/vulns/GHSA-q5xr-2c22-5qfr) and [GHSA-9qhm-wq3j-j774](https://api.osv.dev/v1/vulns/GHSA-9qhm-wq3j-j774). Run `npm ls node-forge` and upgrade to 1.5.0 or later if your code verifies or issues certificates with it. npm's newest was 1.6.0 on 2026-12-29.
+The GitHub Advisory Database listed 30 node-forge advisories between 2026-12-28 and 2026-12-30, 14 of them High, per [the OSV package query](https://api.osv.dev/v1/query). They cover X.509 chain checks, the `forge.tls` client, PKCS#12 and parsing that blocks the process. Sixteen are fixed in 1.4.5, eight in 1.4.6 and six in 1.5.0. Run `npm ls node-forge` and upgrade to 1.5.0 or later if your code verifies certificates or uses `forge.tls` with it. npm's newest was 1.6.0 on 2026-12-30.
 
 ## What happened
 
@@ -57,7 +57,36 @@ grep -rnE "forge\.(http|xhr)|verifyCertificateChain|decode64|certificateFromPem"
 - Use the platform's TLS stack for connections where you can, and keep a JavaScript certificate library for the cases that need one.
 - See [npm hardening](../prevention/npm-hardening.md) for override and lockfile practice.
 
+## Update 2026-12-30: the batch is 30 advisories, and 1.5.0 still fixes all of them
+
+This file listed seven advisories on 2026-12-29. An OSV package query on 2026-12-30 returned 30 with a publication date from 2026-12-28 to 2026-12-30: seven on the first day, 16 on the second and seven on the third.
+
+| Count | Label | Fixed in |
+|---|---|---|
+| 14 | High | 1.4.5 (8), 1.4.6 (4), 1.5.0 (2) |
+| 9 | Moderate | 1.4.5 (5), 1.4.6 (3), 1.5.0 (1) |
+| 7 | Low | 1.4.5 (3), 1.4.6 (1), 1.5.0 (3) |
+
+npm published 1.4.5 on 2026-12-14, 1.4.6 and 1.5.0 on 2026-12-27, and 1.6.0 on 2026-12-29. The 1.6.0 release notes were not opened.
+
+Five of the 23 added rows, with the condition each advisory states:
+
+| GHSA | CVE | Fixed | Condition |
+|---|---|---|---|
+| [GHSA-wh4r-fjr5-fj52](https://api.osv.dev/v1/vulns/GHSA-wh4r-fjr5-fj52) | CVE-2026-161284 | 1.4.6 | `forge.tls` clients that share one `createSessionCache()` object across hosts. The attacker must control a host the client connects to and intercept a later connection |
+| [GHSA-7v6x-962f-pq9p](https://api.osv.dev/v1/vulns/GHSA-7v6x-962f-pq9p) | CVE-2026-161286 | 1.4.6 | `forge.tls` over a transport where the peer's reply arrives before the `tlsDataReady` handler returns, "such as a blocking or in-process transport" |
+| [GHSA-4f2g-8g52-xpr2](https://api.osv.dev/v1/vulns/GHSA-4f2g-8g52-xpr2) | CVE-2026-161320 | 1.4.5 | the application trusts a CA that copies requested extensions into certificates without removing duplicates |
+| [GHSA-m29p-c7xq-xwj3](https://api.osv.dev/v1/vulns/GHSA-m29p-c7xq-xwj3) | CVE-2026-161319 | 1.4.5 | node-forge 1.4.3 or 1.4.4 with a name-constrained certificate in the CA store |
+| [GHSA-fmgx-xj44-xhxr](https://api.osv.dev/v1/vulns/GHSA-fmgx-xj44-xhxr) | CVE-2026-161304 | 1.4.5 | any application that verifies certificates or CSRs from untrusted sources. One certificate with a very large RSA key blocks the event loop. "No key, trust or authentication is needed" |
+
+The other 18 added rows were read by title, label and fixed version only.
+
+This file's `severity` moved from `medium` to `high` on 2026-12-30. GHSA-fmgx-xj44-xhxr needs no trusted certificate, and it applies to any server that verifies certificates or CSRs from strangers with node-forge.
+
 ## Sources
+
+- [OSV package query for npm `node-forge`](https://api.osv.dev/v1/query), a POST request, read 2026-12-30: 30 advisories published from 2026-12-28 to 2026-12-30. Counts by label and fixed version were made in code
+- [GitHub Advisory Database, reviewed npm listing](https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm+sort%3Apublished-desc), read 2026-12-30
 
 - OSV package query for npm `node-forge`, read 2026-12-29: seven records published 2026-12-28 of 44 in total. The description, ranges and scores of each come from `api.osv.dev`.
 - [GHSA-q5xr-2c22-5qfr](https://api.osv.dev/v1/vulns/GHSA-q5xr-2c22-5qfr) and [GHSA-9qhm-wq3j-j774](https://api.osv.dev/v1/vulns/GHSA-9qhm-wq3j-j774), the two High rows. The reviewed npm listing showed all seven on 2026-12-29.
