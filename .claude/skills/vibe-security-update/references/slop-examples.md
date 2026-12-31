@@ -6,6 +6,22 @@ time review finds slop, and add a matching line to
 
 ## 2026-12-31 (sweep self-review)
 
+**"Might allow" written as "can"** (records batch, review)
+- Before: "a crafted web page presented as a trusted web experience can obtain the credentials"
+- After: "... might obtain the credentials"
+
+**Disputed destination stated as settled in a title** (Claude Desktop and Sift, review)
+- Before: "sends chat titles ... to fraud vendor Sift through an anthropic.com address"
+- After: "Sift fraud script reports chat titles ..., per a published request and a second test"
+
+**"None found" written as "has not commented"** (`llms.txt` bullet, review)
+- Before: "Anthropic has not commented."
+- After: "No Anthropic statement on Sift was found."
+
+**One input size given for two release lines** (`js-yaml`, review)
+- Before: "a 1.2 MB input ... through `load` on 4.x and `safeLoad` on 3.x"
+- After: "a 1.2 MB input killing a 4.3.2 process through `load`, and a 5.2 MB input doing the same to 3.14.0 through `safeLoad`"
+
 **Consumers of a library named from memory** (`ws`)
 - Before: "Dev servers, MCP servers with WebSocket transports and realtime backends commonly depend on it."
 - After: "No dependent package's pin was checked here."

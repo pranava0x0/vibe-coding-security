@@ -16,7 +16,7 @@ GitHub's CTO [said on X](https://x.com/Vlad_GitHub/status/2138433630821396500) o
 
 ## What happened
 
-The only vendor text read is the post:
+The only GitHub statement on the security issue read here is the post:
 
 > Last night we became aware of a potential security issue that could allow a threat actor to compromise certain Actions workflows. We took immediate action to protect our customers, and while we tried to minimize the disruption, Actions experienced reduced availability while we deployed a full fix.
 >

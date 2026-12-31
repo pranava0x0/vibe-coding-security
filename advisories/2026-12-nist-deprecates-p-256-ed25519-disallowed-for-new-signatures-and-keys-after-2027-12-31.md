@@ -25,7 +25,7 @@ The page says its statuses and dates "supersede the transition guidelines in SP 
 | After 2028-12-31 | Other quantum-vulnerable public-key algorithms, "such as RSA and elliptic-curve cryptography on P-384 and larger curves", are deprecated |
 | After 2032-12-31 | Quantum-vulnerable public-key algorithms "are planned to be generally disallowed" |
 
-The page defines deprecated as "May still be used in the specified manner but may present some level of security risk."
+[NIST's timelines page](https://csrc.nist.gov/projects/crypto-transitions/timelines) defines deprecated as "May still be used in the specified manner but may present some level of security risk."
 
 [The Hacker News](https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html) reports a joint statement from five US agencies the same day. By its account the statement asks for three groups to be "mitigated immediately": DSA, deprecated Diffie-Hellman groups such as IKE groups 22, 23 and 24, and pairing-based elliptic-curve cryptography. The outlet says neither statement names the labs or the findings, and neither documents an attack on a deployed system. The NSA page returned 403 and was not read.
 
@@ -44,7 +44,7 @@ This file's `severity` is `medium`. It is a dated approval change with a year of
 ## If you are affected
 
 1. List the systems that create signatures or establish keys with P-256, Ed25519 or another curve under 384 bits. Separate them from systems that only verify.
-2. Remove DSA and the disallowed Diffie-Hellman parameters first. The page disallows them now.
+2. Remove the Diffie-Hellman and MQV parameters the page disallows now. The Hacker News reports that DSA signing is already disallowed and is in the joint statement's immediate group.
 3. For each system, check whether its library, cloud KMS, certificate authority and clients support ML-KEM for key exchange and ML-DSA or SLH-DSA for signatures. Record the gaps.
 4. Read [NIST's full timelines](https://csrc.nist.gov/projects/crypto-transitions/timelines) for the status of each algorithm by use before choosing an interim algorithm. Only the opening of that page was read here.
 

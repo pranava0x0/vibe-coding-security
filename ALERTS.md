@@ -12,7 +12,7 @@
 GitHub's CTO [said](https://x.com/Vlad_GitHub/status/2138433630821396500) GitHub fixed a potential security issue that could let an attacker compromise certain Actions workflows. The fix is service-side and GitHub has published no details. Review unexpected workflow runs from 2026-12-29 and 2026-12-30.
 → [advisories/2026-12-github-actions-control-plane-security-issue-fixed-december-30-no-user-action.md](advisories/2026-12-github-actions-control-plane-security-issue-fixed-december-30-no-user-action.md)
 
-### 2026-12-31 — **Claude Desktop sends chat titles, chat addresses and account IDs to fraud vendor Sift through an anthropic.com address; no Anthropic statement**
+### 2026-12-31 — **Claude Desktop's Sift fraud script reports chat titles, chat addresses and account IDs, per a published request and a second test; no Anthropic statement**
 Claude Desktop's fraud script from Sift reports the open chat's title, its address and the account ID, per [a cached request David Bellamy published](https://github.com/DavidBellamy/claude-sift-beacon-evidence) and a test by Sulat. Message text was not sent. Rename chats whose titles are sensitive.
 → [advisories/2026-12-claude-desktop-sift-script-chat-titles-account-id-sent-to-fraud-vendor.md](advisories/2026-12-claude-desktop-sift-script-chat-titles-account-id-sent-to-fraud-vendor.md)
 
@@ -21,7 +21,7 @@ Claude Desktop's fraud script from Sift reports the open chat's title, its addre
 → [advisories/2026-12-nist-deprecates-p-256-ed25519-disallowed-for-new-signatures-and-keys-after-2027-12-31.md](advisories/2026-12-nist-deprecates-p-256-ed25519-disallowed-for-new-signatures-and-keys-after-2027-12-31.md)
 
 ### 2026-12-30 — **ws: four High denial-of-service advisories, fixed in 8.23.4, 7.5.16, 6.2.9 and 5.2.10; js-yaml, glob and minimatch rows the same days**
-A remote peer can stall or crash a Node.js process that uses `ws` before 8.23.4, per [GHSA-25qv-j4h4-x525](https://api.osv.dev/v1/vulns/GHSA-25qv-j4h4-x525) and three more advisories. `js-yaml` before 4.3.3 has a similar crash. Upgrade `ws` to 8.23.4, 7.5.16, 6.2.9 or 5.2.10.
+A remote peer can stall or crash a Node.js process that uses `ws` before 8.23.4, per [GHSA-25qv-j4h4-x525](https://api.osv.dev/v1/vulns/GHSA-25qv-j4h4-x525) and three more advisories. `js-yaml` 3.x before 3.15.3 and 4.x before 4.3.3 can be crashed by a YAML document of about 1 MB. Upgrade `ws` to 8.23.4, 7.5.16, 6.2.9 or 5.2.10.
 → [advisories/2026-12-ws-four-denial-of-service-advisories-fixed-8-23-4-js-yaml-glob-minimatch.md](advisories/2026-12-ws-four-denial-of-service-advisories-fixed-8-23-4-js-yaml-glob-minimatch.md)
 
 ### 2026-12-30 — **Eleven agent and MCP records read on 2026-12-31: Ycode, pullfrog, Amazon Q Business extension, LibreChat, capa, mouse-mcp and five more**

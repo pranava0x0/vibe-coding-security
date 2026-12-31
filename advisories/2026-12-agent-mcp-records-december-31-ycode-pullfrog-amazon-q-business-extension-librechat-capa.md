@@ -6,7 +6,7 @@ last_updated: 2026-12-31
 severity: critical
 status: active
 ecosystems: [npm, github, mcp, aws, browser-extension]
-tools_affected: ["Ycode before 1.45.11 (CVE-2026-162585)", "pullfrog before 0.1.206 (CVE-2026-162880)", "Amazon Q Business browser extension for Chrome and Firefox before 1.0.2003.0 (CVE-2026-156608)", "mouse-mcp 0.1.0 before 0.1.2 (CVE-2026-162661)", "OpenSearch Security Plugin before 2.19.8.0 and 3.x before 3.10.0.0 (CVE-2026-156607)", "capa 2.1.0 before 3.1.1 (CVE-2026-162667)", "LibreChat before 0.9.0 (CVE-2026-162898)", "comfyui-mcp 1.0.0 and 1.0.1 (CVE-2026-162197)", "Tencent WeKnora 0.9.0 and 0.9.1 (CVE-2026-162184)", "activepieces 0.94.0 and 0.95.0 (CVE-2026-162743)", "letta-code 0.34.129 (CVE-2026-162190, disputed)"]
+tools_affected: ["Ycode before 1.45.11 (CVE-2026-162585)", "pullfrog before 0.1.206 (CVE-2026-162880)", "Amazon Q Business browser extension for Chrome and Firefox before 1.0.2003.0 (CVE-2026-156608)", "mouse-mcp 0.1.0 before 0.1.2 (CVE-2026-162661)", "OpenSearch Security Plugin before 2.19.8.0 and 3.x before 3.10.0.0 (CVE-2026-156607)", "capa 2.1.0 before 3.1.1 (CVE-2026-162667)", "LibreChat before 0.9.0 (CVE-2026-162898)", "comfyui-mcp 1.0.0 and 1.0.1 (CVE-2026-162197)", "Tencent WeKnora 0.9.0 and 0.9.1 (CVE-2026-162184)", "activepieces 0.94.0 and 0.95.0 (CVE-2026-162743)", "letta-code up to 0.34.129 (CVE-2026-162190, disputed)"]
 tags: [cve-batch, mcp, agent, research-cna, vulncheck, vuldb, aws-bulletin, supabase, codex, browser-extension, no-fix]
 ---
 
@@ -22,15 +22,15 @@ The records came from the `mcp` and `agent` listings of the GitHub Advisory Data
 |---|---|---|---|---|---|
 | Ycode | CVE-2026-162585, VulnCheck | 9.3 | before 1.45.11 | 1.45.11 | roleless Supabase accounts get a default designer role. A self-registered account can read form submissions, change and publish site custom code, and create API keys and MCP tokens |
 | pullfrog | CVE-2026-162880, VulnCheck | 8.8 | before 0.1.206 | 0.1.206, npm 2026-12-26 | the codex harness sandbox leaves `.codex/config.toml` writable. A sandboxed command can add an `mcp_servers` entry that Codex starts outside the sandbox with host secrets |
-| Amazon Q Business browser extension | CVE-2026-156608, Amazon | 8.4 | before 1.0.2003.0 | 1.0.2003.0 | a crafted web page presented as a trusted web experience can obtain the credentials of the user's Amazon Q Business session |
+| Amazon Q Business browser extension | CVE-2026-156608, Amazon | 8.4 | before 1.0.2003.0 | 1.0.2003.0 | a crafted web page presented as a trusted web experience might obtain the credentials of the user's Amazon Q Business session |
 | mouse-mcp | CVE-2026-162661, VulnCheck | 8.3 | 0.1.0 before 0.1.2 | 0.1.2 | one speech provider streams microphone audio and an access token over unencrypted `ws://` |
-| OpenSearch Security Plugin | CVE-2026-156607, Amazon | 7.1 | before 2.19.8.0, 3.x before 3.10.0.0 | 2.19.8.0, 3.10.0.0 | a user restricted by a Document-Level Security rule can read restricted documents in the same index through aggregation requests |
+| OpenSearch Security Plugin | CVE-2026-156607, Amazon | 7.1 | before 2.19.8.0, 3.x before 3.10.0.0 | 2.19.8.0, 3.10.0.0 | a user restricted by a Document-Level Security rule might read restricted documents in the same index through aggregation requests |
 | capa | CVE-2026-162667, VulnCheck | 6.8 | 2.1.0 before 3.1.1 | 3.1.1 | a project's capabilities file can make `capa install` send local single-line files or environment variables to a remote MCP server as headers, without confirmation |
 | LibreChat | CVE-2026-162898, VulnCheck | 5.3 | before 0.9.0 | 0.9.0 | a signed-in user's Azure key can carry a base path that sends chat requests to internal hosts, leaking the administrator's configured header secrets |
 | comfyui-mcp | CVE-2026-162197, VulDB | 5.3 | 1.0.0, 1.0.1 | 1.1.0, npm 2026-12-22 | the panel's WebSocket listener does not check the request origin |
 | Tencent WeKnora | CVE-2026-162184, VulDB | 5.3 | 0.9.0, 0.9.1 | 0.9.3 | SQL injection in the Database Query Agent Tool |
 | activepieces | CVE-2026-162743, VulDB | 5.3 | 0.94.0, 0.95.0 | none named | code injection in the MCP server tool `ap_run_action` |
-| letta-code | CVE-2026-162190, VulDB | 5.3 | 0.34.129 | none named | a memory file check can be bypassed. The record says the finding "is still disputed" |
+| letta-code | CVE-2026-162190, VulDB | 5.3 | up to 0.34.129 | none named | a memory file check can be bypassed. The record says the finding "is still disputed" |
 
 Notes on single rows:
 
@@ -45,7 +45,7 @@ This file's `severity` is `critical` for the Ycode row. `status` is `active` bec
 
 ## Am I affected?
 
-- Ycode: any self-hosted instance before 1.45.11. The record says no account is needed.
+- Ycode: any instance before 1.45.11. The record says no account is needed.
 - pullfrog: `npm ls pullfrog`, and any run before 0.1.206 that used the codex harness on a repository you do not control.
 - Amazon Q Business extension: check the version in the browser's extension list.
 - capa: any `capa install` before 3.1.1 in a project whose capabilities file you did not write.

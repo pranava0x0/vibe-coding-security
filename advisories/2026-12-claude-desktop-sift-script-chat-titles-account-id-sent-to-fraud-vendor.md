@@ -1,6 +1,6 @@
 ---
 id: 2026-12-claude-desktop-sift-script-chat-titles-account-id-sent-to-fraud-vendor
-title: "Claude Desktop sends chat titles, chat addresses and account IDs to fraud vendor Sift through an anthropic.com address; no Anthropic statement"
+title: "Claude Desktop's Sift fraud script reports chat titles, chat addresses and account IDs, per a published request and a second test; no Anthropic statement"
 date_disclosed: 2026-12-31
 last_updated: 2026-12-31
 severity: medium
@@ -39,7 +39,7 @@ Sulat says Claude's settings blank search words and prompts out of web addresses
 
 The sources disagree on the destination. Kaamel says "The beacon goes to an Anthropic service, so whatever reaches Sift goes server to server." Sulat says the anthropic.com address is an alias for a Sift server.
 
-[A Hacker News commenter](https://news.ycombinator.com/item?id=51131804) tested Claude Team in a browser on 2026-12-31. The commenter could not reproduce the title, and says Sift received the account ID and incognito status before anything was typed.
+[A Hacker News commenter](https://news.ycombinator.com/item?id=51131957) tested Claude Team in a browser on 2026-12-31. The commenter could not reproduce the title, and says Sift received the account ID and incognito status before anything was typed.
 
 [Sulat's earlier post](https://news.sulat.com/2026/12/30/claude-desktop-sift/) says its test of the script produced one request with 77 fields. It says Anthropic names Sift on its public supplier list and not in its privacy policy, and that the cookie table lists Sift's `__ssid` cookie as "Security" without naming Sift. It says the script address was in a Linux build from late October 2026 and is in 20.3155.2.
 
@@ -51,7 +51,7 @@ This file's `severity` is `medium`. A chat title can state a health, legal or wo
 
 - Bellamy's file is from Claude Desktop on macOS. Kaamel's test was on macOS. No source read tested Windows or Linux traffic.
 - Kaamel saw the account ID sent on Free and Team accounts. No source says Team or Enterprise plans are excluded.
-- Bellamy's README gives a check for your own Mac. It searches the Claude Desktop cache folder for requests to the image address:
+- The command below is the first part of the check in Bellamy's README. It searches the Claude Desktop cache folder for requests to the image address:
 
 ```bash
 grep -a -r -l 's-cdn.anthropic.com/images/' ~/Library/"Application Support"/Claude/Cache/Cache_Data | head -n 1
@@ -79,7 +79,7 @@ Step 1 is this file's advice. No source read gives a vendor instruction.
 - [Sulat, "Claude sent a private chat title to a fraud detection company", 2026-12-31](https://news.sulat.com/2026/12/31/claude-chat-titles-sift/)
 - [Sulat, "Claude Desktop's other two device checks: Sift explained", 2026-12-30, updated 2026-12-31](https://news.sulat.com/2026/12/30/claude-desktop-sift/)
 - [Kaamel, Claude Desktop privacy audit, 2026-10-30](https://www.kaamel.com/blog/en-claude-desktop-privacy-audit). Only its Sift and opt-out sections were read
-- [Hacker News item 51130170](https://news.ycombinator.com/item?id=51130170), 857 points when read, and [item 51131804](https://news.ycombinator.com/item?id=51131804), both through the Algolia items API
+- [Hacker News item 51130170](https://news.ycombinator.com/item?id=51130170), 857 points when read, including comment 51131957, through the Algolia items API. The commenter's own submission, item 51131804, links a repository that was not opened
 - [Anthropic support page on the removed device check](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude), read 2026-12-31
 - Not opened: Anthropic's subprocessor list (the page did not render to `curl`), its privacy policy and cookie table, the LiteLoaderCC recording Sulat cites, Sift's documentation
 - Related: [the Umber Finch device check](2026-12-claude-desktop-umber-finch-device-check-test-turned-off-file-removed-20-3155-2.md)

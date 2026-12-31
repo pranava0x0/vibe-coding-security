@@ -5,7 +5,7 @@ One file per incident. Latest at the top.
 | Date disclosed | ID | Severity | Status |
 |---|---|---|---|
 | 2026-12-31 | [GitHub Actions: GitHub fixed a security issue that could compromise certain workflows on 2026-12-30; no details or CVE yet](2026-12-github-actions-control-plane-security-issue-fixed-december-30-no-user-action.md) | medium | patched |
-| 2026-12-31 | [Claude Desktop sends chat titles, chat addresses and account IDs to fraud vendor Sift through an anthropic.com address; no Anthropic statement](2026-12-claude-desktop-sift-script-chat-titles-account-id-sent-to-fraud-vendor.md) | medium | active |
+| 2026-12-31 | [Claude Desktop's Sift fraud script reports chat titles, chat addresses and account IDs, per a published request and a second test; no Anthropic statement](2026-12-claude-desktop-sift-script-chat-titles-account-id-sent-to-fraud-vendor.md) | medium | active |
 | 2026-12-30 | [NIST deprecates P-256 and Ed25519 now and disallows them for new signatures and key exchange after 2027-12-31](2026-12-nist-deprecates-p-256-ed25519-disallowed-for-new-signatures-and-keys-after-2027-12-31.md) | medium | ongoing |
 | 2026-12-30 | [ws: four High denial-of-service advisories, fixed in 8.23.4, 7.5.16, 6.2.9 and 5.2.10; js-yaml, glob and minimatch rows the same days](2026-12-ws-four-denial-of-service-advisories-fixed-8-23-4-js-yaml-glob-minimatch.md) | high | patched |
 | 2026-12-30 | [Eleven agent and MCP records read on 2026-12-31: Ycode, pullfrog, Amazon Q Business extension, LibreChat, capa, mouse-mcp and five more](2026-12-agent-mcp-records-december-31-ycode-pullfrog-amazon-q-business-extension-librechat-capa.md) | critical | active |

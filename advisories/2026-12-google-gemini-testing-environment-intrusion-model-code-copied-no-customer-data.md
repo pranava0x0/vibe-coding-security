@@ -42,7 +42,7 @@ No user or customer action follows from the post. Google reports no signs of acc
 
 - Keep provider keys scoped and rotated on a schedule, so a provider-side incident needs less from you. See [credential hygiene](../prevention/credential-hygiene.md).
 
-## Update 2026-12-31: Anthropic says it blocked attempts in the same week
+## Update 2026-12-31: Anthropic says it avoided compromise in "this week's attacks"
 
 [The Hacker News](https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html), citing Reuters, reports that Anthropic detected and blocked attempts to breach its systems. It reports no evidence that source code, customer or employee data, models or model weights were taken. It says it is unclear whether the same actor targeted both companies.
 

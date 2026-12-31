@@ -6,7 +6,7 @@ last_updated: 2026-12-31
 severity: high
 status: patched
 ecosystems: [npm, nodejs]
-tools_affected: ["ws 2.0.0 before 5.2.10, 6.0.0 before 6.2.9, 7.0.0 before 7.5.16 and 8.0.0 before 8.23.4", "js-yaml 3.0.0 before 3.15.3 and 4.0.0 before 4.3.3", "glob 9.2.0 before 15.0.14", "minimatch 11.0.0 before 11.0.23"]
+tools_affected: ["ws before 5.2.10, 6.0.0 before 6.2.9, 7.0.0 before 7.5.16 and 8.0.0 before 8.23.4", "js-yaml 3.0.0 before 3.15.3 and 4.0.0 before 4.3.3", "glob 9.2.0 before 15.0.14", "minimatch 11.0.0 before 11.0.23"]
 tags: [npm, denial-of-service, websocket, yaml, glob, primitive, advisory-batch, cve]
 ---
 
@@ -16,7 +16,7 @@ A remote peer can stall or crash a Node.js process that uses `ws` before 8.23.4,
 
 ## What happened
 
-Thirteen advisories for four packages reached the reviewed npm listing on 2026-12-30 and 2026-12-31. Five are rated High, five Moderate and three Low. The fixed releases were already on npm.
+Fourteen advisories for four packages reached the reviewed npm listing on 2026-12-30 and 2026-12-31. Thirteen are in the table below: five rated High, five Moderate and three Low. The fixed releases were already on npm.
 
 | Package | CVE | Advisory | Label | Affected | Published |
 |---|---|---|---|---|---|
@@ -32,7 +32,7 @@ Thirteen advisories for four packages reached the reviewed npm listing on 2026-1
 | `minimatch` | CVE-2026-162249 | [GHSA-2mvf-44v5-7m6v](https://api.osv.dev/v1/vulns/GHSA-2mvf-44v5-7m6v) | Low | 11.0.6 before 11.0.11 | 2026-12-30 |
 | `minimatch` | CVE-2026-162211 | [GHSA-49wm-jrhm-7jr8](https://api.osv.dev/v1/vulns/GHSA-49wm-jrhm-7jr8) | Low | 11.0.3 before 11.0.12 | 2026-12-30 |
 | `minimatch` | CVE-2026-162209 | [GHSA-x3pc-7mcg-p4r2](https://api.osv.dev/v1/vulns/GHSA-x3pc-7mcg-p4r2) | Moderate | 11.0.8 before 11.0.14 | 2026-12-31 |
-| `minimatch` | CVE-2026-162208 | [GHSA-69rp-mmxg-f33g](https://api.osv.dev/v1/vulns/GHSA-69rp-mmxg-f33g) | Moderate | 11.0.0 before 11.0.23 | 2026-12-31 |
+| `minimatch` | CVE-2026-162208 | [GHSA-69rp-mmxg-f33g](https://api.osv.dev/v1/vulns/GHSA-69rp-mmxg-f33g) | Moderate | 11.0.0 before 11.0.23. Also `@isaacs/nonrecursive-glob-match` 1.0.1 before 1.1.11 | 2026-12-31 |
 
 A fifth `minimatch` row from 2026-12-30, CVE-2026-162207, is in [the 2026-12-30 records file](2026-12-agent-and-stack-records-december-30-pulumi-mcp-needle-ragflow-hermes-agent-mission-control-mongoose-cube.md).
 
@@ -56,11 +56,11 @@ npm dates the fixed releases well before the advisories.
 | 6.x | 6.2.8, 2026-12-09 | 6.2.9, 2026-12-18 |
 | 5.x | 5.2.9, 2026-12-09 | 5.2.10, 2026-12-18 |
 
-The ranges of the last two start at 2.0.0. No fix is listed for 2.x, 3.x or 4.x.
+The ranges of the last two start at 2.0.0, and the first row covers every version before 5.2.9. No fix is listed for a line below 5.x.
 
 ### js-yaml
 
-The advisory says a document that repeats one alias inside a sequence used as a mapping key costs time and memory quadratic in its size. It reports a 1.2 MB input ending a process with a heap error that `try`/`catch` cannot handle, through `load` on 4.x and `safeLoad` on 3.x in the default configuration. It says "Availability only; no code execution, no data exposure" and "The v5 default configuration is unaffected."
+The advisory says a document that repeats one alias inside a sequence used as a mapping key costs time and memory quadratic in its size. It reports a 1.2 MB input killing a 4.3.2 process through `load`, and a 5.2 MB input doing the same to 3.14.0 through `safeLoad`. `try`/`catch` cannot handle the heap error. It says "Availability only; no code execution, no data exposure" and "The v5 default configuration is unaffected."
 
 npm dates 4.3.3 and 3.15.3 to 2026-12-06. The `latest` tag is 5.6.2.
 
@@ -82,7 +82,7 @@ npm ls ws js-yaml glob minimatch
 
 ## If you are affected
 
-1. `ws`: upgrade to 8.23.4, 7.5.16, 6.2.9 or 5.2.10. On 2.x to 4.x, move to a fixed line.
+1. `ws`: upgrade to 8.23.4, 7.5.16, 6.2.9 or 5.2.10. On any line below 5.x, move to a fixed line.
 2. `js-yaml`: upgrade to 4.3.3 or 3.15.3. Cap the size of YAML you accept from outside.
 3. `glob`: upgrade to 15.0.14 or later. On 14.x, 14.0.9 fixes two of the four rows.
 4. `minimatch` 11.x: upgrade to 11.0.25 or later, which also covers CVE-2026-162207.
