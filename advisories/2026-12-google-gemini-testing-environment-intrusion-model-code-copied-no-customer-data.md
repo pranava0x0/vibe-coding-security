@@ -2,7 +2,7 @@
 id: 2026-12-google-gemini-testing-environment-intrusion-model-code-copied-no-customer-data
 title: "Google: attacker copied code of Gemini 4 Hydrogen and Carbon from a testing environment on 2026-12-24 and 2026-12-25; no signs of customer data access"
 date_disclosed: 2026-12-29
-last_updated: 2026-12-29
+last_updated: 2026-12-31
 severity: low
 status: contained
 ecosystems: [google, gemini, ai-vendor]
@@ -42,7 +42,20 @@ No user or customer action follows from the post. Google reports no signs of acc
 
 - Keep provider keys scoped and rotated on a schedule, so a provider-side incident needs less from you. See [credential hygiene](../prevention/credential-hygiene.md).
 
+## Update 2026-12-31: Anthropic says it blocked attempts in the same week
+
+[The Hacker News](https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html), citing Reuters, reports that Anthropic detected and blocked attempts to breach its systems. It reports no evidence that source code, customer or employee data, models or model weights were taken. It says it is unclear whether the same actor targeted both companies.
+
+> We have avoided being compromised by this week's attacks, but who resists an attack and who falls prey to one can involve a lot of luck, and we know that our security needs to get much, much stronger in the near future.
+>
+> [@DarioAmodei on X, 2026-12-30](https://x.com/DarioAmodei/status/2138418069097906601)
+
+No Anthropic page about the attempts was found. Nothing is asked of users. Google's post was not re-read on 2026-12-31.
+
 ## Sources
+
+- [The Hacker News, 2026-12-31](https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html). The Reuters report it cites was not opened
+- [@DarioAmodei on X, 2026-12-30](https://x.com/DarioAmodei/status/2138418069097906601), read through `api.fxtwitter.com`
 
 - [Google: Unauthorized exfiltration from a testing environment](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/), read 2026-12-29. Single source: the vendor.
 - Hacker News item 51104011, for the point count.

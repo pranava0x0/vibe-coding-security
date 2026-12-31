@@ -1,5 +1,5 @@
 {
- "last_updated": "2026-12-30",
+ "last_updated": "2026-12-31",
  "notes": "Scope change 2026-11-16 (not a sweep): 3D, simulation and scientific-computing tools added to the rotation (LEARNINGS §75); three backfill advisories (Blender five-CVE batch, OpenUSD CVE-2026-92211, blender-mcp four CVEs); added projects.blender.org, download.blender.org, docs.blender.org; weighted cveawg.mitre.org, zerodayinitiative.com, github.com, access.redhat.com, pypi.org. Sweep 2026-10-16: direct WebSearch/WebFetch + curl in the main session, no subagents. Five new advisories (Archon CVE-2026-111322, TanStack Start CVE-2026-102989, Junie CLI CVE-2026-111091, Podman CVE-2026-94603, CERT-In CIAD-2026-0049) and three updates; weighted cveawg.mitre.org, vulncheck.com, hackmd.io, github.com, github.com/advisories, ox.security, tanstack.com, lovable.dev, netlify.com, jetbrains.com, access.redhat.com, thehackernews.com, securityweek.com, alignment.openai.com, coindesk.com, nextjs.org, gendigital.com, registry.npmjs.org, api.npmjs.org, hn.algolia.com (the re-hits on tanstack.com, lovable.dev, jetbrains.com and access.redhat.com cleared their last_decayed); added cert-in.org.in, junie.jetbrains.com, wionews.com, security.com; decayed cymulate.com and dailycve.com (first decay batch since 2026-09-13). Sweep 2026-10-15: direct WebSearch/WebFetch + curl in the main session, no subagents. Three new advisories (Next.js/React 10-14 out-of-band, IntentKit CVE-2026-76066, Claude Code Desktop SneakPeek) and six updates; weighted github.com, thehackernews.com, noma.security, vulncheck.com, cveawg.mitre.org, lasso.security, blog.gitguardian.com, hackmd.io, registry.npmjs.org; added previdian.com; 0 decayed. Sweep 2026-10-14: direct WebSearch/WebFetch + curl in the main session, no subagents. Seven new advisories (VS Code 1.141.1 ten-CVE batch, Visual Studio Copilot CVE-2026-103572, n8n 10-14 ten-advisory batch, Bisheng CERT/CC cluster, npm SlugFest, Docker Hub GhostPat, Meta GitHub breach), two updates. New: bloom.security, ghostpat.com, docker.com, docs.npmjs.com. MSRC month CVRF and the sug/v2.0 FAQ were the source for both Microsoft files; kb.cert.org for Bisheng. Sweep 2026-10-13: direct WebSearch/WebFetch + curl in the main session, no subagents. Six new advisories (GitLab 19.4.2 CVSS 10.0, Continue CLI / VulnCheck agent-sandbox batch, Claude Desktop git.exe search path, Zod/nub/standard-schema repository compromise, MALFEX npm native-addon loader, the deferred CyberXero offensive-use file) and four updates (Conductor MCP SSRF, Coder GCE audience, Barracuda pickup, VulnCheck wave pointer). No search produced a new file; the HN Algolia feed, the THN front page, the advisory-database agent/mcp/claude listings, the Claude Code tab and the SafeDep blog index did. No new sources; sixteen weighted. Decay (60-day rule) touched 0 sources.",
  "version": 1,
  "sources": {
@@ -81,10 +81,11 @@
     "tinacms-downloads",
     "tinypool",
     "vitest",
+    "ws",
     "zod"
    ],
-   "hits": 22,
-   "last_hit": "2026-12-30",
+   "hits": 23,
+   "last_hit": "2026-12-31",
    "tier": "official",
    "weight": 20
   },
@@ -93,6 +94,7 @@
    "ecosystems": [
     "agent-plugins-for-aws",
     "ai-agents",
+    "amazon-q-business-extension",
     "amplify",
     "aws",
     "aws-opensource-blog-loom",
@@ -144,8 +146,8 @@
     "security-agent-mcp-cve-97662",
     "strands"
    ],
-   "hits": 34,
-   "last_hit": "2026-12-23",
+   "hits": 35,
+   "last_hit": "2026-12-31",
    "tier": "vendor",
    "weight": 20
   },
@@ -207,6 +209,7 @@
     "ai-engine-cve-110732",
     "aidlc-cve-120497",
     "airflow",
+    "amazon-q-business",
     "amplify-cve-108096",
     "anacron",
     "archon-cve-111322",
@@ -307,6 +310,7 @@
     "lasso-wave-seventeen-ids",
     "letta",
     "libheif-cve-120208",
+    "librechat",
     "librsvg",
     "litellm-cve-114612",
     "llama-cpp-cve-116816",
@@ -356,6 +360,7 @@
     "postgresql",
     "prefab-ui-cve-120338",
     "prowler",
+    "pullfrog",
     "pydantic-ai",
     "pydantic-ai-cve-records",
     "pypi",
@@ -392,10 +397,11 @@
     "wsp-mcp-cve-109382",
     "xerj-cve-97406",
     "xinference",
+    "ycode",
     "zitadel-cve-records"
    ],
-   "hits": 79,
-   "last_hit": "2026-12-30",
+   "hits": 80,
+   "last_hit": "2026-12-31",
    "tier": "official",
    "weight": 20
   },
@@ -732,13 +738,15 @@
     "vm2-ghsa-h85j",
     "vscode-release-1-141-1",
     "wazuh-mcp-server-ghsa",
+    "ws",
     "xerj-pr-2003",
+    "ycode",
     "zcode-open-source",
     "zitadel-advisories-walk-2026-10-05",
     "zod"
    ],
-   "hits": 108,
-   "last_hit": "2026-12-30",
+   "hits": 109,
+   "last_hit": "2026-12-31",
    "tier": "independent",
    "weight": 20
   },
@@ -843,6 +851,7 @@
     "java",
     "javascript",
     "jetbrains-mcp-claude-listings",
+    "js-yaml",
     "jsonata",
     "kibana-agent-builder",
     "kiro-cve-batch",
@@ -922,6 +931,7 @@
     "praisonai-platform",
     "prefab-query",
     "proxy-addr-cve-90711",
+    "pullfrog",
     "pydantic-ai-cve-batch-2026-10-08",
     "pyjwt-cve-102268",
     "pypi",
@@ -975,10 +985,12 @@
     "vm2-cve-92940",
     "vm2-cve-92946-92956",
     "vscode",
-    "wordpress"
+    "wordpress",
+    "ws",
+    "ycode"
    ],
-   "hits": 108,
-   "last_hit": "2026-12-30",
+   "hits": 109,
+   "last_hit": "2026-12-31",
    "tier": "official",
    "weight": 20
   },
@@ -1005,6 +1017,7 @@
     "claude-code-extension-items",
     "claude-code-issue-107757",
     "claude-desktop",
+    "claude-desktop-sift",
     "claude-desktop-umber-finch",
     "claude-dispatch",
     "claude-mem-issue-5176-story",
@@ -1022,6 +1035,7 @@
     "front-page-sweep-2026-11-01",
     "front-page-sweep-2026-11-02",
     "front-page-sweep-2026-11-03",
+    "github-actions",
     "gitlab",
     "google",
     "hacker-news-search-api",
@@ -1075,8 +1089,8 @@
     "zerotier",
     "zod"
    ],
-   "hits": 70,
-   "last_hit": "2026-12-30",
+   "hits": 71,
+   "last_hit": "2026-12-31",
    "tier": "aggregator",
    "weight": 20
   },
@@ -1250,6 +1264,7 @@
     "clerk-release-dates",
     "codex-0.146.0",
     "codex-0.149.0",
+    "comfyui-mcp",
     "continue-cli",
     "convex",
     "crush",
@@ -1267,6 +1282,7 @@
     "indexed-btree",
     "inspector-open-pins-2-11-0-2-13-0",
     "jetbrains-junie-cli-1468.30.0",
+    "js-yaml",
     "kmf-bootstrap-ksp-app-cloudflare-module-time-unpublished",
     "local-commander-agent-time-0-3-52-404",
     "mac-shell-mcp-1.0.4-only",
@@ -1312,6 +1328,7 @@
     "payload-dist-tags",
     "pdf-reader-mcp",
     "pinclaw-0.3.0",
+    "pullfrog",
     "react",
     "react-server-dom-time",
     "reactime-3.1.1-2020",
@@ -1345,10 +1362,11 @@
     "weaselbiscuit-takedown",
     "whodb",
     "wppconnect-time-dist-tags-deprecation",
+    "ws",
     "zod"
    ],
-   "hits": 79,
-   "last_hit": "2026-12-30",
+   "hits": 80,
+   "last_hit": "2026-12-31",
    "tier": "official",
    "weight": 20
   },
@@ -1624,6 +1642,7 @@
     "anaconda",
     "anacron",
     "ansible",
+    "anthropic",
     "anthropic-threat-report",
     "anthropic-unintended-model-actions",
     "antigravity",
@@ -1706,6 +1725,7 @@
     "git-2-56-1",
     "gitee-26400-credentials",
     "github",
+    "github-actions",
     "github-codespaces",
     "gitlab",
     "gitlab-ai-gateway-cve-90970",
@@ -1773,6 +1793,7 @@
     "nextjs-august-2026",
     "nginx",
     "nginx-ui",
+    "nist",
     "nodejs",
     "npm",
     "nullreceiver",
@@ -1857,8 +1878,8 @@
     "whitecobra",
     "wikimedia-openai-agents"
    ],
-   "hits": 158,
-   "last_hit": "2026-12-30",
+   "hits": 159,
+   "last_hit": "2026-12-31",
    "tier": "aggregator",
    "weight": 20
   },
@@ -2121,20 +2142,24 @@
     "better-auth-query",
     "braintrust",
     "convex",
+    "glob",
     "go",
+    "js-yaml",
     "local-commander-agent-mal-2026-18425",
     "mcp",
     "mcp-typescript-sdk",
+    "minimatch",
     "mongodb",
     "node-forge",
     "node-tar",
     "npm",
     "piwheels-packages",
     "pypi",
-    "vscode"
+    "vscode",
+    "ws"
    ],
-   "hits": 27,
-   "last_hit": "2026-12-30",
+   "hits": 28,
+   "last_hit": "2026-12-31",
    "tier": "official",
    "weight": 20
   },
@@ -3008,6 +3033,28 @@
    "tier": "aggregator",
    "weight": 15
   },
+  "raw.githubusercontent.com": {
+   "_added": "2026-10-09",
+   "ecosystems": [
+    "claude-code",
+    "claude-code-changelog",
+    "claude-code-changelog-2-1-319",
+    "claude-desktop-sift",
+    "claude-mem-changelog-15-2-0",
+    "libheif-cmakelists",
+    "liteloadercc-umber-finch",
+    "mods-privacy-readme",
+    "nvidia-product-security-bulletin-5912",
+    "nvidia-product-security-raw-markdown",
+    "sharp-libvips-posix-sh",
+    "sharp-libvips-versions-properties",
+    "xerj-security-model"
+   ],
+   "hits": 11,
+   "last_hit": "2026-12-31",
+   "tier": "official",
+   "weight": 15
+  },
   "crowdstrike.com": {
    "_added": "2026-05-31",
    "ecosystems": [
@@ -3124,27 +3171,6 @@
    ],
    "hits": 10,
    "last_hit": "2026-12-26",
-   "tier": "official",
-   "weight": 14
-  },
-  "raw.githubusercontent.com": {
-   "_added": "2026-10-09",
-   "ecosystems": [
-    "claude-code",
-    "claude-code-changelog",
-    "claude-code-changelog-2-1-319",
-    "claude-mem-changelog-15-2-0",
-    "libheif-cmakelists",
-    "liteloadercc-umber-finch",
-    "mods-privacy-readme",
-    "nvidia-product-security-bulletin-5912",
-    "nvidia-product-security-raw-markdown",
-    "sharp-libvips-posix-sh",
-    "sharp-libvips-versions-properties",
-    "xerj-security-model"
-   ],
-   "hits": 10,
-   "last_hit": "2026-12-28",
    "tier": "official",
    "weight": 14
   },
@@ -3956,6 +3982,19 @@
    "tier": "research",
    "weight": 9
   },
+  "support.claude.com": {
+   "_added": "2026-11-05",
+   "ecosystems": [
+    "claude-desktop",
+    "claude-desktop-sift",
+    "claude-dispatch",
+    "cowork"
+   ],
+   "hits": 5,
+   "last_hit": "2026-12-31",
+   "tier": "research",
+   "weight": 9
+  },
   "blog.checkpoint.com": {
    "ecosystems": [
     "checkpoint-agent-framework-cluster",
@@ -4287,16 +4326,17 @@
    ],
    "tier": "vendor"
   },
-  "support.claude.com": {
-   "_added": "2026-11-05",
+  "api.fxtwitter.com": {
    "ecosystems": [
-    "claude-desktop",
-    "claude-dispatch",
-    "cowork"
+    "adoptium",
+    "claude-desktop-sift",
+    "claude-desktop-umber-finch",
+    "github-actions",
+    "social"
    ],
    "hits": 4,
-   "last_hit": "2026-12-30",
-   "tier": "research",
+   "last_hit": "2026-12-31",
+   "tier": "independent",
    "weight": 8
   },
   "bishopfox.com": {
@@ -4639,17 +4679,6 @@
     "redis"
    ],
    "tier": "vendor"
-  },
-  "api.fxtwitter.com": {
-   "ecosystems": [
-    "adoptium",
-    "claude-desktop-umber-finch",
-    "social"
-   ],
-   "hits": 3,
-   "last_hit": "2026-12-28",
-   "tier": "independent",
-   "weight": 7
   },
   "blog.cloudflare.com": {
    "_added": "2026-09-24",
@@ -5085,18 +5114,6 @@
    "tier": "research",
    "weight": 6
   },
-  "security.com": {
-   "_added": "2026-10-16",
-   "ecosystems": [
-    "aoki-infostealer-ai-targeting",
-    "codex-claude-code-relay",
-    "symantec-threat-hunter-team"
-   ],
-   "hits": 2,
-   "last_hit": "2026-10-31",
-   "tier": "vendor",
-   "weight": 6
-  },
   "status.apify.com": {
    "ecosystems": [
     "apify"
@@ -5439,6 +5456,29 @@
    ],
    "tier": "aggregator",
    "_added": "2026-12-27"
+  },
+  "news.sulat.com": {
+   "ecosystems": [
+    "claude-desktop-sift",
+    "claude-desktop-umber-finch"
+   ],
+   "hits": 2,
+   "last_hit": "2026-12-31",
+   "tier": "independent",
+   "weight": 6
+  },
+  "security.com": {
+   "_added": "2026-10-16",
+   "ecosystems": [
+    "aoki-infostealer-ai-targeting",
+    "codex-claude-code-relay",
+    "symantec-threat-hunter-team"
+   ],
+   "hits": 2,
+   "last_hit": "2026-10-31",
+   "tier": "vendor",
+   "weight": 5,
+   "last_decayed": "2026-12-31"
   },
   "0din.ai": {
    "_added": "2026-06-28",
@@ -6154,16 +6194,6 @@
    "tier": "vendor",
    "weight": 5
   },
-  "kucoin.com": {
-   "_added": "2026-10-31",
-   "ecosystems": [
-    "polymarket-debugbear"
-   ],
-   "hits": 1,
-   "last_hit": "2026-10-31",
-   "tier": "aggregator",
-   "weight": 5
-  },
   "mehmetince.net": {
    "_added": "2026-11-14",
    "ecosystems": [
@@ -6195,17 +6225,6 @@
    "tier": "vendor",
    "weight": 5
   },
-  "nbcnews.com": {
-   "_added": "2026-08-29",
-   "ecosystems": [
-    "huggingface-openai-attribution",
-    "polymarket-debugbear"
-   ],
-   "hits": 2,
-   "last_hit": "2026-10-31",
-   "tier": "aggregator",
-   "weight": 5
-  },
   "near.ai": {
    "_added": "2026-11-11",
    "ecosystems": [
@@ -6224,17 +6243,6 @@
    "hits": 1,
    "last_hit": "2026-11-11",
    "tier": "vendor",
-   "weight": 5
-  },
-  "parameter.ai": {
-   "_added": "2026-10-31",
-   "ecosystems": [
-    "chatgpt",
-    "share-link-xss"
-   ],
-   "hits": 1,
-   "last_hit": "2026-10-31",
-   "tier": "research",
    "weight": 5
   },
   "qovery.com": {
@@ -7273,15 +7281,6 @@
    "tier": "vendor",
    "weight": 5
   },
-  "news.sulat.com": {
-   "ecosystems": [
-    "claude-desktop-umber-finch"
-   ],
-   "hits": 1,
-   "last_hit": "2026-12-28",
-   "tier": "independent",
-   "weight": 5
-  },
   "lefigaro.fr": {
    "ecosystems": [
     "afp",
@@ -7329,6 +7328,82 @@
     "ios"
    ],
    "tier": "independent"
+  },
+  "kaamel.com": {
+   "weight": 5,
+   "hits": 1,
+   "last_hit": "2026-12-31",
+   "ecosystems": [
+    "claude-desktop-sift"
+   ],
+   "tier": "research",
+   "_added": "2026-12-31"
+  },
+  "csrc.nist.gov": {
+   "weight": 5,
+   "hits": 1,
+   "last_hit": "2026-12-31",
+   "ecosystems": [
+    "nist",
+    "cryptography"
+   ],
+   "tier": "official",
+   "_added": "2026-12-31"
+  },
+  "githubstatus.com": {
+   "weight": 5,
+   "hits": 1,
+   "last_hit": "2026-12-31",
+   "ecosystems": [
+    "github-actions"
+   ],
+   "tier": "vendor",
+   "_added": "2026-12-31"
+  },
+  "hallattorneys.com": {
+   "weight": 5,
+   "hits": 1,
+   "last_hit": "2026-12-31",
+   "ecosystems": [
+    "claude-desktop"
+   ],
+   "tier": "independent",
+   "_added": "2026-12-31"
+  },
+  "kucoin.com": {
+   "_added": "2026-10-31",
+   "ecosystems": [
+    "polymarket-debugbear"
+   ],
+   "hits": 1,
+   "last_hit": "2026-10-31",
+   "tier": "aggregator",
+   "weight": 4,
+   "last_decayed": "2026-12-31"
+  },
+  "nbcnews.com": {
+   "_added": "2026-08-29",
+   "ecosystems": [
+    "huggingface-openai-attribution",
+    "polymarket-debugbear"
+   ],
+   "hits": 2,
+   "last_hit": "2026-10-31",
+   "tier": "aggregator",
+   "weight": 4,
+   "last_decayed": "2026-12-31"
+  },
+  "parameter.ai": {
+   "_added": "2026-10-31",
+   "ecosystems": [
+    "chatgpt",
+    "share-link-xss"
+   ],
+   "hits": 1,
+   "last_hit": "2026-10-31",
+   "tier": "research",
+   "weight": 4,
+   "last_decayed": "2026-12-31"
   },
   "alpinelinux.org": {
    "_added": "2026-10-29",

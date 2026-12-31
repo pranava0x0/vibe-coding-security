@@ -4,6 +4,21 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2026-12-31 (sweep self-review)
+
+**Consumers of a library named from memory** (`ws`)
+- Before: "Dev servers, MCP servers with WebSocket transports and realtime backends commonly depend on it."
+- After: "No dependent package's pin was checked here."
+
+**Compliance programme named from memory** (NIST)
+- Before: "a contract, a FedRAMP or FIPS requirement, or a customer's policy ties you"
+- After: "a contract, a compliance framework or a customer's policy ties you"
+- Why: no page read names either programme.
+
+**Batch count that included a row filed the day before** (`minimatch`)
+- Before: "Fourteen advisories for four packages ... six Moderate"
+- After: "Thirteen advisories for four packages ... five Moderate", with a link to the file that holds the fourteenth.
+
 ## 2026-12-30 (sweep self-review)
 
 **Count of advisories that carry a quotation, made by eye** (html-minifier)
