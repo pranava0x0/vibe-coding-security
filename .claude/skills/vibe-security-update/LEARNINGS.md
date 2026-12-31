@@ -142,11 +142,11 @@ when the CVE is already tracked — `patched` → `active` is exactly what
   `sharp`). Always re-fetch the release post on release day rather than carrying
   the pre-announcement's count forward.
 
-## 7 to 53 and 55 to 108. Archived
+## 7 to 53 and 55 to 112. Archived
 
 Sections §7 to §53 live in [`LEARNINGS.archive.md`](LEARNINGS.archive.md) with their original numbers (§7 to §49 moved 2026-10-30, §50 to §53 moved 2026-11-10, to keep Step 0 inside its reading budget). When Step 0's files pass about 72,000 tokens (`tests/test_sweep_context.py` fails at 80,000), move the oldest four sections the same way and update the `LEARNINGS.md` §N references in `SKILL.md` to `LEARNINGS.archive.md` §N. Grep that file by section number when a rule cites one; do not read it whole.
 
-§55 to §59 moved to `LEARNINGS.archive.md` on 2026-11-20 §60 on 2026-11-24 §61 to §64 on 2026-11-25 §65 to §68 on 2026-12-01 §69 to §72 on 2026-12-05 §73 to §80 on 2026-12-06 §81 to §84 on 2026-12-10 §85 to §92 on 2026-12-12 §93 to §96 on 2026-12-19 §97 to §100 on 2026-12-23 §101 to §104 on 2026-12-25 and §105 to §108 on 2026-12-29, to keep Step 0 inside its token budget. Grep them there.
+§55 to §59 moved to `LEARNINGS.archive.md` on 2026-11-20 §60 on 2026-11-24 §61 to §64 on 2026-11-25 §65 to §68 on 2026-12-01 §69 to §72 on 2026-12-05 §73 to §80 on 2026-12-06 §81 to §84 on 2026-12-10 §85 to §92 on 2026-12-12 §93 to §96 on 2026-12-19 §97 to §100 on 2026-12-23 §101 to §104 on 2026-12-25 and §105 to §108 on 2026-12-29 and §109 to §112 on 2026-12-31, to keep Step 0 inside its token budget. Grep them there.
 
 ## 54. Two weeks of classifier stops: every one was the sweep's own prose about malicious software
 
@@ -165,53 +165,6 @@ The other eleven runs logged no stop or switch, and the 2026-10-17 `WebFetch` su
 2. **The switch is the second flag, and it can come from a different file.** On 10-19 the stopped Apex file was not re-sent; the edit that switched the session was to the existing GhostAction advisory. **Rule:** after a stop, touch no malicious-artifact or campaign file for the rest of the run.
 3. **Where the class sits in the run decides what a switch costs.** On 10-19 the stop came after the checkpoint but before Step 4, so source priorities, the run log, `LEARNINGS.md`, both review rounds and the merge ran on Opus 4.8. **Rule:** write the class last, after the PR's review rounds, so a stop leaves only the gate, the commit and the merge.
 4. **Text a run writes about malware is read back by every later run.** The 10-19 deferral line and §53 carried the Apex behaviour list, and Step 0 loads both. Both were rewritten to names and sources. **Rule:** run-log notes and `LEARNINGS.md` name malicious artifacts by package and source only.
-
-## 109. A relayed notice can become the vendor's home page a day later; a memory service's breach post can sit at 2 points for three days; and a front-page lead can be the second wave of a file already open
-
-Three things from **2026-12-21**:
-
-1. **PromptLayer replaced `promptlayer.com` with an incident page within a day of the relayed email. The email said "potentially exposed". The page says to revoke every key ever stored and describes refunds for unauthorized charges.** **Rule:** for every `unconfirmed` file built on a relayed notice, fetch the vendor's home page and status JSON first on the next run. When the vendor's page exists, rewrite the title, TL;DR, steps, status, ALERTS entry, README row and `llms.txt` bullet from it, and keep the relayed text in a dated section.
-2. **Mem0's postmortem was a 2-point Algolia item whose byline reads "Dec 18, 2026" and "Updated on Dec 17, 2026". No outlet covered it.** **Rule:** read Algolia items about agent-memory, vector-store and prompt-store vendors at every point count. Print both byline dates as read and date the file by the published one.
-3. **The THN lead was a second wave of the fork pull request campaign, and it linked the affected project's own incident report in a GitHub repository (`nodejs/web-team`).** **Rule:** when an outlet covers an `active` file, extract every link in the article body in code and open the ones on a project's or firm's own host. A project's incident report read through a summarizing fetch is paraphrased, not quoted.
-
-A scripted insert that replaced `## Sources` with an Update section dropped the heading in two files. It was caught by printing each file's headings. Print the `## ` headings of every edited file before the gate.
-
-SecurityWeek returned 403 to `curl` again. X, Bluesky and Reddit stay "not covered".
-
-## 110. A fork can lag an upstream editor fix by weeks; a researcher's title and table can name different products; a SQL editor holds database passwords and provider keys; and a CVE title and its description can describe different flaws
-
-Four things from **2026-12-23**, a catch-up run over two days:
-
-1. **Pluto tested five VS Code forks twelve days after Microsoft fixed CVE-2026-70094 and found three without the fix. Its title and first sentence say Cursor. Its table says Anysphere's product is Grok Build.** **Rule:** when a research post tests forks or downstream builds against an upstream fix, table each build with the version and the test date as the post prints them, and say versions newer than the tested ones were not checked. Take the product name from the table row and print the title's name beside it. Add a pointer Update to the upstream fix's home file.
-2. **PopSQL's breach (a status page at 2 points) decrypted saved database credentials and AI provider keys. NocoDB's final report was a 2-point item on its blog. PromptLayer's closure was a home page and a Google document.** **Rule:** read Algolia items about SQL editors, no-code databases and BI tools at every point count. For a vendor report hosted as a Google document, fetch `docs.google.com/document/d/<id>/export?format=txt` and quote from that text.
-3. **Red Hat's record for Agent Sandbox (CVE-2026-158192) has a title about RBAC role aggregation and a description about router authentication. Its statement says the audit did not run the code against a cluster.** **Rule:** print both, use the description and the statement, and write "source review, not executed" in the row.
-4. **CodeAnt's Sysbox post gave the Daytona chain. Docker's CNA record gave the ranges for three products, and the Docker Desktop release notes gave a date and no CVE mention.** **Rule:** for a runtime under an agent sandbox service, the CNA record is the range and the researcher is the account of the service. Write the service's fix date as the researcher's when the service has no page.
-
-`source-priorities.json` decayed 136 sources in one batch. 150 sources carried `last_decayed: 2026-10-22`, so the 60-day rule came due for them together. Expect the next large batch about 2027-02-21.
-
-A Hacker News URL printed to a fixed width returned HTTP 200 for the wrong path (the Microsoft JSON.parse post). It was re-fetched from the JSON field. The ZDI index parser returned 1,285 rows and nothing new, which was not verified against the page. No `WebSearch` ran. X, Bluesky and Reddit stay "not covered".
-
-## 111. A log platform's breach is a secrets-in-logs incident; a forge's own post can be read through its Mastodon API; a second vendor batch moves a home file's target; and a row filed yesterday can be planned again
-
-1. **Logz.io's status entry (a 6-point Algolia item) listed the attacker's search terms, which name Google Cloud keys, Vertex AI and Gemini credentials and MCP client configuration files.** The notice page says resolved and the status entry says identified. **Rule:** for a logging, tracing or analytics vendor, read `incidents/<id>.json` whole and the notice page it links. The reader's action is rotating what their logs hold, so quote the vendor's own search strings.
-2. **Forgejo's release notes (codeberg.org, 429) and Mastodon post (floss.social, 403) could not be read. Codeberg's post came back from `social.anoxinon.de/api/v1/statuses/<id>`, and the MITRE record gave the ranges.** **Rule:** try a Mastodon instance's status API before calling a post unreadable, and quote it as a post card.
-3. **Eleven IBM ContextForge records published on one day pointed to eleven bulletins on two dates with two fixed versions, and the November home file's target (1.1.1) was inside all of them.** **Rule:** check each new range against the home file's fixed version, verify the table against the records in code, and change the home file's title, step, ALERTS entry and README row.
-4. **`mcp-shell-server` CVE-2026-85735 was filed on 2026-12-23 and showed on the pip listing again on 2026-12-24.** **Rule:** grep every row's id before drafting it.
-5. **A Hacker News text item claimed two LiteLLM advisories were exploited together. The vendor pages and KEV said nothing.** No Update was written.
-
-`WebFetch` reached `github.com` listings and tabs. `hn.algolia.com` took about three seconds a call, so 97 terms ran past the two-minute limit and finished in the background. Run the feed as a background command first. No `WebSearch` ran. X, Bluesky and Reddit stay "not covered", apart from one X post read through `api.fxtwitter.com`.
-
-## 112. A scheduled vendor bulletin can go unread for a month; a PagerDuty status page has its own API; a distribution tracker gives the per-release status of a backdoored package; and an API a vendor calls offline can answer
-
-Five things from **2026-12-25**:
-
-1. **n8n's bulletins of 2026-12-10 and 2026-12-23 (15 advisories, seven High) and its Academy incident post of 2026-12-16 had no file. The run logs since 2026-11-26 list product tabs as not opened.** **Rule:** run `community.n8n.io/search.json?q=Security%20update%20<Month>%20<year>%20order%3Alatest` every run and grep each bulletin date. Do the same for every vendor with a bulletin cadence before any tab is skipped. The 3.x fixed versions are Docker tags only, and npm's `stable`, `beta` and `next` dist-tags sat below the fixed 2.x versions.
-2. **ZeroTier's notice is on a PagerDuty-hosted status page. The HTML holds no text. `<host>/api/posts/<id>` returns the updates as JSON.** **Rule:** when a status page renders nothing to `curl`, look for a `script id="data"` block and try `/api/posts/<id>` before using a summarizing fetch.
-3. **Debian's `anacron` backdoor was on oss-security, the THN front page and a 640-point item. The Debian tracker and Ubuntu's CVE page give the affected and fixed version for each release.** **Rule:** a compromised distribution package is a rule 1 file. Read the trackers for versions, and fetch the mailing-list post through the restricted filter, because it carries a test script.
-4. **Adoptium said it took its API offline. The endpoint returned HTTP 200 the next day.** **Rule:** print the status and read time. Do not write "restored" without a vendor sentence.
-5. **A 1-point item linked a GitHub issue by a supply-chain firm's CTO about compromised PyPI releases of an LLM library. OSV had `MAL-` records for it and a companion package within two hours, and PyPI's simple index showed `project-status: quarantined` with an empty file list.** **Rule:** for a compromise reported only in an issue, run the OSV package query for the package and every companion name the issue gives, and read `project-status`. A quarantined project lists no files, so upload times come from the issue.
-
-`WebFetch` reached `github.com` listings, tabs and advisory pages, four calls at a time. No `WebSearch` ran. X, Bluesky and Reddit stay "not covered", apart from one X post read through `api.fxtwitter.com`.
 
 ## 113. A vendor fix can be a day ahead of the official container image; a PHP tool's advisories live on Packagist with no CVE; and a tracked tab can hold Low rows nobody grepped
 
@@ -263,3 +216,14 @@ Four things from **2026-12-30**:
 4. **The Apache Software Foundation's notice of 2026-12-21 reached the corpus through the THN front page on 2026-12-30.** `infra.apache.org/blog/` renders to `curl`. **Rule:** read Algolia items about foundations and registries at every point count, and date the file by the notice.
 
 A count in an Update table was first written by hand and then matched the code. Make the cross-tab in code before writing the table. No `WebSearch` ran. X, Bluesky and Reddit stay "not covered".
+
+## 118. A CI fix can exist only as an executive's post; a second device script can be the one that sends content; and a standards page can set the date
+
+Four things from **2026-12-31**:
+
+1. **GitHub's only text on an Actions security fix was its CTO's X post.** The outlet added three details the post does not contain. The status API listed two incidents with no security wording. **Rule:** card the post, attribute the rest to the outlet, read `www.githubstatus.com/api/v2/incidents.json` for times, and file as `patched` with "no report, advisory or CVE" in the TL;DR. Re-read `github.blog` for the report on the next runs.
+2. **The Claude Desktop story moved from a removed device check to a fraud vendor's script that reports chat titles.** The lead was a repository of cache files. The confirming sources were an analyst's own test and an audit from October that the analyst linked. **Rule:** when a tracked story gains a second mechanism with a different recipient, give it its own file and link both ways. Extract an analyst post's links in code and open the older audit.
+3. **NIST's transition page deprecated P-256 and Ed25519 and set 2027-12-31.** The NSA statement returned 403. **Rule:** file a standards body's dated status change from its own page. Take the table from the page's bold date labels, which a tag stripper drops, by converting `<strong>` first.
+4. **One `minimatch` row of the day's batch was in the previous day's records file.** **Rule:** grep every id of a batch before counting.
+
+`WebFetch` reached six `github.com` listings in three calls of two. X is covered only for four posts read through `api.fxtwitter.com`. Bluesky and Reddit stay "not covered".

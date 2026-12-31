@@ -4,7 +4,7 @@
 
 This repository tracks supply-chain attacks, malicious MCP servers, prompt-injection exploits, CVEs in AI coding frameworks, and data-exposure incidents specific to the "vibe coding" ecosystem. It is maintained by a community of security researchers and updated by automated sweeps using the vibe-security-update skill.
 
-**Last refreshed:** 2026-12-30
+**Last refreshed:** 2026-12-31
 
 ## Quick start
 
@@ -56,10 +56,15 @@ tags: [supply-chain, credential-theft, prompt-injection, ...]
 
 Followed by sections: TL;DR, What happened, Am I affected?, If you are affected, Prevention, Sources.
 
-## Active threat families (as of 2026-12-30)
+## Active threat families (as of 2026-12-31)
 
 The highest-risk ongoing threat families for vibe coders:
 
+- **A CI service fixed on the vendor's side with no details yet (GitHub Actions, 2026-12-30)** — GitHub's CTO says a potential issue could have let an attacker compromise certain workflows, and that the fix is complete. No CVE or report exists. Review unexpected runs from 2026-12-29 and 2026-12-30. See `advisories/2026-12-github-actions-control-plane-security-issue-fixed-december-30-no-user-action.md`.
+- **A chat app whose fraud script reports chat titles to a third party (Claude Desktop and Sift)** — A cached request and a second analyst's test show the chat title, chat address and account ID in the report of Sift's script, which loads from an anthropic.com address. Message text was not sent. No Anthropic statement on Sift was found. Rename chats whose titles are sensitive. See `advisories/2026-12-claude-desktop-sift-script-chat-titles-account-id-sent-to-fraud-vendor.md`.
+- **A standards deadline on the default signing curves (NIST, P-256 and Ed25519, 2027-12-31)** — NIST deprecated curves under 384 bits and disallows them for new signatures and key exchange after 2027-12-31. Verifying old signatures stays allowed. Inventory TLS, JWT and SSH keys if NIST approvals bind you. See `advisories/2026-12-nist-deprecates-p-256-ed25519-disallowed-for-new-signatures-and-keys-after-2027-12-31.md`.
+- **A WebSocket library a remote peer can stall or crash (`ws` before 8.23.4, 7.5.16, 6.2.9 and 5.2.10)** — Four High advisories. `js-yaml` before 4.3.3 and 3.15.3 can be crashed by a document of about 1 MB. Eight lower-rated `glob` and `minimatch` rows are in the same file. See `advisories/2026-12-ws-four-denial-of-service-advisories-fixed-8-23-4-js-yaml-glob-minimatch.md`.
+- **A site builder that gives self-registered Supabase accounts a designer role (Ycode before 1.45.11, CVE-2026-162585)** — Anyone with the public anon key can create API keys and MCP tokens. Ten more agent and MCP records are in the same file, including a pullfrog sandbox escape through `.codex/config.toml`. See `advisories/2026-12-agent-mcp-records-december-31-ycode-pullfrog-amazon-q-business-extension-librechat-capa.md`.
 - **A minifier that turns escaped user text into script, with the most-installed sibling package unfixed (`html-minifier` before 5.6.4, `html-minifier-terser` through 8.0.0)** — Nine advisories. Upgrade `html-minifier`, and do not minify pages that hold untrusted values with `html-minifier-terser`. See `advisories/2026-12-html-minifier-nine-advisories-xss-template-injection-fixed-5-6-4-html-minifier-terser-no-fix.md`.
 - **An MCP server whose HTTP transport takes no credential (`@pulumi/mcp-server` 0.1.6 before 0.3.0, CVE-2026-82515)** — A remote caller can make it fetch and run a provider. Nineteen more agent and stack records are in the same file. See `advisories/2026-12-agent-and-stack-records-december-30-pulumi-mcp-needle-ragflow-hermes-agent-mission-control-mongoose-cube.md`.
 - **A toolchain CLI that trusts a cloned repository's registry setting, fixed three times (Vite+ before 1.12.0)** — Five more advisories, two of which reopen the flaw 1.5.1 fixed. Upgrade to 1.12.0. See `advisories/2026-12-vite-plus-five-advisories-cloned-repository-code-execution-fixed-1-12-0.md`.

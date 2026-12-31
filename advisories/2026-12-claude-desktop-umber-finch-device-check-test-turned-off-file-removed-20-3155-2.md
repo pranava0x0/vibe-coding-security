@@ -2,7 +2,7 @@
 id: 2026-12-claude-desktop-umber-finch-device-check-test-turned-off-file-removed-20-3155-2
 title: "Claude Desktop ran a device check, Umber Finch, on under 10% of personal accounts from 2026-12-15 to 2026-12-27; Anthropic removed it in 20.3155.2"
 date_disclosed: 2026-12-27
-last_updated: 2026-12-30
+last_updated: 2026-12-31
 severity: medium
 status: mitigated
 ecosystems: [claude-desktop, anthropic, windows, macos, linux]
@@ -128,7 +128,30 @@ A [Hacker News thread](https://news.ycombinator.com/item?id=51104907) of 2026-12
 
 Nothing here changes the steps above. `status` stays `mitigated` until the mobile updates ship.
 
+## Update 2026-12-31: Glistening Summit is Anthropic's own sign-in check and is off in the bundled copy, per Sulat; a class action is filed
+
+[Sulat](https://news.sulat.com/2026/12/30/claude-desktop-sift/) opened Claude Desktop and reports that Glistening Summit is Anthropic's code, in the web pages bundled with the app. A note in the file calls it an "Anti-fraud control for claude.ai sign-in". Sulat says part of it reads 23 details about the browser and device, and that its report is set up to go to the address Umber Finch used. In the bundled copy the function that decides whether to run "always answers no", in 20.3155.1 and in 20.3155.2. Sulat did not see a report sent and did not check the copy claude.ai serves. Its link text says the name is gone from 20.10192.1. That post was not opened.
+
+A widely shared post describes the same code differently:
+
+> 4 seconds after removing Umber, Claude downloaded code that can activate a second fingerprinter called Glistening Summit.
+>
+> [@omeragoldberg on X, 2026-12-29](https://x.com/omeragoldberg/status/2138060760173490359)
+
+Sulat says the name was already in a build from 2026-12-01, before the Umber Finch test began. No source read shows Glistening Summit collecting or sending data.
+
+A third check, a fingerprinting script from the fraud vendor Sift, sends chat titles and account IDs. It has [its own file](2026-12-claude-desktop-sift-script-chat-titles-account-id-sent-to-fraud-vendor.md).
+
+[Hall Attorneys](https://www.hallattorneys.com/dockets/anthropic) announced a class action complaint over Claude Desktop, N.D. Cal. No. 3:26-cv-17205. Its page says the complaint "contains allegations only; no findings have been made and no class has been certified."
+
+Anthropic's support page, read on 2026-12-31, mentions neither Glistening Summit nor Sift. The steps above are unchanged.
+
 ## Sources
+
+- [Sulat, 2026-12-30, updated 2026-12-31](https://news.sulat.com/2026/12/30/claude-desktop-sift/): Glistening Summit and Sift
+- [@omeragoldberg on X, 2026-12-29](https://x.com/omeragoldberg/status/2138060760173490359), read through `api.fxtwitter.com`. The attached image was not read
+- [Hall Attorneys docket page](https://www.hallattorneys.com/dockets/anthropic), read 2026-12-31. The complaint was not read
+- [Hacker News item 51127182](https://news.ycombinator.com/item?id=51127182), 566 points, linking a Reddit post that was not opened
 
 - [Batuhan Saka, "Inside Claude on iOS: Device Checks, Telemetry, and Claude Duet"](https://batuhan.sh/blog/claude-ios-t2003-and-duet/), dated 2026-12-29, updated 2026-12-30, read 2026-12-30. Static analysis only
 - [Hacker News item 51104907](https://news.ycombinator.com/item?id=51104907), 2026-12-29, read through the Algolia items API. The Reddit post it links was not opened
