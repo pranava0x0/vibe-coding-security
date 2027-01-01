@@ -75,18 +75,47 @@ def output(*cmd):
         return ""
 
 
+# Options of npx, uvx and similar whose next argument names a package.
+PACKAGE_OPTIONS = {"--package", "--from", "--with"}
+SUBCOMMANDS = {"dlx", "run", "tool", "exec", "x"}
+SPEC = re.compile(rf"(@?[A-Za-z0-9][\w./-]*?)(?:\[[\w,.-]+\])?(?:(?:@|==)({FULL}|latest))?(?:[<>~!=]=?.*)?")
+
+
+def launched_packages(command, args):
+    """[(name, version or "")] for the packages a launcher command starts."""
+    tool = re.split(r"[/\\]", command)[-1].removesuffix(".cmd").removesuffix(".exe")
+    if tool not in ("npx", "uvx", "bunx", "pnpm", "uv"):
+        return []
+    named = PACKAGE_OPTIONS | ({"-p"} if tool == "npx" else set())
+    specs, target, args = [], None, [str(a) for a in args]
+    while args:
+        arg = args.pop(0)
+        option, eq, value = arg.partition("=")
+        if option in named:
+            specs.append(value if eq else args.pop(0) if args else "")
+        elif arg.startswith("-"):
+            # An unknown option may take a value, and it may be a secret.
+            # Only plain switches are followed by the package name.
+            if not eq and arg not in ("-y", "--yes", "-q", "--quiet", "--silent", "--no-cache", "--isolated", "--refresh", "--offline", "--bun"):
+                args = args[1:]
+        elif arg not in SUBCOMMANDS:
+            target = arg
+            break
+    # With --from or --package, the target is only the name of a command.
+    if target and not (specs and tool != "uv"):
+        specs.append(target)
+    found = [SPEC.fullmatch(s) for s in specs]
+    return [(m[1], m[2] or "") for m in found if m and not m[1].endswith((".py", ".js", ".ts"))]
+
+
 def mcp_packages(home):
-    """Package names started by npx, uvx and similar. Reads no env or header."""
+    """Packages started by MCP servers. Reads no env, header or later argument."""
     found = set()
 
     def visit(node):
         if isinstance(node, dict):
-            if isinstance(node.get("args"), list) and re.search(r"(^|/)(npx|uvx|bunx|pnpm|uv)$", str(node.get("command", ""))):
-                for arg in node["args"]:
-                    m = re.fullmatch(rf"(@?[a-z0-9][\w./-]*?)(?:@({FULL}|latest))?", str(arg))
-                    if m and m[1] not in ("dlx", "run", "tool", "exec", "x") and not m[1].startswith("/"):
-                        found.add((m[1], m[2] or ""))
-                        break
+            if isinstance(node.get("args"), list):
+                found.update(launched_packages(str(node.get("command", "")), node["args"]))
             for v in node.values():
                 visit(v)
         elif isinstance(node, list):
@@ -119,7 +148,7 @@ def inventory(home):
         for d in (home / folder / "extensions").glob("*"):
             m = re.match(rf"([\w-]+\.[\w.-]+?)-({FULL})", d.name)
             if m:
-                items.add((f"extension {m[1]}", m[2], (m[1].lower(),)))
+                items.add((f"extension {m[1]}", m[2], ("extension:" + m[1].lower(),)))
     try:
         for name, d in json.loads(output("npm", "ls", "-g", "--depth=0", "--json") or "{}").get("dependencies", {}).items():
             if name not in ("npm", "corepack"):
@@ -206,7 +235,14 @@ def names_match(names, text):
     Allows an ecosystem label and a list, as in "npm `a`, `b` and `c` before 2.0".
     """
     text = re.sub(rf"^{ECOSYSTEM}", "", text.lower().strip("\" "))
-    return any(re.match(rf"(?:{ONE_NAME})*`?{re.escape(n)}(?![\w/-]|\.\w)", text) for n in names)
+    for name in names:
+        _, colon, ext = name.partition("extension:")
+        # publisher.name is unique, so it may stand anywhere in the entry.
+        if colon and re.search(rf"(?<![\w./-]){re.escape(ext)}(?![\w/-]|\.\w)", text):
+            return True
+        if re.match(rf"(?:{ONE_NAME})*`?{re.escape(name)}(?![\w/-]|\.\w)", text):
+            return True
+    return False
 
 
 def segments(text):

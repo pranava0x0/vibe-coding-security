@@ -98,6 +98,30 @@ def test_mcp_reader_takes_package_names_only(tmp_path):
     assert mc.mcp_packages(tmp_path) == {("@acme/server", "1.2.3")}
 
 
+@pytest.mark.parametrize("command,args,want", [
+    ("uvx", ["--from", "mcp-atlassian==0.24.8", "mcp-atlassian"], [("mcp-atlassian", "0.24.8")]),
+    ("uvx", ["--from=mcp-x[cli]==1.0.0", "run-x"], [("mcp-x", "1.0.0")]),
+    ("uvx", ["mcp-x@1.2.3"], [("mcp-x", "1.2.3")]),
+    ("uvx", ["--python", "3.12", "mcp-x"], [("mcp-x", "")]),
+    ("uvx", ["--from", "mcp-x>=1.0", "mcp-x"], [("mcp-x", "")]),
+    ("/usr/local/bin/npx", ["-y", "-p", "@a/b@2.0.0", "serve"], [("@a/b", "2.0.0")]),
+    ("npx", ["--yes", "@a/b@latest", "--token", "abc"], [("@a/b", "latest")]),
+    ("npx", ["--token", "abc"], []),
+    ("pnpm", ["dlx", "@a/b@2.0.0"], [("@a/b", "2.0.0")]),
+    ("uv", ["run", "--with", "mcp-x==1.0.0", "server.py"], [("mcp-x", "1.0.0")]),
+    ("node", ["server.js"], []),
+])
+def test_launched_packages(command, args, want):
+    assert mc.launched_packages(command, args) == want
+
+
+def test_extension_id_inside_an_entry_matches():
+    text = "Coder VS Code extension `coder.coder-remote` from 0.1.20 before 1.14.6"
+    assert mc.names_match(("extension:coder.coder-remote",), text)
+    assert not mc.names_match(("extension:coder.coder",), text)
+    assert mc.compare("1.14.5", text) == "in" and mc.compare("1.14.6", text) == "out"
+
+
 def test_known_advisories_are_found_in_the_corpus():
     rows = mc.load_index()
     update, _, _ = mc.evaluate([("git", "2.54.0", ("git",)), ("node.js", "22.20.0", ("node.js",))], rows, date(2027, 1, 1))
