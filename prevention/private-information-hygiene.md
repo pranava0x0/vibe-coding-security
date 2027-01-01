@@ -34,6 +34,8 @@ Two apps were found in December 2026 to send more than their settings or policie
 4. Turn off location access for a chat app unless you use it.
 5. Renaming or deleting a chat does not recall a copy that was already sent.
 
+To test an app yourself, see [checking what an AI app sends](checking-what-an-ai-app-sends.md).
+
 ## If something already leaked
 
 1. If it is a credential, rotate it first. See [rotating cloud credentials](../playbooks/rotating-cloud-credentials.md).

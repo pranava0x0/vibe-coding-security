@@ -63,7 +63,12 @@ grep -a -r -l 's-cdn.anthropic.com/images/' ~/Library/"Application Support"/Clau
 
 A file name in the output means a cached request exists. It does not show that a private title was in it. The README warns to remove the `S`, `ui` and `uu` values before sharing any output.
 
-To see whether your titles were in those requests, run [`tools/check_sift_titles.py`](../tools/check_sift_titles.py) before clearing the cache. It reads the title field (`t`) and the page address (`u`) of each cached request, and prints counts only unless you pass `--show-titles`. It was checked against Bellamy's published file, where it finds the title and an HTTP 200 reply dated 2026-09-11. The default Windows and Linux folders in it are untested.
+To see whether your titles were in those requests, run [`tools/check_sift_titles.py`](../tools/check_sift_titles.py) before clearing the cache. It reads the title field (`t`) and the page address (`u`) of each cached request, and prints counts only unless you pass `--show-titles`. Nothing is uploaded.
+
+```bash
+curl -sSfO https://raw.githubusercontent.com/pranava0x0/vibe-coding-security/main/tools/check_sift_titles.py
+python3 check_sift_titles.py
+```
 
 No titles found does not prove none were sent. The cache drops old entries, and Anthropic's dates start in June 2024.
 
@@ -116,7 +121,7 @@ The post is signed by Rahul Patil, who writes that he leads engineering at Anthr
 - [Anthropic, "Chat titles and location data erroneously shared with our fraud prevention provider"](https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider), read 2027-01-01
 - [@AnthropicAI on X, 2027-01-01](https://x.com/anthropicai/status/2138823724597948788), read through `api.fxtwitter.com`
 - [The Hacker News, 2027-01-01](https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html)
-- [David Bellamy, claude-sift-beacon-evidence](https://github.com/DavidBellamy/claude-sift-beacon-evidence), README read through `raw.githubusercontent.com` on 2026-12-31. The cached request file was downloaded on 2027-01-01, matched the README's SHA-256 and was decoded. The script file was not downloaded
+- [David Bellamy, claude-sift-beacon-evidence](https://github.com/DavidBellamy/claude-sift-beacon-evidence), README read through `raw.githubusercontent.com` on 2026-12-31.
 - [@DavidRBellamy on X, 2026-12-31](https://x.com/DavidRBellamy/status/2138458339247833340), read through `api.fxtwitter.com`, which returned the post's opening
 - [Sulat, "Claude sent a private chat title to a fraud detection company", 2026-12-31](https://news.sulat.com/2026/12/31/claude-chat-titles-sift/)
 - [Sulat, "Claude Desktop's other two device checks: Sift explained", 2026-12-30, updated 2026-12-31](https://news.sulat.com/2026/12/30/claude-desktop-sift/)

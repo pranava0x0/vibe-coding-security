@@ -13,6 +13,7 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 - **New playbook:** [if an AI app shared your private data](playbooks/if-an-ai-app-shared-your-private-data.md), with a data-request template.
 - **New tool:** `tools/check_sift_titles.py` shows whether cached Claude Desktop requests to Sift carried specific titles. It is local and read-only.
+- **New guide and tool:** [checking what an AI app sends](prevention/checking-what-an-ai-app-sends.md) and `tools/ai_app_trackers.py`, for Claude, Codex, Antigravity, Cursor, Copilot, VS Code and Visual Studio.
 - [Private information hygiene](prevention/private-information-hygiene.md) covers what an AI app sends about you.
 
 ### Added — share links and lighter pages (2026-11-17)

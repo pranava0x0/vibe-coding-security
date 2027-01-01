@@ -21,9 +21,12 @@ Answer three separate questions. A yes to one does not answer the next.
 **Claude titles sent to Sift.** The title is inside each cached request, so it can be read. This script counts requests that carried a specific title. It sends nothing and changes nothing:
 
 ```bash
-python3 tools/check_sift_titles.py                # counts only
-python3 tools/check_sift_titles.py --show-titles  # read them on your own screen
+curl -sSfO https://raw.githubusercontent.com/pranava0x0/vibe-coding-security/main/tools/check_sift_titles.py
+python3 check_sift_titles.py                # counts only
+python3 check_sift_titles.py --show-titles  # read them on your own screen
 ```
+
+It needs Python 3 and no clone. Exit code 0 means no title found, 1 means at least one, 2 means no cache to read. Keep `--show-titles` output out of chats, issues and agent sessions.
 
 Run it on each computer. Use `--path` for a browser's cache folder. Zero titles does not clear you, because caches drop old entries. Details: [the Sift advisory](../advisories/2026-12-claude-desktop-sift-script-chat-titles-account-id-sent-to-fraud-vendor.md).
 
@@ -35,6 +38,8 @@ git status --short    # "??" is untracked and not ignored
 ```
 
 `git status` shows today only. Think back to files that were there earlier and are now committed or deleted. Details: [the Codex advisory](../advisories/2026-12-chatgpt-desktop-codex-app-uploads-git-diffs-with-analytics-off-feature-disabled.md).
+
+**Another app, or you do not know which.** See [checking what an AI app sends](../prevention/checking-what-an-ai-app-sends.md).
 
 ## Rotate
 
@@ -65,4 +70,5 @@ Send it from the account's own email address. Do not attach cached requests, whi
 ## Prevention going forward
 
 - [Private information hygiene](../prevention/private-information-hygiene.md#what-your-ai-app-sends-about-you)
+- [Checking what an AI app sends](../prevention/checking-what-an-ai-app-sends.md)
 - [Credential hygiene](../prevention/credential-hygiene.md)

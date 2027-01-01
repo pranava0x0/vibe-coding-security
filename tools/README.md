@@ -95,7 +95,11 @@ For teams that want to formalize this:
 
 ## `check_sift_titles.py`
 
-Reads the Claude Desktop cache and counts requests to Sift that carried a specific chat title or a pre-filled prompt: `python3 tools/check_sift_titles.py`. Local and read-only. Titles print only with `--show-titles`. See [the advisory](../advisories/2026-12-claude-desktop-sift-script-chat-titles-account-id-sent-to-fraud-vendor.md).
+Reads the Claude Desktop cache and counts requests to Sift that carried a specific chat title or a pre-filled prompt: `python3 tools/check_sift_titles.py`. Local and read-only. Titles print only with `--show-titles`. The default Windows and Linux folders are untested. See [the advisory](../advisories/2026-12-claude-desktop-sift-script-chat-titles-account-id-sent-to-fraud-vendor.md).
+
+## `ai_app_trackers.py`
+
+Lists tracking services that AI apps on this computer contain or contacted: `python3 tools/ai_app_trackers.py`. Covers Claude Desktop, Claude Code CLI, Codex, Antigravity, Cursor, the GitHub Copilot app, VS Code, Windsurf and editor extensions. Local and read-only. `--json` saves a baseline and `--compare` prints what is new. Default app folders are best guesses for some apps, so use `--path` when one is not found. See [the guide](../prevention/checking-what-an-ai-app-sends.md).
 
 ## `quickcheck.py`
 

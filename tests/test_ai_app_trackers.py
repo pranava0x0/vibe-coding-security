@@ -1,0 +1,88 @@
+"""tools/ai_app_trackers.py on synthetic app folders."""
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+TOOL = Path(__file__).resolve().parent.parent / "tools" / "ai_app_trackers.py"
+
+
+def run(home, *args):
+    env = {**os.environ, "HOME": str(home), "USERPROFILE": str(home), "PATH": "/nonexistent",
+           "APPDATA": str(home / "none"), "LOCALAPPDATA": str(home / "none")}
+    for name in ("DISABLE_TELEMETRY", "DISABLE_ERROR_REPORTING", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC", "DO_NOT_TRACK"):
+        env.pop(name, None)
+    return subprocess.run([sys.executable, str(TOOL), *args], capture_output=True, text=True, env=env)
+
+
+def put(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+
+
+def cursor(home):
+    put(home / "Applications/Cursor.app/Contents/Resources/app/main.js", b"x='https://cdn.segment.com/a.js'")
+    put(home / ".config/Cursor/Cache/Cache_Data/a_0", b"https://o1.ingest.sentry.io/1?t=Private%20title\0https://visited.example/\0")
+    put(home / ".cursor/extensions/acme.helper-1.2.3/out.js", b"https://api2.amplitude.com/2/httpapi")
+
+
+def test_separates_contains_contacted_and_extensions(tmp_path):
+    cursor(tmp_path)
+    r = run(tmp_path, "--app", "cursor", "--json")
+    got = json.loads(r.stdout)["cursor"]
+    assert r.returncode == 1
+    assert got["contains"] == ["Segment"] and got["contacted"] == ["Sentry"]
+    assert got["extensions"] == {"acme.helper": ["Amplitude"]}
+
+
+def test_output_has_no_titles_visited_sites_or_paths(tmp_path):
+    cursor(tmp_path)
+    for args in ((), ("--json",)):
+        out = run(tmp_path, "--app", "cursor", *args).stdout
+        assert "Private" not in out and "visited.example" not in out and str(tmp_path) not in out
+
+
+def test_compare_prints_only_new_services(tmp_path):
+    cursor(tmp_path)
+    base = tmp_path / "before.json"
+    base.write_text(run(tmp_path, "--app", "cursor", "--json").stdout)
+    assert run(tmp_path, "--app", "cursor", "--compare", str(base)).returncode == 0
+    put(tmp_path / "Applications/Cursor.app/Contents/new.js", b"https://s-cdn.anthropic.com/s.js")
+    r = run(tmp_path, "--app", "cursor", "--compare", str(base))
+    assert r.returncode == 1 and "Sift" in r.stdout and "Segment" not in r.stdout
+
+
+def test_missing_cache_is_reported_as_not_checked(tmp_path):
+    put(tmp_path / "Applications/Claude.app/a.js", b"nothing")
+    r = run(tmp_path, "--app", "claude")
+    assert r.returncode == 0 and "not checked" in r.stdout
+
+
+def test_claude_code_cli_program_and_opt_out(tmp_path):
+    put(tmp_path / ".local/share/claude/versions/9.9.9", b"\x7fELF https://http-intake.logs.us5.datadoghq.com/")
+    assert "no opt-out variable" in run(tmp_path, "--app", "claude-code").stdout
+    put(tmp_path / ".claude/settings.json", b'{"env": {"DISABLE_TELEMETRY": "1"}}')
+    out = run(tmp_path, "--app", "claude-code").stdout
+    assert "Datadog" in out and "set: DISABLE_TELEMETRY" in out
+
+
+def test_settings_for_vscode_and_codex(tmp_path):
+    put(tmp_path / ".config/Code/User/settings.json", b'{\n  "telemetry.telemetryLevel": "off"\n}')
+    assert "telemetryLevel is off" in run(tmp_path, "--app", "vscode").stdout
+    put(tmp_path / "Applications/Codex.app/a.js", b"codex_turn_diff_event")
+    put(tmp_path / ".codex/config.toml", b"[analytics]\nenabled = false\n")
+    out = run(tmp_path, "--app", "codex").stdout
+    assert "analytics.enabled is false" in out and "Git diff event" in out
+
+
+def test_nothing_found(tmp_path):
+    assert run(tmp_path, "--app", "windsurf").returncode == 2
+
+
+def test_blocklist_entries_are_not_reported(tmp_path):
+    put(tmp_path / "Applications/Cursor.app/block.js",
+        b'["bluekai.com","hotjar.com","fullstory.com","clarity.ms"] {"origin":"https://google-analytics.com/"}')
+    assert run(tmp_path, "--app", "cursor").returncode == 0
+    put(tmp_path / "Applications/Cursor.app/real.js", b"https://static.hotjar.com/c/hotjar.js")
+    assert "Hotjar" in run(tmp_path, "--app", "cursor").stdout
