@@ -206,19 +206,17 @@ def compare(installed, text):
         numbers = tuple(int(x) for x in (line or "").split(".") if x)
         return have[0][:len(numbers)] == numbers
 
-    verdicts, fixes = [], []
+    verdicts = []
+    for line in re.findall(r"\b(\d+)\.x\s+(?:and|or)\s+(?:older|earlier|below)\b", text):
+        verdicts.append(have[0][0] <= int(line))
     for m in RANGE.finditer(text):
         low, high = num(m[1]), num(m[4])
         verdicts.append(low <= have and (have < high if m[2] or m[3] else have <= high))
     rest = RANGE.sub(" ", text)
     for m in FIXES.finditer(rest):
         listed = [num(v) for v in re.findall(FULL, m[2])]
-        if m[1]:
-            verdicts.append(on_line(m[1]) and below_fix(have, listed))
-        else:
-            fixes += listed
-    if fixes:
-        verdicts.append(below_fix(have, fixes))
+        # Each "before" stands alone: two of them can be two separate flaws.
+        verdicts.append(on_line(m[1]) and below_fix(have, listed))
     verdicts += [on_line(m[1]) and have <= num(m[2] or m[3]) for m in UP_TO.finditer(rest)]
     verdicts += [have >= num(m[1]) for m in FROM.finditer(rest)]
     # A version named on its own, such as a tested build or "and 0.3.0-beta.1".
