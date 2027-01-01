@@ -227,3 +227,14 @@ Four things from **2026-12-31**:
 4. **One `minimatch` row of the day's batch was in the previous day's records file.** **Rule:** grep every id of a batch before counting.
 
 `WebFetch` reached six `github.com` listings in three calls of two. X is covered only for four posts read through `api.fxtwitter.com`. Bluesky and Reddit stay "not covered".
+
+## 119. An outlet article's closing section can hold a second vendor incident; a status entry can ask for a step the vendor's documentation does not offer; and a vendor can call a reported compromise its own exercise
+
+Four things from **2027-01-01**:
+
+1. **The THN article on Zapier ended with Datadog's notice of keys taken from its Partner Network system.** No headline or feed item named it as a lead. **Rule:** read an outlet article to its last subheading, list every vendor named there, and open each vendor's notice. A trust-centre page that returns 403 to `curl` may still answer `WebFetch`. Quote from the outlet's quotations when the page was read only as a summary.
+2. **Meilisearch's status entry told Cloud users to rotate the master key. Its reset guide says Cloud users change that key through support.** A draft had a dashboard click path and a key model written from memory. **Rule:** for a hosted backend's key theft, fetch the documentation pages with `.md` appended and quote what the key controls and what rotation invalidates. Print the entry and the guide when they differ.
+3. **ChatGPT Desktop's upload of Git diffs had three sources: a researcher's test, an issue on the vendor's repository, and an employee's X post.** The outlet added that the data is being deleted, which the post does not say. **Rule:** print the profile line from the mirror's `description` field, card one sentence, and attribute anything only the outlet states to the outlet. `mitigated` on "we've disabled the feature", with "no vendor page or fixed build" in the TL;DR.
+4. **ProjectDiscovery said the pushes to its public repositories came from its own red team agents.** Both firms that reported the event say they have not verified that. **Rule:** a vendor's "it was us" does not change a rule 1 file's steps when secrets were printed to public logs. Print the post and each firm's sentence.
+
+The first week of a year needs both years in every `{year}` query and id grep. No `WebSearch` ran. The ZDI index returned no ids to `curl`. X is covered only for four posts read through `api.fxtwitter.com`. Bluesky and Reddit stay "not covered".

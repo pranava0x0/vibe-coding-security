@@ -2,18 +2,42 @@
 
 > Single scannable feed. Latest on top. Each entry links to a full advisory.
 >
-> **Last refreshed:** 2026-12-31. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
+> **Last refreshed:** 2027-01-01. If this date is more than 7 days old, treat the repo as stale — check [sources/](sources/) directly.
 
 ---
 
 ## 🔴 ACTIVE — react now
 
+### 2026-12-31 — **ChatGPT Desktop's Codex app uploaded local Git diffs with analytics and training off; OpenAI's Codex lead says the feature is disabled**
+ChatGPT Desktop 26.1218.102019 uploaded uncommitted changes and untracked files from the open Git repository with analytics and training off, per [Mooth](https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass). OpenAI's Codex lead says on X the feature is disabled. Rotate secrets that sat in unignored files.
+→ [advisories/2026-12-chatgpt-desktop-codex-app-uploads-git-diffs-with-analytics-off-feature-disabled.md](advisories/2026-12-chatgpt-desktop-codex-app-uploads-git-diffs-with-analytics-off-feature-disabled.md)
+
+### 2026-12-31 — **Zapier: intruder queried Zap configuration data for four months; credentials typed into Zap steps are exposed, rotate them**
+[Zapier says](https://help.zapier.com/hc/en-us/articles/51564498263181-Security-Bulletin-December-31-2026-Unauthorized-access-to-internal-analytics-tool) an intruder queried Zap configuration data from 2026-03-30 to 2026-07-27, including paused and deleted Zaps. Rotate and revoke every key, token or password typed into a Webhooks step, a Code step or a URL.
+→ [advisories/2026-12-zapier-looker-account-breach-zap-configuration-plaintext-credentials-exposed.md](advisories/2026-12-zapier-looker-account-breach-zap-configuration-plaintext-credentials-exposed.md)
+
+### 2026-12-31 — **Meilisearch Cloud: project master keys exfiltrated on 2026-12-31; all projects read-only until you rotate the master key**
+[Meilisearch says](https://status.meilisearch.com/en/incident/1171339) an intruder exfiltrated the master keys of Meilisearch Cloud projects on 2026-12-31. Every project is read-only until its master key is rotated. Rotate it and replace the API keys in your apps.
+→ [advisories/2026-12-meilisearch-cloud-master-keys-exfiltrated-projects-read-only-rotate-master-key.md](advisories/2026-12-meilisearch-cloud-master-keys-exfiltrated-projects-read-only-rotate-master-key.md)
+
+### 2026-12-31 — **Eleven agent and MCP records read on 2027-01-01: Guaardvark, Kilo CLI, AgentBox, MCP Registry, mcp-server-starrocks, ripgrepy and four more**
+Guaardvark before 3.6.0 lets a remote caller with no account launch coding agents with permission prompts off, per [CVE-2026-163464](https://cveawg.mitre.org/api/cve/CVE-2026-163464). Ten more records cover Kilo CLI, AgentBox, MCP Registry and others. Upgrade the products the file lists.
+→ [advisories/2026-12-agent-mcp-records-january-1-kilo-cli-guaardvark-agentbox-mcp-registry-starrocks-ripgrepy.md](advisories/2026-12-agent-mcp-records-january-1-kilo-cli-guaardvark-agentbox-mcp-registry-starrocks-ripgrepy.md)
+
+### 2026-12-31 — **Datadog: Partner Network API and application keys accessed and used to read data from partner organizations; notified customers rotate keys**
+[Datadog says](https://trust.datadoghq.com/?tcuUid=0d092cfd-1dca-41d5-b3e6-f35e1d4ebb59) a third party took API and application keys for Datadog Partner Network organizations and read limited data with them. Datadog revoked the application keys. If you were notified, rotate the API keys the notice lists.
+→ [advisories/2026-12-datadog-partner-network-api-and-application-keys-accessed.md](advisories/2026-12-datadog-partner-network-api-and-application-keys-accessed.md)
+
+### 2026-12-31 — **Plaud: recordings, transcripts and AI summaries of some customer workspaces accessed in its AWS storage; affected users emailed**
+[Plaud says](https://security.plaud.ai/notice) an unauthorized actor accessed recordings, transcripts and AI summaries of some customer workspaces in its AWS storage. Affected users are being emailed. If notified, rotate any secret spoken in a recorded meeting.
+→ [advisories/2026-12-plaud-aws-storage-recordings-transcripts-ai-summaries-accessed.md](advisories/2026-12-plaud-aws-storage-recordings-transcripts-ai-summaries-accessed.md)
+
 ### 2026-12-31 — **GitHub Actions: GitHub fixed a security issue that could compromise certain workflows on 2026-12-30; no details or CVE yet**
 GitHub's CTO [said](https://x.com/Vlad_GitHub/status/2138433630821396500) GitHub fixed a potential security issue that could let an attacker compromise certain Actions workflows. The fix is service-side and GitHub has published no details. Review unexpected workflow runs from 2026-12-29 and 2026-12-30.
 → [advisories/2026-12-github-actions-control-plane-security-issue-fixed-december-30-no-user-action.md](advisories/2026-12-github-actions-control-plane-security-issue-fixed-december-30-no-user-action.md)
 
-### 2026-12-31 — **Claude Desktop's Sift fraud script reports chat titles, chat addresses and account IDs, per a published request and a second test; no Anthropic statement**
-Claude Desktop's fraud script from Sift reports the open chat's title, its address and the account ID, per [a cached request David Bellamy published](https://github.com/DavidBellamy/claude-sift-beacon-evidence) and a test by Sulat. Message text was not sent. Rename chats whose titles are sensitive.
+### 2026-12-31 — **Anthropic: chat, project and artifact titles went to fraud vendor Sift from June 2024 to December 2026; restart Claude Desktop, update mobile to 1.260709**
+[Anthropic says](https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider) it sent chat, project and artifact titles to Sift from Claude on the web and Claude Desktop, and in limited cases mobile location. Full conversations were not shared. Refresh tabs, restart Claude Desktop and update the mobile app to 1.260709.
 → [advisories/2026-12-claude-desktop-sift-script-chat-titles-account-id-sent-to-fraud-vendor.md](advisories/2026-12-claude-desktop-sift-script-chat-titles-account-id-sent-to-fraud-vendor.md)
 
 ### 2026-12-30 — **NIST deprecates P-256 and Ed25519 now and disallows them for new signatures and key exchange after 2027-12-31**

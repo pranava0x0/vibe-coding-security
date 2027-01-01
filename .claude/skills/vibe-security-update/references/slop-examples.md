@@ -4,6 +4,21 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2027-01-01 (sweep self-review)
+
+**Product model written from memory** (Meilisearch)
+- Before: "A master key is the root credential of a Meilisearch instance, and a project's API keys are created under it."
+- After: the documentation's own sentence, quoted and linked: the master key "grants full control over your Meilisearch instance".
+
+**Click path from memory** (Meilisearch)
+- Before: "Rotate the project's master key from the Meilisearch Cloud dashboard."
+- After: "Sign in to Meilisearch Cloud by your own bookmark and follow the instructions there, or contact support as the reset guide describes."
+- Why: the reset guide says Cloud users do not control the master key.
+
+**Index read written as "no new id" when the fetch returned nothing** (run log)
+- Before: "the ZDI and AWS indexes for their newest ids (no id above ZDI's last or 2026-241)"
+- After: "The ZDI index returned no ids to `curl` and is not covered"
+
 ## 2026-12-31 (sweep self-review)
 
 **"Might allow" written as "can"** (records batch, review)
