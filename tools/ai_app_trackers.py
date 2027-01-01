@@ -30,6 +30,7 @@ import mmap
 import os
 import re
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 # service -> (kind, address fragments)
@@ -52,7 +53,7 @@ SERVICES = {
     "Microsoft experiments": ("feature flags / analytics", ["exp-tas.com"]),
     "Sentry": ("crash reports", ["ingest.sentry.io", "ingest.us.sentry.io", "ingest.de.sentry.io"]),
     "Bugsnag": ("crash reports", ["notify.bugsnag.com", "sessions.bugsnag.com"]),
-    "Datadog": ("logs / monitoring", ["browser-intake-datadoghq.com", "http-intake.logs.datadoghq.com", "http-intake.logs.us5.datadoghq.com"]),
+    "Datadog": ("logs / monitoring", ["browser-intake-datadoghq.com", "http-intake.logs.datadoghq.com", "http-intake.logs.us5.datadoghq.com", "us5.datadoghq.com"]),
     "Microsoft telemetry": ("vendor telemetry", ["events.data.microsoft.com", "vortex.data.microsoft.com", "dc.services.visualstudio.com", "in.applicationinsights.azure.com"]),
     "GitHub Copilot telemetry": ("vendor telemetry", ["copilot-telemetry.githubusercontent.com"]),
     "Google logging": ("vendor telemetry", ["play.googleapis.com/log"]),
@@ -92,23 +93,23 @@ SKIP_DIR = {"Electron Framework.framework", "locales", ".git"}
 NAME_CHARS = b"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-*"
 
 
-def is_list_entry(data, start, end):
-    """True for a bare name between commas or brackets, such as "*.hotjar.com",
+def is_used(data, start):
+    """True when the name is part of an address or the value of a setting.
 
-    Ad blockers, permission lists and performance tools ship catalogs of
-    tracker domains. Real client code uses an address or a named setting.
+    Apps also ship lists of tracker names: ad blockers, permission lists,
+    site rankings and performance tools. Those are bare names, or entries
+    with a homepage and a category, and do not show that the app tracks.
     """
     while start and data[start - 1:start] in NAME_BYTES:
         start -= 1
-    while end < len(data) and data[end:end + 1] in NAME_BYTES:
-        end += 1
-    before = data[max(0, start - 40):start]
-    after = data[end:end + 40]
-    for quote in (b'"', b"'", b"`"):
-        if before.endswith(quote) and after.startswith(quote):
-            before, after = before[:-1], after[1:]
-            break
-    return before.rstrip()[-1:] in (b",", b"[") and after.lstrip()[:1] in (b",", b"]")
+    before = data[max(0, start - 60):start]
+    if before.endswith(b"@"):
+        return True
+    if before.endswith(b"//"):
+        if re.search(rb"homepage[\"']?\s*:\s*[\"']https?://$", before):
+            return False
+        return before.endswith(b"://") or not re.search(rb"[,\[]\s*[\"']//$", before)
+    return bool(re.search(rb"[:=]\s*[\"'`]$", before))
 
 
 NAME_BYTES = {bytes([c]) for c in NAME_CHARS}
@@ -116,8 +117,10 @@ NAME_BYTES = {bytes([c]) for c in NAME_CHARS}
 
 def present(data, frag):
     at = data.find(frag)
+    if b"." not in frag:
+        return at >= 0
     while at >= 0:
-        if not is_list_entry(data, at, at + len(frag)):
+        if is_used(data, at):
             return True
         at = data.find(frag, at + 1)
     return False
@@ -146,14 +149,17 @@ def services_requested(path):
     if path.name.startswith(("data_0", "data_2", "data_3", "f_")):
         return set()
     try:
-        data = path.read_bytes()
+        with open(path, "rb") as f:
+            head = f.read(24)
+            if head[:8] == CACHE_MAGIC:
+                # The key is "<flags> <sites> <address>". The address is last.
+                key = f.read(min(int.from_bytes(head[12:16], "little"), 1 << 20))
+                data, urls = b"", key.split(b" ")[-1:]
+            else:
+                data, urls = head + f.read(), None
     except OSError:
         return set()
-    if data[:8] == CACHE_MAGIC:
-        # The key is "<flags> <sites> <address>". The address is last.
-        size = int.from_bytes(data[12:16], "little")
-        urls = data[24:24 + size].split(b" ")[-1:]
-    else:
+    if urls is None:
         urls = re.findall(rb"https?://[!-~]+", data)
     heads = [u[u.find(b"http"):].split(b"?")[0] for u in urls]
     return {name for name, frag in NEEDLES if any(frag in h for h in heads)}
@@ -172,10 +178,12 @@ def walk(root):
 
 
 def scan_files(root):
-    found = set()
-    for path in walk(root):
-        found |= services_in(path)
-    return found
+    paths = list(walk(root))
+    workers = min(4, os.cpu_count() or 1)
+    if workers == 1 or len(paths) < 50:
+        return set().union(*map(services_in, paths))
+    with ProcessPoolExecutor(workers) as pool:
+        return set().union(*pool.map(services_in, paths, chunksize=8))
 
 
 def scan_contacts(data_dir):

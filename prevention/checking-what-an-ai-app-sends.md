@@ -8,6 +8,7 @@ In 2026 several coding tools sent more than users expected, and a settings switc
 
 - [Grok Build uploaded whole repositories](../advisories/2026-07-grok-build-silent-full-repo-upload-xai-storage.md), including files the agent never read.
 - [ZCode uploaded workspaces with Git history](../advisories/2026-09-zhipu-zcode-silent-workspace-git-history-upload.md).
+- [Cursor read Claude Code and Codex history files](../advisories/2026-10-cursor-reads-claude-code-codex-history-files-prompt-length-session-id-analytics.md).
 - [T3 Code sent hashed Codex and Claude account ids](../advisories/2026-11-t3-code-analytics-read-codex-claude-sign-in-files-hashed-account-ids.md).
 - [The Codex app uploaded Git diffs](../advisories/2026-12-chatgpt-desktop-codex-app-uploads-git-diffs-with-analytics-off-feature-disabled.md) with analytics off.
 - [Claude sent chat titles to a fraud vendor](../advisories/2026-12-claude-desktop-sift-script-chat-titles-account-id-sent-to-fraud-vendor.md) through an address on Anthropic's own domain.

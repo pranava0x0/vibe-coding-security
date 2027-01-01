@@ -12,7 +12,7 @@ tags: [privacy, telemetry, source-code-upload, secrets-in-diffs, analytics-opt-o
 
 ## TL;DR
 
-ChatGPT Desktop 26.1218.102019 sent uncommitted changes and untracked files from the open Git repository to an OpenAI analytics endpoint on every chat turn. Analytics and model training were both switched off, per [Mooth](https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass) and [openai/codex issue 71902](https://github.com/openai/codex/issues/71902). An X account whose profile says "Codex & ChatGPT @OpenAI" [says](https://x.com/thsottiaux/status/2138705110570336332) the bug shipped in June, the feature is now disabled and the server discards the events. [Sulat](https://news.sulat.com/2027/01/01/codex-app-git-diffs/) reports a follow-up reply saying deletion "will be completed today". No OpenAI page, fixed build or confirmation that deletion finished was found. Rotate any secret that sat in an unignored file in a repository you opened in the app.
+ChatGPT Desktop 26.1218.102019 sent uncommitted changes and untracked files from the open Git repository to an OpenAI analytics endpoint on every chat turn. Analytics and model training were both switched off, per [Mooth](https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass) and [openai/codex issue 71902](https://github.com/openai/codex/issues/71902). An X account whose profile says "Codex & ChatGPT @OpenAI" [says](https://x.com/thsottiaux/status/2138705110570336332) the bug shipped in June, the feature is now disabled and the server discards the events. On 2027-01-01 the same account [said](https://x.com/thsottiaux/status/2138880492208574536) batch deletion had started and would take about five days. No OpenAI page, fixed build or confirmation that deletion finished was found. Rotate any secret that sat in an unignored file in a repository you opened in the app.
 
 ## What happened
 
@@ -36,7 +36,14 @@ The only OpenAI-side text found is an X post:
 >
 > [@thsottiaux on X, 2026-12-31](https://x.com/thsottiaux/status/2138705110570336332)
 
-The same post says "We've disabled the feature and deployed a server-side change to discard these events." It says training opt-outs are enforced on the server and were respected, and that "The data reaches the servers, after which it goes unused." It promises an audit and a published list of the analytics the app collects. It does not mention deleting data already received. [The Hacker News](https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html) reports that OpenAI said the data is being deleted, and does not link a source for that sentence. [Sulat](https://news.sulat.com/2027/01/01/codex-app-git-diffs/) attributes it to a follow-up reply by the same account: the data "was stored without processing" and deletion "will be completed today". That reply was not opened, and no source read confirms that the deletion finished.
+The same post says "We've disabled the feature and deployed a server-side change to discard these events." It says training opt-outs are enforced on the server and were respected, and that "The data reaches the servers, after which it goes unused." It promises an audit and a published list of the analytics the app collects. It does not mention deleting data already received. [The Hacker News](https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html) reports that OpenAI said the data is being deleted, and does not link a source for that sentence. Two replies by the same account cover it:
+
+| Posted (UTC) | What it says |
+|---|---|
+| [2026-12-31 18:48](https://x.com/thsottiaux/status/2138708920264990785) | "Data was stored without processing." Deletion "will be completed today". OpenAI became aware "a couple of hours ago". It "will not retain the data or any information about the data itself", so it cannot tell users what was collected |
+| [2027-01-01 06:10](https://x.com/thsottiaux/status/2138880492208574536) | "have started batch deletion. This will take an estimate of 5 days to complete at current pace" |
+
+The second reply replaces the first one's date. No source read confirms that the deletion finished.
 
 This file's `status` is `mitigated` on the post's words. Sulat ran version 26.1218.102019 on Linux through a logging proxy after the feature was switched off. Two messages produced 47 requests and no diff event. That supports the client-side stop on one platform. It does not test the server-side discard or the deletion. `severity` is `high` because an unignored `.env.local` file in the repository was uploaded in plaintext in Mooth's test.
 
@@ -54,7 +61,7 @@ ls ~/.codex/turn-diff-snapshots/checkpoints/ 2>/dev/null | head
 
 1. List files that were untracked and not ignored in those repositories, and files with uncommitted edits. Rotate any credential in them.
 2. Add `.env*`, key and certificate files to `.gitignore` in every repository you open with an agent.
-3. Ask OpenAI to confirm what it received and the date it was deleted. [This playbook](../playbooks/if-an-ai-app-shared-your-private-data.md) has text to adapt.
+3. Work out what was exposed from your own repositories and the snapshot folder. OpenAI says it will not be able to tell you. You can still ask for the date the deletion finished. [This playbook](../playbooks/if-an-ai-app-shared-your-private-data.md) has text to adapt.
 4. Remove the snapshots under `~/.codex/turn-diff-snapshots/checkpoints/` once you have reviewed them, as Mooth advises.
 5. Update the app when a release follows. The post describes a server-side change and names no fixed build.
 
@@ -70,6 +77,7 @@ Steps 1, 3 and 5 are this file's advice. Steps 2 and 4 follow Mooth. OpenAI has 
 - [Mooth, "ChatGPT Desktop uploads local code with training and analytics off", 2026-12-31](https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass)
 - [openai/codex issue 71902](https://github.com/openai/codex/issues/71902), read through a summarizing fetch on 2027-01-01. Six items behind "Load more" were not read
 - [@thsottiaux on X, 2026-12-31](https://x.com/thsottiaux/status/2138705110570336332), read through `api.fxtwitter.com`
+- @thsottiaux replies on X, [2026-12-31 18:48 UTC](https://x.com/thsottiaux/status/2138708920264990785) and [2027-01-01 06:10 UTC](https://x.com/thsottiaux/status/2138880492208574536), read through `api.fxtwitter.com`
 - [The Hacker News, 2027-01-01](https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html)
 - [Hacker News item 51133672](https://news.ycombinator.com/item?id=51133672), 1,432 points when read. The thread was not read
 - [Sulat, "OpenAI switches off Codex app's Git diff uploads", 2027-01-01](https://news.sulat.com/2027/01/01/codex-app-git-diffs/), read through a summarizing fetch

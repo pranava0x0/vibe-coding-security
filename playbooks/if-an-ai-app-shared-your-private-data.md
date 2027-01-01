@@ -59,6 +59,8 @@ Under the privacy law that applies to me, please:
 4. Tell me whether backups or derived data, such as risk scores, are kept, and for how long.
 ```
 
+Some vendors cannot answer the first two points. An OpenAI employee [said](https://x.com/thsottiaux/status/2138708920264990785) it will keep no record of the uploaded diffs, so rely on your own evidence there.
+
 Send it from the account's own email address. Do not attach cached requests, which hold account and session ids.
 
 ## Verify

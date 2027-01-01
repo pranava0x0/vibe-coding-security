@@ -104,3 +104,12 @@ def test_catalogs_and_allowlists_are_not_reported_but_settings_are(tmp_path):
     assert run(tmp_path, "--app", "antigravity").returncode == 0
     put(tmp_path / "Applications/Antigravity.app/b.js", b'x={siftCdnHost:"s-cdn.anthropic.com"}')
     assert "Sift" in run(tmp_path, "--app", "antigravity").stdout
+
+
+def test_rankings_joined_strings_and_filter_rules_are_not_reported(tmp_path):
+    put(tmp_path / "Applications/Claude.app/a.bin",
+        b'aol.com\nhotjar.com\ndeepl.com buy.stripe.comarkoselabs.comfuncaptcha.com '
+        b'{name:"Hotjar",homepage: "https://www.hotjar.com/"} ["//x.example/", "//api.mixpanel.com/track/"]')
+    assert run(tmp_path, "--app", "claude").returncode == 0
+    put(tmp_path / "Applications/Claude.app/b.js", b'init({site:"us5.datadoghq.com"})')
+    assert "Datadog" in run(tmp_path, "--app", "claude").stdout
