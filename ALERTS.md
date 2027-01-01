@@ -8,6 +8,14 @@
 
 ## 🔴 ACTIVE — react now
 
+### 2027-01-01 — **ProjectDiscovery `nuclei-templates` v10.5.6, `nuclei-action@v3` and `actions@v1` on 2027-01-01: remove `code/probes/`, pin commits, rotate CI secrets**
+`nuclei-templates` v10.5.6 and two ProjectDiscovery GitHub Actions were changed on 2027-01-01 and printed CI secrets to logs, per [StepSecurity](https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing). ProjectDiscovery says its own red team agents did it. Remove `code/probes/`, pin the actions to commits and rotate job secrets.
+→ [advisories/2027-01-projectdiscovery-nuclei-templates-v10-5-6-actions-remove-and-rotate.md](advisories/2027-01-projectdiscovery-nuclei-templates-v10-5-6-actions-remove-and-rotate.md)
+
+### 2026-12-31 — **Malicious `milvusdb` Docker images under the `latest` tag, 2026-12-22 to 2026-12-31: stop them, rotate credentials, redeploy from a version tag**
+[Milvus says](https://milvus.io/blog/milvus-docker-images-security-advisory.md) `milvusdb` images under the `latest` tag held credential-stealing code from 2026-12-22 to 2026-12-31. Version-tagged images it checked were clean. Stop affected containers, rotate what they could reach and redeploy from a version tag.
+→ [advisories/2026-12-milvus-docker-latest-images-december-22-31-remove-and-rotate.md](advisories/2026-12-milvus-docker-latest-images-december-22-31-remove-and-rotate.md)
+
 ### 2026-12-31 — **ChatGPT Desktop's Codex app uploaded local Git diffs with analytics and training off; an OpenAI employee says the feature is disabled**
 ChatGPT Desktop 26.1218.102019 uploaded uncommitted changes and untracked files from the open Git repository with analytics and training off, per [Mooth](https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass). An OpenAI employee says on X the feature is disabled. Rotate secrets that sat in unignored files.
 → [advisories/2026-12-chatgpt-desktop-codex-app-uploads-git-diffs-with-analytics-off-feature-disabled.md](advisories/2026-12-chatgpt-desktop-codex-app-uploads-git-diffs-with-analytics-off-feature-disabled.md)

@@ -4,6 +4,8 @@ One file per incident. Latest at the top.
 
 | Date disclosed | ID | Severity | Status |
 |---|---|---|---|
+| 2027-01-01 | [ProjectDiscovery `nuclei-templates` v10.5.6, `nuclei-action@v3` and `actions@v1` on 2027-01-01: remove `code/probes/`, pin commits, rotate CI secrets](2027-01-projectdiscovery-nuclei-templates-v10-5-6-actions-remove-and-rotate.md) | high | active |
+| 2026-12-31 | [Malicious `milvusdb` Docker images under the `latest` tag, 2026-12-22 to 2026-12-31: stop them, rotate credentials, redeploy from a version tag](2026-12-milvus-docker-latest-images-december-22-31-remove-and-rotate.md) | high | contained |
 | 2026-12-31 | [ChatGPT Desktop's Codex app uploaded local Git diffs with analytics and training off; an OpenAI employee says the feature is disabled](2026-12-chatgpt-desktop-codex-app-uploads-git-diffs-with-analytics-off-feature-disabled.md) | high | mitigated |
 | 2026-12-31 | [Zapier: intruder queried Zap configuration data from 2026-03-30 to 2026-07-27; treat credentials typed into Zap steps as exposed and rotate them](2026-12-zapier-looker-account-breach-zap-configuration-plaintext-credentials-exposed.md) | high | active |
 | 2026-12-31 | [Meilisearch Cloud: project master keys exfiltrated, detected 2026-12-31; projects go read-only until you rotate the master key](2026-12-meilisearch-cloud-master-keys-exfiltrated-projects-read-only-rotate-master-key.md) | high | active |
