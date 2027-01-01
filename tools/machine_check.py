@@ -121,31 +121,66 @@ def inventory(home):
     return sorted(items)
 
 
+PRE = r"(?:-?(?:alpha|beta|rc|dev|canary|a|b)[\w.-]*)?"
+V = rf"v?({VERSION}){PRE}"
+LINE = r"(?:\b(\d+(?:\.\d+)?)\.x\s+)?"
+SEP = r"(?:\s*,\s*and\s+|\s*,\s*|\s+and\s+)"
+FIXES = re.compile(rf"{LINE}(?:\b(?:before|below|prior to)|<)\s*({V}(?:{SEP}{V})*)")
+RANGE = re.compile(rf"{V}\s*(?:(before|below|<)|(?:up to|to|through|-|–)\s*(below|before|<)?)\s*{V}")
+UP_TO = re.compile(rf"{LINE}(?:\b(?:through|up to)|<=|≤)\s*{V}|{V}\s+(?:and|or)\s+(?:earlier|below|older|prior)\b")
+FROM = re.compile(rf"{V}(?:\+|\s+(?:and|or)\s+(?:later|newer|above)\b)")
+
+
+def below_fix(have, fixes):
+    """Compare with the fix for the installed release line.
+
+    "before 2.56.1, 2.55.1 and 2.54.1" gives one fix per line. A version on a
+    line with no fix listed is affected when it is older than the newest fix.
+    """
+    for depth in (2, 1):
+        same = [f for f in fixes if f[:depth] == have[:depth]]
+        if same and (depth == 2 or len(same) == 1):
+            return have < max(same)
+    return have < max(fixes)
+
+
 def compare(installed, text):
     """'in', 'out' or None (cannot tell) for one affected-versions sentence."""
-    text = re.sub(r"\b20\d\d-\d\d(-\d\d)?\b", "", text)
     have = num(installed)
     if not have:
         return None
-    line = re.search(r"\b(\d+(?:\.\d+)?)\.x\b", text)
-    if line and have[:len(num(line[1]))] != num(line[1]):
-        return "out"
+    text = re.sub(r"\b20\d\d-\d\d(-\d\d)?\b", "", text)
+    # Stop at the next package, unless the packages share the range after them.
+    first = re.split(r"(?:,| and) @[\w-]+/", text)[0]
+    text = first if re.search(VERSION, first) else text
     major = re.search(r"\b(\d+) (?:alpha|beta|rc|releases)\b", text)
-    if major and int(major[1]) != have[0]:
+    only = re.search(r"on the (\d+)\.x line", text)
+    if any(m and int(m[1]) != have[0] for m in (major, only)):
         return "out"
-    m = re.search(rf"({VERSION})\s*(?:to|through|-|–)\s*(below|before)?\s*({VERSION})", text)
-    if m:
-        low, high = num(m[1]), num(m[3])
-        return "in" if low <= have and (have < high if m[2] else have <= high) else "out"
-    m = re.search(rf"\b(?:before|below|prior to)\s+((?:{VERSION}(?:,\s*|\s+and\s+|,\s+and\s+)?)+)", text)
-    if m:
-        fixes = [num(v) for v in re.findall(VERSION, m[1])]
-        # "before 2.56.1, 2.55.1 and 2.54.1" gives one fix per release line.
-        same = [f for f in fixes if f[:2] == have[:2]] if len(fixes) > 1 else []
-        return "in" if have < (same[0] if same else max(fixes)) else "out"
-    m = re.search(rf"\b(?:through|up to)\s+v?({VERSION})", text)
-    if m:
-        return "in" if have <= num(m[1]) else "out"
+
+    def on_line(line):
+        return line is None or have[:len(num(line))] == num(line)
+
+    verdicts, fixes = [], []
+    for m in RANGE.finditer(text):
+        low, high = num(m[1]), num(m[4])
+        verdicts.append(low <= have and (have < high if m[2] or m[3] else have <= high))
+    rest = RANGE.sub(" ", text)
+    for m in FIXES.finditer(rest):
+        listed = [num(v) for v in re.findall(VERSION, m[2])]
+        if m[1]:
+            verdicts.append(on_line(m[1]) and below_fix(have, listed))
+        else:
+            fixes += listed
+    if fixes:
+        verdicts.append(below_fix(have, fixes))
+    verdicts += [on_line(m[1]) and have <= num(m[2] or m[3]) for m in UP_TO.finditer(rest)]
+    verdicts += [have >= num(m[1]) for m in FROM.finditer(rest)]
+    if verdicts:
+        return "in" if any(verdicts) else "out"
+    lines = re.findall(r"\b(\d+(?:\.\d+)?)\.x\b", text)
+    if lines and not any(map(on_line, lines)):
+        return "out"
     # A version the advisory names outright, such as a tested build.
     if have in [num(v) for v in re.findall(VERSION, text)] and not re.search(r"\b(fixed|absent|not affected)\b", text, re.I):
         return "in"

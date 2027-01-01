@@ -73,3 +73,9 @@ def test_preview_pane_caches_are_read(tmp_path):
         (folder / "a_0").write_bytes(entry(title))
     r = run(main)
     assert "address: 2" in r.stdout and "1 (1 different)" in r.stdout
+
+
+def test_control_characters_in_titles_are_not_printed(tmp_path):
+    (tmp_path / "a_0").write_bytes(entry("Plan%1B%5B2J%0Ax"))
+    out = run(tmp_path, "--show-titles").stdout
+    assert "\x1b" not in out and "Plan" in out

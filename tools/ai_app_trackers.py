@@ -100,6 +100,8 @@ def is_used(data, start):
     site rankings and performance tools. Those are bare names, or entries
     with a homepage and a category, and do not show that the app tracks.
     """
+    if start and data[start - 1:start].isalnum():
+        return False  # the tail of another name, such as "notclarity.ms"
     while start and data[start - 1:start] in NAME_BYTES:
         start -= 1
     before = data[max(0, start - 60):start]
@@ -109,7 +111,7 @@ def is_used(data, start):
         if re.search(rb"homepage[\"']?\s*:\s*[\"']https?://$", before):
             return False
         return before.endswith(b"://") or not re.search(rb"[,\[]\s*[\"']//$", before)
-    return bool(re.search(rb"[:=]\s*[\"'`]$", before))
+    return bool(re.search(rb"[:=(]\s*[\"'`]$", before))
 
 
 NAME_BYTES = {bytes([c]) for c in NAME_CHARS}
@@ -161,8 +163,15 @@ def services_requested(path):
         return set()
     if urls is None:
         urls = re.findall(rb"https?://[!-~]+", data)
-    heads = [u[u.find(b"http"):].split(b"?")[0] for u in urls]
-    return {name for name, frag in NEEDLES if any(frag in h for h in heads)}
+    return {name for name, frag in NEEDLES if any(went_to(u, frag) for u in urls)}
+
+
+def went_to(url, frag):
+    """True when the host of this address is the service, not a page that names it."""
+    host, slash, path = url.split(b"?")[0].partition(b"://")[2].partition(b"/")
+    want_host, _, want_path = frag.partition(b"/")
+    host = host.split(b":")[0]
+    return (host == want_host or host.endswith(b"." + want_host)) and path.startswith(want_path)
 
 
 def walk(root):

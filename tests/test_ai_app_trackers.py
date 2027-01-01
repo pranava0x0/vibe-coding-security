@@ -113,3 +113,15 @@ def test_rankings_joined_strings_and_filter_rules_are_not_reported(tmp_path):
     assert run(tmp_path, "--app", "claude").returncode == 0
     put(tmp_path / "Applications/Claude.app/b.js", b'init({site:"us5.datadoghq.com"})')
     assert "Datadog" in run(tmp_path, "--app", "claude").stdout
+
+
+def test_contact_is_judged_by_host_not_by_a_name_in_the_path():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("trackers", TOOL)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert mod.went_to(b"https://static.hotjar.com/a.js?x=1", b"hotjar.com")
+    assert mod.went_to(b"https://www.google-analytics.com/g/collect?v=2", b"google-analytics.com/g/collect")
+    assert not mod.went_to(b"https://blog.example/about-hotjar.com", b"hotjar.com")
+    assert not mod.went_to(b"https://notclarity.ms/a", b"clarity.ms")
+    assert not mod.went_to(b"https://clarity.msn.com/a", b"clarity.ms")

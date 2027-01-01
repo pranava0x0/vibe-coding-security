@@ -58,7 +58,9 @@ def request_urls(data):
 
 
 def clean_title(raw):
-    return re.sub(r"\s+[-–—|\\]\s+Claude$", "", raw.strip()).strip()
+    # Titles come from web content. Drop control characters before printing one.
+    text = "".join(c if c.isprintable() else " " for c in raw)
+    return re.sub(r"\s+[-–—|\\]\s+Claude$", "", text.strip()).strip()
 
 
 def prompt_in(address):
@@ -112,7 +114,7 @@ def main(argv=None):
     # Claude pages opened in a preview pane have a cache of their own.
     folders += [c for f in folders for c in f.parent.parent.glob("Partitions/*/Cache/Cache_Data") if c.is_dir()]
     rows, unreadable = [], 0
-    for folder in folders:
+    for folder in dict.fromkeys(f.resolve() for f in folders):
         found, bad = scan(folder)
         rows += found
         unreadable += bad
