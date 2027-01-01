@@ -93,6 +93,18 @@ For teams that want to formalize this:
 - **X lists** for the fastest commentary (especially weekends).
 - **[`vibe-security-update` skill](../.claude/skills/vibe-security-update/SKILL.md)** — tiered sweep (deep 24h / medium 3d / shallow 7d) with self-learning source-priority list. Run it via Claude Code to refresh ALERTS.md and the advisories.
 
+## `check_sift_titles.py`
+
+Reads the Claude Desktop cache and counts requests to Sift that carried a specific chat title or a pre-filled prompt: `python3 tools/check_sift_titles.py`. Local and read-only. Titles print only with `--show-titles`. The default Windows and Linux folders are untested. See [the advisory](../advisories/2026-12-claude-desktop-sift-script-chat-titles-account-id-sent-to-fraud-vendor.md).
+
+## `ai_app_trackers.py`
+
+Lists tracking services that AI apps on this computer contain or contacted: `python3 tools/ai_app_trackers.py`. Covers Claude Desktop, Claude Code CLI, Codex, Antigravity, Cursor, the GitHub Copilot app, VS Code, Windsurf and editor extensions. Local and read-only. Services requested from a preview pane or built-in browser are counted apart. Catalogs and allowlists of tracker names are ignored. `--json` saves a baseline and `--compare` prints what is new. Default app folders are best guesses for some apps, so use `--path` when one is not found. See [the guide](../prevention/checking-what-an-ai-app-sends.md).
+
+## `machine_check.py`
+
+Compares installed tools with the advisories: `python3 tools/machine_check.py`. It collects versions of AI apps, editor extensions, global npm and uv tools, MCP packages and common command-line tools, then lists any inside an affected range. Works without a clone and sends nothing about the computer. Distribution packages can carry a fix under an older version number, so check those before acting. App versions are read on macOS only.
+
 ## `quickcheck.py`
 
 Looks names, CVE ids or GHSA ids up in the advisory corpus: `python tools/quickcheck.py vite litellm` or `--lockfile package-lock.json`. Exit code 1 when an open advisory matches. See [QUICKCHECK.md](../QUICKCHECK.md).

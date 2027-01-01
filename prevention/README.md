@@ -13,6 +13,7 @@ Hardening guides — the things you do **before** an incident so the incident do
 | Where credentials live (and where they shouldn't) | [credential-hygiene.md](credential-hygiene.md) |
 | Running agents inside containers/VMs | [agent-sandboxing.md](agent-sandboxing.md) |
 | Not publishing names, paths, session links and other private information | [private-information-hygiene.md](private-information-hygiene.md) |
+| Finding out what a desktop AI app or coding CLI sends, and to whom | [checking-what-an-ai-app-sends.md](checking-what-an-ai-app-sends.md) |
 | Auditing your app with an agent security-audit skill | [agent-security-audit.md](agent-security-audit.md) |
 | 60-second checklist before any new install | [package-vetting-checklist.md](package-vetting-checklist.md) |
 

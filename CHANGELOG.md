@@ -9,6 +9,14 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 ## [Unreleased]
 
+### Added — response to AI apps sharing private data (2027-01-01)
+
+- **New playbook:** [if an AI app shared your private data](playbooks/if-an-ai-app-shared-your-private-data.md), with a data-request template.
+- **New tool:** `tools/check_sift_titles.py` shows whether cached Claude Desktop requests to Sift carried specific titles. It is local and read-only.
+- **New guide and tool:** [checking what an AI app sends](prevention/checking-what-an-ai-app-sends.md) and `tools/ai_app_trackers.py`, for Claude, Codex, Antigravity, Cursor, Copilot, VS Code and Visual Studio.
+- **New tool:** `tools/machine_check.py` lists installed tools whose version is inside an advisory's affected range.
+- [Private information hygiene](prevention/private-information-hygiene.md) covers what an AI app sends about you.
+
 ### Added — share links and lighter pages (2026-11-17)
 
 - **Share buttons and direct links across the site.** Every page header has a Share button; every alert in the feed and every row of the advisories index has one; every section heading has a `#` link. On a phone it opens the share sheet, on a desktop it copies the link. Alert links are `alerts.html#<advisory-file-stem>`, so they keep working when an alert's title is edited.
