@@ -164,11 +164,16 @@ def inventory(home):
 
 V = rf"v?({FULL})"
 LINE = r"(?:\b(\d+(?:\.\d+)?)\.x\s+)?"
-SEP = r"(?:\s*,\s*and\s+|\s*,\s*|\s+and\s+)"
+SEP = r"(?:\s*,\s*(?:and|or)\s+|\s*,\s*|\s+(?:and|or)\s+|\s+/\s+)"
 FIXES = re.compile(rf"{LINE}(?:\b(?:before|below|prior to)|<)\s*({V}(?:{SEP}{V})*)")
 RANGE = re.compile(rf"{V}\s*(?:(before|below|<)|(?:up to|to|through|-|–)\s*(below|before|<)?)\s*{V}")
 UP_TO = re.compile(rf"{LINE}(?:\b(?:through|up to)|<=|≤)\s*{V}|{V}\s+(?:and|or)\s+(?:earlier|below|older|prior)\b")
 FROM = re.compile(rf"{V}(?:\+|\s+(?:and|or)\s+(?:later|newer|above)\b)")
+
+# Versions named as the fix, the latest release or a bundled part, not as affected.
+NOT_AFFECTED = re.compile(
+    rf"→.*|\b(?:fix(?:ed)?|patched|resolved|current release|latest|published|bundles?|pins|not including|no)"
+    rf"(?:\s+(?:in|by|with|version|is|as|\w+ \^|\w+))?\s+{V}(?:{SEP}{V})*|{V}\s+fixes\b", re.I)
 
 
 def below_fix(have, fixes):
@@ -214,15 +219,16 @@ def compare(installed, text):
         verdicts.append(below_fix(have, fixes))
     verdicts += [on_line(m[1]) and have <= num(m[2] or m[3]) for m in UP_TO.finditer(rest)]
     verdicts += [have >= num(m[1]) for m in FROM.finditer(rest)]
+    # A version named on its own, such as a tested build or "and 0.3.0-beta.1".
+    for clause in (NOT_AFFECTED, FIXES, UP_TO, FROM):
+        rest = clause.sub(" ", rest)
+    if not re.search(r"\b(fixed|absent|not affected)\b", rest, re.I):
+        if have in [num(v) for v in re.findall(FULL, rest)]:
+            return "in"
     if verdicts:
         return "in" if any(verdicts) else "out"
     lines = re.findall(r"\b(\d+(?:\.\d+)?)\.x\b", text)
-    if lines and not any(map(on_line, lines)):
-        return "out"
-    # A version the advisory names outright, such as a tested build.
-    if have in [num(v) for v in re.findall(FULL, text)] and not re.search(r"\b(fixed|absent|not affected)\b", text, re.I):
-        return "in"
-    return None
+    return "out" if lines and not any(map(on_line, lines)) else None
 
 
 ECOSYSTEM = r"(?:npm|pypi|rubygems|nuget|packagist|(?:rust )?crate|go module)(?: packages?)?:? (?=`)"
