@@ -164,8 +164,8 @@ def inventory(home):
     return sorted(items)
 
 
-V = rf"v?({FULL})"
-LINE = r"(?:\b(\d+(?:\.\d+)?)\.x\s+)?"
+V = rf"v?({FULL})(?![.]?\d|\.x)"
+LINE = r"(?:\b(\d+(?:\.\d+(?=\.x))?)(?:\.x)?\s+)?"
 SEP = r"(?:\s*,\s*(?:and|or)\s+|\s*,\s*|\s+(?:and|or)\s+|\s+/\s+)"
 FIXES = re.compile(rf"{LINE}(?:\b(?:before|below|prior to)|<)\s*({V}(?:{SEP}{V})*)")
 RANGE = re.compile(rf"{V}\s*(?:(before|below|<)|(?:up to|to|through|-|–)\s*(below|before|<)?)\s*{V}")
@@ -206,7 +206,7 @@ def compare(installed, text):
         numbers = tuple(int(x) for x in (line or "").split(".") if x)
         return have[0][:len(numbers)] == numbers
 
-    verdicts = []
+    verdicts, groups, last = [], [[]], 0
     for line in re.findall(r"\b(\d+)\.x\s+(?:and|or)\s+(?:older|earlier|below)\b", text):
         verdicts.append(have[0][0] <= int(line))
     for m in RANGE.finditer(text):
@@ -215,8 +215,16 @@ def compare(installed, text):
     rest = RANGE.sub(" ", text)
     for m in FIXES.finditer(rest):
         listed = [num(v) for v in re.findall(FULL, m[2])]
-        # Each "before" stands alone: two of them can be two separate flaws.
-        verdicts.append(on_line(m[1]) and below_fix(have, listed))
+        if m[1]:
+            verdicts.append(on_line(m[1]) and below_fix(have, listed))
+            continue
+        # "before A, before B" lists the fix per release line. With a CVE after
+        # the first one they are separate flaws, and each counts.
+        if "CVE-" in rest[last:m.start()]:
+            groups.append([])
+        groups[-1] += listed
+        last = m.end()
+    verdicts += [below_fix(have, g) for g in groups if g]
     verdicts += [on_line(m[1]) and have <= num(m[2] or m[3]) for m in UP_TO.finditer(rest)]
     verdicts += [have >= num(m[1]) for m in FROM.finditer(rest)]
     # A version named on its own, such as a tested build or "and 0.3.0-beta.1".
