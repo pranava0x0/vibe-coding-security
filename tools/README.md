@@ -93,6 +93,10 @@ For teams that want to formalize this:
 - **X lists** for the fastest commentary (especially weekends).
 - **[`vibe-security-update` skill](../.claude/skills/vibe-security-update/SKILL.md)** — tiered sweep (deep 24h / medium 3d / shallow 7d) with self-learning source-priority list. Run it via Claude Code to refresh ALERTS.md and the advisories.
 
+## `check_sift_titles.py`
+
+Reads the Claude Desktop cache and counts requests to Sift that carried a specific chat title or a pre-filled prompt: `python3 tools/check_sift_titles.py`. Local and read-only. Titles print only with `--show-titles`. See [the advisory](../advisories/2026-12-claude-desktop-sift-script-chat-titles-account-id-sent-to-fraud-vendor.md).
+
 ## `quickcheck.py`
 
 Looks names, CVE ids or GHSA ids up in the advisory corpus: `python tools/quickcheck.py vite litellm` or `--lockfile package-lock.json`. Exit code 1 when an open advisory matches. See [QUICKCHECK.md](../QUICKCHECK.md).

@@ -13,6 +13,7 @@
 | Pull a model or run a local model server | look up the runtime and the model publisher with `tools/quickcheck.py` | [credential hygiene](prevention/credential-hygiene.md) |
 | Change CI, workflows or deploy settings | [CI/CD hardening](prevention/ci-cd-hardening.md) | [GitHub token leaked](playbooks/if-your-github-pat-leaked.md) |
 | Merge agent-written code into a web app | [audit playbook](playbooks/auditing-a-vibe-coded-repo.md) | [web app compromised](playbooks/if-your-webapp-was-compromised.md) |
+| Find out an AI app shared your data | `python3 tools/check_sift_titles.py` for Claude titles sent to Sift | [AI app shared private data](playbooks/if-an-ai-app-shared-your-private-data.md) |
 | Commit or publish anything | read the staged diff: [private information hygiene](prevention/private-information-hygiene.md) | rotate anything that was a credential: [rotating cloud credentials](playbooks/rotating-cloud-credentials.md) |
 
 ## What is on fire today

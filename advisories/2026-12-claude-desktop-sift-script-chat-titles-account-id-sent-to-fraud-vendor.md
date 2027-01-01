@@ -61,14 +61,18 @@ This file's `severity` is `medium`. A chat title can state a health, legal or wo
 grep -a -r -l 's-cdn.anthropic.com/images/' ~/Library/"Application Support"/Claude/Cache/Cache_Data | head -n 1
 ```
 
-A file name in the output means a cached request exists. The README warns to remove the `S`, `ui` and `uu` values before sharing any output.
+A file name in the output means a cached request exists. It does not show that a private title was in it. The README warns to remove the `S`, `ui` and `uu` values before sharing any output.
+
+To see whether your titles were in those requests, run [`tools/check_sift_titles.py`](../tools/check_sift_titles.py) before clearing the cache. It reads the title field (`t`) and the page address (`u`) of each cached request, and prints counts only unless you pass `--show-titles`. It was checked against Bellamy's published file, where it finds the title and an HTTP 200 reply dated 2026-09-11. The default Windows and Linux folders in it are untested.
+
+No titles found does not prove none were sent. The cache drops old entries, and Anthropic's dates start in June 2024.
 
 ## If you are affected
 
 1. Refresh open Claude and Claude Duet tabs and restart Claude Desktop, as Anthropic asks. Update Claude for iOS or Android to 1.260709 or later.
 2. Treat titles of chats, projects and artifacts from the affected dates as shared with Sift. Anthropic says Sift is working with it to delete them.
 3. Sulat wrote on 2026-12-31 that updating Claude Desktop does not remove the script. Anthropic's page does not say the script is removed, only that the data sharing is being fixed.
-4. Anthropic's privacy pages describe how to request a copy or deletion of your data, per Sulat. Those pages were not opened by this sweep.
+4. [Anthropic's privacy policy](https://www.anthropic.com/legal/privacy) says you may submit a request to exercise your data rights. [This playbook](../playbooks/if-an-ai-app-shared-your-private-data.md) has text to adapt, including a request for the date deletion finished. As read on 2027-01-01, Anthropic's page says Sift is working on deletion and does not say it is complete.
 
 Step 1 is Anthropic's instruction. Step 2 is this file's advice.
 
@@ -112,12 +116,13 @@ The post is signed by Rahul Patil, who writes that he leads engineering at Anthr
 - [Anthropic, "Chat titles and location data erroneously shared with our fraud prevention provider"](https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider), read 2027-01-01
 - [@AnthropicAI on X, 2027-01-01](https://x.com/anthropicai/status/2138823724597948788), read through `api.fxtwitter.com`
 - [The Hacker News, 2027-01-01](https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html)
-- [David Bellamy, claude-sift-beacon-evidence](https://github.com/DavidBellamy/claude-sift-beacon-evidence), README read through `raw.githubusercontent.com` on 2026-12-31. The two cache files were not downloaded
+- [David Bellamy, claude-sift-beacon-evidence](https://github.com/DavidBellamy/claude-sift-beacon-evidence), README read through `raw.githubusercontent.com` on 2026-12-31. The cached request file was downloaded on 2027-01-01, matched the README's SHA-256 and was decoded. The script file was not downloaded
 - [@DavidRBellamy on X, 2026-12-31](https://x.com/DavidRBellamy/status/2138458339247833340), read through `api.fxtwitter.com`, which returned the post's opening
 - [Sulat, "Claude sent a private chat title to a fraud detection company", 2026-12-31](https://news.sulat.com/2026/12/31/claude-chat-titles-sift/)
 - [Sulat, "Claude Desktop's other two device checks: Sift explained", 2026-12-30, updated 2026-12-31](https://news.sulat.com/2026/12/30/claude-desktop-sift/)
 - [Kaamel, Claude Desktop privacy audit, 2026-10-30](https://www.kaamel.com/blog/en-claude-desktop-privacy-audit). Only its Sift and opt-out sections were read
 - [Hacker News item 51130170](https://news.ycombinator.com/item?id=51130170), 857 points when read, including comment 51131957, through the Algolia items API. The commenter's own submission, item 51131804, links a repository that was not opened
 - [Anthropic support page on the removed device check](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude), read 2026-12-31
-- Not opened: Anthropic's subprocessor list (the page did not render to `curl`), its privacy policy and cookie table, the LiteLoaderCC recording Sulat cites, Sift's documentation
+- [Anthropic privacy policy](https://www.anthropic.com/legal/privacy), the section on data rights, read 2027-01-01
+- Not opened: Anthropic's subprocessor list (the page did not render to `curl`), its cookie table, the LiteLoaderCC recording Sulat cites, Sift's documentation
 - Related: [the Umber Finch device check](2026-12-claude-desktop-umber-finch-device-check-test-turned-off-file-removed-20-3155-2.md)
