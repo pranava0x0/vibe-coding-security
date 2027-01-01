@@ -4,6 +4,42 @@ Read this before writing any advisory or `ALERTS.md` entry. Append a pair each
 time review finds slop, and add a matching line to
 `tools/slop_patterns.tsv` when the shape can be matched by a regex. Newest on top.
 
+## 2027-01-01 (sweep self-review)
+
+**Rank given to a poster from memory** (ChatGPT Desktop title, review)
+- Before: "OpenAI's Codex lead says the feature is disabled"
+- After: "an OpenAI employee says the feature is disabled"
+- Why: the profile line says "Codex & ChatGPT @OpenAI" and no page read gives a title.
+
+**"Treat as exposed" written as "are exposed"** (Zapier title, review)
+- Before: "credentials typed into Zap steps are exposed, rotate them"
+- After: "treat credentials typed into Zap steps as exposed and rotate them"
+
+**Detection date written as the event date** (Meilisearch, review)
+- Before: "project master keys exfiltrated on 2026-12-31"
+- After: "project master keys exfiltrated, detected 2026-12-31"
+
+**Outlet paraphrase put in quotation marks** (Datadog, review)
+- Before: The third party "accessed a system containing Datadog API and application keys ..."
+- After: the same sentence as a paraphrase, with the two sentences the outlet does quote kept in marks.
+
+**"Certain" dropped** (Plaud, review)
+- Before: "accessed recordings, transcriptions and AI summaries"
+- After: "accessed certain recordings, transcriptions and AI summaries"
+
+**Product model written from memory** (Meilisearch)
+- Before: "A master key is the root credential of a Meilisearch instance, and a project's API keys are created under it."
+- After: the documentation's own sentence, quoted and linked: the master key "grants full control over your Meilisearch instance".
+
+**Click path from memory** (Meilisearch)
+- Before: "Rotate the project's master key from the Meilisearch Cloud dashboard."
+- After: "Sign in to Meilisearch Cloud by your own bookmark and follow the instructions there, or contact support as the reset guide describes."
+- Why: the reset guide says Cloud users do not control the master key.
+
+**Index read written as "no new id" when the fetch returned nothing** (run log)
+- Before: "the ZDI and AWS indexes for their newest ids (no id above ZDI's last or 2026-241)"
+- After: "The ZDI index returned no ids to `curl` and is not covered"
+
 ## 2026-12-31 (sweep self-review)
 
 **"Might allow" written as "can"** (records batch, review)

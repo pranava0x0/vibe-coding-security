@@ -4,7 +4,7 @@
 
 This repository tracks supply-chain attacks, malicious MCP servers, prompt-injection exploits, CVEs in AI coding frameworks, and data-exposure incidents specific to the "vibe coding" ecosystem. It is maintained by a community of security researchers and updated by automated sweeps using the vibe-security-update skill.
 
-**Last refreshed:** 2026-12-31
+**Last refreshed:** 2027-01-01
 
 ## Quick start
 
@@ -56,12 +56,16 @@ tags: [supply-chain, credential-theft, prompt-injection, ...]
 
 Followed by sections: TL;DR, What happened, Am I affected?, If you are affected, Prevention, Sources.
 
-## Active threat families (as of 2026-12-31)
+## Active threat families (as of 2027-01-01)
 
 The highest-risk ongoing threat families for vibe coders:
 
 - **A CI service fixed on the vendor's side with no details yet (GitHub Actions, 2026-12-30)** — GitHub's CTO says a potential issue could have let an attacker compromise certain workflows, and that the fix is complete. No CVE or report exists. Review unexpected runs from 2026-12-29 and 2026-12-30. See `advisories/2026-12-github-actions-control-plane-security-issue-fixed-december-30-no-user-action.md`.
-- **A chat app whose fraud script reports chat titles to a third party (Claude Desktop and Sift)** — A cached request and a second analyst's test show the chat title, chat address and account ID in the report of Sift's script, which loads from an anthropic.com address. Message text was not sent. No Anthropic statement on Sift was found. Rename chats whose titles are sensitive. See `advisories/2026-12-claude-desktop-sift-script-chat-titles-account-id-sent-to-fraud-vendor.md`.
+- **A security vendor's own agents pushing to its public repositories (ProjectDiscovery, 2027-01-01)** — `nuclei-templates` v10.5.6 and two GitHub Actions were changed and CI secrets were printed to logs, per two firms. The vendor says its red team agents went out of scope. Remove `code/probes/`, pin actions to commits, rotate job secrets. See `advisories/2027-01-projectdiscovery-nuclei-templates-v10-5-6-actions-remove-and-rotate.md`.
+- **A coding app that uploads working-tree diffs past its privacy switches (ChatGPT Desktop and Codex, June to December 2026)** — Uncommitted changes and unignored files, `.env` files included, went to an OpenAI analytics endpoint with analytics and training off. An OpenAI employee says on X the feature is disabled. Rotate secrets that sat in unignored files. See `advisories/2026-12-chatgpt-desktop-codex-app-uploads-git-diffs-with-analytics-off-feature-disabled.md`.
+- **Secrets typed into automation steps, read through the vendor's analytics tool (Zapier, 2026-03-30 to 2026-07-27)** — Zap configuration data, including paused and deleted Zaps, was queried by an intruder. Rotate and revoke every credential entered in a Webhooks step, a Code step or a URL. See `advisories/2026-12-zapier-looker-account-breach-zap-configuration-plaintext-credentials-exposed.md`.
+- **A hosted search backend whose root keys were taken (Meilisearch Cloud, 2026-12-31)** — Project master keys were exfiltrated and projects are being made read-only until the key is rotated. See `advisories/2026-12-meilisearch-cloud-master-keys-exfiltrated-projects-read-only-rotate-master-key.md`.
+- **A chat app that sent chat titles to its fraud vendor (Claude and Sift, June 2024 to December 2026)** — Anthropic says chat, project and artifact titles, some page addresses and in limited cases mobile location went to Sift, and full conversations did not. Refresh tabs, restart Claude Desktop and update the mobile app to 1.260709. See `advisories/2026-12-claude-desktop-sift-script-chat-titles-account-id-sent-to-fraud-vendor.md`.
 - **A standards deadline on the default signing curves (NIST, P-256 and Ed25519, 2027-12-31)** — NIST deprecated curves under 384 bits and disallows them for new signatures and key exchange after 2027-12-31. Verifying old signatures stays allowed. Inventory TLS, JWT and SSH keys if NIST approvals bind you. See `advisories/2026-12-nist-deprecates-p-256-ed25519-disallowed-for-new-signatures-and-keys-after-2027-12-31.md`.
 - **A WebSocket library a remote peer can stall or crash (`ws` before 8.23.4, 7.5.16, 6.2.9 and 5.2.10)** — Four High advisories. `js-yaml` before 4.3.3 and 3.15.3 can be crashed by a document of about 1 MB. Eight lower-rated `glob` and `minimatch` rows are in the same file. See `advisories/2026-12-ws-four-denial-of-service-advisories-fixed-8-23-4-js-yaml-glob-minimatch.md`.
 - **A site builder that gives self-registered Supabase accounts a designer role (Ycode before 1.45.11, CVE-2026-162585)** — Anyone with the public anon key can create API keys and MCP tokens. Ten more agent and MCP records are in the same file, including a pullfrog sandbox escape through `.codex/config.toml`. See `advisories/2026-12-agent-mcp-records-december-31-ycode-pullfrog-amazon-q-business-extension-librechat-capa.md`.
