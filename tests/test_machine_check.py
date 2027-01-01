@@ -104,7 +104,7 @@ def test_evaluate_sorts_into_groups():
 def test_mcp_reader_takes_package_names_only(tmp_path):
     (tmp_path / ".claude.json").write_text(json.dumps({"projects": {"secret-project": {"mcpServers": {"private-name": {
         "command": "npx", "args": ["-y", "@acme/server@1.2.3", "--token", "abc"], "env": {"KEY": "value"}}}}}}))
-    assert mc.mcp_packages(tmp_path) == {("@acme/server", "1.2.3")}
+    assert mc.mcp_packages(tmp_path) == {("npm", "@acme/server", "1.2.3")}
 
 
 @pytest.mark.parametrize("command,args,want", [
@@ -129,6 +129,15 @@ def test_extension_id_inside_an_entry_matches():
     assert mc.names_match(("extension:coder.coder-remote",), text)
     assert not mc.names_match(("extension:coder.coder",), text)
     assert mc.compare("1.14.5", text) == "in" and mc.compare("1.14.6", text) == "out"
+
+
+def test_same_name_in_two_registries_and_npm_itself():
+    assert mc.names_match(("pypi:braintrust",), "braintrust (PyPI) before 0.28.0")
+    assert not mc.names_match(("pypi:braintrust",), "braintrust (npm) before 3.23.1")
+    assert mc.names_match(("npm:braintrust",), "braintrust before 3.23.1")
+    assert mc.names_match(("npm cli", "npm"), "npm 12.2.3, which bundles tar ^7.5.22")
+    assert not mc.names_match(("npm cli", "npm"), "npm `vite` 8.0.0 through 8.1.6")
+    assert mc.compare("12.2.3", "npm 12.2.3, which bundles tar ^7.5.22") == "in"
 
 
 def test_known_advisories_are_found_in_the_corpus():

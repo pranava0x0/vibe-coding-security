@@ -34,7 +34,7 @@ OPEN = {"active", "ongoing", "mitigated", "unconfirmed"}
 RECENT = timedelta(days=180)
 # command -> names advisories use for it
 COMMANDS = {
-    "node": ["node.js"], "git": ["git"], "gh": ["github cli", "gh"], "npm": ["npm cli"], "pnpm": ["pnpm"],
+    "node": ["node.js"], "git": ["git"], "gh": ["github cli", "gh"], "npm": ["npm cli", "npm"], "pnpm": ["pnpm"],
     "bun": ["bun"], "deno": ["deno"], "uv": ["uv"], "docker": ["docker desktop", "docker engine"], "ollama": ["ollama"],
     "claude": ["claude code", "@anthropic-ai/claude-code"], "codex": ["codex cli", "openai codex cli", "@openai/codex"], "gemini": ["gemini cli", "@google/gemini-cli"],
     "opencode": ["opencode"],
@@ -115,7 +115,9 @@ def mcp_packages(home):
     def visit(node):
         if isinstance(node, dict):
             if isinstance(node.get("args"), list):
-                found.update(launched_packages(str(node.get("command", "")), node["args"]))
+                command = str(node.get("command", ""))
+                ecosystem = "pypi" if re.search(r"(^|[/\\])uvx?(\.exe)?$", command) else "npm"
+                found.update((ecosystem, *p) for p in launched_packages(command, node["args"]))
             for v in node.values():
                 visit(v)
         elif isinstance(node, list):
@@ -152,13 +154,13 @@ def inventory(home):
     try:
         for name, d in json.loads(output("npm", "ls", "-g", "--depth=0", "--json") or "{}").get("dependencies", {}).items():
             if name not in ("npm", "corepack"):
-                items.add((name, d.get("version", ""), (name.lower(),)))
+                items.add((name, d.get("version", ""), ("npm:" + name.lower(),)))
     except ValueError:
         pass
     for m in re.finditer(rf"^([\w.-]+) v({FULL})", output("uv", "tool", "list"), re.M):
-        items.add((m[1], m[2], (m[1].lower(),)))
-    for name, version in mcp_packages(home):
-        items.add((f"MCP package {name}", version, (name.lower(),)))
+        items.add((m[1], m[2], ("pypi:" + m[1].lower(),)))
+    for ecosystem, name, version in mcp_packages(home):
+        items.add((f"MCP package {name}", version, (f"{ecosystem}:{name.lower()}",)))
     return sorted(items)
 
 
@@ -240,13 +242,21 @@ def names_match(names, text):
 
     Allows an ecosystem label and a list, as in "npm `a`, `b` and `c` before 2.0".
     """
-    text = re.sub(rf"^{ECOSYSTEM}", "", text.lower().strip("\" "))
+    text = text.lower().strip("\" ")
+    labels = {eco for eco, label in (("npm", r"npm|javascript|typescript"), ("pypi", r"pypi|python")) if re.search(rf"\b(?:{label})\b", text)}
+    text = re.sub(rf"^{ECOSYSTEM}", "", text)
     for name in names:
-        _, colon, ext = name.partition("extension:")
+        kind, colon, rest = name.partition(":")
+        if colon:
+            name = rest
+        if kind in ("npm", "pypi") and colon and labels and kind not in labels:
+            continue  # the same name in the other registry
         # publisher.name is unique, so it may stand anywhere in the entry.
-        if colon and re.search(rf"(?<![\w./-]){re.escape(ext)}(?![\w/-]|\.\w)", text):
+        if kind == "extension" and re.search(rf"(?<![\w./-]){re.escape(name)}(?![\w/-]|\.\w)", text):
             return True
-        if re.match(rf"(?:{ONE_NAME})*`?{re.escape(name)}(?![\w/-]|\.\w)", text):
+        # "npm" alone usually labels the registry. The tool is "npm 12.2.3".
+        end = r"\s+v?\d" if name == "npm" else r"(?![\w/-]|\.\w)"
+        if re.match(rf"(?:{ONE_NAME})*`?{re.escape(name)}{end}", text):
             return True
     return False
 
