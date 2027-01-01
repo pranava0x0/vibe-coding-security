@@ -1,6 +1,6 @@
 ---
 id: 2026-12-chatgpt-desktop-codex-app-uploads-git-diffs-with-analytics-off-feature-disabled
-title: "ChatGPT Desktop's Codex app uploaded local Git diffs with analytics and training off; OpenAI's Codex lead says the feature is disabled"
+title: "ChatGPT Desktop's Codex app uploaded local Git diffs with analytics and training off; an OpenAI employee says the feature is disabled"
 date_disclosed: 2026-12-31
 last_updated: 2027-01-01
 severity: high
@@ -12,7 +12,7 @@ tags: [privacy, telemetry, source-code-upload, secrets-in-diffs, analytics-opt-o
 
 ## TL;DR
 
-ChatGPT Desktop 26.1218.102019 sent uncommitted changes and untracked files from the open Git repository to an OpenAI analytics endpoint on every chat turn, with analytics and model training both switched off, per [Mooth](https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass) and [openai/codex issue 71902](https://github.com/openai/codex/issues/71902). An X account whose profile says "Codex & ChatGPT @OpenAI" [says](https://x.com/thsottiaux/status/2138705110570336332) the bug shipped in June, the feature is now disabled and the server discards the events. No OpenAI page, fixed build or deletion statement was found. Rotate any secret that sat in an unignored file in a repository you opened in the app.
+ChatGPT Desktop 26.1218.102019 sent uncommitted changes and untracked files from the open Git repository to an OpenAI analytics endpoint on every chat turn. Analytics and model training were both switched off, per [Mooth](https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass) and [openai/codex issue 71902](https://github.com/openai/codex/issues/71902). An X account whose profile says "Codex & ChatGPT @OpenAI" [says](https://x.com/thsottiaux/status/2138705110570336332) the bug shipped in June, the feature is now disabled and the server discards the events. No OpenAI page or fixed build was found, and only The Hacker News reports a deletion statement. Rotate any secret that sat in an unignored file in a repository you opened in the app.
 
 ## What happened
 
@@ -38,7 +38,7 @@ The only OpenAI-side text found is an X post:
 
 The same post says "We've disabled the feature and deployed a server-side change to discard these events." It says training opt-outs are enforced on the server and were respected, and that "The data reaches the servers, after which it goes unused." It promises an audit and a published list of the analytics the app collects. It does not mention deleting data already received. [The Hacker News](https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html) reports that OpenAI said the data is being deleted, and does not link a source for that sentence.
 
-This file's `status` is `mitigated` on the post's words. No source read has re-tested a build since the post. `severity` is `high` because an unignored `.env` file in the repository was uploaded whole in Mooth's test.
+This file's `status` is `mitigated` on the post's words. No source read has re-tested a build since the post. `severity` is `high` because an unignored `.env.local` file in the repository was uploaded in plaintext in Mooth's test.
 
 ## Am I affected?
 
@@ -55,9 +55,9 @@ ls ~/.codex/turn-diff-snapshots/checkpoints/ 2>/dev/null | head
 1. List files that were untracked and not ignored in those repositories, and files with uncommitted edits. Rotate any credential in them.
 2. Add `.env*`, key and certificate files to `.gitignore` in every repository you open with an agent.
 3. Remove the snapshots under `~/.codex/turn-diff-snapshots/checkpoints/` once you have reviewed them, as Mooth advises.
-4. Update the app. No source names a fixed build.
+4. Update the app when a release follows. The post describes a server-side change and names no fixed build.
 
-Steps 1 and 2 are this file's advice. OpenAI has published no instructions.
+Steps 1 and 4 are this file's advice. Steps 2 and 3 follow Mooth. OpenAI has published no instructions.
 
 ## Prevention
 

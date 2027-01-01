@@ -12,7 +12,7 @@ tags: [privacy, telemetry, device-fingerprinting, third-party-script, subprocess
 
 ## TL;DR
 
-[Anthropic says](https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider) it unintentionally sent chat, project and artifact titles to Sift, its fraud vendor, from Claude on the web and Claude Desktop between June 2024 and December 2026. Page addresses that held a pre-filled prompt went too, and in limited cases the location of mobile app users. It says full conversations were not shared and the Claude API, Bedrock, Vertex AI and the Claude Code CLI are not affected. Refresh open Claude tabs, restart Claude Desktop, and update the mobile app to 1.260709 or later.
+[Anthropic says](https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider) it unintentionally sent chat, project and artifact titles to Sift, its fraud vendor, from Claude on the web and Claude Desktop between June 2024 and December 2026. Page addresses that held a pre-filled prompt went too, and in limited cases the location of mobile app users. It says full conversations were not shared, and that titles were not shared from the Claude API, Bedrock, Vertex AI or the Claude Code CLI. Refresh open Claude tabs, restart Claude Desktop, and update the mobile app to 1.260709 or later.
 
 ## What happened
 
@@ -35,7 +35,7 @@ Sulat checked the file and ran Sift's script on a test page with every outgoing 
 | How often | "hundreds of background requests" | one report per page load in its test. Only the public file was checked |
 | "Installed" | "installed unknown to me" | "Nothing separate gets installed. The script loads with Claude's web page" |
 
-Sulat says Claude's settings blank search words and prompts out of web addresses before Sift's script reads them, and nothing covers the page title. It says the same code runs on claude.ai in a browser, and that it tested neither with a signed-in account.
+Sulat says Claude's settings blank search words and prompts out of web addresses before Sift's script reads them, and nothing covers the page title. Anthropic's later page says an address "may have included" a pre-filled prompt. Sulat says the same code runs on claude.ai in a browser, and that it tested neither with a signed-in account.
 
 [Kaamel](https://www.kaamel.com/blog/en-claude-desktop-privacy-audit) tested Claude Desktop 2.31226.1 for macOS between 2026-10-11 and 2026-10-20 and published on 2026-10-30. It found the script loaded "at most launches" before sign-in, and that its report carries "the page address and title". In its one opt-out run the script kept sending the account ID after an opt-out made inside the app.
 
@@ -45,12 +45,14 @@ The sources disagree on the destination. Kaamel says "The beacon goes to an Anth
 
 [Sulat's earlier post](https://news.sulat.com/2026/12/30/claude-desktop-sift/) says its test of the script produced one request with 77 fields. It says Anthropic names Sift on its public supplier list and not in its privacy policy, and that the cookie table lists Sift's `__ssid` cookie as "Security" without naming Sift. It says the script address was in a Linux build from late October 2026 and is in 20.3155.2.
 
-[Anthropic's support page](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude) on the removed device check, read on 2026-12-31, did not mention Sift. Anthropic published a separate page on Sift the next day.
+[Anthropic's support page](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude) on the removed device check, read on 2026-12-31, did not mention Sift. Anthropic had published a separate page on Sift by 2027-01-01.
 
-This file's `severity` is `medium`. A chat title can state a health, legal or work matter, and it is tied to an account ID. No source reports message text leaving.
+This file's `severity` is `medium`. A chat title can state a health, legal or work matter, and it is tied to an account ID. Anthropic says full conversations were not shared. Titles and page addresses may carry prompt text.
 
 ## Am I affected?
 
+- Anthropic's list, added 2027-01-01: Claude on the web and Claude Desktop on all plans, Claude Code on the web and on Claude Desktop, Claude Duet, and the mobile apps for location. The dates are in the Update below.
+- The bullets below are the researchers' findings from before that page.
 - Bellamy's file is from Claude Desktop on macOS. Kaamel's test was on macOS. No source read tested Windows or Linux traffic.
 - Kaamel saw the account ID sent on Free and Team accounts. No source says Team or Enterprise plans are excluded.
 - The command below is the first part of the check in Bellamy's README. It searches the Claude Desktop cache folder for requests to the image address:
@@ -103,7 +105,7 @@ The page says titles were not shared from the Claude API, Amazon Bedrock, Google
 
 The post is signed by Rahul Patil, who writes that he leads engineering at Anthropic. It says the company "disclosed two privacy incidents in the past week" and was "too slow" in telling users.
 
-`status` moved from `active` to `mitigated` on Anthropic's statement. No source read has re-tested the script since the page was published.
+`status` moved from `active` to `mitigated` on Anthropic's statement. The page also says "We're continuing to investigate and will update this page if we discover any further erroneous data sharing with Sift." No source read has re-tested the script since the page was published.
 
 ## Sources
 

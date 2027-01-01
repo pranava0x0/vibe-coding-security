@@ -1,6 +1,6 @@
 ---
 id: 2026-12-zapier-looker-account-breach-zap-configuration-plaintext-credentials-exposed
-title: "Zapier: intruder queried Zap configuration data for four months; credentials typed into Zap steps are exposed, rotate them"
+title: "Zapier: intruder queried Zap configuration data from 2026-03-30 to 2026-07-27; treat credentials typed into Zap steps as exposed and rotate them"
 date_disclosed: 2026-12-31
 last_updated: 2027-01-01
 severity: high
@@ -12,7 +12,7 @@ tags: [breach, vendor-incident, workflow-automation, plaintext-credentials, api-
 
 ## TL;DR
 
-[Zapier says](https://help.zapier.com/hc/en-us/articles/51564498263181-Security-Bulletin-December-31-2026-Unauthorized-access-to-internal-analytics-tool) an unauthorized party used a team member's account to query customer records and Zap configuration data in its Looker analytics tool between 2026-03-30 and 2026-07-27. Credentials typed directly into Zap steps are part of that data, including those in paused and deleted Zaps. Zapier reports no evidence that credentials held in App Connections were affected. Rotate and revoke every key, token or password you entered in a Webhooks step, a Code step or a URL.
+[Zapier says](https://help.zapier.com/hc/en-us/articles/51564498263181-Security-Bulletin-December-31-2026-Unauthorized-access-to-internal-analytics-tool) an unauthorized party used a team member's account to query customer records and Zap configuration data in its Looker analytics tool between 2026-03-30 and 2026-07-27. Zapier says to treat credentials typed directly into Zap steps as exposed, including those in paused and deleted Zaps. Zapier reports no evidence that credentials held in App Connections were affected. Rotate and revoke every key, token or password you entered in a Webhooks step, a Code step or a URL.
 
 ## What happened
 
@@ -27,9 +27,9 @@ The bulletin is dated 2026-12-31 and its status line reads "Active investigation
 | Customer accounts | no evidence that the actor "logged directly into individual customer Zapier accounts" |
 | Account records | "unauthorized queries involving customer names, email addresses, hashed passwords (not readable passwords), and a subset of customer support ticket content" |
 
-Zapier says it suspended the account's access, revoked its sessions, and now enforces SSO and multi-factor authentication on its internal analytics tools. It is notifying organizations where it identified credentials in Zap steps. It gives no count of affected customers.
+Zapier says it suspended the account's access, revoked its sessions, and now enforces SSO and multi-factor authentication on its internal analytics tools. It is notifying organizations where it identified credentials that may have been entered directly into Zap steps. It gives no count of affected customers.
 
-Zapier released a credential cleanup tool inside the product. The bulletin warns that "A clean scan doesn't prove there are no keys", because the tool can miss a key in a web address or an unusual header and does not check deleted Zaps or older versions.
+Zapier released a credential cleanup tool inside the product. The bulletin warns that "A clean scan doesn't prove there are no keys". The tool can miss a key in a web address or an unusual header, and it does not check deleted Zaps or older versions.
 
 [The Hacker News](https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html) covered the bulletin on 2027-01-01 and adds nothing the bulletin lacks.
 

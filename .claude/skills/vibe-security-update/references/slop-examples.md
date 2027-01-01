@@ -6,6 +6,27 @@ time review finds slop, and add a matching line to
 
 ## 2027-01-01 (sweep self-review)
 
+**Rank given to a poster from memory** (ChatGPT Desktop title, review)
+- Before: "OpenAI's Codex lead says the feature is disabled"
+- After: "an OpenAI employee says the feature is disabled"
+- Why: the profile line says "Codex & ChatGPT @OpenAI" and no page read gives a title.
+
+**"Treat as exposed" written as "are exposed"** (Zapier title, review)
+- Before: "credentials typed into Zap steps are exposed, rotate them"
+- After: "treat credentials typed into Zap steps as exposed and rotate them"
+
+**Detection date written as the event date** (Meilisearch, review)
+- Before: "project master keys exfiltrated on 2026-12-31"
+- After: "project master keys exfiltrated, detected 2026-12-31"
+
+**Outlet paraphrase put in quotation marks** (Datadog, review)
+- Before: The third party "accessed a system containing Datadog API and application keys ..."
+- After: the same sentence as a paraphrase, with the two sentences the outlet does quote kept in marks.
+
+**"Certain" dropped** (Plaud, review)
+- Before: "accessed recordings, transcriptions and AI summaries"
+- After: "accessed certain recordings, transcriptions and AI summaries"
+
 **Product model written from memory** (Meilisearch)
 - Before: "A master key is the root credential of a Meilisearch instance, and a project's API keys are created under it."
 - After: the documentation's own sentence, quoted and linked: the master key "grants full control over your Meilisearch instance".

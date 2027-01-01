@@ -1,6 +1,6 @@
 ---
 id: 2026-12-agent-mcp-records-january-1-kilo-cli-guaardvark-agentbox-mcp-registry-starrocks-ripgrepy
-title: "Eleven agent and MCP records read on 2027-01-01: Guaardvark, Kilo CLI, AgentBox, MCP Registry, mcp-server-starrocks, ripgrepy and four more"
+title: "Eleven agent and MCP records read on 2027-01-01: Guaardvark, Kilo CLI, AgentBox, MCP Registry, mcp-server-starrocks, ripgrepy and four more products"
 date_disclosed: 2026-12-31
 last_updated: 2027-01-01
 severity: critical
@@ -25,7 +25,7 @@ The records came from the `mcp` and `agent` listings of the GitHub Advisory Data
 | Kilo CLI | CVE-2026-163694, VulnCheck | 8.7 | before 7.4.1 | 7.4.1, npm 2026-07-03 | the background daemon's agent API accepts the public `kilo:kilo` HTTP Basic credential on loopback ports 4097 to 4116. A web page using DNS rebinding can approve all tool permissions and run shell commands |
 | jiuwenswarm | CVE-2026-163655, VulnCheck | 8.5 | before 0.2.11 | 0.2.11 | the JiuwenBox management socket is created world-writable while API authentication is off. A local user can run commands in any sandbox |
 | mcp-server-starrocks | CVE-2026-163493, VulnCheck | 7.7 | before 0.5.0 | 0.5.0, PyPI 2026-12-30 | a crafted `plotly_expr` argument to the `query_and_plotly_chart` tool passes its validator and runs OS commands as the server user. The record names prompt injection as one route |
-| ripgrepy | CVE-2026-163505, VulnCheck | 7.3 | before 2.3.0 | 2.3.0, PyPI 2026-12-26 | a search pattern that starts with a dash is read as a ripgrep option. A caller who controls the pattern, "such as through an agent or MCP grep tool", can run commands |
+| ripgrepy | CVE-2026-163505, VulnCheck | 7.3 | before 2.3.0 | 2.3.0, PyPI 2026-12-26 | a search pattern that starts with a dash is read as a ripgrep option. A caller who controls the pattern, "such as through an agent or MCP grep tool", can run commands by also planting a file |
 | ffmpeg_mcp | CVE-2026-162946, VulDB | 6.9 | up to commit `461f97a` | none named | OS command injection through the `command` argument of `run_ffmpeg_command` |
 | Kensaku | CVE-2026-163758, VulnCheck | 6.8 | before 1.0.21 | 1.0.21 | the MCP `read_snippet` path checks file names only, so an indexed symbolic link with a harmless name can return a credential file |
 | Kensaku | CVE-2026-163757, VulnCheck | 6.8 | before 1.0.21 | 1.0.21 | a client holding the loopback API token can search indexed files outside an agent's configured folders |
@@ -58,7 +58,7 @@ This file's `severity` is `critical` for the Guaardvark row. `status` is `active
 2. Kilo CLI: upgrade to 7.4.1 or later.
 3. AgentBox: upgrade to 0.39.0 or later. Treat the host account as exposed if a box ran untrusted content.
 4. `mcp-server-starrocks`: upgrade to 0.5.0. `ripgrepy`: upgrade to 2.3.0.
-5. MCP Registry: upgrade a self-hosted registry to 1.8.44 or later. If you gave up a GitHub login, check the server entries under its namespace.
+5. MCP Registry: upgrade a self-hosted registry to 1.8.57 or later, which also covers [CVE-2026-162304](2026-12-agent-mcp-records-december-31-ycode-pullfrog-amazon-q-business-extension-librechat-capa.md). If you gave up a GitHub login, check the server entries under its namespace.
 6. ffmpeg_mcp: remove it, or run it only where every caller is trusted.
 7. Kensaku: upgrade to 1.0.21. jiuwenswarm: upgrade to 0.2.11. Postiz: upgrade to 2.27.0.
 

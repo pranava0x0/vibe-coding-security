@@ -1,6 +1,6 @@
 ---
 id: 2026-12-meilisearch-cloud-master-keys-exfiltrated-projects-read-only-rotate-master-key
-title: "Meilisearch Cloud: project master keys exfiltrated on 2026-12-31; all projects read-only until you rotate the master key"
+title: "Meilisearch Cloud: project master keys exfiltrated, detected 2026-12-31; projects go read-only until you rotate the master key"
 date_disclosed: 2026-12-31
 last_updated: 2027-01-01
 severity: high
@@ -12,7 +12,7 @@ tags: [breach, vendor-incident, search-backend, master-key, api-keys, status-pag
 
 ## TL;DR
 
-[Meilisearch says](https://status.meilisearch.com/en/incident/1171339) an external user reached its internal systems on 2026-12-31 and exfiltrated data that includes the master keys of Meilisearch Cloud projects. It has put every project in read-only mode, and writes return after you rotate the master key. It says embedder API keys, such as an OpenAI key, were not leaked. Rotate the master key and replace every API key your apps hold.
+[Meilisearch says](https://status.meilisearch.com/en/incident/1171339) it detected an external user in its internal systems on 2026-12-31, and that the user exfiltrated data that includes the master keys of Meilisearch Cloud projects. It is putting every project in read-only mode, and writes return after you rotate the master key. It says embedder API keys, such as an OpenAI key, were not leaked. Rotate the master key and replace every API key your apps hold.
 
 ## What happened
 
@@ -39,7 +39,7 @@ The entry does not say what other data was taken, how many projects are affected
 
 1. Rotate the project's master key. Sign in to Meilisearch Cloud by your own bookmark and follow the instructions there, or contact support as the reset guide describes.
 2. Replace the API keys in your apps, build settings and environment files. The reset guide says the old ones stop working.
-3. Review the index for documents or settings you did not write, and your logs for reads of private indexes since 2026-12-31.
+3. Review the index for documents or settings you did not write, and your logs for reads of private indexes. The entry gives no start date for the access.
 4. If you cannot rotate, the entry gives `support@meilisearch.com` as the contact.
 
 Step 3 is this file's advice. The entry asks only for the master key rotation.

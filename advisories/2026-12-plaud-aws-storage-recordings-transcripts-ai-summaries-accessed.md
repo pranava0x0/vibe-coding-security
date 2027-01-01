@@ -12,7 +12,7 @@ tags: [breach, vendor-incident, ai-notetaker, recordings, transcripts, cloud-sto
 
 ## TL;DR
 
-[Plaud says](https://security.plaud.ai/notice) an unauthorized actor accessed recordings, transcriptions and AI summaries belonging to a subset of customer workspaces in its AWS cloud storage. It found the activity on 2026-12-15 and identified the affected customers on 2026-12-31. Plaud is emailing them and cannot yet say which files were accessed. If you are notified, treat anything said in your recordings as disclosed, and rotate any credential spoken or shown in them.
+[Plaud says](https://security.plaud.ai/notice) an unauthorized actor accessed certain recordings, transcriptions and AI summaries belonging to a subset of customer workspaces in its AWS cloud storage. It found the activity on 2026-12-15 and identified the affected customers on 2026-12-31. Plaud is emailing them and cannot yet say which files were accessed. If you are notified, treat anything said in your recordings as disclosed, and rotate any credential spoken or shown in them.
 
 ## What happened
 
@@ -31,7 +31,7 @@ The notice gives no count of workspaces, no start date for the access and no cau
 
 ## Am I affected?
 
-- You received Plaud's email, or your Team workspace administrator did.
+- Plaud's email to you, or to your Team workspace administrator, says your information was identified as affected.
 - The notice says a missing email "alone doesn't tell you whether your workspace was affected", because emails go out in stages.
 
 ## If you are affected
