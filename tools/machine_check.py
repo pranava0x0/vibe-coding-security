@@ -197,6 +197,10 @@ def compare(installed, text):
     if not have:
         return None
     text = re.sub(r"\b20\d\d-\d\d(-\d\d)?\b", "", text)
+    # "3.1.0 through 3.2.x" ends after every 3.2 version. "2.x to 3.1" starts at 2.0.
+    text = re.sub(r"((?:\b(?:through|up to|to)|<=|≤|\d\s*[-–])\s*v?\d+(?:\.\d+)*)\.x\b", r"\1.999999", text)
+    text = re.sub(r"\b(\d+(?:\.\d+)*)\.x(?=\s*(?:through|up to|to|[-–])\s*v?\d)", r"\1.0", text)
+    text = re.sub(r"((?:\b(?:before|below)|<)\s*v?\d+(?:\.\d+)*)\.x\b", r"\1.0", text)
     major = re.search(r"\b(\d+) (?:alpha|beta|rc|releases)\b", text)
     only = re.search(r"on the (\d+)\.x line", text)
     if any(m and int(m[1]) != have[0][0] for m in (major, only)):
