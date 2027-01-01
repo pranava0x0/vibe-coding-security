@@ -99,7 +99,11 @@ Reads the Claude Desktop cache and counts requests to Sift that carried a specif
 
 ## `ai_app_trackers.py`
 
-Lists tracking services that AI apps on this computer contain or contacted: `python3 tools/ai_app_trackers.py`. Covers Claude Desktop, Claude Code CLI, Codex, Antigravity, Cursor, the GitHub Copilot app, VS Code, Windsurf and editor extensions. Local and read-only. `--json` saves a baseline and `--compare` prints what is new. Default app folders are best guesses for some apps, so use `--path` when one is not found. See [the guide](../prevention/checking-what-an-ai-app-sends.md).
+Lists tracking services that AI apps on this computer contain or contacted: `python3 tools/ai_app_trackers.py`. Covers Claude Desktop, Claude Code CLI, Codex, Antigravity, Cursor, the GitHub Copilot app, VS Code, Windsurf and editor extensions. Local and read-only. Services requested from a preview pane or built-in browser are counted apart. Catalogs and allowlists of tracker names are ignored. `--json` saves a baseline and `--compare` prints what is new. Default app folders are best guesses for some apps, so use `--path` when one is not found. See [the guide](../prevention/checking-what-an-ai-app-sends.md).
+
+## `machine_check.py`
+
+Compares installed tools with the advisories: `python3 tools/machine_check.py`. It collects versions of AI apps, editor extensions, global npm and uv tools, MCP packages and common command-line tools, then lists any inside an affected range. Works without a clone and sends nothing about the computer. Distribution packages can carry a fix under an older version number, so check those before acting. App versions are read on macOS only.
 
 ## `quickcheck.py`
 

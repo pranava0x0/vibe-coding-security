@@ -13,7 +13,9 @@ sites you visited, so hosts outside the list below are never named.
 
   contains   the address of the service is in the app or extension files. The
              code may never run.
-  contacted  the address is in the app's own web cache or network record.
+  contacted  the app requested it, per its own web cache or network record.
+             Preview panes and built-in browsers are counted apart, because
+             they show the sites you opened.
 
 Neither shows WHAT was sent. For that, see
 prevention/checking-what-an-ai-app-sends.md. A tracker behind the vendor's own
@@ -56,45 +58,66 @@ SERVICES = {
     "Google logging": ("vendor telemetry", ["play.googleapis.com/log"]),
     "Codex Git diff event": ("code upload event", ["codex_turn_diff_event"]),
 }
-# Ad blockers ship lists of bare tracker domains. For these fragments a match
-# counts only inside an address (after "/", "." or "@"), not as a list entry.
 # Google Analytics is matched by path because Chromium itself names the domain.
-BARE = {"fullstory.com", "logrocket.com", "logrocket.io", "hotjar.com", "hotjar.io", "clarity.ms", "fpjs.io",
-        "arkoselabs.com", "funcaptcha.com", "hexagon-cdn.com", "featuregates.org", "statsigapi.net", "exp-tas.com"}
 NEEDLES = [(name, frag.encode()) for name, (_, frags) in SERVICES.items() for frag in frags]
 
-# key -> label, app names to match, data folder names, extension folder under home
+# key -> label, app names to match, data folder names, extension folders under home
 APPS = {
-    "claude": ("Claude Desktop", ["claude"], ["Claude"], None),
+    "claude": ("Claude Desktop", ["claude"], ["Claude", "Claude-3p"], None),
     "claude-code": ("Claude Code CLI", [], [], None),
     "codex": ("ChatGPT / Codex Desktop", ["chatgpt", "codex"], ["ChatGPT", "Codex", "com.openai.chat", "com.openai.codex"], None),
     "codex-cli": ("Codex CLI", [], [], None),
-    "antigravity": ("Antigravity", ["antigravity", "antigravity ide"], ["Antigravity", "Antigravity IDE"], ".antigravity/extensions"),
-    "cursor": ("Cursor", ["cursor"], ["Cursor"], ".cursor/extensions"),
+    "antigravity": ("Antigravity", ["antigravity", "antigravity ide"], ["Antigravity", "Antigravity IDE"], (".antigravity/extensions", ".antigravity-ide/extensions")),
+    "cursor": ("Cursor", ["cursor"], ["Cursor"], (".cursor/extensions",)),
     "copilot": ("GitHub Copilot app", ["github copilot"], ["GitHub Copilot", "com.github.copilot"], None),
-    "vscode": ("VS Code", ["visual studio code", "microsoft vs code", "code"], ["Code"], ".vscode/extensions"),
-    "windsurf": ("Windsurf", ["windsurf"], ["Windsurf"], ".windsurf/extensions"),
+    "vscode": ("VS Code", ["visual studio code", "microsoft vs code", "code"], ["Code"], (".vscode/extensions",)),
+    "windsurf": ("Windsurf", ["windsurf"], ["Windsurf"], (".windsurf/extensions",)),
 }
 # Command-line tools are single programs or npm packages, not app folders.
 CLI_PATHS = {
-    "claude-code": [".local/share/claude/versions/*", ".claude/local/node_modules/@anthropic-ai/claude-code",
+    "claude-code": [".local/share/claude/versions/*", "Library/Application Support/Claude/claude-code/*", ".claude/local/node_modules/@anthropic-ai/claude-code",
                     "/opt/homebrew/lib/node_modules/@anthropic-ai/claude-code", "/usr/local/lib/node_modules/@anthropic-ai/claude-code",
                     "/opt/homebrew/Caskroom/claude-code/*"],
     "codex-cli": ["/opt/homebrew/lib/node_modules/@openai/codex", "/usr/local/lib/node_modules/@openai/codex",
                   "/opt/homebrew/Caskroom/codex/*"],
 }
+# Full browser profiles inside an app's data folder.
+BROWSER_DIRS = ("Default", "codex-browser-app")
 CLI_COMMAND = {"claude-code": "claude", "codex-cli": "codex"}
 SKIP_SUFFIX = {".png", ".jpg", ".jpeg", ".gif", ".ico", ".icns", ".svg", ".woff", ".woff2", ".ttf", ".mp3", ".mp4",
                ".wav", ".pak", ".dat", ".map", ".md", ".wasm", ".pdb"}
 SKIP_DIR = {"Electron Framework.framework", "locales", ".git"}
 
 
+NAME_CHARS = b"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-*"
+
+
+def is_list_entry(data, start, end):
+    """True for a bare name between commas or brackets, such as "*.hotjar.com",
+
+    Ad blockers, permission lists and performance tools ship catalogs of
+    tracker domains. Real client code uses an address or a named setting.
+    """
+    while start and data[start - 1:start] in NAME_BYTES:
+        start -= 1
+    while end < len(data) and data[end:end + 1] in NAME_BYTES:
+        end += 1
+    before = data[max(0, start - 40):start]
+    after = data[end:end + 40]
+    for quote in (b'"', b"'", b"`"):
+        if before.endswith(quote) and after.startswith(quote):
+            before, after = before[:-1], after[1:]
+            break
+    return before.rstrip()[-1:] in (b",", b"[") and after.lstrip()[:1] in (b",", b"]")
+
+
+NAME_BYTES = {bytes([c]) for c in NAME_CHARS}
+
+
 def present(data, frag):
     at = data.find(frag)
-    if frag.decode() not in BARE:
-        return at >= 0
     while at >= 0:
-        if at and data[at - 1:at] in (b"/", b".", b"@"):
+        if not is_list_entry(data, at, at + len(frag)):
             return True
         at = data.find(frag, at + 1)
     return False
@@ -109,6 +132,31 @@ def services_in(path):
             return {name for name, frag in NEEDLES if present(m, frag)}
     except (OSError, ValueError):
         return set()
+
+
+CACHE_MAGIC = (0xFCFB6D1BA7725C30).to_bytes(8, "little")
+
+
+def services_requested(path):
+    """Names of services that a cached request went to.
+
+    Reads only the address of each request. A cached page can mention a
+    tracker in its text, and that is not a contact.
+    """
+    if path.name.startswith(("data_0", "data_2", "data_3", "f_")):
+        return set()
+    try:
+        data = path.read_bytes()
+    except OSError:
+        return set()
+    if data[:8] == CACHE_MAGIC:
+        # The key is "<flags> <sites> <address>". The address is last.
+        size = int.from_bytes(data[12:16], "little")
+        urls = data[24:24 + size].split(b" ")[-1:]
+    else:
+        urls = re.findall(rb"https?://[!-~]+", data)
+    heads = [u[u.find(b"http"):].split(b"?")[0] for u in urls]
+    return {name for name, frag in NEEDLES if any(frag in h for h in heads)}
 
 
 def walk(root):
@@ -131,19 +179,22 @@ def scan_files(root):
 
 
 def scan_contacts(data_dir):
-    """Services named in a Chromium web cache or network record."""
-    found, seen = set(), False
-    bases = [data_dir] + [p for p in (data_dir / "Partitions").glob("*") if p.is_dir()]
-    for base in bases:
-        targets = [base / "Cache" / "Cache_Data", base / "Network Persistent State",
-                   base / "Network" / "Network Persistent State"]
-        for target in targets:
-            if target.exists():
-                seen = True
-                for path in ([target] if target.is_file() else target.iterdir()):
-                    if path.is_file():
-                        found |= services_in(path)
-    return found if seen else None
+    """(services the app contacted, services its built-in browser contacted)."""
+    own, browser, seen = set(), set(), False
+    bases = [(data_dir, own)]
+    bases += [(p, browser) for p in (data_dir / "Partitions").glob("*")] + [(data_dir / n, browser) for n in BROWSER_DIRS]
+    for base, found in bases:
+        cache = base / "Cache" / "Cache_Data"
+        if cache.is_dir():
+            seen = seen or found is own
+            for path in cache.iterdir():
+                if path.is_file():
+                    found |= services_requested(path)
+        for record in (base / "Network Persistent State", base / "Network" / "Network Persistent State"):
+            if record.is_file():
+                seen = seen or found is own
+                found |= services_in(record)
+    return (own if seen else None), browser
 
 
 def app_roots(home):
@@ -210,17 +261,18 @@ def setting(key, home):
 def scan_app(key, home):
     label, _, _, ext = APPS[key]
     bundles, data = find_apps(key, home)
-    ext_dir = home / ext if ext else None
-    if not bundles and not data and not (ext_dir and ext_dir.is_dir()):
+    ext_dirs = [home / e for e in ext or () if (home / e).is_dir()]
+    if not bundles and not data and not ext_dirs:
         return None
-    contains, contacted, extensions = set(), None, {}
+    contains, contacted, browser, extensions = set(), None, set(), {}
     for b in bundles:
         contains |= scan_files(b)
     for d in data:
-        c = scan_contacts(d)
+        c, b = scan_contacts(d)
+        browser |= b
         if c is not None:
             contacted = (contacted or set()) | c
-    if ext_dir and ext_dir.is_dir():
+    for ext_dir in ext_dirs:
         for d in sorted(p for p in ext_dir.iterdir() if p.is_dir()):
             hit = scan_files(d)
             if hit:
@@ -228,7 +280,7 @@ def scan_app(key, home):
                 extensions[name] = sorted(set(extensions.get(name, [])) | hit)
     return {"label": label, "app_files": bool(bundles), "contains": sorted(contains),
             "contacted": None if contacted is None else sorted(contacted),
-            "extensions": extensions, "setting": setting(key, home)}
+            "built_in_browser": len(browser), "extensions": extensions, "setting": setting(key, home)}
 
 
 def flat(report):
@@ -247,6 +299,8 @@ def show(report):
         print(r["label"])
         print("  contains:  " + (names(r["contains"]) if r["app_files"] else "app files not found, not checked"))
         print("  contacted: " + ("no web cache or network record, not checked" if r["contacted"] is None else names(r["contacted"])))
+        if r.get("built_in_browser"):
+            print(f"  built-in browser: {r['built_in_browser']} listed service(s), from sites opened in it, not counted")
         for ext, hits in r["extensions"].items():
             print(f"  extension {ext} contains: {names(hits)}")
         if r["setting"]:

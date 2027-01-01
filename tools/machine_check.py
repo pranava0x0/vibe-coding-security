@@ -1,0 +1,231 @@
+#!/usr/bin/env python3
+"""Compare the developer tools on this computer with the advisories.
+
+    python3 tools/machine_check.py          # inside a stated range, and a reading list
+    python3 tools/machine_check.py --all    # every advisory behind each line
+
+Collects names and versions of AI apps, editor extensions, global npm and uv
+tools, MCP server packages and common command-line tools. It downloads the
+public advisory index (or reads it from this clone) and compares on this
+computer. Nothing about the computer is sent. MCP server names, settings and
+keys are never printed.
+
+  UPDATE  the installed version is inside a range the advisory states
+  READ    open advisories from the last 180 days name the product and state
+          no range this script can compare. One line per product, newest first.
+
+An empty result is not a clean bill of health: advisories cover the incidents
+in this repository, not every CVE. Project lockfiles: use tools/quickcheck.py.
+Exit code: 0 no UPDATE, 1 at least one UPDATE, 2 no advisory data.
+"""
+import argparse
+import json
+import plistlib
+import re
+import shutil
+import subprocess
+import sys
+from datetime import date, timedelta
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = "https://pranava0x0.github.io/vibe-coding-security"
+OPEN = {"active", "ongoing", "mitigated", "unconfirmed"}
+RECENT = timedelta(days=180)
+# command -> names advisories use for it
+COMMANDS = {
+    "node": ["node.js"], "git": ["git"], "gh": ["github cli", "gh"], "npm": ["npm cli"], "pnpm": ["pnpm"],
+    "bun": ["bun"], "deno": ["deno"], "uv": ["uv"], "docker": ["docker desktop", "docker engine"], "ollama": ["ollama"],
+    "claude": ["claude code"], "codex": ["codex cli", "openai codex cli"], "gemini": ["gemini cli", "@google/gemini-cli"],
+    "opencode": ["opencode"],
+}
+# macOS app name -> names advisories use for it
+MAC_APPS = {
+    "Claude": ["claude desktop"], "ChatGPT": ["chatgpt desktop", "chatgpt/codex desktop", "codex desktop"],
+    "Codex": ["codex desktop", "chatgpt/codex desktop"], "Antigravity": ["google antigravity", "antigravity"],
+    "Antigravity IDE": ["google antigravity", "antigravity"], "Cursor": ["cursor", "cursor desktop"],
+    "Visual Studio Code": ["vs code", "visual studio code"], "Windsurf": ["windsurf"], "Docker": ["docker desktop"],
+    "GitHub Copilot": ["github copilot app"], "Ollama": ["ollama"], "LM Studio": ["lm studio"],
+}
+VERSION = r"\d+(?:\.\d+)+"
+
+
+def num(v):
+    return tuple(int(x) for x in re.findall(r"\d+", v)[:4])
+
+
+def output(*cmd):
+    if not shutil.which(cmd[0]):
+        return ""
+    try:
+        return subprocess.run(cmd, capture_output=True, text=True, timeout=20).stdout
+    except (OSError, subprocess.SubprocessError):
+        return ""
+
+
+def mcp_packages(home):
+    """Package names started by npx, uvx and similar. Reads no env or header."""
+    found = set()
+
+    def visit(node):
+        if isinstance(node, dict):
+            if isinstance(node.get("args"), list) and re.search(r"(^|/)(npx|uvx|bunx|pnpm|uv)$", str(node.get("command", ""))):
+                for arg in node["args"]:
+                    m = re.fullmatch(rf"(@?[a-z0-9][\w./-]*?)(?:@({VERSION}|latest))?", str(arg))
+                    if m and m[1] not in ("dlx", "run", "tool", "exec", "x") and not m[1].startswith("/"):
+                        found.add((m[1], m[2] or ""))
+                        break
+            for v in node.values():
+                visit(v)
+        elif isinstance(node, list):
+            for v in node:
+                visit(v)
+    for rel in (".claude.json", ".cursor/mcp.json", "Library/Application Support/Claude/claude_desktop_config.json",
+                ".config/Claude/claude_desktop_config.json", "AppData/Roaming/Claude/claude_desktop_config.json"):
+        try:
+            visit(json.loads((home / rel).read_text(encoding="utf-8")))
+        except (OSError, ValueError):
+            pass
+    return found
+
+
+def inventory(home):
+    """[(label, version, names)], without duplicates."""
+    items = set()
+    for cmd, names in COMMANDS.items():
+        m = re.search(VERSION, output(cmd, "--version"))
+        if m:
+            items.add((names[0], m[0], tuple(names)))
+    for base in (Path("/Applications"), home / "Applications"):
+        for app, names in MAC_APPS.items():
+            try:
+                info = plistlib.loads((base / f"{app}.app/Contents/Info.plist").read_bytes())
+                items.add((f"{app} app", str(info["CFBundleShortVersionString"]), tuple(names)))
+            except (OSError, KeyError, ValueError, plistlib.InvalidFileException):
+                pass
+    for folder in (".vscode", ".cursor", ".antigravity", ".antigravity-ide", ".windsurf"):
+        for d in (home / folder / "extensions").glob("*"):
+            m = re.match(rf"([\w-]+\.[\w.-]+?)-({VERSION})", d.name)
+            if m:
+                items.add((f"extension {m[1]}", m[2], (m[1].lower(),)))
+    try:
+        for name, d in json.loads(output("npm", "ls", "-g", "--depth=0", "--json") or "{}").get("dependencies", {}).items():
+            if name not in ("npm", "corepack"):
+                items.add((name, d.get("version", ""), (name.lower(),)))
+    except ValueError:
+        pass
+    for m in re.finditer(rf"^([\w.-]+) v({VERSION})", output("uv", "tool", "list"), re.M):
+        items.add((m[1], m[2], (m[1].lower(),)))
+    for name, version in mcp_packages(home):
+        items.add((f"MCP package {name}", version, (name.lower(),)))
+    return sorted(items)
+
+
+def compare(installed, text):
+    """'in', 'out' or None (cannot tell) for one affected-versions sentence."""
+    text = re.sub(r"\b20\d\d-\d\d(-\d\d)?\b", "", text)
+    have = num(installed)
+    if not have:
+        return None
+    line = re.search(r"\b(\d+(?:\.\d+)?)\.x\b", text)
+    if line and have[:len(num(line[1]))] != num(line[1]):
+        return "out"
+    major = re.search(r"\b(\d+) (?:alpha|beta|rc|releases)\b", text)
+    if major and int(major[1]) != have[0]:
+        return "out"
+    m = re.search(rf"({VERSION})\s*(?:to|through|-|–)\s*(below|before)?\s*({VERSION})", text)
+    if m:
+        low, high = num(m[1]), num(m[3])
+        return "in" if low <= have and (have < high if m[2] else have <= high) else "out"
+    m = re.search(rf"\b(?:before|below|prior to)\s+((?:{VERSION}(?:,\s*|\s+and\s+|,\s+and\s+)?)+)", text)
+    if m:
+        fixes = [num(v) for v in re.findall(VERSION, m[1])]
+        # "before 2.56.1, 2.55.1 and 2.54.1" gives one fix per release line.
+        same = [f for f in fixes if f[:2] == have[:2]] if len(fixes) > 1 else []
+        return "in" if have < (same[0] if same else max(fixes)) else "out"
+    m = re.search(rf"\b(?:through|up to)\s+v?({VERSION})", text)
+    if m:
+        return "in" if have <= num(m[1]) else "out"
+    # A version the advisory names outright, such as a tested build.
+    if have in [num(v) for v in re.findall(VERSION, text)] and not re.search(r"\b(fixed|absent|not affected)\b", text, re.I):
+        return "in"
+    return None
+
+
+def names_match(names, text):
+    """The entry is about this product: it starts with the name."""
+    text = text.lower().strip("`\" ")
+    return any(re.match(rf"{re.escape(n)}(?![\w/-]|\.\w)(?:\s*\(\w+\))?", text) for n in names)
+
+
+def load_index():
+    local = ROOT / "advisories"
+    if local.is_dir():
+        try:
+            import yaml
+        except ImportError:
+            pass
+        else:
+            rows = []
+            for p in local.glob("20*.md"):
+                fm = yaml.safe_load(p.read_text(encoding="utf-8").split("\n---", 1)[0])
+                fm["url"] = f"{SITE}/advisories/{p.stem}.html"
+                rows.append(fm)
+            return rows
+    import urllib.request
+    with urllib.request.urlopen(f"{SITE}/api/v1/advisories.json", timeout=30) as r:
+        return json.load(r)["advisories"]
+
+
+def evaluate(items, rows, today):
+    update, read, past = [], [], []
+    for label, version, names in items:
+        for a in rows:
+            entries = [str(t) for t in a.get("tools_affected") or [] if names_match(names, str(t))]
+            if not entries:
+                continue
+            verdicts = [(compare(version, t), t) for t in entries]
+            hit = next((t for v, t in verdicts if v == "in"), None)
+            row = (str(a["date_disclosed"]), str(a["severity"]), label, version, hit or entries[0], a["url"])
+            if hit:
+                update.append(row)
+            elif any(v is None for v, _ in verdicts):
+                if a["status"] in OPEN and today - date.fromisoformat(row[0][:10]) <= RECENT:
+                    row = row[:4] + (next(t for v, t in verdicts if v is None), row[5])
+                    read.append(row)
+            else:
+                past.append(row)
+    return [sorted(set(x), reverse=True) for x in (update, read, past)]
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--all", action="store_true", help="list every advisory to read, and those the installed version is past")
+    args = ap.parse_args(argv)
+    try:
+        rows = load_index()
+    except OSError as e:
+        print(f"Could not read the advisory index: {e}", file=sys.stderr)
+        return 2
+    items = inventory(Path.home())
+    update, read, past = evaluate(items, rows, date.today())
+    print(f"{len(items)} tools found, {len(rows)} advisories compared.")
+    for title, found in (("UPDATE", update), ("READ", read if args.all else []), ("PAST THE FIX", past if args.all else [])):
+        if found:
+            print(f"\n{title} ({len(found)})")
+        for when, severity, label, version, text, url in found:
+            print(f"  {label} {version or '(version not pinned)'}  [{severity}, {when}]\n    affected: {text}\n    {url}")
+    if read and not args.all:
+        print(f"\nREAD ({len(read)}, --all lists them)")
+        newest = {}
+        for row in read:
+            newest.setdefault((row[2], row[3]), []).append(row[5])
+        for (label, version), urls in newest.items():
+            print(f"  {label} {version}: {len(urls)} open, newest {urls[0]}")
+    if not update:
+        print("\nNo installed version is inside a stated range.")
+    return 1 if update else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

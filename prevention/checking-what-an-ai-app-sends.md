@@ -38,6 +38,8 @@ python3 ai_app_trackers.py --json > before.json
 python3 ai_app_trackers.py --compare before.json
 ```
 
+Two traps make a clean app look bad. Apps with a preview pane or built-in browser cache the trackers of the sites you open, so the script counts those apart. Ad blockers and performance tools ship lists of tracker names, so the script ignores bare list entries.
+
 A tracker can hide behind the vendor's own domain. Look up where a name really points:
 
 ```bash

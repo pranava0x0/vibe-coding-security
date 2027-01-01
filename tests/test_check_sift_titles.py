@@ -64,3 +64,12 @@ def test_block_file_cache_with_several_requests(tmp_path):
 
 def test_missing_folder(tmp_path):
     assert run(tmp_path / "none").returncode == 2
+
+
+def test_preview_pane_caches_are_read(tmp_path):
+    main, pane = tmp_path / "Cache/Cache_Data", tmp_path / "Partitions/p1/Cache/Cache_Data"
+    for folder, title in ((main, "Claude"), (pane, "Lease - Claude")):
+        folder.mkdir(parents=True)
+        (folder / "a_0").write_bytes(entry(title))
+    r = run(main)
+    assert "address: 2" in r.stdout and "1 (1 different)" in r.stdout

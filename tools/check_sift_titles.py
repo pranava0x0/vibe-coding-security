@@ -109,6 +109,8 @@ def main(argv=None):
     if not folders:
         print("No cache folder found. Pass one with --path.", file=sys.stderr)
         return 2
+    # Claude pages opened in a preview pane have a cache of their own.
+    folders += [c for f in folders for c in f.parent.parent.glob("Partitions/*/Cache/Cache_Data") if c.is_dir()]
     rows, unreadable = [], 0
     for folder in folders:
         found, bad = scan(folder)

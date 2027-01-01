@@ -14,6 +14,7 @@
 | Change CI, workflows or deploy settings | [CI/CD hardening](prevention/ci-cd-hardening.md) | [GitHub token leaked](playbooks/if-your-github-pat-leaked.md) |
 | Merge agent-written code into a web app | [audit playbook](playbooks/auditing-a-vibe-coded-repo.md) | [web app compromised](playbooks/if-your-webapp-was-compromised.md) |
 | Find out an AI app shared your data | `python3 tools/check_sift_titles.py` for Claude titles sent to Sift | [AI app shared private data](playbooks/if-an-ai-app-shared-your-private-data.md) |
+| Check the computer you work on | `python3 tools/machine_check.py` | read the advisory it links, then update |
 | Install or update a desktop AI app or coding CLI | `python3 tools/ai_app_trackers.py`, then `--compare` after updates | [checking what an AI app sends](prevention/checking-what-an-ai-app-sends.md) |
 | Commit or publish anything | read the staged diff: [private information hygiene](prevention/private-information-hygiene.md) | rotate anything that was a credential: [rotating cloud credentials](playbooks/rotating-cloud-credentials.md) |
 
@@ -50,6 +51,8 @@ curl -sSfO https://raw.githubusercontent.com/pranava0x0/vibe-coding-security/mai
 python3 check_sift_titles.py      # were my Claude titles in cached Sift requests?
 curl -sSfO https://raw.githubusercontent.com/pranava0x0/vibe-coding-security/main/tools/ai_app_trackers.py
 python3 ai_app_trackers.py        # which trackers do my AI apps contain or contact?
+curl -sSfO https://raw.githubusercontent.com/pranava0x0/vibe-coding-security/main/tools/machine_check.py
+python3 machine_check.py          # is an installed tool inside an advisory's affected range?
 ```
 
 ## Pointer for another project

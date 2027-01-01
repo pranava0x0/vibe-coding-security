@@ -1,6 +1,7 @@
 """tools/ai_app_trackers.py on synthetic app folders."""
 import json
 import os
+import struct
 import subprocess
 import sys
 from pathlib import Path
@@ -21,9 +22,16 @@ def put(path, data):
     path.write_bytes(data)
 
 
+def cached(url, body=b"GIF89a"):
+    key = b"1/0/_dk_https://app.example https://app.example " + url.encode()
+    return struct.pack("<QIII", 0xFCFB6D1BA7725C30, 5, len(key), 0) + b"\0" * 4 + key + body
+
+
 def cursor(home):
     put(home / "Applications/Cursor.app/Contents/Resources/app/main.js", b"x='https://cdn.segment.com/a.js'")
-    put(home / ".config/Cursor/Cache/Cache_Data/a_0", b"https://o1.ingest.sentry.io/1?t=Private%20title\0https://visited.example/\0")
+    put(home / ".config/Cursor/Cache/Cache_Data/a_0", cached("https://o1.ingest.sentry.io/1?t=Private%20title"))
+    put(home / ".config/Cursor/Cache/Cache_Data/b_0", cached("https://visited.example/", b"load https://www.fullstory.com/fs.js"))
+    put(home / ".config/Cursor/Partitions/preview/Cache/Cache_Data/c_0", cached("https://static.hotjar.com/a.js"))
     put(home / ".cursor/extensions/acme.helper-1.2.3/out.js", b"https://api2.amplitude.com/2/httpapi")
 
 
@@ -32,7 +40,9 @@ def test_separates_contains_contacted_and_extensions(tmp_path):
     r = run(tmp_path, "--app", "cursor", "--json")
     got = json.loads(r.stdout)["cursor"]
     assert r.returncode == 1
-    assert got["contains"] == ["Segment"] and got["contacted"] == ["Sentry"]
+    assert got["contains"] == ["Segment"]
+    # Not FullStory (only named in a page body) and not Hotjar (preview pane).
+    assert got["contacted"] == ["Sentry"] and got["built_in_browser"] == 1
     assert got["extensions"] == {"acme.helper": ["Amplitude"]}
 
 
@@ -86,3 +96,11 @@ def test_blocklist_entries_are_not_reported(tmp_path):
     assert run(tmp_path, "--app", "cursor").returncode == 0
     put(tmp_path / "Applications/Cursor.app/real.js", b"https://static.hotjar.com/c/hotjar.js")
     assert "Hotjar" in run(tmp_path, "--app", "cursor").stdout
+
+
+def test_catalogs_and_allowlists_are_not_reported_but_settings_are(tmp_path):
+    put(tmp_path / "Applications/Antigravity.app/a.js",
+        b'{name:"FullStory",domains:["*.fullstory.com"]},{domains: ["hexagon-analytics.com"]} ["auth.example","browser-intake-datadoghq.com"]')
+    assert run(tmp_path, "--app", "antigravity").returncode == 0
+    put(tmp_path / "Applications/Antigravity.app/b.js", b'x={siftCdnHost:"s-cdn.anthropic.com"}')
+    assert "Sift" in run(tmp_path, "--app", "antigravity").stdout
