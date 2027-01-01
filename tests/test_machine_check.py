@@ -43,7 +43,13 @@ import machine_check as mc  # noqa: E402
     ("0.13.0", "xoscar 0.12.0 and later without a key", "in"),
     ("8.2.0", "@r/node and @r/serve before 7.18.6, and 8.0.0 to before 8.3.1", "in"),
     ("8.3.1", "@r/node and @r/serve before 7.18.6, and 8.0.0 to before 8.3.1", "out"),
-    ("2.3.0", "@a/server 2.0.0 before 2.3.0, @a/express before 5.0.2", "out"),
+    ("11.0.0-alpha.1", "storybook 11.0.0-alpha.0 before 11.0.0-alpha.6", "in"),
+    ("11.0.0-alpha.10", "storybook 11.0.0-alpha.0 before 11.0.0-alpha.6", "out"),
+    ("11.0.0", "storybook 11.0.0-alpha.0 before 11.0.0-alpha.6", "out"),
+    ("1.110.0-rc.1", "litellm below 1.110.0-rc.2", "in"),
+    ("1.2.3-beta.1", "pkg before 1.2.3", "in"),
+    ("1.2.3+build.5", "pkg before 1.2.3", "out"),
+    ("4.0.0a2", "fastmcp 4.0.0a1 up to 4.0.11", "in"),
     ("1.5.0", "`vite-plus` through 1.5.0", "in"),
     ("22.24.0", "Node.js 27 alpha releases up to 27.0.0-alpha.0.3.0", "out"),
     ("2.1.300", "Claude Code 2.1.220 through 2.1.316", "in"),
@@ -60,6 +66,22 @@ def test_names_must_start_the_entry_and_be_whole():
     assert not mc.names_match(("git",), "git-lfs before 3")
     assert not mc.names_match(("node.js",), "node-forge (npm) before 1.5.0")
     assert mc.names_match(("node-forge",), "node-forge (npm) before 1.5.0")
+
+
+def test_names_after_an_ecosystem_label_or_in_a_list():
+    assert mc.names_match(("convex",), "npm `convex` 1.15.0 through 1.47.0")
+    assert mc.names_match(("enzyme-jax",), "PyPI packages `enzyme-ad` and `enzyme-jax`")
+    assert mc.names_match(("@vitest/ui",), "vitest, @vitest/ui, @vitest/browser 5.0.0-beta.6 before 5.0.5")
+    assert not mc.names_match(("install",), "npm install in CI runners")
+    assert not mc.names_match(("raster-svg",), "npm projects that depend on raster-svg")
+
+
+def test_each_package_keeps_its_own_range():
+    row = {"date_disclosed": "2026-12-01", "severity": "high", "status": "patched", "url": "u",
+           "tools_affected": ["@a/x 2.0.0 before 2.3.0, @a/y before 5.0.2"]}
+    got = lambda name: len(mc.evaluate([(name, "2.3.0", (name,))], [row], date(2027, 1, 1))[0])
+    assert got("@a/x") == 0 and got("@a/y") == 1
+    assert len(mc.segments("@a/x and @a/y before 2.0.0")) == 1
 
 
 def test_evaluate_sorts_into_groups():

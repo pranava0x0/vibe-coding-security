@@ -36,7 +36,7 @@ RECENT = timedelta(days=180)
 COMMANDS = {
     "node": ["node.js"], "git": ["git"], "gh": ["github cli", "gh"], "npm": ["npm cli"], "pnpm": ["pnpm"],
     "bun": ["bun"], "deno": ["deno"], "uv": ["uv"], "docker": ["docker desktop", "docker engine"], "ollama": ["ollama"],
-    "claude": ["claude code"], "codex": ["codex cli", "openai codex cli"], "gemini": ["gemini cli", "@google/gemini-cli"],
+    "claude": ["claude code", "@anthropic-ai/claude-code"], "codex": ["codex cli", "openai codex cli", "@openai/codex"], "gemini": ["gemini cli", "@google/gemini-cli"],
     "opencode": ["opencode"],
 }
 # macOS app name -> names advisories use for it
@@ -48,10 +48,22 @@ MAC_APPS = {
     "GitHub Copilot": ["github copilot app"], "Ollama": ["ollama"], "LM Studio": ["lm studio"],
 }
 VERSION = r"\d+(?:\.\d+)+"
+PRE = r"(?:[-.]?(?:(?:alpha|beta|rc|dev|canary|next|nightly|preview|insiders)(?:[.-]?\w+)*|(?:a|b)\d+))?"
+FULL = VERSION + PRE
 
 
 def num(v):
-    return tuple(int(x) for x in re.findall(r"\d+", v)[:4])
+    """Sortable version: four numbers, then the prerelease part.
+
+    1.2.0-beta.2 sorts before 1.2.0-beta.10, and both sort before 1.2.0.
+    """
+    m = re.match(r"\D*(\d+(?:\.\d+)*)(.*)", v)
+    if not m:
+        return None
+    numbers = [int(x) for x in m[1].split(".")][:4]
+    tail = re.match(PRE, m[2])[0] or (m[2].split("+")[0] if m[2].startswith("-") else "")
+    parts = tuple((0, int(x), "") if x.isdigit() else (1, 0, x.lower()) for x in re.findall(r"\d+|[A-Za-z]+", tail))
+    return tuple(numbers + [0] * (4 - len(numbers))), (0, parts) if parts else (1, ())
 
 
 def output(*cmd):
@@ -71,7 +83,7 @@ def mcp_packages(home):
         if isinstance(node, dict):
             if isinstance(node.get("args"), list) and re.search(r"(^|/)(npx|uvx|bunx|pnpm|uv)$", str(node.get("command", ""))):
                 for arg in node["args"]:
-                    m = re.fullmatch(rf"(@?[a-z0-9][\w./-]*?)(?:@({VERSION}|latest))?", str(arg))
+                    m = re.fullmatch(rf"(@?[a-z0-9][\w./-]*?)(?:@({FULL}|latest))?", str(arg))
                     if m and m[1] not in ("dlx", "run", "tool", "exec", "x") and not m[1].startswith("/"):
                         found.add((m[1], m[2] or ""))
                         break
@@ -93,7 +105,7 @@ def inventory(home):
     """[(label, version, names)], without duplicates."""
     items = set()
     for cmd, names in COMMANDS.items():
-        m = re.search(VERSION, output(cmd, "--version"))
+        m = re.search(FULL, output(cmd, "--version"))
         if m:
             items.add((names[0], m[0], tuple(names)))
     for base in (Path("/Applications"), home / "Applications"):
@@ -105,7 +117,7 @@ def inventory(home):
                 pass
     for folder in (".vscode", ".cursor", ".antigravity", ".antigravity-ide", ".windsurf"):
         for d in (home / folder / "extensions").glob("*"):
-            m = re.match(rf"([\w-]+\.[\w.-]+?)-({VERSION})", d.name)
+            m = re.match(rf"([\w-]+\.[\w.-]+?)-({FULL})", d.name)
             if m:
                 items.add((f"extension {m[1]}", m[2], (m[1].lower(),)))
     try:
@@ -114,15 +126,14 @@ def inventory(home):
                 items.add((name, d.get("version", ""), (name.lower(),)))
     except ValueError:
         pass
-    for m in re.finditer(rf"^([\w.-]+) v({VERSION})", output("uv", "tool", "list"), re.M):
+    for m in re.finditer(rf"^([\w.-]+) v({FULL})", output("uv", "tool", "list"), re.M):
         items.add((m[1], m[2], (m[1].lower(),)))
     for name, version in mcp_packages(home):
         items.add((f"MCP package {name}", version, (name.lower(),)))
     return sorted(items)
 
 
-PRE = r"(?:-?(?:alpha|beta|rc|dev|canary|a|b)[\w.-]*)?"
-V = rf"v?({VERSION}){PRE}"
+V = rf"v?({FULL})"
 LINE = r"(?:\b(\d+(?:\.\d+)?)\.x\s+)?"
 SEP = r"(?:\s*,\s*and\s+|\s*,\s*|\s+and\s+)"
 FIXES = re.compile(rf"{LINE}(?:\b(?:before|below|prior to)|<)\s*({V}(?:{SEP}{V})*)")
@@ -138,7 +149,7 @@ def below_fix(have, fixes):
     line with no fix listed is affected when it is older than the newest fix.
     """
     for depth in (2, 1):
-        same = [f for f in fixes if f[:depth] == have[:depth]]
+        same = [f for f in fixes if f[0][:depth] == have[0][:depth]]
         if same and (depth == 2 or len(same) == 1):
             return have < max(same)
     return have < max(fixes)
@@ -150,16 +161,14 @@ def compare(installed, text):
     if not have:
         return None
     text = re.sub(r"\b20\d\d-\d\d(-\d\d)?\b", "", text)
-    # Stop at the next package, unless the packages share the range after them.
-    first = re.split(r"(?:,| and) @[\w-]+/", text)[0]
-    text = first if re.search(VERSION, first) else text
     major = re.search(r"\b(\d+) (?:alpha|beta|rc|releases)\b", text)
     only = re.search(r"on the (\d+)\.x line", text)
-    if any(m and int(m[1]) != have[0] for m in (major, only)):
+    if any(m and int(m[1]) != have[0][0] for m in (major, only)):
         return "out"
 
     def on_line(line):
-        return line is None or have[:len(num(line))] == num(line)
+        numbers = tuple(int(x) for x in (line or "").split(".") if x)
+        return have[0][:len(numbers)] == numbers
 
     verdicts, fixes = [], []
     for m in RANGE.finditer(text):
@@ -167,7 +176,7 @@ def compare(installed, text):
         verdicts.append(low <= have and (have < high if m[2] or m[3] else have <= high))
     rest = RANGE.sub(" ", text)
     for m in FIXES.finditer(rest):
-        listed = [num(v) for v in re.findall(VERSION, m[2])]
+        listed = [num(v) for v in re.findall(FULL, m[2])]
         if m[1]:
             verdicts.append(on_line(m[1]) and below_fix(have, listed))
         else:
@@ -182,15 +191,36 @@ def compare(installed, text):
     if lines and not any(map(on_line, lines)):
         return "out"
     # A version the advisory names outright, such as a tested build.
-    if have in [num(v) for v in re.findall(VERSION, text)] and not re.search(r"\b(fixed|absent|not affected)\b", text, re.I):
+    if have in [num(v) for v in re.findall(FULL, text)] and not re.search(r"\b(fixed|absent|not affected)\b", text, re.I):
         return "in"
     return None
 
 
+ECOSYSTEM = r"(?:npm|pypi|rubygems|nuget|packagist|(?:rust )?crate|go module)(?: packages?)?:? (?=`)"
+ONE_NAME = r"`?@?[\w./-]+`?(?:,? and |, )"
+
+
 def names_match(names, text):
-    """The entry is about this product: it starts with the name."""
-    text = text.lower().strip("`\" ")
-    return any(re.match(rf"{re.escape(n)}(?![\w/-]|\.\w)(?:\s*\(\w+\))?", text) for n in names)
+    """The entry is about this product: it starts with the name.
+
+    Allows an ecosystem label and a list, as in "npm `a`, `b` and `c` before 2.0".
+    """
+    text = re.sub(rf"^{ECOSYSTEM}", "", text.lower().strip("\" "))
+    return any(re.match(rf"(?:{ONE_NAME})*`?{re.escape(n)}(?![\w/-]|\.\w)", text) for n in names)
+
+
+def segments(text):
+    """Split "@a/x before 2.0, @a/y before 3.0" into one piece per package.
+
+    "@a/x and @a/y before 2.0" stays whole, because they share the range.
+    """
+    out = [""]
+    for piece in re.split(r"((?:,| and) (?=`?@[\w-]+/))", text):
+        if re.match(r"`?@[\w-]+/", piece) and re.search(VERSION, out[-1]):
+            out.append(piece)
+        else:
+            out[-1] += piece
+    return out
 
 
 def load_index():
@@ -216,7 +246,7 @@ def evaluate(items, rows, today):
     update, read, past = [], [], []
     for label, version, names in items:
         for a in rows:
-            entries = [str(t) for t in a.get("tools_affected") or [] if names_match(names, str(t))]
+            entries = [s for t in a.get("tools_affected") or [] for s in segments(str(t)) if names_match(names, s)]
             if not entries:
                 continue
             verdicts = [(compare(version, t), t) for t in entries]
